@@ -34,10 +34,21 @@ muebles, lavamanos, cruces compatibles (con fuente) y cruces no ofrecidos. De é
   segundo grupo de corte aún no está soportado en manifiesto ni web.
 - **Nuevo acabado de mueble**: agregar en `acabados` (textura) y en `acabados` de cada mueble que lo
   ofrece, más los cruces con ese acabado. La muestra del selector debe existir en `ACABADOS_D`.
-- **Nuevo ambiente**: diseñar su función en `escena-v4.py`, generar y validar la placa (flujo VIBEWORKFLOW
-  87890707) y agregarlo en `ambientes`. Solo se renderizan sus sombras.
+- **Nuevo ambiente**: escribir `ambiente_<id>()` en `escena-v4.py` (elementos modelados en 3D, marcas
+  `cuarto`/`decoracion`/`acento`, nada en el espacio de montaje ni en la sombra del mueble) y su entrada en
+  `rasgos_ambiente()`. Greybox de revisión sin tocar el encuadre:
+  `blender -b -P scripts/modelos-3d/escena-v4.py -- revision-ambiente <id> --muestras 128`
+  (deja `greybox-<id>.blend`, `-vacio.png`, `-con-producto.png`, `-sin-juntas.png` y sus rasgos).
+  Generar y validar la placa (`validar-fondo-v4.py`, flujo VIBEWORKFLOW 87890707) y agregarlo en `ambientes`.
+  Solo se renderizan sus sombras. Ejemplo: `salvia` (2026-12-01).
 - **Cambio de cámara o vista**: no se hace aquí; es el flujo de reset (VIBEWORKFLOW dffb6324), que crea
   una escena nueva.
+
+## Validador de fondos
+
+`validar-fondo-v4.py` mide líneas (uniones, esquina, repisas, cornisa) contra la línea proyectada desde el 3D
+y objetos por plantilla de gradiente contra el greybox sin juntas. Antes de confiar en él en un ambiente
+nuevo: greybox contra sí mismo = 0 px y un desplazamiento sintético conocido se mide igual (bug 038).
 
 ## Límites conocidos
 

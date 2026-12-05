@@ -13,6 +13,12 @@ Registro de auditorías, ingestas y consultas realizadas en el wiki de especific
 - **Barra de prototipos:** con cinco opciones, en móvil muestra solo la letra de cada una (como la píldora de la Opción D); desde `sm` sigue igual.
 - **Documentación:** [banos_muebles_opcion_e.md](banos_muebles_opcion_e.md).
 
+## [2026-11-26] feat | Ricardo · Loop: gran recorrido y capítulo 2, lavamanos
+- **Gran recorrido:** un solo scroll infinito con la casa vista desde arriba como punto de encuentro: azul → hidromasaje → casa → lavamanos → grifería → gota → casa → hidromasaje → azul. Etiquetas de la casa clicables por capítulo.
+- **Lavamanos:** la casa gira 90° y se pliega hasta el mueble (render real con placa viva: plantas, sombras de árbol en el patio, reflejo del espejo), apertura de puertas (provisional: fundido entre los renders cerrado y abierto), zoom a la grifería (recorte exacto ampliado con Topaz) y una gota WebGL con la casa adentro que lleva de vuelta a la casa sin corte.
+- **Pendiente de Ricardo:** render de 48 cuadros de la apertura de las puertas desde su escena 3D.
+- **Documentación:** [landing_loop_inception_bano.md](landing_loop_inception_bano.md).
+
 ## [2026-11-24] feat | Opción D: incorporación de combinación Tiziano + Quadratto 63x48
 - **Compatibilidad aprobada:** Incorporación del lavamanos Quadratto verificado con mueble Tiziano 63x48 (`CAPAS_PILOTO_D`), ampliando a 10 las parejas verificadas de la matriz de la visualización Alejandro.
 - **Render y Capas:** Generación y publicación aditiva de la capa webp de Quadratto con grifería negra integrada (`lavamanos-quadratto.6df30071cf00.webp`) y validación morfológica sin recodificar capas previas.

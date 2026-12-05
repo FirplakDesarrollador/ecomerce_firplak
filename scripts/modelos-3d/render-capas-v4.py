@@ -12,6 +12,7 @@ blender -b -P scripts/modelos-3d/render-capas-v4.py -- [fase] [--forzar] [--prue
   --forzar    re-renderiza aunque la huella no haya cambiado
   --prueba    16 muestras al 50 % en capas/prueba/ (no toca capas ni huellas)
   --solo id   limita la fase a un id (mueble, lavamanos, `amb:mueble` en sombras o `mueble-lavamanos`)
+  --acabado id  en la fase muebles, limita a ese acabado (render de prueba de un acabado nuevo)
 
 Fuente de verdad: scripts/mix-match/catalogo-mix-match.json. Cada capa guarda en capas/huellas.json una
 huella de sus entradas (entrada del registro, archivos fuente, escena, placa de reflejos y RENDER_VERSION);
@@ -52,6 +53,7 @@ muestras = int(args[args.index('--muestras') + 1]) if '--muestras' in args else 
 prueba = '--prueba' in args
 forzar = '--forzar' in args
 solo = args[args.index('--solo') + 1] if '--solo' in args else None
+solo_acabado = args[args.index('--acabado') + 1] if '--acabado' in args else None
 ENC = esc['leer_encuadre']()
 
 OUT = V4 / 'capas' / ('prueba' if prueba else '')
@@ -96,7 +98,9 @@ def sha_archivo(rel):
 def huella(**partes):
     base = {'render': RENDER_VERSION, 'muestras': 16 if prueba else muestras,
             'encuadre': sha_archivo(f"{CATALOGO['escena']['carpeta']}/{CATALOGO['escena']['encuadre']}"),
-            'script_escena': sha_archivo('scripts/modelos-3d/escena-v4.py'), **partes}
+            **partes}
+    # La escena de cada capa ya entra por el .blend de su greybox (sha en `partes`); el script escena-v4.py
+    # no se incluye para que agregar un ambiente nuevo no invalide las capas de producto.
     return hashlib.sha256(json.dumps(base, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
@@ -115,7 +119,10 @@ def guardar_huella(nombre, h):
 
 def entradas_mueble(mid, acabado=None):
     m = MUEBLES[mid]
-    d = {'mueble': m, 'fuente_sha': sha_archivo(m['fuente']['archivo'])}
+    # Solo lo que cambia la geometría o el material: sumar un acabado a la lista del mueble (o cambiar
+    # nombre/descripción) no debe invalidar capas de otros acabados, lavamanos, sombras ni escena.
+    geometria = {k: v for k, v in m.items() if k not in ('acabados', 'nombre', 'descripcion')}
+    d = {'mueble': geometria, 'fuente_sha': sha_archivo(m['fuente']['archivo'])}
     if acabado:
         d['acabado'] = ACABADOS[acabado]
         d['textura_sha'] = sha_archivo(ACABADOS[acabado]['textura'])
@@ -497,7 +504,7 @@ def fase_muebles():
             for estado in m['estados']:
                 nombre = f'{mid}-{acabado}-{estado}.png'
                 h = huella(capa='mueble', estado=estado, producto=entradas_producto(), **entradas_mueble(mid, acabado))
-                if not aplica(mid) or not pendiente(nombre, h):
+                if not aplica(mid) or (solo_acabado and acabado != solo_acabado) or not pendiente(nombre, h):
                     continue
                 s = preparar_producto()
                 glb = cargar_glb(acabado if m['fuente']['tipo'] == 'glb_vitelli' else 'soder')

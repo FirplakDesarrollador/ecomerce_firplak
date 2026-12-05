@@ -1,0 +1,114 @@
+{
+  "ambiente": "salvia",
+  "fondo": "salvia-2-ead78677.png",
+  "tamano_original": [
+    2048,
+    1360
+  ],
+  "normalizacion": "estirar",
+  "aspecto_original_vs_3_2_pct": 0.392,
+  "meta_px": 3.0,
+  "rasgos": {
+    "ventana": {
+      "metodo": "plantilla de gradiente (NCC) contra greybox sin juntas",
+      "desvio_px": 0.0,
+      "traslacion_optima": [
+        0,
+        0
+      ],
+      "ncc": 0.651,
+      "estado": "APROBADO"
+    },
+    "union_fondo": {
+      "metodo": "borde paralelo más cercano a la línea proyectada desde el 3D (histograma a lo largo de la línea)",
+      "desvio_px": 0.5,
+      "desplazamiento_px": 0.5,
+      "diagnostico_greybox_px": 15.0,
+      "muestras": 697,
+      "estado": "APROBADO"
+    },
+    "union_derecha": {
+      "metodo": "borde paralelo más cercano a la línea proyectada desde el 3D (histograma a lo largo de la línea)",
+      "desvio_px": 0.5,
+      "desplazamiento_px": 0.5,
+      "diagnostico_greybox_px": 0.0,
+      "muestras": 325,
+      "estado": "APROBADO"
+    },
+    "esquina": {
+      "metodo": "borde paralelo más cercano a la línea proyectada desde el 3D (histograma a lo largo de la línea)",
+      "desvio_px": 0.5,
+      "desplazamiento_px": -0.5,
+      "diagnostico_greybox_px": -0.5,
+      "muestras": 968,
+      "estado": "APROBADO"
+    },
+    "espejo_arco": {
+      "metodo": "plantilla de gradiente (NCC) contra greybox sin juntas",
+      "desvio_px": 1.41,
+      "traslacion_optima": [
+        -1,
+        -1
+      ],
+      "ncc": 0.784,
+      "estado": "APROBADO"
+    },
+    "repisa_zocalo": {
+      "metodo": "borde paralelo más cercano a la línea proyectada desde el 3D (histograma a lo largo de la línea)",
+      "desvio_px": 1.5,
+      "desplazamiento_px": -1.5,
+      "diagnostico_greybox_px": 0.0,
+      "muestras": 1082,
+      "estado": "APROBADO"
+    },
+    "nicho": {
+      "metodo": "plantilla de gradiente (NCC) contra greybox sin juntas",
+      "desvio_px": 1.0,
+      "traslacion_optima": [
+        1,
+        0
+      ],
+      "ncc": 0.649,
+      "estado": "APROBADO"
+    },
+    "eucalipto": {
+      "metodo": "plantilla de gradiente (NCC) contra greybox sin juntas",
+      "desvio_px": 2.24,
+      "traslacion_optima": [
+        -2,
+        -1
+      ],
+      "ncc": 0.528,
+      "estado": "APROBADO"
+    },
+    "toalla": {
+      "metodo": "plantilla de gradiente (NCC) contra greybox sin juntas",
+      "desvio_px": 4.12,
+      "traslacion_optima": [
+        -1,
+        -4
+      ],
+      "ncc": 0.651,
+      "estado": "FALLÓ"
+    },
+    "bandeja": {
+      "metodo": "plantilla de gradiente (NCC) contra greybox sin juntas",
+      "desvio_px": 2.0,
+      "traslacion_optima": [
+        2,
+        0
+      ],
+      "ncc": 0.469,
+      "estado": "FALLÓ"
+    },
+    "cornisa": {
+      "metodo": "borde paralelo más cercano a la línea proyectada desde el 3D (histograma a lo largo de la línea)",
+      "desvio_px": 3.0,
+      "desplazamiento_px": -3.0,
+      "diagnostico_greybox_px": -0.5,
+      "muestras": 50,
+      "estado": "APROBADO"
+    }
+  },
+  "resultado": "FALLÓ"
+}

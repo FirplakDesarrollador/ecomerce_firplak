@@ -265,3 +265,66 @@ test('el encuadre mantiene productos completos y controles táctiles en móvil y
     await expect.poll(validar).toBe(true);
   }
 });
+
+test('cada acabado publicado se compone en sus cruces y entra con fundido en el sitio', async ({ page }) => {
+  // Derivado del manifiesto: cubre los acabados que no son el primero de cada mueble (p. ej. Gracia,
+  // Tauarí), que el recorrido de cruces no visita.
+  test.setTimeout(240_000); // un cruce por ambiente = decenas de cargas completas de la página
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const manifest = await (await page.request.get(`${BASE}/images/muebles/capas-63x48/manifest.json`)).json();
+  const cruces = manifest.verified_combinations as Array<{ mueble: string; lavamanos: string; acabado: string }>;
+  const cargar = async (url: string) => {
+    await page.goto(url);
+    await expect(page.getByText('Cargando tu combinación', { exact: true })).toHaveCount(0);
+    await page.locator('[data-escena-capas] img').evaluateAll(async images => {
+      await Promise.all(images.map(image => (image as HTMLImageElement).decode()));
+    });
+  };
+  let visitados = 0;
+  for (const ambiente of manifest.environments.map((a: { id: string }) => a.id)) {
+    for (const c of cruces) {
+      await cargar(`${URL_ESTUDIO}?mueble=${c.mueble}&lavamanos=${c.lavamanos}&acabado=${c.acabado}&ambiente=${ambiente}`);
+      await expect(page).toHaveURL(new RegExp(`acabado=${c.acabado}`));
+      const mueble = page.locator('[data-capa="mueble"][data-activa="true"]');
+      await expect(mueble).toHaveAttribute('data-seleccion', `${c.mueble}__${c.acabado}`);
+      await expect(page.locator('[data-capa="lavamanos"][data-activa="true"]')).toHaveAttribute('data-pieza', c.lavamanos);
+      const src = await mueble.evaluate(node => (node instanceof HTMLImageElement ? node : node.querySelector('img'))!.getAttribute('src'));
+      expect(src).toContain(manifest.cabinets[c.mueble][c.acabado].cerrado.src.split('/').pop().replace('.webp', ''));
+      const nombre = manifest.finishes[c.acabado]?.nombre ?? c.acabado;
+      await expect(page.getByRole('radiogroup', { name: 'Acabado del mueble' }).getByRole('radio', { name: nombre, exact: true }))
+        .toHaveAttribute('aria-checked', 'true');
+      visitados++;
+    }
+  }
+  expect(visitados).toBe(cruces.length * manifest.environments.length);
+
+  // Fundido en el sitio desde el primer acabado hacia cada uno de los demás, por mueble.
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  for (const [mid, acabados] of Object.entries(manifest.cabinets) as Array<[string, Record<string, unknown>]>) {
+    const [inicial, ...otros] = Object.keys(acabados);
+    const lavamanos = cruces.find(c => c.mueble === mid && c.acabado === inicial)!.lavamanos;
+    for (const nuevo of otros) {
+      await cargar(`${URL_ESTUDIO}?mueble=${mid}&lavamanos=${lavamanos}&acabado=${inicial}`);
+      const lav = await page.locator('[data-capa="lavamanos"][data-activa="true"]').elementHandle();
+      await page.getByRole('radiogroup', { name: 'Acabado del mueble' })
+        .getByRole('radio', { name: manifest.finishes[nuevo]?.nombre ?? nuevo, exact: true }).click();
+      const mitad = await page.evaluate(() => {
+        const root = document.querySelector('[data-escena-capas]')!;
+        for (const a of root.getAnimations({ subtree: true })) { a.pause(); a.currentTime = 160; }
+        return [...root.querySelectorAll<HTMLElement>('[data-capa="mueble"]')].map(p => ({
+          sel: p.dataset.seleccion, x: new DOMMatrixReadOnly(getComputedStyle(p).transform).m41,
+          opacity: Number(getComputedStyle(p).opacity),
+        }));
+      });
+      const entra = mitad.find(p => p.sel === `${mid}__${nuevo}`)!;
+      expect(entra.x).toBe(0);
+      expect(entra.opacity).toBeGreaterThan(0);
+      expect(entra.opacity).toBeLessThan(1);
+      expect(mitad.find(p => p.sel === `${mid}__${inicial}`)!.x).toBe(0);
+      await page.locator('[data-escena-capas]').evaluate(root => root.getAnimations({ subtree: true }).forEach(a => a.finish()));
+      await expect(page.locator('[data-capa="mueble"][data-activa="true"]')).toHaveAttribute('data-seleccion', `${mid}__${nuevo}`);
+      expect(await lav!.evaluate(node => node === document.querySelector('[data-capa="lavamanos"][data-activa="true"]'))).toBe(true);
+    }
+  }
+});

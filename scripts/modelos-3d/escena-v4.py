@@ -272,11 +272,248 @@ def ambiente_moderno():
         caja(f'Junta-y{j}', 0, -j * 1.20, PISO_Z + 0.0003, 3.2, 0.003, 0.0006, junta, junta_piso=True)
 
 
+def arco_perfil(cx, z0, ancho, alto, pasos=48, inset=0.0):
+    """Contorno 2D (x, z) de un arco: rectángulo inferior + semicírculo superior, dentro de ancho x alto."""
+    r = ancho / 2 - inset
+    zc = z0 + alto - ancho / 2  # centro del semicírculo
+    pts = [(cx - r, z0 + inset), (cx + r, z0 + inset)]
+    for i in range(pasos + 1):
+        a = math.pi * i / pasos
+        pts.append((cx + r * math.cos(a), zc + r * math.sin(a)))
+    return pts
+
+
+def extruir_perfil(nombre, pts, y0, y1, material, **props):
+    """Sólido a partir de un contorno (x, z) extruido entre y0 e y1."""
+    import bmesh
+    me = bpy.data.meshes.new(nombre)
+    bm = bmesh.new()
+    frente = [bm.verts.new((x, y0, z)) for x, z in pts]
+    atras = [bm.verts.new((x, y1, z)) for x, z in pts]
+    bm.faces.new(frente)
+    bm.faces.new(list(reversed(atras)))
+    n = len(pts)
+    for i in range(n):
+        j = (i + 1) % n
+        bm.faces.new((frente[i], frente[j], atras[j], atras[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new(nombre, me)
+    bpy.context.collection.objects.link(o)
+    me.materials.append(material)
+    return _props(o, props)
+
+
+ZOCALO_Z = 0.83          # tope del zócalo de azulejo (bajo el espejo, que empieza en 0,85)
+NICHO = {'x0': 0.70, 'x1': 1.10, 'z0': 1.05, 'z1': 1.55, 'fondo': 0.08}
+
+
+def ambiente_salvia():
+    """Salvia: zócalo de azulejo vertical verde salvia con repisa de travertino, revoque crema arriba,
+    espejo en arco con marco de latón y LED, cornisa LED, nicho iluminado y decoración modelada.
+    Cámara, sol, cielo, cuarto y ventanas son los de la escena v4; todo queda fuera del espacio de
+    montaje y de la zona de sombra del mueble (a la derecha y por debajo de 0,48 m)."""
+    arcilla = bpy.data.materials['Arcilla']
+    # Muro del fondo a la derecha de la ventana, rehecho con el hueco del nicho.
+    bpy.data.objects.remove(bpy.data.objects['Fondo-der'], do_unlink=True)
+    xv, zt, zb = VENTANA['x1'], 2.16, -0.29
+    n = NICHO
+    for nombre, x0, x1, z0, z1 in [('Fondo-der', xv, n['x0'], zb, zt), ('Fondo-der-b', n['x1'], 1.7, zb, zt),
+                                   ('Fondo-nicho-bajo', n['x0'], n['x1'], zb, n['z0']),
+                                   ('Fondo-nicho-alto', n['x0'], n['x1'], n['z1'], zt)]:
+        caja(nombre, (x0 + x1) / 2, 0.05, (z0 + z1) / 2, x1 - x0, 0.1, z1 - z0, arcilla, cuarto=True)
+    cx, cz, w, h, d = (n['x0'] + n['x1']) / 2, (n['z0'] + n['z1']) / 2, n['x1'] - n['x0'], n['z1'] - n['z0'], n['fondo']
+    caja('Nicho-fondo', cx, d + 0.01, cz, w, 0.02, h, arcilla, cuarto=True)
+    for nombre, px, pz, sx, sz in [('Nicho-izq', n['x0'] + 0.005, cz, 0.01, h), ('Nicho-der', n['x1'] - 0.005, cz, 0.01, h),
+                                   ('Nicho-base', cx, n['z0'] + 0.005, w, 0.01), ('Nicho-techo', cx, n['z1'] - 0.005, w, 0.01)]:
+        caja(nombre, px, d / 2, pz, sx, d, sz, arcilla, cuarto=True)
+    led = mat('LED', (1, 1, 1), emision=(1.0, 0.78, 0.52), fuerza=6.0)
+    o = caja('Nicho-LED', cx, d / 2, n['z1'] - 0.012, w - 0.03, 0.01, 0.006, led, decoracion=True, acento=True)
+    o.visible_camera = False
+
+    # Zócalo de azulejo 7,5 x 30 cm (vertical, a hueso) con junta fina clara; repisa delgada de travertino.
+    azulejo = mat('AzulejoSalvia', (0.55, 0.60, 0.56), 0.55)
+    junta = mat('JuntaClara', (0.80, 0.80, 0.76), 0.8)
+    alto = ZOCALO_Z - zb
+    caja('Zocalo-fondo', (xv + 1.60) / 2, -0.0010, zb + alto / 2, 1.60 - xv, 0.002, alto, azulejo, cuarto=True)
+    caja('Zocalo-lateral', 1.5990, -1.30, zb + alto / 2, 0.002, 2.60, alto, azulejo, cuarto=True)
+    # Bajo la ventana el azulejo llega hasta el alféizar; a su izquierda, a la altura del zócalo.
+    sill = VENTANA['z0'] - 0.024
+    caja('Zocalo-ventana', (-1.7 + xv) / 2, -0.0010, zb + (sill - zb) / 2, xv + 1.7, 0.002, sill - zb, azulejo, cuarto=True)
+    caja('Zocalo-izq', (-1.7 + VENTANA['x0']) / 2, -0.0010, zb + alto / 2, VENTANA['x0'] + 1.7, 0.002, alto, azulejo,
+         cuarto=True)
+    caja('Repisa-zocalo-izq', (-1.7 + VENTANA['x0']) / 2, -0.03, ZOCALO_Z + 0.01, VENTANA['x0'] + 1.7, 0.06, 0.02,
+         bpy.data.materials.get('Travertino') or mat('Travertino', (0.84, 0.77, 0.68), 0.6), decoracion=True)
+    x = -1.7 + 0.075
+    while x < xv:
+        tope = ZOCALO_Z if x < VENTANA['x0'] else sill
+        caja(f'Junta-vv{x:.3f}', x, -0.0022, zb + (tope - zb) / 2, 0.002, 0.0006, tope - zb, junta, decoracion=True)
+        x += 0.075
+    x = xv + 0.075
+    while x < 1.60:
+        caja(f'Junta-v{x:.3f}', x, -0.0022, zb + alto / 2, 0.002, 0.0006, alto, junta, decoracion=True)
+        x += 0.075
+    y = -0.075
+    while y > -2.60:
+        caja(f'Junta-l{-y:.3f}', 1.5978, y, zb + alto / 2, 0.0006, 0.002, alto, junta, decoracion=True)
+        y -= 0.075
+    z = zb + 0.30
+    while z < ZOCALO_Z:
+        caja(f'Junta-h{z:.2f}', (xv + 1.60) / 2, -0.0022, z, 1.60 - xv, 0.0006, 0.002, junta, decoracion=True)
+        caja(f'Junta-hl{z:.2f}', 1.5978, -1.30, z, 0.0006, 2.60, 0.002, junta, decoracion=True)
+        if z < sill:
+            caja(f'Junta-hv{z:.2f}', (-1.7 + xv) / 2, -0.0022, z, xv + 1.7, 0.0006, 0.002, junta, decoracion=True)
+        z += 0.30
+    travertino = mat('Travertino', (0.84, 0.77, 0.68), 0.6)
+    caja('Repisa-zocalo', (xv + 1.60) / 2, -0.03, ZOCALO_Z + 0.01, 1.60 - xv, 0.06, 0.02, travertino, decoracion=True)
+    caja('Repisa-zocalo-lat', 1.57, -1.30, ZOCALO_Z + 0.01, 0.06, 2.60, 0.02, travertino, decoracion=True)
+
+    # Espejo en arco dentro del mismo marco 0,60 x 0,80 (centro z 1,25), marco de latón y LED perimetral.
+    bpy.data.objects.remove(bpy.data.objects['Espejo'], do_unlink=True)
+    laton = mat('Laton', (0.80, 0.62, 0.36), 0.3, 1.0)
+    vidrio_espejo = mat('EspejoArcilla4', (0.30, 0.31, 0.33), 0.25)
+    extruir_perfil('Espejo-marco', arco_perfil(0.0, 0.85, 0.60, 0.80), -0.045, -0.025, laton, decoracion=True)
+    extruir_perfil('Espejo', arco_perfil(0.0, 0.85, 0.60, 0.80, inset=0.02), -0.047, -0.044, vidrio_espejo, cuarto=True)
+    o = extruir_perfil('Espejo-LED', arco_perfil(0.0, 0.85, 0.60, 0.80, inset=0.03), -0.022, -0.018, led,
+                       decoracion=True, acento=True)
+    o.visible_camera = False
+
+    # Cornisa con LED cálido a lo largo de la pared del fondo (luz de acento que baña la pared).
+    caja('Cornisa', (xv + 1.60) / 2, -0.12, 1.86 + 0.15, 1.60 - xv, 0.24, 0.30, arcilla, decoracion=True)
+    o = caja('Cornisa-LED', (xv + 1.60) / 2, -0.02, 1.855, 1.60 - xv - 0.04, 0.01, 0.008, led, decoracion=True, acento=True)
+    o.visible_camera = False
+    bpy.ops.object.light_add(type='AREA', location=((xv + 1.60) / 2, -0.05, 1.84))
+    L = bpy.context.active_object
+    L.name = 'Cornisa-luz'
+    L.data.shape = 'RECTANGLE'
+    L.data.size, L.data.size_y = 1.60 - xv, 0.03
+    L.data.energy = 60.0
+    L.data.color = (1.0, 0.72, 0.45)  # ~2700 K
+    _props(L, {'decoracion': True, 'acento': True})
+
+    # Decoración (fuera del espacio de montaje y de la sombra del mueble).
+    vidrio = mat('VidrioFlorero', (0.90, 0.95, 0.92), 0.05, transmision=1.0)
+    torno('Florero', [(0.0, 0), (0.035, 0), (0.045, 0.06), (0.03, 0.16), (0.032, 0.20), (0.0, 0.20)],
+          -0.58, -0.03, ZOCALO_Z + 0.02, vidrio, decoracion=True)
+    hoja = mat('Eucalipto', (0.42, 0.52, 0.47), 0.6)
+    tallo = mat('Rama', (0.30, 0.25, 0.18), 0.8)
+    rnd = random.Random(11)
+    base = Vector((-0.58, -0.03, ZOCALO_Z + 0.20))
+    for i in range(7):
+        ang = rnd.uniform(-0.5, 0.5) + (i - 3) * 0.12
+        largo = rnd.uniform(0.25, 0.40)
+        punta = base + Vector((math.sin(ang) * largo * 0.6, rnd.uniform(-0.02, 0.0), math.cos(ang) * largo))
+        dv = punta - base
+        bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=0.0025, depth=dv.length, location=base + dv / 2)
+        t = bpy.context.active_object
+        t.name = f'Eucalipto-tallo-{i}'
+        t.rotation_euler = dv.to_track_quat('Z', 'Y').to_euler()
+        t.data.materials.append(tallo)
+        t['decoracion'] = True
+        for k in range(5):
+            p = base + dv * (0.35 + 0.15 * k)
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=6, radius=1, location=p)
+            o = bpy.context.active_object
+            o.name = f'Eucalipto-hoja-{i}-{k}'
+            o.scale = (0.018, 0.004, 0.018)
+            o.rotation_euler = (0, rnd.uniform(-1, 1), 0)
+            o.data.materials.append(hoja)
+            o['decoracion'] = True
+    ambar = mat('VidrioAmbar', (0.55, 0.30, 0.10), 0.15)
+    ceramica = mat('CeramicaBlanca', (0.92, 0.91, 0.88), 0.4)
+    torno('Frasco-1', [(0.0, 0), (0.032, 0), (0.032, 0.11), (0.018, 0.13), (0.018, 0.15), (0.0, 0.15)],
+          0.80, d / 2, n['z0'] + 0.01, ambar, decoracion=True)
+    torno('Frasco-2', [(0.0, 0), (0.025, 0), (0.025, 0.08), (0.014, 0.10), (0.014, 0.115), (0.0, 0.115)],
+          0.88, d / 2 - 0.01, n['z0'] + 0.01, ambar, decoracion=True)
+    torno('Vaso-1', [(0.0, 0), (0.030, 0), (0.034, 0.10), (0.0, 0.10)], 0.99, d / 2, n['z0'] + 0.01, ceramica, decoracion=True)
+    torno('Vaso-2', [(0.0, 0), (0.028, 0), (0.031, 0.085), (0.0, 0.085)], 1.05, d / 2 - 0.005, n['z0'] + 0.01, ceramica,
+          decoracion=True)
+    roble = mat('RobleClaro', (0.62, 0.45, 0.30), 0.6)
+    caja('Bandeja', 0.62, -0.03, ZOCALO_Z + 0.027, 0.22, 0.05, 0.014, roble, decoracion=True)
+    torno('Vaso-3', [(0.0, 0), (0.024, 0), (0.027, 0.08), (0.0, 0.08)], 0.58, -0.03, ZOCALO_Z + 0.034, ceramica,
+          decoracion=True)
+    torno('Frasco-3', [(0.0, 0), (0.022, 0), (0.022, 0.07), (0.012, 0.09), (0.0, 0.09)], 0.67, -0.03, ZOCALO_Z + 0.034,
+          ambar, decoracion=True)
+    # Toalla de lino en barra de latón, a la izquierda del mueble (fuera del espacio de montaje).
+    cilindro('Toallero', -0.59, -0.05, 0.74, 0.006, 0.30, laton, decoracion=True).rotation_euler = (0, math.pi / 2, 0)
+    for lado in (-0.15, 0.15):
+        caja(f'Toallero-soporte{lado:+.2f}', -0.59 + lado, -0.025, 0.74, 0.012, 0.05, 0.012, laton, decoracion=True)
+    lino = mat('Lino', (0.86, 0.82, 0.74), 0.9)
+    caja('Toalla', -0.59, -0.058, 0.56, 0.24, 0.012, 0.36, lino, decoracion=True)
+
+    # Piso de caliza en gran formato (60 x 120 cm) con juntas modeladas.
+    junta_piso = mat('JuntaPiso', (0.62, 0.60, 0.56), 0.9)
+    for i in range(-2, 3):
+        caja(f'Junta-x{i}', i * 0.60, -2.75, PISO_Z + 0.0003, 0.003, 5.5, 0.0006, junta_piso, junta_piso=True)
+    for j in range(1, 5):
+        caja(f'Junta-y{j}', 0, -j * 1.20, PISO_Z + 0.0003, 3.2, 0.003, 0.0006, junta_piso, junta_piso=True)
+
+
+def rasgos_ambiente(s, amb):
+    """Rasgos proyectados para validar el fondo (validar-fondo-v4.py) y los guarda en rasgos-v4.json."""
+    s.render.resolution_percentage = 100
+
+    def P(p):
+        x, y = proyectar(s, *p)
+        return [x, y]
+
+    def bb(prefijos):
+        objs = [o for o in bpy.data.objects if o.type == 'MESH' and any(o.name.startswith(n) for n in prefijos)]
+        x0, y0, x1, y1 = bbox_px(s, objs)
+        return [max(0, x0), max(0, y0), min(AMB_RES[0], x1), min(AMB_RES[1], y1)]
+
+    f = {'ventana': bb(['Ventana-marco', 'Ventana-travesano', 'Ventana-alfeizar']),
+         'union_fondo': [P((-1.3, 0, PISO_Z)), P((1.6, 0, PISO_Z))],
+         'union_derecha': [P((1.6, 0, PISO_Z)), P((1.6, -2.0, PISO_Z))],
+         'esquina': [P((1.6, 0, PISO_Z)), P((1.6, 0, 2.16))]}
+    if amb == 'salvia':
+        f.update({'espejo_arco': bb(['Espejo']), 'repisa_zocalo': [P((VENTANA['x1'], -0.06, ZOCALO_Z + 0.02)),
+                                                                     P((1.6, -0.06, ZOCALO_Z + 0.02))],
+                  'nicho': bb(['Nicho-', 'Frasco-1', 'Frasco-2', 'Vaso-1', 'Vaso-2']),
+                  'eucalipto': bb(['Florero', 'Eucalipto']), 'toalla': bb(['Toalla']),
+                  'bandeja': bb(['Bandeja', 'Vaso-3', 'Frasco-3']),
+                  # La cornisa es casi un solo borde horizontal: se mide como línea (arista inferior frontal).
+                  'cornisa': [P((VENTANA['x1'], -0.24, 1.86)), P((1.6, -0.24, 1.86))]})
+    ruta = OUT / 'rasgos-v4.json'
+    todos = json.loads(ruta.read_text()) if ruta.exists() else {}
+    todos[amb] = f
+    ruta.write_text(json.dumps(todos, indent=1))
+    return f
+
+
+def revision_ambiente(amb, muestras, pct):
+    """Greybox de UN ambiente nuevo (con y sin producto) sin tocar encuadre-v4.json ni los demás ambientes."""
+    s = abrir(amb)
+    s.cycles.samples = muestras
+    s.render.film_transparent = False
+    acentos(True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(OUT / f'greybox-{amb}.blend'))
+    rasgos_ambiente(s, amb)
+    s.render.resolution_percentage = pct
+    s.render.filepath = str(OUT / f'greybox-{amb}-vacio.png')
+    bpy.ops.render.render(write_still=True)
+    # Referencia de bordes para el validador: sin juntas de azulejo/piso (patrón repetido que la IA no
+    # reproduce junta por junta y que confunde la medición de líneas y objetos).
+    juntas = [o for o in bpy.data.objects if o.name.startswith('Junta')]
+    for o in juntas:
+        o.hide_render = True
+    s.render.filepath = str(OUT / f'greybox-{amb}-sin-juntas.png')
+    bpy.ops.render.render(write_still=True)
+    for o in juntas:
+        o.hide_render = False
+    lib['cargar_producto']('oslo', str(ROOT / 'public/images/muebles/vitelli-63/acabados/soder.webp'))
+    s.render.filepath = str(OUT / f'greybox-{amb}-con-producto.png')
+    bpy.ops.render.render(write_still=True)
+    print('REVISION_AMBIENTE_OK', amb, flush=True)
+
+
 def abrir(ambiente):
     bpy.ops.wm.open_mainfile(filepath=str(BASE_BLEND))
     s = bpy.context.scene
     preparar_cuarto()
-    globals()[CONSTRUCTORES[ambiente]]()  # p. ej., ambiente_moderno o espejo_simple
+    # Constructor del registro; un ambiente aún no registrado (en diseño) usa ambiente_<id>.
+    globals()[CONSTRUCTORES.get(ambiente, f'ambiente_{ambiente}')]()
     c = s.camera
     c.location = CAM_LOC
     c.rotation_euler = CAM_ROT
@@ -397,6 +634,10 @@ def revision(muestras, pct):
 
 if __name__ == '__main__' and '--' in sys.argv:
     a = sys.argv[sys.argv.index('--') + 1:]
+    if a and a[0] == 'revision-ambiente':
+        m = int(a[a.index('--muestras') + 1]) if '--muestras' in a else 64
+        p = int(a[a.index('--pct') + 1]) if '--pct' in a else 100
+        revision_ambiente(a[1], m, p)
     if a and a[0] == 'revision':
         m = int(a[a.index('--muestras') + 1]) if '--muestras' in a else 64
         p = int(a[a.index('--pct') + 1]) if '--pct' in a else 100

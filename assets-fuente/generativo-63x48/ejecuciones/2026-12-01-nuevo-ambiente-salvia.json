@@ -1,0 +1,135 @@
+{
+  "corrida": "2026-12-01 · Nuevo ambiente: salvia",
+  "flujo": "87890707-bd52-40a7-bda6-99f11af439a5 (rama main)",
+  "version_flujo": "Iniciada con la versión previa a la 11; la v11 (protocolo 3530d487 y acción e43776df) llegó a mitad de la corrida.",
+  "estado": "LISTO PARA COMMIT: Salvia + Tauarí integrados y validados en :3000; pendiente la puerta \"Autorizar commit, publicación o despliegue\".",
+  "nota_para_quien_continua": "Mover esta bitácora a assets-fuente/generativo-63x48/ejecuciones/2026-12-01-nuevo-ambiente-salvia.json y continuar desde 'Renderizar las capas faltantes del alta'. Verificar la evidencia antes de dar pasos por buenos (todos los archivos están en el checkout, sin commit).",
+  "aprobaciones_del_usuario": [
+    {
+      "puerta": "Aprobar el greybox y el tope de créditos",
+      "fecha": "2026-12-01",
+      "texto": "Aprobado, genera",
+      "tope": "2 intentos, cotizado 2 créditos c/u (gpt_image_2_6 high 2k)"
+    },
+    {
+      "puerta": "Aprobar la placa del ambiente",
+      "fecha": "2026-12-01",
+      "texto": "Aprobado",
+      "objeto": "intento 2, job ead78677-4051-43d1-8375-c8a216d5f933; toalla 4,1 px como excepción de decoración"
+    },
+    {
+      "puerta": "Aprobar las composiciones por ambiente",
+      "fecha": "2026-12-04",
+      "texto": "Apruebo",
+      "objeto": "hojas revision/cruces-{moderno,calido,salvia}.png de 20 cruces (antes de unir Tauarí); Tauarí x salvia se presenta junto con la autorización de commit"
+    }
+  ],
+  "pasos": [
+    {
+      "paso": "Cargar la escena vigente",
+      "estado": "hecho",
+      "evidencia": "escena v4 sin cambios; encuadre-v4.json intacto (revision-ambiente no lo reescribe)"
+    },
+    {
+      "paso": "Diseñar el greybox del nuevo ambiente con la luz fija",
+      "estado": "hecho",
+      "evidencia": [
+        "scripts/modelos-3d/escena-v4.py: ambiente_salvia(), arco_perfil(), extruir_perfil(), rasgos_ambiente(), revision_ambiente(), CLI 'revision-ambiente'",
+        "assets-fuente/generativo-63x48/ambientes-v4/greybox-salvia.blend, -vacio.png, -con-producto.png, -sin-juntas.png, revision-greybox-salvia.png",
+        "rasgos-v4.json: salvia (ventana, uniones, esquina, espejo_arco, repisa_zocalo, nicho, eucalipto, toalla, bandeja, cornisa como línea)"
+      ],
+      "decisiones": "zócalo bajado de ~1,10 a 0,83 m (espejo fijo 0,85-1,65); sin alfombra, inodoro ni mampara (zona de sombra / espacio de montaje)"
+    },
+    {
+      "paso": "Generar y validar el fondo",
+      "estado": "hecho",
+      "creditos": {
+        "cobrados": 4,
+        "jobs": [
+          "8b6dba23-5f38-4f13-a152-0fd6abd9d2ec (FALLÓ: espejo 3,16 / toalla 4,47)",
+          "ead78677-4051-43d1-8375-c8a216d5f933 (arquitectura ≤3 px; toalla 4,12)"
+        ],
+        "rechazado_sin_cargo": "intento por saldo 0,59 antes de la recarga"
+      },
+      "evidencia": [
+        "generados/salvia-1-*.png, salvia-2-*.png, salvia/ y salvia2/validacion-salvia.json",
+        "revision-fondo-salvia.png",
+        "placa-salvia.png sha256 610389c2404475e36291e2a7bc45154e4c86bc9aa6c578869b0e0613a2e5bd31",
+        "generaciones-v4.json → salvia"
+      ],
+      "cambio_validador": "validar-fondo-v4.py: líneas contra la línea 3D proyectada; objetos por plantilla de gradiente vs greybox sin juntas. Calibrado: identidad 0 px, desplazamiento sintético 5 px → 5. Hallazgo: fondo moderno publicado mide 6 px en la unión pared-piso del fondo (antes 2); cálido 1,5."
+    },
+    {
+      "paso": "Renderizar las capas faltantes del alta",
+      "estado": "PARCIAL (detenido)",
+      "evidencia": "scripts/mix-match/catalogo-mix-match.json con el ambiente salvia; render-capas-v4.py sin el sha de escena-v4.py en la huella (bug 039) → re-render completo una vez. Hechas con huella: 4 muebles, 6 lavamanos, sombras moderno (vitelli, tiziano). Faltan: sombra-moderno-vacio, sombras calido y salvia (vitelli, tiziano, vacio) y escena-*",
+      "comando": "blender -b -P scripts/modelos-3d/render-capas-v4.py -- faltantes --muestras 160"
+    },
+    {
+      "paso": "Controlar / Integrar / Validar en navegador",
+      "estado": "pendiente",
+      "comandos": [
+        "python scripts/mix-match/publicar-capas-v4.py",
+        "npx vitest run; npx tsc --noEmit; npx eslint .",
+        "URL_BASE=http://localhost:<puerto> npx playwright test pruebas-e2e/opcionD.spec.ts"
+      ],
+      "puertas_pendientes": [
+        "Aprobar las composiciones por ambiente",
+        "Autorizar commit, publicación o despliegue"
+      ]
+    }
+  ],
+  "archivos_sin_commit": [
+    "scripts/modelos-3d/escena-v4.py",
+    "scripts/modelos-3d/render-capas-v4.py",
+    "scripts/mix-match/validar-fondo-v4.py",
+    "scripts/mix-match/catalogo-mix-match.json",
+    "scripts/mix-match/CATALOGO.md",
+    "skills/bugs-knowhow/history.md (bugs 038 y 039)",
+    "assets-fuente/generativo-63x48/ambientes-v4/* (greybox salvia, placa, generados, rasgos, generaciones, capas re-renderizadas, huellas.json)"
+  ],
+  "ajenos_no_tocados": [
+    "components/banos-muebles/opcion-d/useDeslizamientoD.ts",
+    "especificaciones/wiki/plan_video_home_alejandro.md"
+  ],
+  "aviso": "Se borró la carpeta no versionada assets-fuente/generativo-63x48/ambientes-v4/capas/prueba/ (salida del modo --prueba) al lanzar el lote.",
+  "continuacion_2026_12_04": {
+    "entorno": "Sesión movida al checkout principal (rama Alejandro, sin worktree, escritura OK, next en :3000, Blender 5.3). Otra sesión (\"Nuevo color para muebles\", worktree propio) marca las casillas compartidas del flujo; la evidencia de esta corrida está aquí.",
+    "anomalia_capas": "Resuelta: las 12 capas re-renderizadas (6 lavamanos, 4 muebles, sombras moderno vitelli/tiziano) son idénticas píxel a píxel a HEAD (IoU 1,0, ΔRGB 0). Cambió solo la huella porque render-capas-v4.py ya no incluye el sha de escena-v4.py (bug 039). Las WebP de 6 lavamanos y vitelli-soder se renombraron: alfa idéntico y diferencia visible ≤1 nivel (Oslo: diferencias solo bajo alfa 0).",
+    "render": "sombra-salvia-vitelli/tiziano/vacio con render-capas-v4.py sombras --solo salvia:<id>, ~30 s c/u, sin errores.",
+    "control": "publicar-capas-v4.py OK: 20 cruces x 3 ambientes; ambiente idéntico fuera de producto y sombra (0 px en todos); contorno IoU ≥0,9999 en los 5 casos; sombras salvia con borde sup/izq/der en alfa 0; hojas revision/cruces-{moderno,calido,salvia}.png.",
+    "integracion": "manifest.json v3 con environments moderno, calido, salvia; sin cambios de código (selector genérico).",
+    "validacion": {
+      "navegador_3000": "60/60 casos (20 cruces x 3 ambientes) con capas activas cargadas, sombra del mueble correcto y región accesible coherente; 22 recursos del manifiesto 200 y decodificables; móvil 375x812 correcto",
+      "vitest": "96/96",
+      "tsc": "sin errores",
+      "eslint": "0 errores, 13 avisos ajenos",
+      "playwright": "5/5 con URL_BASE=http://localhost:3000"
+    },
+    "kpis": {
+      "Capas reutilizables completas": "100 %",
+      "Contorno IoU ≥0,99": "0,9999 ✔",
+      "Sustituciones del ambiente": "0 ✔",
+      "Bandas o cortes de sombra": "0 ✔ (borde en alfa 0)",
+      "Vistas sin recorte": "100 % ✔",
+      "Intercambios independientes": "100 % ✔ (playwright)",
+      "Validaciones con evidencia": "100 %",
+      "Créditos Higgsfield": "0 en esta continuación (4 en total del alta)"
+    }
+  },
+  "union_tauari": {
+    "fecha": "2026-12-04",
+    "origen": "commit 9320f91 (rama claude/flujo-nuevo-color-muebles-521d43), a pedido de la sesión \"Nuevo color para muebles\" por decisión del usuario",
+    "metodo": "merge-file a 3 vías (base 9c3e134) de catalogo-mix-match.json, render-capas-v4.py y history.md (conflicto solo en history: se conservan 038-041); resto tomado de 9320f91 sin tocar el índice; generados se regeneran",
+    "respaldo": "scratchpad/respaldo-pre-tauari/working.tar",
+    "render": "render-capas-v4.py faltantes: 26 capas re-renderizadas con la huella unificada (7 min 48 s), las 26 idénticas píxel a píxel a las previas; huellas.json coherente (26).",
+    "control": "publicar-capas-v4.py: 30 cruces x 3 ambientes; contorno IoU min 0,99987; ambiente idéntico 0 px en 90 casos; bordes de sombra alfa 0 en 6 sombras.",
+    "validacion": {
+      "navegador_3000": "90/90 casos (30 cruces x 3 ambientes); \"30 combinaciones\"; radio Tauarí en Vitelli y Tiziano; móvil 375x812 OK",
+      "vitest": "96/96",
+      "tsc": "OK",
+      "eslint": "0 errores (13 avisos ajenos)",
+      "playwright": "6/6 con URL_BASE=http://localhost:3000"
+    }
+  }
+}

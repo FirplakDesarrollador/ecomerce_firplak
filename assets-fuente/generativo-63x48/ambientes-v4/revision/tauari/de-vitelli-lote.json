@@ -1,0 +1,21 @@
+{
+  "capa": "assets-fuente/generativo-63x48/ambientes-v4/capas/vitelli-tauari-cerrado.png",
+  "mueble": "vitelli",
+  "pixeles_mascara": 345438,
+  "espacio": "sRGB 8 bits -> Lab D65 (CIE 1976)",
+  "lab_capa": [
+    55.32,
+    5.58,
+    17.1
+  ],
+  "lab_referencia": [
+    55.51,
+    5.83,
+    17.58
+  ],
+  "referencia": "lab dado",
+  "delta_e76": 0.57,
+  "sd_L_capa": 2.85,
+  "sd_L_referencia": null,
+  "estado": "APROBADO"
+}

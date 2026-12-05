@@ -55,14 +55,14 @@ export function useDeslizamientoD(escenario: RefObject<HTMLDivElement | null>, f
         capa.style.zIndex = activa ? '2' : '1';
         const frames: Keyframe[] = activa
           ? [
-              { transform: 'translate3d(0, 0, 0)', opacity: curso ? opacidadActual : 0 },
-              { transform: 'translate3d(0, 0, 0)', opacity: 1 },
-            ]
+            { transform: 'translate3d(0, 0, 0)', opacity: curso ? opacidadActual : 0 },
+            { transform: 'translate3d(0, 0, 0)', opacity: 1 },
+          ]
           : [
-              { transform: 'translate3d(0, 0, 0)', opacity: curso ? opacidadActual : 1, offset: 0 },
-              { transform: 'translate3d(0, 0, 0)', opacity: curso ? opacidadActual : 1, offset: 0.85 },
-              { transform: 'translate3d(0, 0, 0)', opacity: 0, offset: 1 },
-            ];
+            { transform: 'translate3d(0, 0, 0)', opacity: curso ? opacidadActual : 1, offset: 0 },
+            { transform: 'translate3d(0, 0, 0)', opacity: curso ? opacidadActual : 1, offset: 0.85 },
+            { transform: 'translate3d(0, 0, 0)', opacity: 0, offset: 1 },
+          ];
         const animation = capa.animate(frames, {
           duration: DURACION_FUNDIDO_ACABADO_D, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both',
         });

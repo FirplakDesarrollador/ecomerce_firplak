@@ -1,0 +1,21 @@
+{
+  "capa": "assets-fuente/generativo-63x48/ambientes-v4/revision/tauari/vitelli-tauari-intento3.png",
+  "mueble": "vitelli",
+  "pixeles_mascara": 345438,
+  "espacio": "sRGB 8 bits -> Lab D65 (CIE 1976)",
+  "lab_capa": [
+    53.24,
+    6.36,
+    18.85
+  ],
+  "lab_referencia": [
+    55.51,
+    5.83,
+    17.58
+  ],
+  "referencia": "lab dado",
+  "delta_e76": 2.66,
+  "sd_L_capa": 3.25,
+  "sd_L_referencia": null,
+  "estado": "FALLÓ"
+}

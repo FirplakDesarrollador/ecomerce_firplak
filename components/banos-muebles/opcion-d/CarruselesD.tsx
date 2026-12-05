@@ -31,9 +31,9 @@ function Flecha({ lado, etiqueta, fila, onClick }: {
   const Icono = lado === 'izq' ? ChevronLeft : ChevronRight;
   return (
     <button type="button" onClick={onClick} aria-label={etiqueta} title={etiqueta}
-      className={`glass-panel-dark absolute z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-white transition-transform duration-150 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${lado === 'izq' ? 'left-2 sm:left-4' : 'right-2 sm:right-4'}`}
-      style={{ ...VIDRIO_CONTROLES, top: fila === 'lavamanos' ? '40%' : '70%' }}>
-      <Icono className="h-5 w-5" aria-hidden />
+      className={`absolute z-10 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-[#324354]/35 text-white shadow-[0_8px_20px_rgba(0,0,0,0.22)] backdrop-blur-md transition-all duration-200 hover:border-white/35 hover:bg-[#324354]/55 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${lado === 'izq' ? 'left-2 sm:left-4' : 'right-2 sm:right-4'}`}
+      style={{ top: fila === 'lavamanos' ? '40%' : '70%' }}>
+      <Icono className="h-5 w-5 drop-shadow-[0_1px_3px_rgba(0,0,0,0.35)]" strokeWidth={2} aria-hidden />
     </button>
   );
 }

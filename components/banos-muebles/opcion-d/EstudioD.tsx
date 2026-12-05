@@ -2,8 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
-import { ArrowRight, Check, ChevronDown, ChevronRight, Copy, Dices, DoorClosed, DoorOpen, X } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, Copy, Dices, DoorClosed, DoorOpen, X } from 'lucide-react';
 import LoomereNavbar from '@/components/loomere/LoomereNavbar';
 import LoomereMegamenu from '@/components/loomere/LoomereMegamenu';
 import AccessFeedbackToast from '@/components/ui/AccessFeedbackToast';
@@ -161,26 +160,17 @@ export default function EstudioD() {
       <LoomereMegamenu isOpen={menuAbierto} onClose={() => setMenuAbierto(false)} />
 
       <div className="relative z-10 mx-auto max-w-[1620px] px-4 sm:px-8">
-        {/* Encabezado: ruta, titulo y selector de medida */}
+        {/* Encabezado: titulo y selector de medida */}
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 pt-4">
           <div className="min-w-0">
-            <nav aria-label="Ruta de navegación">
-              <ol className="flex flex-wrap items-center gap-1 text-xs font-medium lowercase tracking-wide text-white/60">
-                <li><Link href="/" className="hover:text-white">inicio</Link></li>
-                <li aria-hidden><ChevronRight className="h-3.5 w-3.5" /></li>
-                <li><Link href="/categoria/banos" className="hover:text-white">baños</Link></li>
-                <li aria-hidden><ChevronRight className="h-3.5 w-3.5" /></li>
-                <li className="text-white" aria-current="page">lavamanos & muebles</li>
-              </ol>
-            </nav>
-            <h1 className="mt-1.5 text-2xl font-light tracking-tight text-white sm:text-3xl">
+            <h1 className="text-2xl font-light tracking-tight text-white sm:text-3xl">
               Mézclalo a tu manera
               <span className="ml-3 hidden align-middle text-xs font-medium uppercase tracking-[0.2em] text-white/60 sm:inline">{TOTAL_COMBINACIONES_D} combinaciones</span>
             </h1>
           </div>
 
           <div className="-mx-4 max-w-[calc(100%+2rem)] overflow-x-auto px-4 sm:mx-0 sm:px-0" role="radiogroup" aria-label="Medida del lavamanos">
-            <div className="flex w-max items-center gap-1 rounded-full p-1" style={VIDRIO}>
+            <div className="flex w-max items-center gap-3 sm:gap-5">
               {MEDIDAS_D.map((m) => {
                 const elegida = m.id === medida;
                 return (
@@ -192,12 +182,18 @@ export default function EstudioD() {
                     aria-disabled={!m.disponible}
                     title={m.disponible ? `${m.nombre} cm` : `${m.nombre} cm · pronto`}
                     onClick={() => (m.disponible ? setMedida(m.id) : setAviso(`Las piezas de ${m.nombre} cm llegan pronto al estudio. Por ahora puedes combinar las de 63 × 48 cm.`))}
-                    className={`flex h-10 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
-                      elegida ? 'bg-white text-zinc-950 shadow-md' : m.disponible ? 'text-white/85 hover:bg-white/10' : 'text-white/40 hover:text-white/60'
+                    className={`relative flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 px-1 py-1 text-xs tracking-wide transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                      elegida
+                        ? 'font-semibold text-white after:absolute after:inset-x-0 after:bottom-2 after:h-[1.5px] after:bg-white'
+                        : m.disponible
+                          ? 'font-medium text-white/80 hover:text-white'
+                          : 'font-normal text-white/50 hover:text-white/80'
                     }`}
                   >
-                    {m.nombre}
-                    {!m.disponible && <span className="rounded-full border border-white/20 px-1.5 py-px text-[9px] font-medium uppercase tracking-wider">pronto</span>}
+                    <span>{m.nombre}</span>
+                    {!m.disponible && (
+                      <span className="text-[11px] lowercase text-white/55">pronto</span>
+                    )}
                   </button>
                 );
               })}

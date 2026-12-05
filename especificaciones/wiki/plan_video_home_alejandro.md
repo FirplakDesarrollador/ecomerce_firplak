@@ -243,6 +243,55 @@ SSIM 0.97 contra el frame inicial durante los últimos 2 s.
 
 **Resolución real:** los modelos de video entregan 1440×1440; el master queda en 1440².
 
+### Rehecho con el elemento Higgsfield (2026-11-27)
+Feedback de Alejandro: la bañera del piloto tenía accesorios y colores inventados (botón con luz
+cian, llaves cuadradas) que el hidromasaje Cataluña no tiene. Causa: se usaba una foto genérica y
+el master de locación, que ya traía la tina inventada, como referencias.
+
+- Toda escena con producto se genera por el **MCP de Higgsfield** con el elemento del producto en
+  el prompt (`<<<element_id>>>`). El CLI no soporta elementos. Hidromasaje Cataluña:
+  `Hidromasaje-Cataluña` (`382bc54d-d7eb-4821-9c6a-bb06a2703293`). **No** usar
+  `Hidromasaje-Cataluna-Pro`: su descripción pide llaves cuadradas y luces LED.
+- Accesorios reales del Cataluña: tres llaves redondas cromadas y una ducha de varilla delgada en
+  el borde cercano; tres botones redondos pequeños y una cascada rectangular en el borde opuesto.
+  Sin luces ni botones iluminados.
+- Lavamanos doble: elemento `Oslo Macao` (`74ed4d47-38ea-44ad-a845-4cfd0c38d067`). Mueble
+  flotante en nogal, cada mitad con un cajón superior sin manija sobre dos puertas, mesón blanco con
+  dos pocetas y grifería negra angular.
+- No reutilizar `loc_01_bano_hidromasaje.png` como referencia: su tina es inventada.
+- La foto del elemento trae agua turquesa: pedir "agua cubierta de espuma blanca, sin agua de
+  color" y revisar los cuadros donde el brazo aparta la espuma.
+- Loops: cámara "fija en trípode" (la deriva orgánica hizo que el encuadre final no coincidiera
+  con el inicial: cierre 0.70). Con trípode, el cierre quedó en 0.96 y en 0.985 tras el fundido.
+- Las subidas para el MCP se hacen con `higgsfield upload create <archivo>` (una por archivo); el
+  UUID que devuelve sirve en `medias` del MCP.
+
+### Escena 2: V3 transición + V4 loop del espejo (2026-11-27)
+- Keyframe B con el elemento `Oslo Macao` + keyframe A como ambiente + refs de Diana; se eligió la
+  variante con Diana y su reflejo dentro de la zona segura de recorte.
+- **Transiciones entre escenas con personaje: no generarlas de un solo tiro.** Con start = A y
+  end = B, Seedance inventó otro baño (tomado del fondo de la foto del producto) o fundió a Diana de
+  la tina al lavamanos como doble exposición. La cortina de listones de roble que se probó después
+  fue rechazada por Alejandro por poco natural.
+- Segundo intento rechazado: "zoom out" (dolly hacia atrás) + giro al lavamanos. Alejandro pidió
+  un recorrido POV real: **salir de la zona de la bañera, dar la vuelta y regresar mirando al
+  lavamanos, donde Diana aparece después.**
+- **Versión actual de la 2.3** (POV caminando, 4 tramos con frames intermedios):
+  1. A → `keyframe_D_puerta` (vista hacia la puerta del baño): se gira dejando la tina atrás y
+     camina a la puerta.
+  2. D → `keyframe_H_regreso` (desde el pasillo, ya girada, mirando al lavamanos por la puerta):
+     sale al pasillo y da media vuelta.
+  3. H → `keyframe_B_vacio` (encuadre de B sin Diana): vuelve a entrar hasta el lavamanos.
+  4. B vacío → B: Diana entra caminando por la derecha y se detiene frente al espejo.
+  Los tramos de cámara van acelerados ×1.25 (la caminata de Diana a velocidad real), unidos con
+  fundidos de 0.25 s → 13.4 s. El tramo 3 se generó en Seedance *fast* 720p (escalado a 1440) por
+  límite de créditos; los demás en 1080p.
+- Costos de referencia (Seedance 2.0, 4 s): 1080p std 48 créditos, 720p std 18, 720p fast 10,
+  480p fast 4. Kling 3.0 std 5 s: 7.5.
+- Fundido final de 0.25 s al frame inicial del loop siguiente para empalmes limpios.
+- Empalmes medidos: V2 → V3 0.97, V3 → V4 0.98; cierre de V4 0.98.
+- Créditos Higgsfield al cerrar la escena 2: ~6.6. Alejandro decidió no recargar (2026-11-28).
+
 ### Regla obligatoria de producto (aplica a toda imagen o video donde aparezca un producto FIRPLAK)
 1. La foto real del producto (`assets/productos/`) va **siempre** como referencia, nunca solo texto.
 2. El prompt describe el producto pieza por pieza (forma, color, material, número y distribución

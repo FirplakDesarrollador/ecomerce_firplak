@@ -104,6 +104,9 @@ export const ACABADOS_D: AcabadoD[] = [
   { id: 'blanco', nombre: 'Blanco', muestra: urlD('acabados/blanco') },
   { id: 'soder', nombre: 'Soder', muestra: urlD('acabados/soder') },
   { id: 'gracia', nombre: 'Gracia', muestra: urlD('acabados/gracia') },
+  // Tauarí no está en el archivo de renders anterior: su muestra sale del frente de la capa v4
+  // (vitelli-tauari-cerrado, centro de la puerta), con huella de contenido en el nombre.
+  { id: 'tauari', nombre: 'Tauarí', muestra: `${RUTA_D}/acabados/tauari.01dacb77.webp` },
   { id: 'tribeca', nombre: 'Tribeca', muestra: urlD('acabados/tribeca') },
   { id: 'mitte', nombre: 'Mitte', muestra: urlD('acabados/mitte') },
   { id: 'carbono', nombre: 'Carbono', muestra: urlD('acabados/carbono') },

@@ -25,6 +25,14 @@
       "constructor": "espejo_simple",
       "placa": "placa-calido.png",
       "fondo": "Higgsfield job e530da9b-45e5-4149-99e6-e2a744eaf594, aprobado por el usuario 2026-11-27"
+    },
+    {
+      "id": "salvia",
+      "nombre": "Salvia",
+      "descripcion": "Azulejo verde salvia, latón y caliza",
+      "constructor": "ambiente_salvia",
+      "placa": "placa-salvia.png",
+      "fondo": "Higgsfield job ead78677-4051-43d1-8375-c8a216d5f933, aprobado por el usuario 2026-12-01 (toalla 4,1 px: excepción de decoración)"
     }
   ],
   "acabados": {
@@ -38,6 +46,18 @@
       "ajuste_color": {
         "gamma": 0.85,
         "rgb_mult": [1.576, 1.941, 2.003],
+        "roughness_veta": [0.34, 0.64],
+        "bump_fuerza": 0.22,
+        "coat": 0.12
+      }
+    },
+    "tauari": {
+      "nombre": "Tauarí",
+      "textura": "public/images/muebles/vitelli-63/acabados/tauari.webp",
+      "fuente": "Textura entregada por el usuario el 2026-12-04 (assets-fuente/generativo-63x48/acabados/tauari-referencia-usuario-2026-12-04.jpg, sha256 71a1e0d0)",
+      "ajuste_color": {
+        "gamma": 0.85,
+        "rgb_mult": [1.218, 1.333, 1.458],
         "roughness_veta": [0.34, 0.64],
         "bump_fuerza": 0.22,
         "coat": 0.12
@@ -66,7 +86,7 @@
         "archivo": "public/models/muebles/vitelli-63.glb"
       },
       "grupo_corte": "tapa-48",
-      "acabados": ["soder", "gracia"],
+      "acabados": ["soder", "gracia", "tauari"],
       "estados": ["cerrado"]
     },
     {
@@ -83,7 +103,7 @@
         "z_extra_m": 0.48
       },
       "grupo_corte": "tapa-48",
-      "acabados": ["soder", "gracia"],
+      "acabados": ["soder", "gracia", "tauari"],
       "estados": ["cerrado"]
     }
   ],
@@ -115,7 +135,17 @@
     {"mueble": "vitelli", "lavamanos": "trentino", "acabado": "gracia", "estado": "cerrado", "fuente": "firplak.com, LAVAMANOS TRENTINO + MUEBLE VITELLI 63X48, consultado 2026-11-23; acabado Gracia confirmado 2026-11-27"},
     {"mueble": "tiziano", "lavamanos": "siena", "acabado": "gracia", "estado": "cerrado", "fuente": "firplak.com, LAVAMANOS SIENA + MUEBLE TIZIANO 63X48, consultado 2026-11-23; acabado Gracia confirmado 2026-11-27"},
     {"mueble": "tiziano", "lavamanos": "trentino", "acabado": "gracia", "estado": "cerrado", "fuente": "firplak.com, LAVAMANOS TRENTINO + MUEBLE TIZIANO 63X48, consultado 2026-11-23; acabado Gracia confirmado 2026-11-27"},
-    {"mueble": "tiziano", "lavamanos": "quadratto", "acabado": "gracia", "estado": "cerrado", "fuente": "firplak.com, LAVAMANOS QUADRATTO + MUEBLE TIZIANO 63X48, consultado 2026-11-24; acabado Gracia confirmado 2026-11-27"}
+    {"mueble": "tiziano", "lavamanos": "quadratto", "acabado": "gracia", "estado": "cerrado", "fuente": "firplak.com, LAVAMANOS QUADRATTO + MUEBLE TIZIANO 63X48, consultado 2026-11-24; acabado Gracia confirmado 2026-11-27"},
+    {"mueble": "vitelli", "lavamanos": "oslo", "acabado": "tauari", "estado": "cerrado", "fuente": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3; acabado Tauarí aprobado por el usuario 2026-12-04"},
+    {"mueble": "vitelli", "lavamanos": "genova", "acabado": "tauari", "estado": "cerrado", "fuente": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3; acabado Tauarí aprobado por el usuario 2026-12-04"},
+    {"mueble": "tiziano", "lavamanos": "oslo", "acabado": "tauari", "estado": "cerrado", "fuente": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3; acabado Tauarí aprobado por el usuario 2026-12-04"},
+    {"mueble": "tiziano", "lavamanos": "genova", "acabado": "tauari", "estado": "cerrado", "fuente": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3; acabado Tauarí aprobado por el usuario 2026-12-04"},
+    {"mueble": "vitelli", "lavamanos": "bari", "acabado": "tauari", "estado": "cerrado", "fuente": "firplak.com, LAVAMANOS BARI + MUEBLE VITELLI 63X48, consultado 2026-11-23; acabado Tauarí aprobado por el usuario 2026-12-04"},
+    {"mueble": "vitelli", "lavamanos": "siena", "acabado": "tauari", "estado": "cerrado", "fuente": "firplak.com, LAVAMANOS SIENA + MUEBLE VITELLI 63X48, consultado 2026-11-23; acabado Tauarí aprobado por el usuario 2026-12-04"},
+    {"mueble": "vitelli", "lavamanos": "trentino", "acabado": "tauari", "estado": "cerrado", "fuente": "firplak.com, LAVAMANOS TRENTINO + MUEBLE VITELLI 63X48, consultado 2026-11-23; acabado Tauarí aprobado por el usuario 2026-12-04"},
+    {"mueble": "tiziano", "lavamanos": "siena", "acabado": "tauari", "estado": "cerrado", "fuente": "firplak.com, LAVAMANOS SIENA + MUEBLE TIZIANO 63X48, consultado 2026-11-23; acabado Tauarí aprobado por el usuario 2026-12-04"},
+    {"mueble": "tiziano", "lavamanos": "trentino", "acabado": "tauari", "estado": "cerrado", "fuente": "firplak.com, LAVAMANOS TRENTINO + MUEBLE TIZIANO 63X48, consultado 2026-11-23; acabado Tauarí aprobado por el usuario 2026-12-04"},
+    {"mueble": "tiziano", "lavamanos": "quadratto", "acabado": "tauari", "estado": "cerrado", "fuente": "firplak.com, LAVAMANOS QUADRATTO + MUEBLE TIZIANO 63X48, consultado 2026-11-24; acabado Tauarí aprobado por el usuario 2026-12-04"}
   ],
   "no_ofrecidos": [
     {"mueble": "vitelli", "lavamanos": "quadratto", "motivo": "Decisión del usuario 2026-11-24"},

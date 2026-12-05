@@ -70,7 +70,7 @@
     "Capas nuevas sin pulido IA: pueden verse algo más mates que Oslo/Génova",
     "Quadratto: grifo ubicado por medida del STL; la perforación queda oculta bajo el grifo y no se comprobó con foto del producto real"
   ],
-  "updated": "2026-11-27",
+  "updated": "2026-12-04",
   "tiziano_quadratto": {
     "fuente": "firplak.com, LAVAMANOS QUADRATTO + MUEBLE TIZIANO 63X48cm; aprobado por el usuario 2026-11-24",
     "stl_sha256": "ccc0734d3bb08a4e2cf1e0fe37bc661a40f7eb55571a9a45e30106284529f17d",
@@ -145,6 +145,50 @@
     "observaciones": [
       "El producto se ilumina igual en ambos ambientes (capas compartidas); en el cálido se ve algo más frío que la pared",
       "Archivos WebP v2 anteriores siguen en public/ sin referencias (no borrados)"
+    ]
+  },
+  "acabado_tauari": {
+    "fecha": "2026-12-04",
+    "estado": "integrado en revisión local en el worktree (http://localhost:3005); sin commit, sin despliegue",
+    "flujo": "VIBEWORKFLOW 87890707, rama Nuevo color de mueble",
+    "muebles": [
+      "vitelli",
+      "tiziano"
+    ],
+    "cruces_nuevos": 10,
+    "cruces_total": 30,
+    "composiciones": 60,
+    "delta_e76": {
+      "vitelli": 0.57,
+      "tiziano": 1.39,
+      "meta": 2,
+      "estado": "APROBADO"
+    },
+    "aprobaciones": {
+      "render_prueba": "usuario 2026-12-04",
+      "composiciones": "usuario 2026-12-04"
+    },
+    "pruebas": {
+      "vitest": "87/87",
+      "tsc": 0,
+      "eslint_errores": 0,
+      "playwright_opcionD": "6/6 contra 3005"
+    },
+    "navegador": {
+      "tamanos": [
+        "375x812",
+        "768x1024",
+        "1440x900",
+        "1920x1080"
+      ],
+      "desborde_px": 0,
+      "scrollLeft": 0,
+      "muestras_acabado_px": "44x44 (Soder, Gracia, Tauarí)",
+      "capturas": "assets-fuente/generativo-63x48/ambientes-v4/revision/tauari/navegador-tauari-*.png"
+    },
+    "bugs": [
+      "040",
+      "041"
     ]
   }
 }

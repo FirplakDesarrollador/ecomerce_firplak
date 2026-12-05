@@ -2,7 +2,7 @@
   "version": 3,
   "catalog": {
     "path": "scripts/mix-match/catalogo-mix-match.json",
-    "sha256": "d30ac4c34cc8",
+    "sha256": "12729fdc53b5",
     "scene": "v4"
   },
   "default_environment": "moderno",
@@ -44,8 +44,8 @@
       "height": 1200,
       "thumb": "/images/muebles/capas-63x48/v4-ambiente-moderno-mini.10662b97b27d.webp",
       "shadows": {
-        "vitelli": "/images/muebles/capas-63x48/v4-sombra-moderno-vitelli.5a13c366c7e1.webp",
-        "tiziano": "/images/muebles/capas-63x48/v4-sombra-moderno-tiziano.d5d0ee0bfb22.webp"
+        "vitelli": "/images/muebles/capas-63x48/v4-sombra-moderno-vitelli.92e7e6031a00.webp",
+        "tiziano": "/images/muebles/capas-63x48/v4-sombra-moderno-tiziano.8135fbae285d.webp"
       }
     },
     {
@@ -57,8 +57,21 @@
       "height": 1200,
       "thumb": "/images/muebles/capas-63x48/v4-ambiente-calido-mini.153917dea93f.webp",
       "shadows": {
-        "vitelli": "/images/muebles/capas-63x48/v4-sombra-calido-vitelli.fcac4e563612.webp",
-        "tiziano": "/images/muebles/capas-63x48/v4-sombra-calido-tiziano.bb554bc8c6b1.webp"
+        "vitelli": "/images/muebles/capas-63x48/v4-sombra-calido-vitelli.2d9e5dca14f6.webp",
+        "tiziano": "/images/muebles/capas-63x48/v4-sombra-calido-tiziano.458aa4f5367c.webp"
+      }
+    },
+    {
+      "id": "salvia",
+      "nombre": "Salvia",
+      "descripcion": "Azulejo verde salvia, latón y caliza",
+      "src": "/images/muebles/capas-63x48/v4-ambiente-salvia.619057a12cdb.webp",
+      "width": 1800,
+      "height": 1200,
+      "thumb": "/images/muebles/capas-63x48/v4-ambiente-salvia-mini.09945dd3a049.webp",
+      "shadows": {
+        "vitelli": "/images/muebles/capas-63x48/v4-sombra-salvia-vitelli.9a30039b4af3.webp",
+        "tiziano": "/images/muebles/capas-63x48/v4-sombra-salvia-tiziano.b2b439a4c52f.webp"
       }
     }
   ],
@@ -77,7 +90,7 @@
   },
   "basins": {
     "oslo": {
-      "src": "/images/muebles/capas-63x48/v4-lavamanos-oslo.b1d8cee47d24.webp",
+      "src": "/images/muebles/capas-63x48/v4-lavamanos-oslo.0b64fbb4154f.webp",
       "nombre": "Oslo",
       "forma": "Poceta rectangular",
       "faucet": "Negro",
@@ -89,7 +102,7 @@
       ]
     },
     "genova": {
-      "src": "/images/muebles/capas-63x48/v4-lavamanos-genova.eb5032b2157e.webp",
+      "src": "/images/muebles/capas-63x48/v4-lavamanos-genova.dfc0992263de.webp",
       "nombre": "Génova",
       "forma": "Poceta trapezoidal",
       "faucet": "Negro",
@@ -101,7 +114,7 @@
       ]
     },
     "bari": {
-      "src": "/images/muebles/capas-63x48/v4-lavamanos-bari.ce0c3803732e.webp",
+      "src": "/images/muebles/capas-63x48/v4-lavamanos-bari.07550fa4ef16.webp",
       "nombre": "Bari",
       "forma": "Poceta de líneas suaves",
       "faucet": "Negro",
@@ -113,7 +126,7 @@
       ]
     },
     "siena": {
-      "src": "/images/muebles/capas-63x48/v4-lavamanos-siena.b7f1b79c190e.webp",
+      "src": "/images/muebles/capas-63x48/v4-lavamanos-siena.c039ec8e0df5.webp",
       "nombre": "Siena",
       "forma": "Poceta de frente curvo",
       "faucet": "Negro",
@@ -125,7 +138,7 @@
       ]
     },
     "trentino": {
-      "src": "/images/muebles/capas-63x48/v4-lavamanos-trentino.ba523a5ae72d.webp",
+      "src": "/images/muebles/capas-63x48/v4-lavamanos-trentino.b0eb5df39c45.webp",
       "nombre": "Trentino",
       "forma": "Poceta con desagüe a la vista",
       "faucet": "Negro",
@@ -137,7 +150,7 @@
       ]
     },
     "quadratto": {
-      "src": "/images/muebles/capas-63x48/v4-lavamanos-quadratto.16f5ce88011f.webp",
+      "src": "/images/muebles/capas-63x48/v4-lavamanos-quadratto.21fa5ee88830.webp",
       "nombre": "Quadratto",
       "forma": "Poceta ovalada · blanco",
       "faucet": "Negro",
@@ -153,7 +166,7 @@
     "vitelli": {
       "soder": {
         "cerrado": {
-          "src": "/images/muebles/capas-63x48/v4-vitelli-soder-cerrado.0f5babd02d25.webp",
+          "src": "/images/muebles/capas-63x48/v4-vitelli-soder-cerrado.aa6a267a25c0.webp",
           "bounds": [
             222,
             417,
@@ -164,7 +177,18 @@
       },
       "gracia": {
         "cerrado": {
-          "src": "/images/muebles/capas-63x48/v4-vitelli-gracia-cerrado.8fde0f0a0907.webp",
+          "src": "/images/muebles/capas-63x48/v4-vitelli-gracia-cerrado.16ae351979b9.webp",
+          "bounds": [
+            222,
+            417,
+            1373,
+            1447
+          ]
+        }
+      },
+      "tauari": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48/v4-vitelli-tauari-cerrado.48ab3b5adc64.webp",
           "bounds": [
             222,
             417,
@@ -177,7 +201,7 @@
     "tiziano": {
       "soder": {
         "cerrado": {
-          "src": "/images/muebles/capas-63x48/v4-tiziano-soder-cerrado.1c2958e38624.webp",
+          "src": "/images/muebles/capas-63x48/v4-tiziano-soder-cerrado.c6c4fc4bdf1d.webp",
           "bounds": [
             222,
             417,
@@ -188,7 +212,18 @@
       },
       "gracia": {
         "cerrado": {
-          "src": "/images/muebles/capas-63x48/v4-tiziano-gracia-cerrado.0a23cf3b9c8e.webp",
+          "src": "/images/muebles/capas-63x48/v4-tiziano-gracia-cerrado.ac480739dc17.webp",
+          "bounds": [
+            222,
+            417,
+            1372,
+            1451
+          ]
+        }
+      },
+      "tauari": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48/v4-tiziano-tauari-cerrado.377d2d4b664e.webp",
           "bounds": [
             222,
             417,
@@ -217,6 +252,9 @@
     },
     "gracia": {
       "nombre": "Gracia"
+    },
+    "tauari": {
+      "nombre": "Tauarí"
     }
   },
   "verified_combinations": [
@@ -359,6 +397,76 @@
       "acabado": "gracia",
       "estado": "cerrado",
       "fuente": "firplak.com, LAVAMANOS QUADRATTO + MUEBLE TIZIANO 63X48, consultado 2026-11-24; acabado Gracia confirmado 2026-11-27"
+    },
+    {
+      "mueble": "vitelli",
+      "lavamanos": "oslo",
+      "acabado": "tauari",
+      "estado": "cerrado",
+      "fuente": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3; acabado Tauarí aprobado por el usuario 2026-12-04"
+    },
+    {
+      "mueble": "vitelli",
+      "lavamanos": "genova",
+      "acabado": "tauari",
+      "estado": "cerrado",
+      "fuente": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3; acabado Tauarí aprobado por el usuario 2026-12-04"
+    },
+    {
+      "mueble": "tiziano",
+      "lavamanos": "oslo",
+      "acabado": "tauari",
+      "estado": "cerrado",
+      "fuente": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3; acabado Tauarí aprobado por el usuario 2026-12-04"
+    },
+    {
+      "mueble": "tiziano",
+      "lavamanos": "genova",
+      "acabado": "tauari",
+      "estado": "cerrado",
+      "fuente": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3; acabado Tauarí aprobado por el usuario 2026-12-04"
+    },
+    {
+      "mueble": "vitelli",
+      "lavamanos": "bari",
+      "acabado": "tauari",
+      "estado": "cerrado",
+      "fuente": "firplak.com, LAVAMANOS BARI + MUEBLE VITELLI 63X48, consultado 2026-11-23; acabado Tauarí aprobado por el usuario 2026-12-04"
+    },
+    {
+      "mueble": "vitelli",
+      "lavamanos": "siena",
+      "acabado": "tauari",
+      "estado": "cerrado",
+      "fuente": "firplak.com, LAVAMANOS SIENA + MUEBLE VITELLI 63X48, consultado 2026-11-23; acabado Tauarí aprobado por el usuario 2026-12-04"
+    },
+    {
+      "mueble": "vitelli",
+      "lavamanos": "trentino",
+      "acabado": "tauari",
+      "estado": "cerrado",
+      "fuente": "firplak.com, LAVAMANOS TRENTINO + MUEBLE VITELLI 63X48, consultado 2026-11-23; acabado Tauarí aprobado por el usuario 2026-12-04"
+    },
+    {
+      "mueble": "tiziano",
+      "lavamanos": "siena",
+      "acabado": "tauari",
+      "estado": "cerrado",
+      "fuente": "firplak.com, LAVAMANOS SIENA + MUEBLE TIZIANO 63X48, consultado 2026-11-23; acabado Tauarí aprobado por el usuario 2026-12-04"
+    },
+    {
+      "mueble": "tiziano",
+      "lavamanos": "trentino",
+      "acabado": "tauari",
+      "estado": "cerrado",
+      "fuente": "firplak.com, LAVAMANOS TRENTINO + MUEBLE TIZIANO 63X48, consultado 2026-11-23; acabado Tauarí aprobado por el usuario 2026-12-04"
+    },
+    {
+      "mueble": "tiziano",
+      "lavamanos": "quadratto",
+      "acabado": "tauari",
+      "estado": "cerrado",
+      "fuente": "firplak.com, LAVAMANOS QUADRATTO + MUEBLE TIZIANO 63X48, consultado 2026-11-24; acabado Tauarí aprobado por el usuario 2026-12-04"
     }
   ],
   "not_offered": [

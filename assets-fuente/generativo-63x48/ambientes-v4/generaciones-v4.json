@@ -40,5 +40,41 @@
   "gasto_total": 6,
   "intentos_usados": 3,
   "nota": "Transacciones de 1,75 creditos a las 19:29Z del mismo dia no pertenecen a esta tarea (anteriores a la subida de referencias).",
-  "normalizacion": "2048x1360 -> 1800x1200 estirando (aspecto 0,39 %); elegida porque alinea mejor que recorte central en ambos ambientes"
+  "normalizacion": "2048x1360 -> 1800x1200 estirando (aspecto 0,39 %); elegida porque alinea mejor que recorte central en ambos ambientes",
+  "salvia": {
+    "fecha": "2026-12-01",
+    "tope": {
+      "intentos": 2,
+      "creditos": 4
+    },
+    "cotizacion": "gpt_image_2_6 high 2k 3:2 = 2 creditos (2026-12-01)",
+    "referencias": {
+      "fef436af-4cda-4727-b563-25113775875e": "greybox-salvia-vacio.png (unica autoridad; sin imagen de material: la referencia disponible en el repo es otro bano)"
+    },
+    "intentos": [
+      {
+        "intento": 1,
+        "job_id": null,
+        "cargo": 0,
+        "resultado": "RECHAZADO por Higgsfield: sin creditos en el espacio de trabajo (saldo 0,59). No se genero ni se cobro; no cuenta como intento."
+      },
+      {
+        "intento": 1,
+        "job_id": "8b6dba23-5f38-4f13-a152-0fd6abd9d2ec",
+        "cargo": 2,
+        "resultado": "FALLÓ: espejo_arco 3,16 px y toalla 4,47 px; lineas y demas rasgos <=1,5 px",
+        "archivo": "generados/salvia-1-8b6dba23.png"
+      },
+      {
+        "intento": 2,
+        "job_id": "ead78677-4051-43d1-8375-c8a216d5f933",
+        "cargo": 2,
+        "resultado": "Arquitectura APROBADA (espejo 1,41; ventana 0; uniones 0,5; esquina 0,5; repisa 1,5; nicho 1,0; cornisa 3,0); toalla 4,12 px fuera de meta (decoracion)",
+        "archivo": "generados/salvia-2-ead78677.png"
+      }
+    ],
+    "gasto_total": 4,
+    "intentos_usados": 2,
+    "nota_validador": "2026-12-01: el validador de lineas cambio a medir contra la linea proyectada desde el 3D (borde paralelo mas cercano, histograma a lo largo de la linea) y los objetos a plantilla de gradiente (NCC) contra el greybox sin juntas: el metodo anterior tomaba juntas del azulejo como union pared-piso (greybox contra si mismo daba 16-22 px). Calibrado: identidad 0, desplazamiento sintetico 5 px -> 5 px. Con este metodo el fondo moderno publicado mide 6 px en la union pared-piso del fondo (antes 2); calido 1,5."
+  }
 }

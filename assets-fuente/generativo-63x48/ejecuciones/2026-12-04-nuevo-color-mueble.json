@@ -1,0 +1,470 @@
+{
+  "flujo": {
+    "id": "87890707-bd52-40a7-bda6-99f11af439a5",
+    "nombre": "Flujo de creación de renders para Mix & Match con IA",
+    "rama": "main",
+    "version_inicio": {
+      "seq": 12,
+      "version_id": "58b8da50-8a09-44d6-9ba5-331b721113b4",
+      "leida": "2026-12-04"
+    },
+    "version_cambio_durante_corrida": false
+  },
+  "entorno": {
+    "carpeta": ".claude/worktrees/flujo-nuevo-color-muebles-521d43",
+    "excepcion_aprobada": "El flujo exige checkout principal sin worktree; el usuario decidió el 2026-12-04 seguir en este worktree. Los resultados quedan en la rama del worktree hasta fusionarlos.",
+    "rama_git": "claude/flujo-nuevo-color-muebles-521d43",
+    "commit_base": "9c3e134",
+    "escritura": "APROBADO (prueba de crear y borrar archivo)",
+    "blender": "5.3.0 con GPU HIP (AMD Radeon 8060S) activa",
+    "puerto": "PENDIENTE: el 3000 lo sirven el checkout principal y otro proyecto; el worktree no tiene node_modules. Para Validar en navegador se levantará un servidor propio del worktree en otro puerto.",
+    "conectores": {
+      "vibeworkflow": "APROBADO",
+      "higgsfield": "NO APLICA (rama de color: 0 créditos)",
+      "fusion": "NO APLICA (no se agregan piezas)"
+    },
+    "observacion": "El checkout principal (rama Alejandro) tiene 37 archivos sin commit (capas, huellas.json, generados, scripts); no se tocan desde esta corrida."
+  },
+  "alta": {
+    "tipo": "Nuevo color de mueble",
+    "color": "Tauarí (id tauari)",
+    "fuente": {
+      "archivo": "assets-fuente/generativo-63x48/acabados/tauari-referencia-usuario-2026-12-04.jpg",
+      "sha256": "71a1e0d0781af6dcbb45c735a1dd0b40e4bf2e3471f9f807d033bd6c3f72b7a3",
+      "tamano": "1191x1190",
+      "lab_media": [
+        66.9,
+        6.05,
+        22.78
+      ],
+      "nota": "Coincide con la textura Tauarí previa del repo (opcion-e/acabado-tauari.webp, ΔE 0,1)"
+    },
+    "muebles": "Vitelli y Tiziano (por defecto de la rama: todos los muebles); prueba en Vitelli",
+    "alcance": "Capa de cada mueble × Tauarí; sombras y lavamanos se reutilizan",
+    "presupuesto_creditos": 0,
+    "aprobador": "Mercadeo (aprobador)",
+    "textura_web": {
+      "public/images/muebles/vitelli-63/acabados/tauari.webp": "196ac59b7269 (rotada 90°: veta horizontal, pedido del usuario)",
+      "public/images/muebles/vitelli-63/acabados/tauari-muestra.webp": "d9699dce74a5"
+    },
+    "referencia_aplicada": {
+      "archivo": "assets-fuente/generativo-63x48/acabados/tauari-aplicado-usuario-2026-12-04.webp",
+      "sha256": "26c838ba00b6415205a12fd8c45b7f881e433db43c0de08eb22ad94eb7736922",
+      "region": "frente del cajón x 720-1100, y 680-1040",
+      "lab": [
+        76.31,
+        3.18,
+        16.37
+      ],
+      "sd_L": 2.21
+    }
+  },
+  "pasos": [
+    {
+      "accion": "Verificar el entorno de trabajo de la sesión",
+      "id": "e43776df-7f80-4c88-b8ef-4fbbba495d63",
+      "inicio": "2026-12-04",
+      "fin": "2026-12-04",
+      "tarea": [
+        {
+          "item": "Confirmar checkout principal sin worktree y la rama de trabajo",
+          "estado": "NO APLICA",
+          "causa": "Excepción decidida por el usuario: se trabaja en el worktree"
+        },
+        {
+          "item": "Probar que la sesión puede escribir en esa carpeta",
+          "estado": "APROBADO"
+        },
+        {
+          "item": "Identificar el puerto que sirve la vista de revisión",
+          "estado": "APROBADO",
+          "causa": "Se levantará servidor propio del worktree antes de Validar en navegador",
+          "evidencia": "Servidor propio del worktree en localhost:3005 (.claude/launch.json, node_modules por unión al checkout principal); el 3000 sirve el checkout principal"
+        },
+        {
+          "item": "Comprobar Blender 5.3 con GPU y los conectores necesarios",
+          "estado": "APROBADO"
+        },
+        {
+          "item": "Registrar la versión del flujo y abrir la bitácora de la corrida",
+          "estado": "APROBADO"
+        },
+        {
+          "item": "Si algo falla, detener y explicar cómo abrir la sesión correcta",
+          "estado": "APROBADO",
+          "causa": "Se explicó; el usuario eligió seguir aquí"
+        }
+      ]
+    },
+    {
+      "accion": "Elegir qué se agrega al Mix & Match",
+      "id": "f4d379c2-daba-47ee-b9ed-7ab05a920758",
+      "fin": "2026-12-04",
+      "tarea": [
+        {
+          "item": "Preguntar qué se agrega",
+          "estado": "APROBADO",
+          "evidencia": "Nuevo color de mueble: Tauarí"
+        },
+        {
+          "item": "Revisar en el manifiesto y en el repo lo que ya existe",
+          "estado": "APROBADO",
+          "evidencia": "tauari no está en catálogo ni manifiesto; textura previa en opcion-e y banos-ia (Pollock)"
+        },
+        {
+          "item": "Si es perspectiva o encuadre, derivar al reset",
+          "estado": "NO APLICA",
+          "causa": "Es un color"
+        },
+        {
+          "item": "Anotar alcance, presupuesto y aprobador",
+          "estado": "APROBADO"
+        },
+        {
+          "item": "Listar las ramas y si comparten un lote",
+          "estado": "APROBADO",
+          "evidencia": "Una rama: Definir el nuevo acabado de mueble → Renderizar en lote"
+        }
+      ]
+    },
+    {
+      "accion": "Cargar la escena vigente",
+      "id": "eaeee08f-e453-452b-9128-82ff0c372cd1",
+      "fin": "2026-12-04",
+      "tarea": [
+        {
+          "item": "Leer encuadre-v4.json y la cámara del manifiesto",
+          "estado": "APROBADO",
+          "evidencia": "manifest.camera es subconjunto idéntico de encuadre-v4.json (solo faltan campos descriptivos)"
+        },
+        {
+          "item": "Misma versión de escena",
+          "estado": "APROBADO",
+          "evidencia": "v4"
+        },
+        {
+          "item": "Registro del catálogo = manifiesto",
+          "estado": "APROBADO",
+          "evidencia": "20 cruces iguales"
+        },
+        {
+          "item": "Abrir greybox de cada ambiente sin modificarlo",
+          "estado": "APROBADO",
+          "evidencia": "el render abre greybox-moderno.blend (ambiente de reflejos) en modo lectura"
+        },
+        {
+          "item": "Otra vista o encuadre",
+          "estado": "NO APLICA"
+        }
+      ]
+    },
+    {
+      "accion": "Definir el nuevo acabado de mueble",
+      "id": "f0c6e0f3-9da9-4ae1-ad9f-cd7844fc52c0",
+      "estado": "CERRADO",
+      "herramientas": {
+        "render": "render-capas-v4.py -- muebles --solo vitelli --acabado tauari (nuevo filtro --acabado), 1600 px, 160 muestras, ~36 s",
+        "medicion": "scripts/mix-match/medir-delta-e-acabado.py (máscara interna de puerta y cajones; media Lab por píxel). Con esta máscara Gracia mide ΔE 1,45 frente a su Lab aplicado (registro previo 0,65 con otra máscara)"
+      },
+      "intentos": [
+        {
+          "n": 1,
+          "ajuste": {
+            "gamma": 0.85,
+            "rgb_mult": [
+              1.576,
+              1.941,
+              2.003
+            ],
+            "roughness_veta": [
+              0.34,
+              0.64
+            ],
+            "bump_fuerza": 0.22,
+            "coat": 0.12
+          },
+          "albedo_max": [
+            1.29,
+            1.22,
+            0.85
+          ],
+          "lab": [
+            63.62,
+            1.81,
+            15.51
+          ],
+          "delta_e76": 9.03,
+          "sd_L": 2.27,
+          "estado": "FALLÓ",
+          "nota": "desaturado, albedo >1"
+        },
+        {
+          "n": 2,
+          "ajuste": {
+            "gamma": 1.0,
+            "rgb_mult": [
+              1.264,
+              1.416,
+              1.34
+            ],
+            "roughness_veta": [
+              0.34,
+              0.64
+            ],
+            "bump_fuerza": 0.22,
+            "coat": 0.12
+          },
+          "albedo_max": [
+            1.0,
+            0.82,
+            0.49
+          ],
+          "lab": [
+            55.27,
+            4.96,
+            22.2
+          ],
+          "delta_e76": 11.7,
+          "delta_ab": 1.24,
+          "sd_L": 2.8,
+          "estado": "FALLÓ (por L)",
+          "nota": "tono y croma correctos; L limitado por la luz de la escena con albedo físico"
+        },
+        {
+          "n": 3,
+          "ajuste": {
+            "gamma": 1.0,
+            "rgb_mult": [
+              1.264,
+              1.416,
+              1.593
+            ]
+          },
+          "textura": "rotada",
+          "lab": [
+            53.24,
+            6.36,
+            18.85
+          ],
+          "delta_e76_meta_escena": 2.66,
+          "estado": "FALLÓ"
+        },
+        {
+          "n": 4,
+          "ajuste": {
+            "gamma": 0.85,
+            "rgb_mult": [
+              1.218,
+              1.333,
+              1.458
+            ],
+            "roughness_veta": [
+              0.34,
+              0.64
+            ],
+            "bump_fuerza": 0.22,
+            "coat": 0.12
+          },
+          "textura": "rotada",
+          "albedo_max": [
+            0.98,
+            0.85,
+            0.62
+          ],
+          "lab": [
+            55.32,
+            5.58,
+            17.1
+          ],
+          "delta_e76_meta_escena": 0.57,
+          "delta_e76_aplicado_absoluto": "~21 (iluminación distinta, informativo)",
+          "sd_L": 2.85,
+          "estado": "APROBADO (ΔE); pendiente aprobación visual del usuario"
+        }
+      ],
+      "diagnostico": "Con albedo ≤1 la luz de la escena v4 + AgX no alcanza L 67 en el frente. Soder publicado: textura L 71,6 → render L 51,9 (ΔE 19,9 frente a su textura plana).",
+      "evidencia": [
+        "revision/tauari/comparativo-tauari-v2.png",
+        "revision/tauari/vitelli-tauari-intento4.png",
+        "revision/tauari/vitelli-tauari-intento4-detalle.png",
+        "revision/tauari/de-vitelli-intento4-escena.json"
+      ],
+      "correcciones_usuario": [
+        "Veta horizontal (textura rotada 90°)",
+        "Referencia de color aplicada (foto de mueble Tauarí)"
+      ],
+      "meta_delta_e": {
+        "metodo": "Lab de la referencia aplicada llevado a la luz de la escena v4 con el factor lineal por canal que la escena aplica a Soder publicado (render/textura en la misma máscara): k = [0,523; 0,448; 0,394]",
+        "lab_meta": [
+          55.51,
+          5.83,
+          17.58
+        ],
+        "motivo": "La foto aplicada está iluminada ~2× más que el frente en la escena; con albedo físico ≤1 no se alcanza L 76"
+      },
+      "fin": "2026-12-04",
+      "tarea": [
+        {
+          "item": "Conseguir textura oficial o muestra física",
+          "estado": "APROBADO"
+        },
+        {
+          "item": "Crear el material con UV en metros y repetición de 0,7 m",
+          "estado": "APROBADO"
+        },
+        {
+          "item": "Renderizar un mueble de prueba en la escena vigente",
+          "estado": "APROBADO"
+        },
+        {
+          "item": "Medir ΔE por material contra la muestra (meta ≤2)",
+          "estado": "APROBADO"
+        },
+        {
+          "item": "Mostrar el render de prueba y obtener aprobación",
+          "estado": "APROBADO"
+        },
+        {
+          "item": "Registrar el acabado y su muestra para cada mueble que lo ofrece",
+          "estado": "APROBADO"
+        }
+      ],
+      "registro": {
+        "catalogo": "tauari en acabados; en vitelli y tiziano; 10 cruces nuevos (30 en total) con fuente \"...; acabado Tauarí aprobado por el usuario 2026-12-04\"",
+        "muestra_web": "public/images/muebles/opcion-d/acabados/tauari.01dacb77.webp (centro de la puerta de la capa v4), ACABADOS_D después de Gracia"
+      }
+    },
+    {
+      "accion": "Renderizar en lote las capas que faltan",
+      "id": "63e2a9e9-32e8-449f-a7e4-6927eb54b86a",
+      "inicio": "2026-12-04",
+      "estado": "CERRADO",
+      "cambio_script": "render-capas-v4.py: la huella del mueble ya no incluye acabados/nombre/descripción (sumar un color invalidaba lavamanos, sombras y escena). Este lote re-renderiza todo una vez por el cambio de fórmula; las próximas altas de color solo renderizan las capas del mueble.",
+      "prueba": {
+        "comando": "faltantes --prueba",
+        "resultado": "24 capas en capas/prueba/, composición revisada (Tiziano Tauarí con veta horizontal y corte del lavamanos correcto)"
+      },
+      "fin": "2026-12-04",
+      "capas_renderizadas": 21,
+      "resultado": "6 muebles (incl. vitelli/tiziano-tauari), 6 lavamanos, 4 sombras, 5 escenas; CAPAS_V4_OK faltantes",
+      "kpi_delta_e": {
+        "vitelli": {
+          "lab": [
+            55.32,
+            5.58,
+            17.1
+          ],
+          "delta_e76": 0.57,
+          "estado": "APROBADO"
+        },
+        "tiziano": {
+          "lab": [
+            56.33,
+            5.09,
+            16.73
+          ],
+          "delta_e76": 1.39,
+          "estado": "APROBADO"
+        },
+        "meta_lab": [
+          55.51,
+          5.83,
+          17.58
+        ],
+        "evidencia": [
+          "revision/tauari/de-vitelli-lote.json",
+          "revision/tauari/de-tiziano-lote.json",
+          "revision/tauari/mascara-*.png"
+        ]
+      }
+    },
+    {
+      "accion": "Controlar geometría, color y sombra de las capas",
+      "id": "1287db4b-1bf6-4005-a420-5defe590f895",
+      "fin": "2026-12-04",
+      "estado": "CERRADO: controles y composiciones aprobados",
+      "comando": "python scripts/mix-match/publicar-capas-v4.py → PUBLICADO 30 cruces x 2 ambientes",
+      "kpi": [
+        {
+          "kpi": "Capas reutilizables completas",
+          "observado": "2×(1+2)+2×3+6 = 18 capas; 30 cruces × 2 ambientes = 60 composiciones",
+          "meta": "100 %",
+          "estado": "APROBADO"
+        },
+        {
+          "kpi": "Contorno capas vs render en escena",
+          "observado": "IoU ≥0,99987, p95 0 px (5 casos)",
+          "meta": "IoU ≥0,99",
+          "estado": "APROBADO",
+          "nota": "máx 158-174 px en Tiziano por el desagüe del Quadratto/Génova (defecto conocido)"
+        },
+        {
+          "kpi": "Sustituciones del ambiente",
+          "observado": "0 en 60 composiciones; cambio de lavamanos fuera de lavamanos 0 en 120 pares",
+          "meta": "0",
+          "estado": "APROBADO"
+        },
+        {
+          "kpi": "Bandas o cortes de sombra",
+          "observado": "alfa 0 en bordes sup/izq/der; 81,8 % sin sombra",
+          "meta": "0",
+          "estado": "APROBADO"
+        },
+        {
+          "kpi": "ΔE del acabado",
+          "observado": "Vitelli 0,57 · Tiziano 1,39",
+          "meta": "≤2",
+          "estado": "APROBADO"
+        },
+        {
+          "kpi": "% líneas conservadas (pulido)",
+          "estado": "NO APLICA",
+          "causa": "sin pulido IA; 100 % render PBR"
+        }
+      ],
+      "evidencia": [
+        "revision/validacion-capas-v4.json",
+        "revision/cruces-moderno.png",
+        "revision/cruces-calido.png"
+      ],
+      "huerfanos_borrados": 14
+    },
+    {
+      "accion": "Integrar capas en la vista de revisión",
+      "id": "a3119d22-b5b0-4d2a-926e-368b078ab947",
+      "fin": "2026-12-04",
+      "estado": "PUBLICADO EN 3005",
+      "evidencia": "localhost:3005 mix-match: \"30 combinaciones\"; selector de acabado Vitelli = Soder, Gracia, Tauarí; capa v4-vitelli-tauari-cerrado.037831ab5ebe.webp cargada; 0 errores de consola"
+    },
+    {
+      "accion": "Validar intercambio y transiciones en navegador",
+      "fin": "2026-12-04",
+      "estado": "APROBADO",
+      "kpi": {
+        "validaciones_con_evidencia": "APROBADO: vitest 87/87, tsc 0, eslint 0 errores (13 avisos previos), Playwright opcionD 6/6 contra 3005 (1,3 min)",
+        "vistas_sin_recorte": "APROBADO: 8 capturas (Vitelli+Oslo moderno, Tiziano+Quadratto cálido) en 375x812, 768x1024, 1440x900, 1920x1080; desborde 0 px, scrollLeft 0",
+        "transiciones": "APROBADO: fundido de acabado a 160 ms con x = 0 y 0 < opacidad < 1, capa final activa y el nodo del lavamanos se conserva (Soder->Gracia y Soder->Tauarí en ambos muebles)",
+        "intercambios": "APROBADO: 60 composiciones (30 cruces x 2 ambientes) con data-seleccion, data-pieza, huella de src y radio aria-checked correctos",
+        "controles_tactiles": "APROBADO: muestras de acabado Soder/Gracia/Tauarí 44x44 px en los 4 tamaños"
+      },
+      "evidencia": "revision/tauari/navegador-tauari-*.png; pruebas-e2e/opcionD.spec.ts 'cada acabado publicado se compone en sus cruces y entra con fundido en el sitio'",
+      "bug_enforcer": "Revisados 029, 030, 035, 036, 037: sin regresión (publicador compara píxeles visibles, rutas absolutas en Blender, assets-fuente fuera del watch de dev, sombras con alfa 0 en bordes, lavamanos anclados por contacto con IoU >= 0,99987). Nuevos: 040 (huella con lista de acabados) y 041 (veta vertical y ΔE contra textura cruda).",
+      "laws_of_ux": "Hick: 3 acabados por mueble; Fitts: 44 px; Jakob: misma muestra circular y orden de paleta que Soder/Gracia; aria-label 'Tauarí'"
+    }
+  ],
+  "aprobaciones": [
+    {
+      "que": "Render de prueba Vitelli Tauarí (intento 4): color, textura y veta horizontal",
+      "quien": "usuario (aprobador)",
+      "cuando": "2026-12-04",
+      "evidencia": "revision/tauari/comparativo-tauari-v2.png"
+    },
+    {
+      "que": "Composiciones por ambiente (moderno y cálido, 30 cruces)",
+      "quien": "usuario (aprobador)",
+      "cuando": "2026-12-04",
+      "evidencia": "revision/cruces-moderno.png, revision/cruces-calido.png"
+    }
+  ],
+  "creditos": []
+}

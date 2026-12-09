@@ -18,12 +18,18 @@ import cv2
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-DIR = ROOT / 'assets-fuente/generativo-63x48/ambientes-v4'
+# --escena v5: propuesta paralela ISO (ambientes-v5, rasgos-v5.json con {'valor', 'en_cuadro'}).
+# Sin la opción, el comportamiento v4 no cambia.
+ESCENA = sys.argv[sys.argv.index('--escena') + 1] if '--escena' in sys.argv else 'v4'
+DIR = ROOT / f'assets-fuente/generativo-63x48/ambientes-{ESCENA}'
 UMBRAL = 3.0
 BANDA = 14
 amb, fondo = sys.argv[1], Path(sys.argv[2])
 salida = Path(sys.argv[sys.argv.index('--salida') + 1]) if '--salida' in sys.argv else DIR
-rasgos = json.loads((DIR / 'rasgos-v4.json').read_text())[amb]
+rasgos = json.loads((DIR / f'rasgos-{ESCENA}.json').read_text())[amb]
+if ESCENA != 'v4':
+    # Solo se miden los rasgos que la cámara ve (líneas con ≥30 % del segmento en el lienzo).
+    rasgos = {k: v['valor'] for k, v in rasgos.items() if v['en_cuadro'] >= 0.3}
 
 img = cv2.imread(str(fondo), cv2.IMREAD_COLOR)
 h0, w0 = img.shape[:2]

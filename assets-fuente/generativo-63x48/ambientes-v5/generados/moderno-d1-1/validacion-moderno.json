@@ -1,0 +1,91 @@
+{
+  "ambiente": "moderno",
+  "fondo": "moderno-d1-1-7a775610.png",
+  "tamano_original": [
+    2048,
+    1360
+  ],
+  "normalizacion": "estirar",
+  "aspecto_original_vs_3_2_pct": 0.392,
+  "meta_px": 3.0,
+  "rasgos": {
+    "ventana": {
+      "metodo": "plantilla de gradiente (NCC) contra greybox sin juntas",
+      "desvio_px": 2.0,
+      "traslacion_optima": [
+        0,
+        2
+      ],
+      "ncc": 0.383,
+      "estado": "FALLÓ"
+    },
+    "union_fondo": {
+      "metodo": "borde paralelo más cercano a la línea proyectada desde el 3D (histograma a lo largo de la línea)",
+      "desvio_px": 2.0,
+      "desplazamiento_px": -2.0,
+      "diagnostico_greybox_px": -2.0,
+      "muestras": 902,
+      "estado": "APROBADO"
+    },
+    "union_derecha": {
+      "metodo": "borde paralelo más cercano a la línea proyectada desde el 3D (histograma a lo largo de la línea)",
+      "desvio_px": 0.0,
+      "desplazamiento_px": 0.0,
+      "diagnostico_greybox_px": 0.0,
+      "muestras": 569,
+      "estado": "APROBADO"
+    },
+    "esquina": {
+      "metodo": "borde paralelo más cercano a la línea proyectada desde el 3D (histograma a lo largo de la línea)",
+      "desvio_px": 1.0,
+      "desplazamiento_px": -1.0,
+      "diagnostico_greybox_px": -1.0,
+      "muestras": 678,
+      "estado": "APROBADO"
+    },
+    "espejo": {
+      "desvio_px": 5.66,
+      "traslacion_optima": [
+        4,
+        4
+      ],
+      "chamfer_medio_optimo": 3.08,
+      "mediana_px": 2.0,
+      "p90_px": 9.0,
+      "pct_a_3px": 61.3,
+      "puntos": 1749,
+      "estado": "FALLÓ"
+    },
+    "apliques": {
+      "metodo": "plantilla de gradiente (NCC) contra greybox sin juntas",
+      "desvio_px": 1.41,
+      "traslacion_optima": [
+        -1,
+        1
+      ],
+      "ncc": 0.774,
+      "estado": "APROBADO"
+    },
+    "planta": {
+      "metodo": "plantilla de gradiente (NCC) contra greybox sin juntas",
+      "desvio_px": 1.0,
+      "traslacion_optima": [
+        0,
+        1
+      ],
+      "ncc": 0.396,
+      "estado": "FALLÓ"
+    },
+    "repisa": {
+      "metodo": "plantilla de gradiente (NCC) contra greybox sin juntas",
+      "desvio_px": 1.0,
+      "traslacion_optima": [
+        0,
+        1
+      ],
+      "ncc": 0.645,
+      "estado": "APROBADO"
+    }
+  },
+  "resultado": "FALLÓ"
+}

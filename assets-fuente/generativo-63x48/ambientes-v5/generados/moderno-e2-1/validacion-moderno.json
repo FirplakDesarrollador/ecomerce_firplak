@@ -1,0 +1,83 @@
+{
+  "ambiente": "moderno",
+  "fondo": "moderno-e2-1-30830a3c.png",
+  "tamano_original": [
+    2048,
+    1360
+  ],
+  "normalizacion": "estirar",
+  "aspecto_original_vs_3_2_pct": 0.392,
+  "meta_px": 3.0,
+  "rasgos": {
+    "ventana": {
+      "metodo": "plantilla de gradiente (NCC) contra greybox sin juntas",
+      "desvio_px": 1.41,
+      "traslacion_optima": [
+        1,
+        -1
+      ],
+      "ncc": 0.73,
+      "estado": "APROBADO"
+    },
+    "union_fondo": {
+      "metodo": "borde paralelo más cercano a la línea proyectada desde el 3D (histograma a lo largo de la línea)",
+      "desvio_px": 2.5,
+      "desplazamiento_px": -2.5,
+      "diagnostico_greybox_px": -2.5,
+      "muestras": 1035,
+      "estado": "APROBADO"
+    },
+    "esquina": {
+      "metodo": "borde paralelo más cercano a la línea proyectada desde el 3D (histograma a lo largo de la línea)",
+      "desvio_px": 7.5,
+      "desplazamiento_px": 7.5,
+      "diagnostico_greybox_px": -1.0,
+      "muestras": 612,
+      "estado": "FALLÓ"
+    },
+    "espejo": {
+      "desvio_px": 10.2,
+      "traslacion_optima": [
+        -2,
+        10
+      ],
+      "chamfer_medio_optimo": 2.51,
+      "mediana_px": 2.0,
+      "p90_px": 10.0,
+      "pct_a_3px": 74.9,
+      "puntos": 1895,
+      "estado": "FALLÓ"
+    },
+    "apliques": {
+      "metodo": "plantilla de gradiente (NCC) contra greybox sin juntas",
+      "desvio_px": 2.24,
+      "traslacion_optima": [
+        -2,
+        1
+      ],
+      "ncc": 0.843,
+      "estado": "APROBADO"
+    },
+    "planta": {
+      "metodo": "plantilla de gradiente (NCC) contra greybox sin juntas",
+      "desvio_px": 1.41,
+      "traslacion_optima": [
+        -1,
+        -1
+      ],
+      "ncc": 0.525,
+      "estado": "APROBADO"
+    },
+    "repisa": {
+      "metodo": "plantilla de gradiente (NCC) contra greybox sin juntas",
+      "desvio_px": 1.41,
+      "traslacion_optima": [
+        -1,
+        1
+      ],
+      "ncc": 0.621,
+      "estado": "APROBADO"
+    }
+  },
+  "resultado": "FALLÓ"
+}

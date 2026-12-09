@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { RUTA_ESTUDIO_D, RUTA_LAVAMANOS_MUEBLES } from './rutas';
+import { RUTA_ESTUDIO_D, RUTA_ESTUDIO_F, RUTA_LAVAMANOS_MUEBLES } from './rutas';
 
-export type OpcionExperiencia = 'a' | 'b' | 'c' | 'd' | 'e';
+export type OpcionExperiencia = 'a' | 'b' | 'c' | 'd' | 'e' | 'f';
 
 export const OPCIONES: { id: OpcionExperiencia; nombre: string; detalle: string; href: string }[] = [
   { id: 'a', nombre: 'Opción A', detalle: 'Configurador 3D', href: `${RUTA_LAVAMANOS_MUEBLES}?opcion=a` },
@@ -10,11 +10,13 @@ export const OPCIONES: { id: OpcionExperiencia; nombre: string; detalle: string;
   // Ruta propia: usa la UI del home de Alejandro (sin header ni footer del sitio).
   { id: 'd', nombre: 'Opción D', detalle: 'Alejandro', href: RUTA_ESTUDIO_D },
   { id: 'e', nombre: 'Opción E', detalle: 'Mix & Match iso', href: `${RUTA_LAVAMANOS_MUEBLES}?opcion=e` },
+  // Ruta propia como D: misma UI, escena v5 con cámara de catálogo (inclinada, teleobjetivo).
+  { id: 'f', nombre: 'Opción F', detalle: 'Mix & Match perspectiva', href: RUTA_ESTUDIO_F },
 ];
 
 /**
  * Prototipos en revision: alterna entre formatos de la sesion
- * "lavamanos & muebles" sin perder ninguno (?opcion=a | b | c | e, y ./mix-match).
+ * "lavamanos & muebles" sin perder ninguno (?opcion=a | b | c | e, ./mix-match y ./mix-match-f).
  */
 export default function SelectorOpcion({ activa }: { activa: OpcionExperiencia }) {
   return (
@@ -35,7 +37,7 @@ export default function SelectorOpcion({ activa }: { activa: OpcionExperiencia }
                   activo ? 'bg-[#324354] text-white' : 'text-[#324354] hover:bg-[#f6f3ee]'
                 }`}
               >
-                {/* Con cinco opciones, en móvil va solo la letra (como en la píldora de prototipos). */}
+                {/* Con seis opciones, en móvil va solo la letra (como en la píldora de prototipos). */}
                 <span className="sm:hidden">{o.id.toUpperCase()}</span>
                 <span className="hidden sm:inline">{o.nombre}</span>
                 <span className={`hidden sm:inline ${activo ? 'text-white/80' : 'text-[#58696b]'}`}>· {o.detalle}</span>

@@ -1,0 +1,74 @@
+{
+  "fecha": "2026-12-09",
+  "catalogo": {
+    "path": "scripts/mix-match/catalogo-mix-match.json",
+    "sha256": "12729fdc53b5",
+    "scene": "v5"
+  },
+  "fuente": "render PBR (render-capas-v5.py, cámara ISO ortográfica); sin IA ni pulido en producto",
+  "pulido_ia": "NO APLICA (capas 100 % render CAD/GLB/STL)",
+  "creditos_producto": 0,
+  "cruces": 1,
+  "ambientes": [
+    "moderno"
+  ],
+  "ambiente_igual_fuera_de_producto_y_sombra": {
+    "moderno:vitelli-soder-oslo": 0
+  },
+  "cambio_lavamanos_fuera_de_lavamanos": {},
+  "bandas_sombra": {
+    "moderno:vitelli": {
+      "marco": [
+        1800,
+        1200
+      ],
+      "alfa_max_borde_sup_izq_der": 0,
+      "alfa_max_borde_inferior_piso": 0,
+      "fraccion_lienzo_sin_sombra": 0.8751,
+      "salto_max_entre_pixeles_vecinos": 105,
+      "bbox": [
+        85,
+        3,
+        1782,
+        1199
+      ]
+    }
+  },
+  "contorno_escena": {
+    "vitelli-oslo": {
+      "iou": 0.99986,
+      "distancia_contorno_media_px": 0.012,
+      "p95_px": 0.0,
+      "max_px": 1.0,
+      "alfa_dif_media": 0.00014,
+      "estado": "APROBADO"
+    }
+  },
+  "contacto_lavamanos": {
+    "oslo": {
+      "contacto_mm": {
+        "cx_mm": 0.0,
+        "atras_mm": 0.02,
+        "apoyo_mm": 480.0
+      },
+      "bounds_1600": [
+        347,
+        79,
+        1253,
+        850
+      ],
+      "grifo_xy_mm": [
+        0.0,
+        -35.5
+      ],
+      "grifo_deck_z_mm": 540.0
+    }
+  },
+  "huerfanos_borrados": [
+    "v5-ambiente-moderno-mini.1e64e28d8436.webp",
+    "v5-ambiente-moderno.78176702ecab.webp",
+    "v5-lavamanos-oslo.c3d3fdd6fc18.webp",
+    "v5-sombra-moderno-vitelli.c58968831042.webp",
+    "v5-vitelli-soder-cerrado.1c7540db5cfc.webp"
+  ]
+}

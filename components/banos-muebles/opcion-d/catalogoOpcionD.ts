@@ -7,7 +7,8 @@
  * El archivo de renders anterior se conserva para futuras ampliaciones,
  * pero sus productos no se ofrecen sin validar compatibilidad y cámara.
  *
- * Nombres: los de los archivos de render. Todas las piezas son 63 x 48 cm.
+ * Nombres: los de los archivos de render. Medida de cada pieza desde el registro del catálogo
+ * (63 x 48 cm; el Básico elevado y el Eco, 48 x 38 cm).
  * Las descripciones solo cuentan lo que se ve en el render.
  * DATO COMERCIAL PENDIENTE: sin precios; se cotiza con un asesor.
  */
@@ -38,6 +39,8 @@ export interface MuebleD {
   nombre: string;
   descripcion: string;
   medida: string;
+  /** Id de la medida en el selector superior ("63x48"). */
+  medidaId: string;
 }
 
 export interface LavamanosD {
@@ -54,9 +57,14 @@ export interface AcabadoD {
   muestra: string;
 }
 
-const MEDIDA = '63 × 48 cm';
+const MEDIDA_ID = '63x48';
+/** "48x38" -> "48 × 38 cm". */
+export function textoMedidaD(id: string): string {
+  return `${id.replace('x', ' × ')} cm`;
+}
+const MEDIDA = textoMedidaD(MEDIDA_ID);
 
-const MUEBLES_ARCHIVO_D: MuebleD[] = [
+const MUEBLES_ARCHIVO_D: Omit<MuebleD, 'medidaId'>[] = [
   { id: 'vitelli', nombre: 'Vitelli', descripcion: 'Elevado · puerta y dos cajones', medida: MEDIDA },
   { id: 'tiziano', nombre: 'Tiziano', descripcion: 'Elevado · puerta y dos cajones', medida: MEDIDA },
   { id: 'greco', nombre: 'Greco', descripcion: 'Elevado · un cajón de frente curvo', medida: MEDIDA },
@@ -74,8 +82,9 @@ const MUEBLES_ARCHIVO_D: MuebleD[] = [
 export const MUEBLES_D: MuebleD[] = Object.keys(MUEBLES_CAPAS_D).map((id) => {
   const info = INFO_MUEBLES_CAPAS_D[id];
   const archivo = MUEBLES_ARCHIVO_D.find((m) => m.id === id);
-  return info ? { id, nombre: info.nombre, descripcion: info.descripcion, medida: archivo?.medida ?? MEDIDA }
-    : archivo ?? { id, nombre: id, descripcion: '', medida: MEDIDA };
+  const medidaId = info?.medida ?? MEDIDA_ID;
+  return info ? { id, nombre: info.nombre, descripcion: info.descripcion, medida: textoMedidaD(medidaId), medidaId }
+    : { ...(archivo ?? { id, nombre: id, descripcion: '', medida: MEDIDA }), medidaId };
 });
 
 const LAVAMANOS_ARCHIVO_D: LavamanosD[] = [
@@ -93,7 +102,7 @@ export const LAVAMANOS_D: LavamanosD[] = Object.entries(LAVAMANOS_CAPAS_D).map((
   return {
     id,
     nombre: capa.nombre ?? archivo?.nombre ?? id,
-    medida: archivo?.medida ?? MEDIDA,
+    medida: capa.medida ? textoMedidaD(capa.medida) : archivo?.medida ?? MEDIDA,
     forma: capa.forma ?? archivo?.forma ?? '',
     griferia: capa.faucet === 'Cromo' ? 'Cromo' : 'Negro',
   };
@@ -121,18 +130,23 @@ export interface MedidaD {
   disponible: boolean;
 }
 
-/** Medidas del selector superior. Solo 63 x 48 tiene renders; las demas salen como "pronto". */
-export const MEDIDAS_D: MedidaD[] = [
-  { id: '40x30', nombre: '40 × 30', disponible: false },
-  { id: '48x38', nombre: '48 × 38', disponible: false },
-  { id: '48x43', nombre: '48 × 43', disponible: false },
-  { id: '63x48', nombre: '63 × 48', disponible: true },
-  { id: '79x48', nombre: '79 × 48', disponible: false },
-  { id: '94x48', nombre: '94 × 48', disponible: false },
-  { id: '124x48', nombre: '124 × 48', disponible: false },
-  { id: '151x48', nombre: '151 × 48', disponible: false },
-];
-export const MEDIDA_INICIAL_D = '63x48';
+/** Medidas del selector superior: disponibles las que tienen muebles con capas; las demas salen como "pronto". */
+export const MEDIDAS_D: MedidaD[] = ['40x30', '48x38', '48x43', '63x48', '79x48', '94x48', '124x48', '151x48'].map((id) => ({
+  id,
+  nombre: id.replace('x', ' × '),
+  disponible: MUEBLES_D.some((m) => m.medidaId === id),
+}));
+export const MEDIDA_INICIAL_D = MEDIDA_ID;
+
+/** Medida (id del selector) de un mueble. */
+export function medidaDe(mueble: string): string {
+  return MUEBLES_D.find((m) => m.id === mueble)?.medidaId ?? MEDIDA_INICIAL_D;
+}
+
+/** Muebles de una medida, en el orden del registro. */
+export function mueblesDeMedida(medida: string): MuebleD[] {
+  return MUEBLES_D.filter((m) => m.medidaId === medida);
+}
 
 /** Acabados con render para un mueble, en el orden de la paleta. */
 export function acabadosDe(mueble: string): AcabadoD[] {

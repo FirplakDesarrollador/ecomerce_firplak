@@ -2,7 +2,7 @@
   "version": 3,
   "catalog": {
     "path": "scripts/mix-match/catalogo-mix-match.json",
-    "sha256": "12729fdc53b5",
+    "sha256": "3b9c048f3614",
     "scene": "v4"
   },
   "default_environment": "moderno",
@@ -45,7 +45,8 @@
       "thumb": "/images/muebles/capas-63x48/v4-ambiente-moderno-mini.10662b97b27d.webp",
       "shadows": {
         "vitelli": "/images/muebles/capas-63x48/v4-sombra-moderno-vitelli.92e7e6031a00.webp",
-        "tiziano": "/images/muebles/capas-63x48/v4-sombra-moderno-tiziano.8135fbae285d.webp"
+        "tiziano": "/images/muebles/capas-63x48/v4-sombra-moderno-tiziano.8135fbae285d.webp",
+        "basico-elevado-48x38": "/images/muebles/capas-63x48/v4-sombra-moderno-basico-elevado-48x38.6f5ffe7e01ff.webp"
       }
     },
     {
@@ -58,7 +59,8 @@
       "thumb": "/images/muebles/capas-63x48/v4-ambiente-calido-mini.153917dea93f.webp",
       "shadows": {
         "vitelli": "/images/muebles/capas-63x48/v4-sombra-calido-vitelli.2d9e5dca14f6.webp",
-        "tiziano": "/images/muebles/capas-63x48/v4-sombra-calido-tiziano.458aa4f5367c.webp"
+        "tiziano": "/images/muebles/capas-63x48/v4-sombra-calido-tiziano.458aa4f5367c.webp",
+        "basico-elevado-48x38": "/images/muebles/capas-63x48/v4-sombra-calido-basico-elevado-48x38.cf643416a58d.webp"
       }
     },
     {
@@ -71,7 +73,8 @@
       "thumb": "/images/muebles/capas-63x48/v4-ambiente-salvia-mini.09945dd3a049.webp",
       "shadows": {
         "vitelli": "/images/muebles/capas-63x48/v4-sombra-salvia-vitelli.9a30039b4af3.webp",
-        "tiziano": "/images/muebles/capas-63x48/v4-sombra-salvia-tiziano.b2b439a4c52f.webp"
+        "tiziano": "/images/muebles/capas-63x48/v4-sombra-salvia-tiziano.b2b439a4c52f.webp",
+        "basico-elevado-48x38": "/images/muebles/capas-63x48/v4-sombra-salvia-basico-elevado-48x38.1d8609f6bafe.webp"
       }
     }
   ],
@@ -93,6 +96,7 @@
       "src": "/images/muebles/capas-63x48/v4-lavamanos-oslo.0b64fbb4154f.webp",
       "nombre": "Oslo",
       "forma": "Poceta rectangular",
+      "medida": "63x48",
       "faucet": "Negro",
       "bounds": [
         220,
@@ -105,6 +109,7 @@
       "src": "/images/muebles/capas-63x48/v4-lavamanos-genova.dfc0992263de.webp",
       "nombre": "Génova",
       "forma": "Poceta trapezoidal",
+      "medida": "63x48",
       "faucet": "Negro",
       "bounds": [
         220,
@@ -117,6 +122,7 @@
       "src": "/images/muebles/capas-63x48/v4-lavamanos-bari.07550fa4ef16.webp",
       "nombre": "Bari",
       "forma": "Poceta de líneas suaves",
+      "medida": "63x48",
       "faucet": "Negro",
       "bounds": [
         219,
@@ -129,6 +135,7 @@
       "src": "/images/muebles/capas-63x48/v4-lavamanos-siena.c039ec8e0df5.webp",
       "nombre": "Siena",
       "forma": "Poceta de frente curvo",
+      "medida": "63x48",
       "faucet": "Negro",
       "bounds": [
         220,
@@ -141,6 +148,7 @@
       "src": "/images/muebles/capas-63x48/v4-lavamanos-trentino.b0eb5df39c45.webp",
       "nombre": "Trentino",
       "forma": "Poceta con desagüe a la vista",
+      "medida": "63x48",
       "faucet": "Negro",
       "bounds": [
         224,
@@ -153,12 +161,26 @@
       "src": "/images/muebles/capas-63x48/v4-lavamanos-quadratto.21fa5ee88830.webp",
       "nombre": "Quadratto",
       "forma": "Poceta ovalada · blanco",
+      "medida": "63x48",
       "faucet": "Negro",
       "bounds": [
         219,
         221,
         1380,
         647
+      ]
+    },
+    "eco": {
+      "src": "/images/muebles/capas-63x48/v4-lavamanos-eco.7e12ac0ab3a9.webp",
+      "nombre": "Eco",
+      "forma": "Poceta ovalada · blanco",
+      "medida": "48x38",
+      "faucet": "Negro",
+      "bounds": [
+        321,
+        196,
+        1200,
+        600
       ]
     }
   },
@@ -232,6 +254,19 @@
           ]
         }
       }
+    },
+    "basico-elevado-48x38": {
+      "soder": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48/v4-basico-elevado-48x38-soder-cerrado.630735d0ed5b.webp",
+          "bounds": [
+            323,
+            426,
+            1192,
+            1368
+          ]
+        }
+      }
     }
   },
   "cabinet_info": {
@@ -244,6 +279,11 @@
       "nombre": "Tiziano",
       "descripcion": "Elevado · puerta y dos cajones",
       "medida": "63x48"
+    },
+    "basico-elevado-48x38": {
+      "nombre": "Básico elevado",
+      "descripcion": "Elevado · una puerta",
+      "medida": "48x38"
     }
   },
   "finishes": {
@@ -467,6 +507,13 @@
       "acabado": "tauari",
       "estado": "cerrado",
       "fuente": "firplak.com, LAVAMANOS QUADRATTO + MUEBLE TIZIANO 63X48, consultado 2026-11-24; acabado Tauarí aprobado por el usuario 2026-12-04"
+    },
+    {
+      "mueble": "basico-elevado-48x38",
+      "lavamanos": "eco",
+      "acabado": "soder",
+      "estado": "cerrado",
+      "fuente": "Matriz de compatibilidad BAÑOS 2025, página 4 (LVM ECO 48x38 con Básicos elevados 48x38); posición del ECO del ensamble de Fusion; acabado Soder y veta aprobados por el usuario 2026-12-11"
     }
   ],
   "not_offered": [
@@ -481,5 +528,5 @@
       "motivo": "No publicado en firplak.com (consultado 2026-11-23)"
     }
   ],
-  "compatibility_source": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3; Bari, Siena, Trentino y Quadratto: firplak.com (ver fuente por cruce)"
+  "compatibility_source": "Matriz de compatibilidad BAÑOS 2025, páginas 1, 3 y 4; Bari, Siena, Trentino y Quadratto: firplak.com (ver fuente por cruce)"
 }

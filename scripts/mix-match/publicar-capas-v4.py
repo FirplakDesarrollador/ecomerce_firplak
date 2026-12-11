@@ -39,7 +39,8 @@ AMBIENTES = CATALOGO['ambientes']
 MUEBLES = {m['id']: m for m in CATALOGO['muebles']}
 LAVAMANOS = {l['id']: l for l in CATALOGO['lavamanos']}
 ACABADOS = CATALOGO['acabados']
-GRUPO = next(iter(CATALOGO['grupos_corte'].values()))
+GRUPOS = CATALOGO['grupos_corte']
+GRUPO_POR_DEFECTO = next(iter(GRUPOS))
 W, H = 1800, 1200
 SOMBRA_K = CATALOGO['publicacion']['sombra_k']  # densidad de sombra respecto a la pasada de luz directa
 
@@ -56,6 +57,15 @@ for c in cruces:
     assert (c['mueble'], c['lavamanos']) not in no_ofrecidos, f'cruce marcado como no ofrecido: {c}'
 assert CATALOGO['ambiente_por_defecto'] in {a['id'] for a in AMBIENTES}
 pares = sorted({(c['mueble'], c['lavamanos'], c['acabado']) for c in cruces})
+# Un lavamanos se recorta contra el mueble de corte de su grupo: solo cruza con muebles de ese grupo.
+for c in cruces:
+    assert MUEBLES[c['mueble']]['grupo_corte'] == LAVAMANOS[c['lavamanos']].get('grupo_corte', GRUPO_POR_DEFECTO), c
+# Medida del lavamanos: la de los muebles con los que cruza (todos de la misma medida).
+MEDIDA_LAVAMANOS = {}
+for lid in LAVAMANOS:
+    medidas = {MUEBLES[c['mueble']]['medida'] for c in cruces if c['lavamanos'] == lid}
+    assert len(medidas) == 1, (lid, medidas)
+    MEDIDA_LAVAMANOS[lid] = medidas.pop()
 
 
 def publicar(imagen, nombre, sin_perdida=True):
@@ -124,7 +134,7 @@ for lid, l in LAVAMANOS.items():
     src = publicar(capa, f'v4-lavamanos-{lid}')
     comprobar_sin_perdida(src, capa)
     capas[lid] = capa
-    manifest['basins'][lid] = {'src': src, 'nombre': l['nombre'], 'forma': l['forma'],
+    manifest['basins'][lid] = {'src': src, 'nombre': l['nombre'], 'forma': l['forma'], 'medida': MEDIDA_LAVAMANOS[lid],
                                'faucet': CATALOGO['griferia']['acabado'], 'bounds': list(capa.getchannel('A').getbbox())}
 for mid, m in MUEBLES.items():
     manifest['cabinets'][mid] = {}
@@ -235,15 +245,16 @@ for mueble, lid in CATALOGO['publicacion']['casos_contorno']:
 # ---- Alineación por contacto de todos los lavamanos contra el mueble de corte -------------------
 fuente_lav = json.loads((CAPAS / 'fuente-lavamanos-v4.json').read_text(encoding='utf-8'))
 informe['contacto_lavamanos'] = {}
-corte = GRUPO['mueble_corte']
-b_corte = manifest['cabinets'][corte][MUEBLES[corte]['acabados'][0]]['cerrado']['bounds']
 for lid in LAVAMANOS:
+    corte = GRUPOS[LAVAMANOS[lid].get('grupo_corte', GRUPO_POR_DEFECTO)]['mueble_corte']
+    b_corte = manifest['cabinets'][corte][MUEBLES[corte]['acabados'][0]]['cerrado']['bounds']
     c = fuente_lav[lid]['contacto_mueble']
     assert abs(c['cx_mm']) <= 0.1 and abs(c['atras_mm']) <= 0.1 and abs(c['apoyo_mm'] - 480.0) <= 0.1, (lid, c)
     b_lav = manifest['basins'][lid]['bounds']
-    # En cámara frontal-3/4 izquierda, el lavamanos (630 mm) sobresale levemente o empata con el mueble (624 mm).
+    # En cámara frontal-3/4 izquierda, el lavamanos sobresale levemente o empata con su mueble de corte
+    # (630 sobre 624 mm en 63x48; 480 sobre 474 mm en 48x38).
     assert abs(b_lav[0] - b_corte[0]) <= 8 and abs(b_lav[2] - b_corte[2]) <= 12, (lid, b_lav, b_corte)
-    informe['contacto_lavamanos'][lid] = {'contacto_mm': c, 'bounds_1600': b_lav, 'grifo_xy_mm': fuente_lav[lid]['grifo_xy_mm'],
+    informe['contacto_lavamanos'][lid] = {'mueble_corte': corte, 'contacto_mm': c, 'bounds_1600': b_lav, 'grifo_xy_mm': fuente_lav[lid]['grifo_xy_mm'],
                                           'grifo_deck_z_mm': fuente_lav[lid]['grifo_deck_z_mm']}
 
 # ---- Hojas de revisión -------------------------------------------------------------------------

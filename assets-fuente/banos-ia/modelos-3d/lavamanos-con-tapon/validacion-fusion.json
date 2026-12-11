@@ -293,5 +293,41 @@
     "unidades": "mm",
     "nota": "malla del cuerpo sólido Cuerpo1 (calculador de malla de Fusion, calidad muy alta); la exportación STL de la ocurrencia daba solo una superficie abierta. Holgura sobre la cúpula del tapón: 3,1 mm",
     "exportado": "2026-12-09"
+  },
+  "eco-48x38-tapon.stl": {
+    "sha256": "73cb5331cda896d13d5c23298134491556344edc8da0f26f34b3de97594bcddc",
+    "triangulos": 35490,
+    "fuente_fusion": "LVM ECO 48x38 ens v1 (Lavamanos/ECO 48x38), id urn:adsk.wipprod:dm.lineage:syEREzSSR3meCw2Yhp-5Cg",
+    "base_pestana_mm": [
+      0.0,
+      -52.32,
+      -40.0
+    ],
+    "eje_arriba": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "unidades": "mm",
+    "exportado": "2026-12-11 STL binario, refinamiento alto",
+    "nota": "exportado por ocurrencia (coordenadas locales) y trasladado [0; -52,32; -40] mm al marco de lavamanos/eco-48x38.stl. Contacto de la pestaña a radio 31,4 mm hacia atrás (-Z), el piso de la poceta es inclinado. Interferencia: cuerpo y pestaña 0 cm3; tuerca inferior 1,18 cm3 con la base (no visible desde arriba)."
+  },
+  "eco-48x38-con-tapon.stl": {
+    "sha256": "1f72a0eba8b3fb4a91bbfe587e160d2445ba4f090aa720eef9b325f219e21c32",
+    "triangulos": 82046,
+    "fuente_fusion": "LVM ECO 48x38 ens v1 (Lavamanos/ECO 48x38), id urn:adsk.wipprod:dm.lineage:syEREzSSR3meCw2Yhp-5Cg",
+    "base_pestana_mm": [
+      0.0,
+      -52.32,
+      -40.0
+    ],
+    "eje_arriba": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "unidades": "mm",
+    "exportado": "2026-12-11 STL binario, refinamiento alto",
+    "lavamanos": "lavamanos/eco-48x38.stl"
   }
 }

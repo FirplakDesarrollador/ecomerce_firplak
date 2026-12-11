@@ -72,17 +72,28 @@ GLB_VITELLI = 'public/models/muebles/vitelli-63.glb'
 # Anclaje unificado de lavamanos STL por geometrías reales de contacto (mueble <-> lavamanos <-> grifo).
 BORDE = 0.003
 GRIFO_Y_SIN_PERFORACION = -0.036
-# Límites de carcasa en planta donde los muebles del grupo tapa-48 alojan la poceta sin fugas.
+# Límites de carcasa en planta donde los muebles del grupo tapa-48 alojan la poceta sin fugas. Un grupo
+# nuevo declara los suyos en `grupos_corte.<id>.poceta_limites_m`.
 POCETA_LIMITES_M = {'x_min': -0.312, 'x_max': 0.312, 'y_min': -0.472, 'y_max': 0.0}
 
-assert len(GRUPOS) == 1, ('Un segundo grupo de corte exige capas de lavamanos por grupo en el manifiesto '
-                          'y en la web; hoy hay un solo grupo.')
+# Grupos de corte (2026-12-11): cada lavamanos se recorta contra el mueble de corte de SU grupo
+# (`lavamanos.<id>.grupo_corte`, por defecto el primer grupo del registro, tapa-48). Un lavamanos pertenece
+# a un solo grupo, así su capa sigue siendo una por lavamanos en el manifiesto y en la web.
 GRUPO_ID, GRUPO = next(iter(GRUPOS.items()))
+for _g, _gr in GRUPOS.items():
+    assert MUEBLES.get(_gr['mueble_corte'], {}).get('grupo_corte') == _g, (_g, _gr['mueble_corte'])
 for _m in MUEBLES.values():
-    assert _m['grupo_corte'] == GRUPO_ID, _m['id']
+    assert _m['grupo_corte'] in GRUPOS, _m['id']
     assert _m['estados'] == ['cerrado'], f"{_m['id']}: solo hay capas del estado cerrado"
     for _a in _m['acabados']:
         assert _a in ACABADOS, (_m['id'], _a)
+for _l in LAVAMANOS.values():
+    assert _l.get('grupo_corte', GRUPO_ID) in GRUPOS, _l['id']
+
+
+def grupo_lavamanos(lid):
+    gid = LAVAMANOS[lid].get('grupo_corte', GRUPO_ID)
+    return gid, GRUPOS[gid]
 
 
 # ---- Huellas: renderizar solo lo que falta o cambió ----------------------------------------------
@@ -93,6 +104,13 @@ def sha_archivo(rel):
     if rel not in _sha:
         _sha[rel] = hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()
     return _sha[rel]
+
+
+def sha_fuente(f):
+    """Huella de los archivos 3D de una fuente: un archivo o varias piezas (`carpeta` + `piezas`)."""
+    if 'piezas' not in f:
+        return sha_archivo(f['archivo'])
+    return hashlib.sha256(''.join(sha_archivo(f"{f['carpeta']}/{p['archivo']}") for p in f['piezas']).encode()).hexdigest()
 
 
 def huella(**partes):
@@ -122,7 +140,7 @@ def entradas_mueble(mid, acabado=None):
     # Solo lo que cambia la geometría o el material: sumar un acabado a la lista del mueble (o cambiar
     # nombre/descripción) no debe invalidar capas de otros acabados, lavamanos, sombras ni escena.
     geometria = {k: v for k, v in m.items() if k not in ('acabados', 'nombre', 'descripcion')}
-    d = {'mueble': geometria, 'fuente_sha': sha_archivo(m['fuente']['archivo'])}
+    d = {'mueble': geometria, 'fuente_sha': sha_fuente(m['fuente'])}
     if acabado:
         d['acabado'] = ACABADOS[acabado]
         d['textura_sha'] = sha_archivo(ACABADOS[acabado]['textura'])
@@ -138,17 +156,20 @@ def entradas_producto():
 
 
 def entradas_lavamanos(lid):
-    corte = GRUPO['mueble_corte']
-    return {'lavamanos': LAVAMANOS[lid], 'stl_sha': sha_archivo(LAVAMANOS[lid]['fuente']['archivo']),
-            'griferia': CATALOGO['griferia'], 'griferia_sha': sha_archivo(CATALOGO['griferia']['fuente']),
-            'grupo': GRUPO, 'corte': entradas_mueble(corte)}
+    _, grupo = grupo_lavamanos(lid)
+    d = {'lavamanos': LAVAMANOS[lid], 'stl_sha': sha_archivo(LAVAMANOS[lid]['fuente']['archivo']),
+         'griferia': CATALOGO['griferia'], 'griferia_sha': sha_archivo(CATALOGO['griferia']['fuente']),
+         'grupo': grupo, 'corte': entradas_mueble(grupo['mueble_corte'])}
+    if 'tapon' in LAVAMANOS[lid]['fuente']:
+        d['tapon_sha'] = sha_archivo(LAVAMANOS[lid]['fuente']['tapon'])
+    return d
 
 
 # ---- Escena ----------------------------------------------------------------------------------------
 def kind(o):
     if o.name.startswith(('Lavamanos_', 'Grifo_')):
         return 'lavamanos'
-    if o.name.startswith(('Carcasa_', 'Puerta_', 'CajonSuperior_', 'CajonInferior_', 'Bisagras_')):
+    if o.name.startswith(('Carcasa_', 'Puerta_', 'CajonSuperior_', 'CajonInferior_', 'Bisagras_', 'Manija_')):
         return 'mueble'
     return 'otro'
 
@@ -157,7 +178,15 @@ def abrir(ambiente):
     bpy.ops.wm.open_mainfile(filepath=str(V4 / f'greybox-{ambiente}.blend'))
     s = bpy.context.scene
     pref = bpy.context.preferences.addons['cycles'].preferences
-    pref.compute_device_type = 'HIP'
+    # GPU disponible en el equipo (AMD con HIP, NVIDIA con OPTIX/CUDA); el resultado no depende de esto.
+    for tipo in ('HIP', 'OPTIX', 'CUDA'):
+        try:
+            pref.compute_device_type = tipo
+        except TypeError:
+            continue
+        pref.refresh_devices()
+        if any(d.type == tipo for d in pref.devices):
+            break
     pref.refresh_devices()
     for d in pref.devices:
         d.use = d.type != 'CPU'
@@ -311,6 +340,36 @@ def uv_planas(mesh):
             uv.data[i].uv = ((-y if axis == 0 else x), (y if axis == 2 else z))
 
 
+def uv_veta(mesh, veta):
+    """UV físicas en metros con la veta de la pieza: la textura corre a lo largo de U, así que U sigue el
+    eje de la veta (`vertical` = Z, `horizontal` = X, a lo ancho) en las caras que lo contienen; las demás
+    (cantos perpendiculares a la veta) quedan como en uv_planas."""
+    g = {'vertical': 2, 'horizontal': 0}[veta]
+    uv = mesh.uv_layers.get('UVMap') or mesh.uv_layers.new(name='UVMap')
+    for polygon in mesh.polygons:
+        axis = max(range(3), key=lambda i: abs(polygon.normal[i]))
+        plano = [i for i in range(3) if i != axis]
+        for i in polygon.loop_indices:
+            co = mesh.vertices[mesh.loops[i].vertex_index].co
+            if g in plano:
+                otro = plano[0] if plano[1] == g else plano[1]
+                uv.data[i].uv = (co[g], co[otro])
+            else:
+                x, y, z = co
+                uv.data[i].uv = ((-y if axis == 0 else x), (y if axis == 2 else z))
+
+
+def aplicar_escala(objs):
+    """El importador STL deja la escala (mm -> m) en el objeto: se pasa a la malla para que las UV en
+    metros repitan la textura cada 0,7 m y no cada 0,7 mm (el acabado salía liso)."""
+    from mathutils import Matrix
+    for o in objs:
+        if tuple(o.scale) != (1.0, 1.0, 1.0):
+            o.data.transform(Matrix.Diagonal((*o.scale, 1.0)))
+            o.scale = (1.0, 1.0, 1.0)
+    bpy.context.view_layer.update()
+
+
 def importar_obj(m, textura, acabado=None):
     """OBJ de ingeniería (p. ej., Tiziano en cm, Z arriba) con la transformación registrada."""
     f = m['fuente']
@@ -371,11 +430,24 @@ def importar_mueble(mid, acabado, glb=None):
     if tipo == 'obj':
         return importar_obj(m, textura, acabado)
     if tipo == 'stl':
-        # Mueble nuevo en STL (Fusion, mm): se ancla al plano de contacto del grupo de corte
-        # (centro X, espalda contra la pared y tapa a la altura del grupo). Sin probar aún con un mueble real.
+        # Mueble en STL (Fusion, mm), un archivo o varias piezas en su marco común (`carpeta` + `piezas`, cada
+        # una con su `veta` y, la manija, `material: manija`). Se ancla al plano de contacto de la carcasa del
+        # GLB (centro X, espalda contra la pared y tapa a 0,48 m): la carcasa del GLB debe estar visible.
+        # Probado con el Básico elevado 48x38 (2026-12-11).
+        f = m['fuente']
         corte = [o for o in (glb or cargar_glb()) if o.name.startswith('Carcasa_') and not o.hide_render]
         ref = marco_contacto(corte)
-        objs = importar_stl(m['fuente'], suavizar=False)
+        piezas = f.get('piezas') or [{'archivo': f['archivo']}]
+        objs, manija = [], []
+        for p in piezas:
+            ruta = f"{f['carpeta']}/{p['archivo']}" if 'carpeta' in f else p['archivo']
+            nuevos = importar_stl({**f, 'archivo': ruta}, suavizar=False)
+            aplicar_escala(nuevos)
+            es_manija = p.get('material') == 'manija'
+            for o in nuevos:
+                o.name = f"{'Manija' if es_manija else 'Carcasa'}_{mid}_{Path(p['archivo']).stem}"
+                o['veta'] = p.get('veta', '')
+            (manija if es_manija else objs).extend(nuevos)
         pts = vertices(objs)
         mn, mx = pts.min(0), pts.max(0)
         delta = Vector((ref['cx'] - (mn[0] + mx[0]) / 2, ref['atras'] - mx[1], ref['tope'] - mx[2]))
@@ -384,9 +456,19 @@ def importar_mueble(mid, acabado, glb=None):
             o.location += delta
             o.data.materials.clear()
             o.data.materials.append(material)
-            uv_planas(o.data)
+            if o['veta']:
+                uv_veta(o.data, o['veta'])
+            else:
+                uv_planas(o.data)
+        if manija:
+            metal = lib['principled']('ManijaSatinado', (0.62, 0.62, 0.62), 0.3)
+            metal.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = 1.0
+            for o in manija:
+                o.location += delta
+                o.data.materials.clear()
+                o.data.materials.append(metal)
         bpy.context.view_layer.update()
-        return objs
+        return objs + manija
     raise ValueError(f'{mid}: tipo de fuente no soportado: {tipo}')
 
 
@@ -473,15 +555,27 @@ def lavamanos_stl(objs, lid, ref_cab=None):
         o.data.materials.clear()
         o.data.materials.append(esmalte)
     bpy.context.view_layer.update()
+    tapon = LAVAMANOS[lid]['fuente'].get('tapon')
+    if tapon:
+        # Tapón del desagüe en el mismo marco que el STL del lavamanos (ensamble de Fusion), con el material
+        # de la grifería: si cambia el acabado del grifo cambia también el del tapón.
+        mat_grifo = next(o.active_material for o in grifo)
+        for o in importar_stl({**LAVAMANOS[lid]['fuente'], 'archivo': tapon}):
+            o.location += delta
+            o.data.materials.clear()
+            o.data.materials.append(mat_grifo)
+            o.name = f'Grifo_tapon_{lid}'
+        bpy.context.view_layer.update()
     pts_anclados = vertices(stl)
     a2 = anclas(pts_anclados)
     assert abs(a2['cx'] - ref_cab['cx']) < 1e-4, (lid, a2['cx'], ref_cab['cx'])
     assert abs(a2['atras'] - ref_cab['atras']) < 1e-4, (lid, a2['atras'], ref_cab['atras'])
     assert abs(a2['apoyo'] - ref_cab['tope']) < 1e-4, (lid, a2['apoyo'], ref_cab['tope'])
     poceta = pts_anclados[pts_anclados[:, 2] < ref_cab['tope'] - 0.0005]
+    lim = grupo_lavamanos(lid)[1].get('poceta_limites_m', POCETA_LIMITES_M)
     if len(poceta):
-        assert poceta[:, 0].min() >= POCETA_LIMITES_M['x_min'] and poceta[:, 0].max() <= POCETA_LIMITES_M['x_max'], lid
-        assert poceta[:, 1].min() >= POCETA_LIMITES_M['y_min'] and poceta[:, 1].max() <= POCETA_LIMITES_M['y_max'], lid
+        assert poceta[:, 0].min() >= lim['x_min'] and poceta[:, 0].max() <= lim['x_max'], (lid, poceta[:, 0].min(), poceta[:, 0].max())
+        assert poceta[:, 1].min() >= lim['y_min'] and poceta[:, 1].max() <= lim['y_max'], (lid, poceta[:, 1].min(), poceta[:, 1].max())
     info_grifo = asentar_grifo(grifo, stl, ref_cab['cx'])
     return stl, {
         'archivo': Path(LAVAMANOS[lid]['fuente']['archivo']).name,
@@ -515,14 +609,14 @@ def fase_muebles():
                 render(s, nombre, h)
 
 
-def comprobar_grupo():
+def comprobar_grupo(gid=GRUPO_ID):
     """Todos los muebles del grupo comparten plano de contacto con el mueble de corte (±0,5 mm)."""
     preparar_producto()
     glb = cargar_glb()
     ref = marco_contacto([o for o in glb if o.name.startswith('Carcasa_') and not o.hide_render])
     marcos = {}
     for mid in MUEBLES:
-        if mid == GRUPO['mueble_corte']:
+        if mid == GRUPOS[gid]['mueble_corte'] or MUEBLES[mid]['grupo_corte'] != gid:
             continue
         objs = importar_mueble(mid, MUEBLES[mid]['acabados'][0], glb)
         marcos[mid] = marco_contacto(objs)
@@ -533,6 +627,24 @@ def comprobar_grupo():
     return ref, marcos
 
 
+def corte_lavamanos(glb, lid):
+    """Pone como holdout el mueble de corte del grupo del lavamanos (tapa la parte de la poceta que queda
+    dentro). Con un mueble de corte que no es el del GLB, lo importa anclado y oculta la carcasa del GLB."""
+    corte = grupo_lavamanos(lid)[1]['mueble_corte']
+    if MUEBLES[corte]['fuente']['tipo'] == 'glb_vitelli':
+        for o in glb:
+            if kind(o) == 'mueble':
+                o.is_holdout = True
+        return glb
+    visibles = importar_mueble(corte, MUEBLES[corte]['acabados'][0], glb)
+    for o in glb:
+        if kind(o) == 'mueble':
+            o.hide_render = True
+    for o in visibles:
+        o.is_holdout = True
+    return glb + visibles
+
+
 def fase_lavamanos():
     ids = [lid for lid in LAVAMANOS if aplica(lid)]
     todo = {lid: (f'lavamanos-{lid}.png', huella(capa='lavamanos', producto=entradas_producto(),
@@ -540,15 +652,13 @@ def fase_lavamanos():
     faltan = [lid for lid, (n, h) in todo.items() if pendiente(n, h)]
     if not faltan:
         return
-    comprobar_grupo()
+    for gid in sorted({grupo_lavamanos(lid)[0] for lid in faltan}):
+        comprobar_grupo(gid)
     ruta_info = V4 / 'capas' / 'fuente-lavamanos-v4.json'
     info = json.loads(ruta_info.read_text(encoding='utf-8')) if ruta_info.exists() and not prueba else {}
     for lid in faltan:
         s = preparar_producto()
-        objs = cargar_glb()
-        for o in objs:
-            if kind(o) == 'mueble':
-                o.is_holdout = True  # el mueble de corte tapa la parte del lavamanos que queda dentro
+        objs = corte_lavamanos(cargar_glb(), lid)
         _, info[lid] = lavamanos_stl(objs, lid)
         render(s, *todo[lid])
     if not prueba:
@@ -602,12 +712,21 @@ def fase_escena():
         s = preparar_producto()
         esc['camara_ambiente'](s)
         glb = cargar_glb()
-        lavamanos_stl(glb, lid)
-        if mid != GRUPO['mueble_corte']:
+        if MUEBLES[mid]['fuente']['tipo'] == 'stl':
+            # Se importa ANTES de ocultar la carcasa del GLB (su anclaje la necesita visible); el lavamanos
+            # se ancla al plano de contacto del propio mueble.
+            visibles = importar_mueble(mid, acabado, glb)
             for o in glb:
                 if kind(o) == 'mueble':
                     o.hide_render = True
-            importar_mueble(mid, acabado, glb)
+            lavamanos_stl(glb + visibles, lid)
+        else:
+            lavamanos_stl(glb, lid)
+            if mid != GRUPO['mueble_corte']:
+                for o in glb:
+                    if kind(o) == 'mueble':
+                        o.hide_render = True
+                importar_mueble(mid, acabado, glb)
         render(s, nombre, h)
 
 

@@ -1,0 +1,124 @@
+{
+ "producto_web": "MUEBLE GRECO 63x48cm",
+ "fuente_fusion": "Muebles 63x48 combinados Firplak (proyecto Muebles) > Muebles 63x48:1 > Mueble Greco 63x48 Riel CL FE FPK Ens:1, urn:adsk.wipprod:dm.lineage:i0UY3PlvSbCpmIQsrLTTEQ",
+ "exportado": "2026-12-09 vía MCP de Fusion, STL binario por pieza (malla alta), mm, Z arriba, frente hacia -Y; X centrado, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición (sin traslaciones)",
+ "dimensiones_mm": {
+  "ancho_x": 624.0,
+  "fondo_y": 476.0,
+  "alto_z": 480.0
+ },
+ "completo": "greco-63x48-completo.stl",
+ "notas": "",
+ "piezas": {
+  "trasero-cajon-sup-izq-greco-63x48.stl": {
+   "pieza_fusion": "Trasero Cajon Sup Izq Greco 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 12
+  },
+  "lateral-derecho-greco-63x48.stl": {
+   "pieza_fusion": "Lateral Derecho Greco 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 872
+  },
+  "trasero-cajon-sup-der-greco-63x48.stl": {
+   "pieza_fusion": "Trasero Cajon Sup Der Greco 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 12
+  },
+  "lateral-cajon-sup-cen-der-greco-63x48.stl": {
+   "pieza_fusion": "Lateral Cajon Sup Cen Der Greco 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 712
+  },
+  "lateral-cajon-inf-izq-greco-63x48.stl": {
+   "pieza_fusion": "Lateral Cajon Inf Izq Greco 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 748
+  },
+  "trasero-cajon-inf-greco-63x48.stl": {
+   "pieza_fusion": "Trasero Cajon Inf Greco 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 12
+  },
+  "parche-interno-greco-63x48.stl": {
+   "pieza_fusion": "Parche interno Greco 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 444
+  },
+  "fondo-cajon-sup-izq-greco-63x48.stl": {
+   "pieza_fusion": "Fondo Cajon Sup Izq Greco 63x48:1",
+   "grupo": "fondo_cajon",
+   "triangulos": 76
+  },
+  "refuerzo-trasero-sup-greco-63x48.stl": {
+   "pieza_fusion": "Refuerzo trasero sup Greco 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 692
+  },
+  "lateral-izquierdo-greco-63x48.stl": {
+   "pieza_fusion": "Lateral Izquierdo Greco 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 872
+  },
+  "parche-frontal-greco-63x48.stl": {
+   "pieza_fusion": "Parche frontal Greco 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 596
+  },
+  "lateral-cajon-sup-cen-izq-greco-63x48.stl": {
+   "pieza_fusion": "Lateral Cajon Sup Cen Izq Greco 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 712
+  },
+  "trasero-cajon-sup-cen-greco-63x48.stl": {
+   "pieza_fusion": "Trasero Cajon Sup Cen Greco 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 720
+  },
+  "fondo-cajon-sup-der-greco-63x48.stl": {
+   "pieza_fusion": "Fondo Cajon Sup Der Greco 63x48:1",
+   "grupo": "fondo_cajon",
+   "triangulos": 84
+  },
+  "lateral-cajon-inf-der-greco-63x48.stl": {
+   "pieza_fusion": "Lateral Cajon Inf Der Greco 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 748
+  },
+  "fondo-cajon-sup-cen-greco-63x48.stl": {
+   "pieza_fusion": "Fondo Cajon Sup Cen Greco 63x48:1",
+   "grupo": "fondo_cajon",
+   "triangulos": 84
+  },
+  "refuerzo-trasero-inf-greco-63x48.stl": {
+   "pieza_fusion": "Refuerzo trasero inf Greco 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 692
+  },
+  "refuerzo-delantero-greco-63x48.stl": {
+   "pieza_fusion": "Refuerzo delantero Greco 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 536
+  },
+  "lateral-cajon-sup-der-greco-63x48.stl": {
+   "pieza_fusion": "Lateral Cajon Sup Der Greco 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 664
+  },
+  "lateral-cajon-sup-izq-greco-63x48.stl": {
+   "pieza_fusion": "Lateral Cajon Sup Izq Greco 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 664
+  },
+  "fondo-cajon-inferior-greco-63x48.stl": {
+   "pieza_fusion": "Fondo Cajon Inferior Greco 63x48:1",
+   "grupo": "fondo_cajon",
+   "triangulos": 1616
+  },
+  "base-greco-63x48.stl": {
+   "pieza_fusion": "Base Greco 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 540
+  }
+ }
+}

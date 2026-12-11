@@ -350,9 +350,235 @@ def ampliar_cuarto():
     bpy.context.view_layer.update()
 
 
+# ---- Ajustes de ambiente (rama "ajustes" del flujo 87890707) -----------------------------------
+# Decoración que se agrega o quita por ambiente sobre la base v4. Todo objeto agregado lleva
+# decoracion=True (se oculta en capas de producto, recibe la sombra del producto) y ajuste=<id>.
+# 2026-12-09: toallero negro mate con toalla avena al nivel del lavamanos, en la pared del fondo
+# A LA DERECHA del mueble (x 0,315), antes de la planta (x 1,13). Pedido del usuario sobre la Opción F
+# (primero quedó a la izquierda, entre la ventana y el mueble; el usuario lo pidió a la derecha).
+AJUSTES_AMBIENTE = {'moderno': {'agregar': ['toallero'], 'quitar': []}}
+TOALLERO = {'x0': 0.44, 'x1': 0.72, 'y': -0.065, 'z': 0.52, 'caida_frente': 0.32, 'caida_atras': 0.25}
+
+
+def _girar(o, rot):
+    o.rotation_euler = rot
+    bpy.ops.object.select_all(action='DESELECT')
+    o.select_set(True)
+    bpy.context.view_layer.objects.active = o
+    bpy.ops.object.transform_apply(rotation=True)
+    return o
+
+
+def toallero():
+    t = TOALLERO
+    metal = v4['mat']('ToalleroNegroMate', (0.02, 0.02, 0.02), 0.45, 1.0)
+    tela = _material_rizo()
+    cx, largo, y, z = (t['x0'] + t['x1']) / 2, t['x1'] - t['x0'], t['y'], t['z']
+    props = {'decoracion': True, 'ajuste': 'toallero'}
+    barra = _girar(v4['cilindro']('Toallero-barra', cx, y, z, 0.009, largo, metal, **props), (0, math.pi / 2, 0))
+    for i, x in enumerate((t['x0'] + 0.012, t['x1'] - 0.012)):
+        _girar(v4['cilindro'](f'Toallero-soporte-{i}', x, y / 2, z, 0.007, abs(y), metal, **props), (math.pi / 2, 0, 0))
+        _girar(v4['cilindro'](f'Toallero-roseta-{i}', x, -0.004, z, 0.018, 0.008, metal, **props), (math.pi / 2, 0, 0))
+    _toalla_tela('Toalla-tela', cx, y, z, largo - 0.05, t['caida_frente'], t['caida_atras'], tela, barra, props)
+
+
+TOALLA = {'espesor': 0.0055, 'paso': 0.0075, 'n_ancho': 30, 'cuadros': 70, 'semilla': 7}
+
+
+def _material_rizo():
+    """Rizo de algodón color avena: pelo (sheen) y relieve fino de bucles; franja tejida plana (dobby) a
+    3-6 cm del borde y dobladillo de 1 cm, por la coordenada UV de largo en metros (v = s / L)."""
+    tela = bpy.data.materials.get('ToallaRizo')
+    if tela:
+        return tela
+    tela = v4['mat']('ToallaRizo', (0.62, 0.58, 0.52), 1.0)
+    nt = tela.node_tree
+    n, ln = nt.nodes, nt.links.new
+    bsdf = n['Principled BSDF']
+    bsdf.inputs['Sheen Weight'].default_value = 0.9
+    bsdf.inputs['Sheen Roughness'].default_value = 0.45
+    bsdf.inputs['Sheen Tint'].default_value = (1.0, 0.97, 0.92, 1)
+    coord = n.new('ShaderNodeTexCoord')
+    # Bucles del rizo (~1,5 mm) y moteado suave (~2 cm): coordenadas de objeto en metros.
+    bucles = n.new('ShaderNodeTexNoise')
+    bucles.inputs['Scale'].default_value = 650.0
+    bucles.inputs['Detail'].default_value = 3.0
+    ln(coord.outputs['Object'], bucles.inputs['Vector'])
+    mota = n.new('ShaderNodeTexNoise')
+    mota.inputs['Scale'].default_value = 45.0
+    mota.inputs['Detail'].default_value = 2.0
+    ln(coord.outputs['Object'], mota.inputs['Vector'])
+    # Largo en metros desde el borde del frente: UV.y * L (L va en la propiedad 'largo' del objeto).
+    largo = n.new('ShaderNodeAttribute')
+    largo.attribute_type, largo.attribute_name = 'OBJECT', 'largo'
+    sep = n.new('ShaderNodeSeparateXYZ')
+    ln(coord.outputs['UV'], sep.inputs['Vector'])
+    s = n.new('ShaderNodeMath')
+    s.operation = 'MULTIPLY'
+    ln(sep.outputs['Y'], s.inputs[0])
+    ln(largo.outputs['Fac'], s.inputs[1])
+
+    def franja(centro, medio):
+        c = n.new('ShaderNodeMath')
+        c.operation = 'COMPARE'
+        ln(s.outputs['Value'], c.inputs[0])
+        c.inputs[1].default_value, c.inputs[2].default_value = centro, medio
+        return c
+    dobby = franja(0.045, 0.014)        # franja tejida
+    dobladillo = franja(0.005, 0.005)   # dobladillo del borde
+    plano = n.new('ShaderNodeMath')
+    plano.operation = 'MAXIMUM'
+    ln(dobby.outputs['Value'], plano.inputs[0])
+    ln(dobladillo.outputs['Value'], plano.inputs[1])
+    # Color: avena con moteado de +-3 %; franja algo más oscura y con brillo de hilo.
+    base = n.new('ShaderNodeMix')
+    base.data_type = 'RGBA'
+    base.inputs['A'].default_value = (0.595, 0.555, 0.495, 1)
+    base.inputs['B'].default_value = (0.645, 0.605, 0.545, 1)
+    ln(mota.outputs['Fac'], base.inputs['Factor'])
+    color = n.new('ShaderNodeMix')
+    color.data_type = 'RGBA'
+    ln(plano.outputs['Value'], color.inputs['Factor'])
+    ln(base.outputs['Result'], color.inputs['A'])
+    color.inputs['B'].default_value = (0.50, 0.46, 0.405, 1)
+    ln(color.outputs['Result'], bsdf.inputs['Base Color'])
+    # Relieve: fuerte en el rizo, casi nulo en la franja plana.
+    fuerza = n.new('ShaderNodeMapRange')
+    ln(plano.outputs['Value'], fuerza.inputs['Value'])
+    fuerza.inputs['To Min'].default_value, fuerza.inputs['To Max'].default_value = 0.35, 0.06
+    relieve = n.new('ShaderNodeBump')
+    relieve.inputs['Distance'].default_value = 0.0012
+    ln(fuerza.outputs['Result'], relieve.inputs['Strength'])
+    ln(bucles.outputs['Fac'], relieve.inputs['Height'])
+    ln(relieve.outputs['Normal'], bsdf.inputs['Normal'])
+    return tela
+
+
+def _toalla_tela(nombre, cx, yb, zb, ancho, caida_f, caida_a, material, barra, props):
+    """Toalla de rizo colgada sobre la barra: UNA tela continua (frente, vuelta sobre la barra, atrás) que
+    se asienta con simulación de tela (gravedad, choque con barra, pared y consigo misma) para que la
+    caída, los pliegues y la vuelta sean naturales; luego espesor (Solidify) y bordes redondos (Subsurf).
+    La simulación es determinista (semilla fija, mismos cuadros)."""
+    import bmesh
+    import random
+    T = TOALLA
+    rb = 0.009 + T['espesor'] / 2 + 0.0015          # radio de la vuelta: barra + medio espesor + holgura
+    arco = math.pi * rb
+    L = caida_f + arco + caida_a
+    ns, nx = int(round(L / T['paso'])), T['n_ancho']
+    azar = random.Random(T['semilla'])
+    fases = [azar.uniform(0, 2 * math.pi) for _ in range(4)]
+
+    def punto(sv, tx):
+        """Posición inicial para la coordenada de largo sv (m) y de ancho tx (0-1)."""
+        x = cx + (tx - 0.5) * ancho
+        if sv <= caida_f:                                   # frente, de abajo hacia la barra
+            d, lado = caida_f - sv, -1
+            y, zz = yb - rb, zb - d
+        elif sv <= caida_f + arco:                          # vuelta sobre la barra
+            phi = (sv - caida_f) / rb
+            return Vector((x, yb - rb * math.cos(phi), zb + rb * math.sin(phi))), 1.0
+        else:                                               # atrás, de la barra hacia abajo
+            d, lado = sv - caida_f - arco, 1
+            y, zz = yb + rb, zb - d
+        # Pliegues verticales suaves que crecen hacia abajo; el borde se abre un poco (vuelo).
+        a = 0.0075 * min(1.0, d / 0.18)
+        k = 0 if lado < 0 else 2
+        onda = a * (math.sin(2 * math.pi * 1.55 * tx + fases[k]) + 0.45 * math.sin(2 * math.pi * 3.1 * tx + fases[k + 1]))
+        x += (tx - 0.5) * ancho * 0.04 * min(1.0, d / caida_f)
+        y += lado * (abs(onda) * 0.6 + 0.4 * onda) + azar.uniform(-4e-4, 4e-4)
+        return Vector((x, y, zz)), (1.0 if d < 0.035 else 0.0)
+
+    me = bpy.data.meshes.new(nombre)
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.new('UVMap')
+    filas, pesos = [], []
+    for j in range(ns + 1):
+        sv = L * j / ns
+        fila = []
+        for i in range(nx + 1):
+            pos, w = punto(sv, i / nx)
+            fila.append(bm.verts.new(pos))
+            pesos.append(w)
+        filas.append(fila)
+    for j in range(ns):
+        for i in range(nx):
+            f = bm.faces.new((filas[j][i], filas[j][i + 1], filas[j + 1][i + 1], filas[j + 1][i]))
+            for lp, (ii, jj) in zip(f.loops, ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))):
+                lp[uv].uv = (ii / nx, jj / ns)
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new(nombre, me)
+    bpy.context.scene.collection.objects.link(o)
+    o.data.materials.append(material)
+    o['largo'] = L
+    fijo = o.vertex_groups.new(name='fijo')
+    for idx, w in enumerate(pesos):
+        if w > 0:
+            fijo.add([idx], w, 'REPLACE')
+
+    # Colisionadores temporales: la barra y la pared (plano en y = 0, normal hacia la cámara).
+    sc = bpy.context.scene
+    bpy.ops.mesh.primitive_plane_add(size=2.0, location=(cx, -0.0005, zb - 0.3), rotation=(math.pi / 2, 0, 0))
+    pared = bpy.context.active_object
+    for c in (barra, pared):
+        c.modifiers.new('choque', 'COLLISION')
+        c.collision.thickness_outer = 0.002
+        c.collision.cloth_friction = 20.0
+    tela = o.modifiers.new('tela', 'CLOTH')
+    cs = tela.settings
+    cs.quality = 10
+    cs.mass = 0.35                      # kg: toalla de manos de rizo
+    cs.tension_stiffness = cs.compression_stiffness = 20
+    cs.shear_stiffness = 8
+    cs.bending_stiffness = 0.08         # rizo blando
+    cs.air_damping = 4.0
+    cs.vertex_group_mass = 'fijo'
+    cs.pin_stiffness = 1.0
+    cc = tela.collision_settings
+    cc.use_collision = True
+    cc.distance_min = 0.0025
+    cc.use_self_collision = True
+    cc.self_distance_min = 0.003
+    tela.point_cache.frame_start, tela.point_cache.frame_end = 1, T['cuadros']
+    cuadro0 = sc.frame_current
+    for f in range(1, T['cuadros'] + 1):
+        sc.frame_set(f)
+    dg = bpy.context.evaluated_depsgraph_get()
+    asentada = bpy.data.meshes.new_from_object(o.evaluated_get(dg))
+    o.modifiers.remove(tela)
+    vieja, o.data = o.data, asentada
+    bpy.data.meshes.remove(vieja)
+    sc.frame_set(cuadro0)
+    for c in (barra, pared):
+        c.modifiers.remove(c.modifiers['choque'])
+    bpy.data.objects.remove(pared, do_unlink=True)
+
+    esp = o.modifiers.new('espesor', 'SOLIDIFY')
+    esp.thickness, esp.offset = T['espesor'], 0.0
+    o.modifiers.new('suave', 'SUBSURF').levels = 2
+    for pol in o.data.polygons:
+        pol.use_smooth = True
+    return v4['_props'](o, props)
+
+
+CONSTRUCTORES_AJUSTE = {'toallero': toallero}
+
+
+def ajustar_ambiente(ambiente):
+    aj = AJUSTES_AMBIENTE.get(ambiente, {})
+    for prefijo in aj.get('quitar', []):
+        for o in [o for o in bpy.data.objects if o.name.startswith(prefijo)]:
+            bpy.data.objects.remove(o, do_unlink=True)
+    for nombre in aj.get('agregar', []):
+        CONSTRUCTORES_AJUSTE[nombre]()
+    bpy.context.view_layer.update()
+
+
 def abrir(ambiente, enc=None):
     s = v4['abrir'](ambiente)
     ampliar_cuarto()
+    ajustar_ambiente(ambiente)
     camara_ambiente(s, enc or leer_encuadre())
     return s
 
@@ -438,6 +664,10 @@ def rasgos_ambiente(s, amb):
             objs = [o for o in bpy.data.objects if o.type == 'MESH' and any(o.name.startswith(p) for p in prefijos)]
             x0, y0, x1, y1 = v4['bbox_px'](s, objs)
             f[nombre] = [max(0, x0), max(0, y0), min(W, x1), min(H, y1)]
+        objs = [o for o in bpy.data.objects if o.get('ajuste') == 'toallero']
+        if objs:
+            x0, y0, x1, y1 = v4['bbox_px'](s, objs)
+            f['toallero'] = [max(0, x0), max(0, y0), min(W, x1), min(H, y1)]
 
     def en_cuadro(v):
         """Caja: área visible > 0. Línea: fracción del segmento dentro del lienzo (0-1)."""
@@ -480,6 +710,73 @@ def revision_ambiente(amb, muestras, pct):
     print('REVISION_AMBIENTE_V5', amb, json.dumps({k: v['en_cuadro'] for k, v in r.items()}), flush=True)
 
 
+# ---- Capa de ajustes (decoración agregada sobre la placa aprobada sin regenerarla) -----------------
+def capa_ajustes(amb, muestras=256):
+    """Renderiza SOLO la decoración agregada (ajuste=*) con la luz del greybox: color (resto del cuarto
+    como holdout: tapa y rebota pero no sale) y su sombra sobre pared/piso (con y sin el ajuste, para
+    restar las sombras que ya trae la placa). La compone aplicar-ajustes-placa-v5.py."""
+    s = abrir(amb)
+    v4['acentos'](True)
+    s.render.film_transparent = True
+    s.render.image_settings.color_mode = 'RGBA'
+    s.cycles.samples = muestras
+    dst = OUT / 'ajustes'
+    dst.mkdir(exist_ok=True)
+    mallas = [o for o in bpy.data.objects if o.type == 'MESH' and not o.hide_render]
+    ajuste = [o for o in mallas if o.get('ajuste')]
+    assert ajuste, f'{amb} no tiene ajustes que agregar'
+    for o in mallas:
+        o.is_holdout = o not in ajuste
+    s.render.filepath = str(dst / f'{amb}-color.png')
+    bpy.ops.render.render(write_still=True)
+    # Sombra: pared y piso como shadow catcher; el resto no se ve (pero el ajuste sí proyecta).
+    for o in mallas:
+        o.is_holdout = False
+        cuarto = v4['es_cuarto'](o)
+        o.is_shadow_catcher = cuarto
+        o.visible_camera = cuarto
+        if not cuarto and o not in ajuste:
+            o.visible_shadow = False
+    s.cycles.max_bounces = 0
+    s.render.filepath = str(dst / f'{amb}-sombra-con.png')
+    bpy.ops.render.render(write_still=True)
+    for o in ajuste:
+        o.hide_render = True
+    s.render.filepath = str(dst / f'{amb}-sombra-sin.png')
+    bpy.ops.render.render(write_still=True)
+    print('CAPA_AJUSTES_V5', amb, [o.name for o in ajuste], flush=True)
+
+
+# ---- Máscaras por objeto (indicador de sombras y brillos) ---------------------------------------
+GRUPOS_MASCARA = {
+    'planta': ['Maceta', 'Hoja-', 'Tallo-'], 'toallero': ['Toallero-', 'Toalla-'],
+    'repisa': ['Repisa', 'Libro-', 'Jarron', 'Rama-', 'Cuenco'], 'apliques': ['Aplique-'],
+    'espejo': ['Espejo', 'LED-'], 'ventana': ['Ventana-'],
+}
+
+
+def mascaras(amb):
+    """Una máscara (alfa) por grupo de objetos con la cámara del ambiente, con la oclusión real: los
+    demás objetos son holdout. La usa validar-sombras-brillos-v5.py."""
+    s = abrir(amb)
+    s.render.film_transparent = True
+    s.render.image_settings.color_mode = 'RGBA'
+    s.cycles.samples = 4
+    s.cycles.max_bounces = 0
+    dst = OUT / 'mascaras'
+    dst.mkdir(exist_ok=True)
+    mallas = [o for o in bpy.data.objects if o.type == 'MESH' and not o.hide_render]
+    for grupo, prefijos in GRUPOS_MASCARA.items():
+        dentro = [o for o in mallas if any(o.name.startswith(p) for p in prefijos)]
+        if not dentro:
+            continue
+        for o in mallas:
+            o.is_holdout = o not in dentro
+        s.render.filepath = str(dst / f'{amb}-{grupo}.png')
+        bpy.ops.render.render(write_still=True)
+    print('MASCARAS_V5', amb, flush=True)
+
+
 if __name__ == '__main__' and '--' in sys.argv:
     a = sys.argv[sys.argv.index('--') + 1:]
     if a and a[0] == 'encuadre':
@@ -488,6 +785,10 @@ if __name__ == '__main__' and '--' in sys.argv:
         m = int(a[a.index('--muestras') + 1]) if '--muestras' in a else 128
         p = int(a[a.index('--pct') + 1]) if '--pct' in a else 100
         revision_ambiente(a[1], m, p)
+    if a and a[0] == 'capa-ajustes':
+        capa_ajustes(a[1], int(a[a.index('--muestras') + 1]) if '--muestras' in a else 256)
+    if a and a[0] == 'mascaras':
+        mascaras(a[1])
     if a and a[0] == 'variantes':
         m = int(a[a.index('--muestras') + 1]) if '--muestras' in a else 32
         p = int(a[a.index('--pct') + 1]) if '--pct' in a else 50

@@ -1,0 +1,134 @@
+{
+ "producto_web": "MUEBLE MISUS CLASS ELEVADO 63x48cm",
+ "fuente_fusion": "Muebles 63x48 combinados Firplak (proyecto Muebles) > Muebles 63x48:1 > Mueble Misus 63x48 Firplak Ens:1, urn:adsk.wipprod:dm.lineage:i0UY3PlvSbCpmIQsrLTTEQ",
+ "exportado": "2026-12-09 vía MCP de Fusion, STL binario por pieza (malla alta), mm, Z arriba, frente hacia -Y; X centrado, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición (sin traslaciones)",
+ "dimensiones_mm": {
+  "ancho_x": 624.0,
+  "fondo_y": 493.5,
+  "alto_z": 480.0
+ },
+ "completo": "misus-class-63x48-completo.stl",
+ "notas": "",
+ "piezas": {
+  "lateral-de-cajon-inf-der-misus-de-63x48.stl": {
+   "pieza_fusion": "Lateral de cajon inf der Misus de 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 756
+  },
+  "trasero-de-cajon-der-misus-de-63x48.stl": {
+   "pieza_fusion": "Trasero de cajon der Misus de 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 12
+  },
+  "lateral-de-cajon-central-der-misus-de-63x48.stl": {
+   "pieza_fusion": "Lateral de cajon central der Misus de 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 1068
+  },
+  "ref-trasero-misus-de-63x48.stl": {
+   "pieza_fusion": "Ref Trasero Misus de 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 692
+  },
+  "fondo-de-cajon-central-misus-de-63x48.stl": {
+   "pieza_fusion": "Fondo de cajon central Misus de 63x48:1",
+   "grupo": "fondo_cajon",
+   "triangulos": 772
+  },
+  "trasero-de-cajon-inf-misus-de-63x48.stl": {
+   "pieza_fusion": "Trasero de cajon inf Misus de 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 12
+  },
+  "fondo-de-cajon-izq-misus-de-63x48.stl": {
+   "pieza_fusion": "Fondo de cajon izq Misus de 63x48:1",
+   "grupo": "fondo_cajon",
+   "triangulos": 1376
+  },
+  "lateral-der-misus-de-63x48.stl": {
+   "pieza_fusion": "Lateral der Misus de 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 776
+  },
+  "parche-de-cajon-inferior-misus-de-63x48.stl": {
+   "pieza_fusion": "Parche de cajon inferior Misus de 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 580
+  },
+  "fondo-de-cajon-inf-misus-de-63x48.stl": {
+   "pieza_fusion": "Fondo de cajon inf Misus de 63x48:1",
+   "grupo": "fondo_cajon",
+   "triangulos": 1272
+  },
+  "fondo-de-cajon-der-misus-de-63x48.stl": {
+   "pieza_fusion": "Fondo de cajon der Misus de 63x48:1",
+   "grupo": "fondo_cajon",
+   "triangulos": 1328
+  },
+  "lateral-de-cajon-der-superior-misus-de-63x48.stl": {
+   "pieza_fusion": "Lateral de cajon der superior Misus de 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 756
+  },
+  "ref-inferior-trasero-misus-de-63x48.stl": {
+   "pieza_fusion": "Ref inferior  trasero Misus de 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 692
+  },
+  "trasero-de-cajon-central-misus-de-63x48.stl": {
+   "pieza_fusion": "Trasero de cajon central Misus de 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 720
+  },
+  "base-misus-de-63x48.stl": {
+   "pieza_fusion": "Base Misus de 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 540
+  },
+  "parche-de-cajon-superior-misus-de-63x48.stl": {
+   "pieza_fusion": "Parche de cajon superior Misus de 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 788
+  },
+  "lateral-izq-misus-de-63x48.stl": {
+   "pieza_fusion": "Lateral izq Misus de 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 776
+  },
+  "lateral-de-cajon-central-izq-misus-de-63x48.stl": {
+   "pieza_fusion": "Lateral de cajon central izq Misus de 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 1068
+  },
+  "lateral-de-cajon-inf-izq-misus-de-63x48.stl": {
+   "pieza_fusion": "Lateral de cajon inf izq Misus de 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 756
+  },
+  "lateral-de-cajon-izq-misus-de-63x48.stl": {
+   "pieza_fusion": "Lateral de cajon izq Misus de 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 756
+  },
+  "ref-delantero-misus-de-63x48.stl": {
+   "pieza_fusion": "Ref Delantero Misus de 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 536
+  },
+  "trasero-de-cajon-izq-misus-de-63x48.stl": {
+   "pieza_fusion": "Trasero de cajon izq Misus de 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 12
+  },
+  "manija-larga.stl": {
+   "pieza_fusion": "Manija Larga:1",
+   "grupo": "manija",
+   "triangulos": 320
+  },
+  "manija-larga-2.stl": {
+   "pieza_fusion": "Manija Larga:2",
+   "grupo": "manija",
+   "triangulos": 320
+  }
+ }
+}

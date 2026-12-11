@@ -1,11 +1,17 @@
 """Capas v5 del Mix & Match (PROPUESTA PARALELA ISO, flujo VIBEWORKFLOW dffb6324).
 
-Ejecuta render-capas-v4.py SIN editarlo, con tres sustituciones verificadas (cada una debe aparecer
+Ejecuta render-capas-v4.py SIN editarlo, con sustituciones verificadas (cada una debe aparecer
 exactamente una vez en el código v4; si v4 cambia, este script falla en vez de renderizar mal):
   1. Catálogo: el mismo registro, con `escena` apuntando a ambientes-v5 / encuadre-v5.json y solo los
      ambientes que ya tienen placa v5 aprobada (hoy: moderno).
   2. Escena: funciones de cámara de escena-v5.py (isométrica ortográfica) en lugar de las de v4.
   3. RENDER_VERSION propia (las huellas v5 viven en ambientes-v5/capas/huellas.json).
+  4. Sombras (2026-12-09): la decoración (matera, toallero, repisa...) queda en la escena como receptora
+     de la sombra del producto. En v4 se ocultaba y la sombra se pintaba sobre la pared de detrás,
+     cruzando la matera de la placa con un corte duro (bitácora #043).
+  5. Luz de producto (2026-12-09): luz clave desde el lado de la ventana y un reflector solo especular
+     donde rebota la vista sobre la cubierta: da volumen, brillo de esmalte y veta al mueble.
+     Calibrada con el indicador B2 de validar-sombras-brillos-v5.py.
 
 Mismos argumentos que v4, p. ej. el piloto Vitelli Soder + Oslo en Moderno:
   blender -b -P scripts/modelos-3d/render-capas-v5.py -- muebles --solo vitelli --acabado soder
@@ -30,6 +36,14 @@ CATALOGO_V5['escena'] = {'id': 'v5', 'carpeta': CARPETA_V5, 'encuadre': 'encuadr
                          'nota': 'Propuesta paralela ISO; no reemplaza a v4.'}
 CATALOGO_V5['ambientes'] = [a for a in _cat['ambientes'] if (ROOT / CARPETA_V5 / a['placa']).exists()]
 assert any(a['id'] == 'moderno' for a in CATALOGO_V5['ambientes']), 'falta la placa v5 de moderno'
+# Tapón (2026-12-10): en v5 cada lavamanos va con su tapón instalado (ensambles "<lavamanos> ens" de
+# Fusion). Si existe `lavamanos-con-tapon/<slug>-con-tapon.stl` (mismo marco que el STL del catálogo; en
+# Génova incluye la placa del desagüe) se usa ese. El catálogo de la Opción D no cambia.
+for _l in CATALOGO_V5['lavamanos']:
+    _a = Path(_l['fuente']['archivo'])
+    _ct = _a.parent.parent / 'lavamanos-con-tapon' / (_a.stem + '-con-tapon.stl')
+    if (ROOT / _ct).exists():
+        _l['fuente']['archivo'] = _ct.as_posix()
 
 # ---- 2. Escena v5 con la interfaz que espera el render v4 ------------------------------------------
 _src5 = ROOT / 'scripts/modelos-3d/escena-v5.py'
@@ -56,20 +70,225 @@ ESC_V5 = {
     'camara_producto': v5['camara_producto'],
 }
 
+# ---- Luz de producto v5 -----------------------------------------------------------------------------
+from mathutils import Vector  # noqa: E402
+
+LUZ_PRODUCTO = {
+    # Calibrado 2026-12-09 (2.ª ronda, variante Z de 30 probadas) con los indicadores B2 y B3:
+    # lavamanos 2,85x la pared, p99,5 0,94, 0 % quemado; contraste entre caras internas 0,04 -> 0,10.
+    # Lección: el reflector grande (0,8 x 0,25 m) cubría de brillo todas las caras de la poceta y la
+    # aplanaba; ahora es una franja estrecha que solo pinta la cubierta del frente.
+    'acentos': False,                    # apliques/LED: casi no aportan al producto y ensucian el blanco
+    'clave_w': 42.5,                     # 50 W -15 % (pedido del usuario 2026-12-09: "nos pasamos un poco")
+    # (W del disco de luz clave)
+    'clave_tam': 0.2,                    # m: pequeña para que las caras de la poceta se separen
+    'clave_desde': (-1.0, 0.2, 0.65),    # m desde el centro del producto: lado ventana, rasante y hacia
+                                         # la pared, así la pared del fondo de la poceta queda en sombra
+    'clave_color': (1.0, 0.95, 0.88),
+    'relleno': 1.0,                      # factor sobre la emisión del cuarto proyectado (luz de relleno)
+    'mundo': 1.0,                        # factor sobre el cielo (luz ambiente uniforme)
+    'sol': 1.0,                          # factor sobre el sol de la ventana
+    # Reflector de catálogo: franja emisora SOLO especular (difuso 0, invisible a cámara) puesta donde
+    # rebota la vista sobre la cubierta del frente; da el brillo del esmalte sin aclarar el difuso.
+    'reflejo_w': 3.4,                    # 4 W -15 %
+    'reflejo_tam': (0.7, 0.05),          # m (ancho, alto)
+    'reflejo_y': -0.25,                  # m: plano donde se pone
+}
+
+
+import os  # noqa: E402
+if os.environ.get('LUZ_V5'):  # calibración: LUZ_V5='{"clave_w": 40}' (solo pruebas; lo aprobado vive arriba)
+    LUZ_PRODUCTO.update(json.loads(os.environ['LUZ_V5']))
+
+
+def luz_producto_v5(s):
+    import bpy
+    if LUZ_PRODUCTO['acentos']:
+        v5['v4']['acentos'](True)
+    fondo = bpy.data.materials.get('FondoProyectado')
+    if fondo and LUZ_PRODUCTO['relleno'] != 1.0:
+        em = next(n for n in fondo.node_tree.nodes if n.type == 'EMISSION')
+        em.inputs['Strength'].default_value *= LUZ_PRODUCTO['relleno']
+    if LUZ_PRODUCTO['mundo'] != 1.0 and s.world and s.world.node_tree:
+        for n in s.world.node_tree.nodes:
+            if n.type == 'BACKGROUND':
+                n.inputs['Strength'].default_value *= LUZ_PRODUCTO['mundo']
+    if LUZ_PRODUCTO['sol'] != 1.0:
+        for ob in bpy.data.objects:
+            if ob.type == 'LIGHT' and ob.data.type == 'SUN':
+                ob.data.energy *= LUZ_PRODUCTO['sol']
+    centro = Vector((0.0, -0.24, 0.35))
+    luz = bpy.data.lights.new('ClaveProductoV5', 'AREA')
+    luz.shape, luz.size = 'DISK', LUZ_PRODUCTO['clave_tam']
+    luz.energy, luz.color = LUZ_PRODUCTO['clave_w'], LUZ_PRODUCTO['clave_color']
+    o = bpy.data.objects.new('ClaveProductoV5', luz)
+    s.collection.objects.link(o)
+    o.location = centro + Vector(LUZ_PRODUCTO['clave_desde'])
+    o.rotation_euler = (centro - o.location).to_track_quat('-Z', 'Y').to_euler()
+    o.visible_camera = False
+    if LUZ_PRODUCTO['reflejo_w'] > 0:
+        cubierta = Vector((0.0, -0.24, 0.70))
+        v = (cubierta - s.camera.matrix_world.translation).normalized()
+        r = Vector((v.x, v.y, -v.z))                       # vista reflejada por la cubierta horizontal
+        d = (LUZ_PRODUCTO['reflejo_y'] - cubierta.y) / r.y if r.y > 1e-3 else 0.6
+        ref = bpy.data.lights.new('ReflectorProductoV5', 'AREA')
+        ref.shape = 'RECTANGLE'
+        ref.size, ref.size_y = LUZ_PRODUCTO['reflejo_tam']
+        ref.energy, ref.color = LUZ_PRODUCTO['reflejo_w'], (1.0, 0.98, 0.95)
+        ref.diffuse_factor = 0.0
+        o2 = bpy.data.objects.new('ReflectorProductoV5', ref)
+        s.collection.objects.link(o2)
+        o2.location = cubierta + r * d
+        o2.rotation_euler = (-r).to_track_quat('-Z', 'Y').to_euler()
+        o2.visible_camera = False
+
+
+# ---- Geometría auxiliar del lavamanos (indicador B3: volumen interno) -------------------------------
+def geometria_aux(s, lid):
+    """Normales y posición (mundo) del lavamanos con la cámara de producto, en PNG de 16 bits, para
+    separar las caras internas (fondo y paredes de la poceta) en validar-sombras-brillos-v5.py."""
+    import bpy
+    dst = Path(V4_CARPETA) / 'capas' / 'geometria'
+    dst.mkdir(parents=True, exist_ok=True)
+    vista, filtro, muestras = s.view_settings.view_transform, s.cycles.filter_width, s.cycles.samples
+    formato = (s.render.image_settings.file_format, s.render.image_settings.color_mode, s.render.image_settings.color_depth)
+    s.view_settings.view_transform = 'Raw'
+    s.cycles.filter_width, s.cycles.samples = 0.01, 1
+    s.render.image_settings.file_format, s.render.image_settings.color_mode = 'PNG', 'RGBA'
+    s.render.image_settings.color_depth = '16'
+    camino = s.render.filepath
+    for pasada in ('normal', 'posicion'):
+        m = bpy.data.materials.new(f'AuxGeo-{pasada}')
+        m.use_nodes = True
+        nt = m.node_tree
+        nt.nodes.clear()
+        geo = nt.nodes.new('ShaderNodeNewGeometry')
+        mapa = nt.nodes.new('ShaderNodeVectorMath')
+        mapa.operation = 'MULTIPLY_ADD'
+        if pasada == 'normal':
+            mapa.inputs[1].default_value, mapa.inputs[2].default_value = (.5, .5, .5), (.5, .5, .5)
+            nt.links.new(geo.outputs['Normal'], mapa.inputs[0])
+        else:  # 1 m de rango centrado en (0, -0.24, 0.5)
+            mapa.inputs[1].default_value, mapa.inputs[2].default_value = (1, 1, 1), (.5, .74, 0.0)
+            nt.links.new(geo.outputs['Position'], mapa.inputs[0])
+        em, out = nt.nodes.new('ShaderNodeEmission'), nt.nodes.new('ShaderNodeOutputMaterial')
+        nt.links.new(mapa.outputs['Vector'], em.inputs['Color'])
+        nt.links.new(em.outputs['Emission'], out.inputs['Surface'])
+        s.view_layers[0].material_override = m
+        s.render.filepath = str(dst / f'lavamanos-{lid}-{pasada}.png')
+        bpy.ops.render.render(write_still=True)
+    s.view_layers[0].material_override = None
+    s.view_settings.view_transform, s.cycles.filter_width, s.cycles.samples = vista, filtro, muestras
+    (s.render.image_settings.file_format, s.render.image_settings.color_mode,
+     s.render.image_settings.color_depth) = formato
+    s.render.filepath = camino
+
+
+# ---- Sombra por cociente de luz (bitácora #045) -------------------------------------------------------
+def sombra_luz_v5(s, nombre, producto):
+    """Render de luz completa (GI, materiales reales, decoración visible) del cuarto con el estado actual:
+    `producto` = objetos del mueble (holdout: proyectan sombra y bloquean luz, pero no se ven). El
+    publicador divide con/sin mueble y obtiene el oscurecimiento real, también donde se suman sombras
+    (la toalla y su propia sombra) y sobre la decoración, donde el shadow catcher fallaba."""
+    import bpy
+    import sys
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and o.get('decoracion') and not o.get('acento'):
+            o.hide_render = False
+            o.visible_camera = True
+    for o in producto:
+        o.is_holdout = True
+    previo = (s.render.filepath, s.view_settings.view_transform, s.view_settings.exposure, s.cycles.samples,
+              s.render.film_transparent, s.render.image_settings.color_depth, s.render.image_settings.color_mode)
+    s.view_settings.view_transform, s.view_settings.exposure = 'Raw', -2.0  # lineal; /4 para no saturar
+    s.cycles.samples = 16 if '--prueba' in sys.argv else 512
+    s.cycles.use_denoising = True
+    s.render.film_transparent = True
+    s.render.image_settings.color_mode, s.render.image_settings.color_depth = 'RGBA', '16'
+    s.render.filepath = str(Path(V4_CARPETA) / 'capas' / ('prueba' if '--prueba' in sys.argv else '') / nombre.replace('.png', '-luz.png'))
+    # La decoración opaca va en mate gris: el cociente mide solo la luz que llega (sin texturas, relieve ni
+    # reflejos del metal, que con dos renders de ruido independiente salían en motas). Vidrio y emisores
+    # no se tocan (taparían el sol).
+    mate = bpy.data.materials.get('MateCocienteV5') or bpy.data.materials.new('MateCocienteV5')
+    mate.use_nodes = True
+    mate.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = 1.0
+    mate.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (.8, .8, .8, 1)
+
+    def opaco(m):
+        b = m and m.use_nodes and m.node_tree.nodes.get('Principled BSDF')
+        return bool(b) and b.inputs['Transmission Weight'].default_value == 0 and             b.inputs['Emission Strength'].default_value == 0 and b.inputs['Alpha'].default_value == 1
+    cambiados = []
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and o.get('decoracion') and not o.hide_render and o not in producto:
+            for sl in o.material_slots:
+                if opaco(sl.material):
+                    cambiados.append((sl, sl.material))
+                    sl.material = mate
+    bpy.ops.render.render(write_still=True)
+    for sl, m in cambiados:
+        sl.material = m
+    (s.render.filepath, s.view_settings.view_transform, s.view_settings.exposure, s.cycles.samples,
+     s.render.film_transparent, s.render.image_settings.color_depth, s.render.image_settings.color_mode) = previo
+    for o in producto:
+        o.is_holdout = False
+    print('CAPA', nombre.replace('.png', '-luz.png'), flush=True)
+
+
+V4_CARPETA = str(ROOT / CARPETA_V5)
+AUX_GEOMETRIA = os.environ.get('AUX_GEOMETRIA') == '1'
+
+
 # ---- 3. Código v4 con las sustituciones --------------------------------------------------------------
 _src4 = ROOT / 'scripts/modelos-3d/render-capas-v4.py'
 codigo = _src4.read_text(encoding='utf-8-sig')
 SUSTITUCIONES = [
-    ("RENDER_VERSION = 'v4.2-registro'", "RENDER_VERSION = 'v5.0-iso-orto'"),
+    ("RENDER_VERSION = 'v4.2-registro'", "RENDER_VERSION = 'v5.4-sombra-cociente-luz'"),
     ("CATALOGO = json.loads((ROOT / 'scripts/mix-match/catalogo-mix-match.json').read_text(encoding='utf-8'))",
      "CATALOGO = CATALOGO_V5"),
     ("exec(compile(_src.read_text(encoding='utf-8-sig'), str(_src), 'exec'), esc)", "esc = ESC_V5"),
     ("ruta_info = V4 / 'capas' / 'fuente-lavamanos-v4.json'", "ruta_info = V4 / 'capas' / 'fuente-lavamanos-v5.json'"),
     ("print('CAPAS_V4_OK', fase, flush=True)", "print('CAPAS_V5_OK', fase, flush=True)"),
+    # 4. Decoración receptora de sombra (no oculta): ver docstring.
+    ("""            receptor = lib['principled']('ReceptorSombraV4', (.8, .8, .8), .9)
+            for o in bpy.data.objects:
+                if esc['es_cuarto'](o):""",
+     """            receptor = lib['principled']('ReceptorSombraV4', (.8, .8, .8), .9)
+            for o in bpy.data.objects:
+                if o.type == 'MESH' and o.get('decoracion') and not o.get('acento'):
+                    o.hide_render = False
+            for o in bpy.data.objects:
+                if esc['es_cuarto'](o) or (o.type == 'MESH' and o.get('decoracion') and not o.hide_render):"""),
+    # 7. Sombra por cociente de luz: antes de convertir el cuarto en shadow catcher, render de luz completa.
+    ("""            s = abrir(amb)
+            esc['camara_ambiente'](s)
+            if mid != 'vacio':""",
+     """            s = abrir(amb)
+            esc['camara_ambiente'](s)
+            _antes_v5 = set(bpy.data.objects)
+            if mid != 'vacio':"""),
+    ("""            receptor = lib['principled']('ReceptorSombraV4', (.8, .8, .8), .9)
+            for o in bpy.data.objects:
+                if o.type == 'MESH' and o.get('decoracion') and not o.get('acento'):""",
+     """            sombra_luz_v5(s, nombre, [o for o in bpy.data.objects if o not in _antes_v5 and o.type == 'MESH' and not o.hide_render])
+            receptor = lib['principled']('ReceptorSombraV4', (.8, .8, .8), .9)
+            for o in bpy.data.objects:
+                if o.type == 'MESH' and o.get('decoracion') and not o.get('acento'):"""),
+    # 6. Geometría auxiliar del lavamanos (AUX_GEOMETRIA=1).
+    ("""        _, info[lid] = lavamanos_stl(objs, lid)
+        render(s, *todo[lid])""", """        _, info[lid] = lavamanos_stl(objs, lid)
+        if AUX_GEOMETRIA:
+            geometria_aux(s, lid)
+        render(s, *todo[lid])"""),
+    # 5. Luz de producto.
+    ("""    esc['camara_producto'](s, ENC)
+    return s""", """    esc['camara_producto'](s, ENC)
+    luz_producto_v5(s)
+    return s"""),
 ]
 for viejo, nuevo in SUSTITUCIONES:
     assert codigo.count(viejo) == 1, f'render-capas-v4.py cambió; revisar la sustitución: {viejo[:60]}'
     codigo = codigo.replace(viejo, nuevo)
 
-g = {'__file__': str(_src4), '__name__': '__main__', 'CATALOGO_V5': CATALOGO_V5, 'ESC_V5': ESC_V5}
+g = {'__file__': str(_src4), '__name__': '__main__', 'CATALOGO_V5': CATALOGO_V5, 'ESC_V5': ESC_V5,
+     'luz_producto_v5': luz_producto_v5, 'geometria_aux': geometria_aux, 'sombra_luz_v5': sombra_luz_v5, 'AUX_GEOMETRIA': AUX_GEOMETRIA}
 exec(compile(codigo, str(_src4), 'exec'), g)

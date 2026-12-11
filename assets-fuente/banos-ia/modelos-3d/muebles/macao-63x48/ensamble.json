@@ -1,0 +1,109 @@
+{
+ "producto_web": "MUEBLE MACAO LIFE 63x48cm y MUEBLE MACAO CLASS 63x48cm",
+ "fuente_fusion": "Muebles 63x48 combinados Firplak (proyecto Muebles) > Muebles 63x48:1 > Macao 63x48 Ens:1, urn:adsk.wipprod:dm.lineage:i0UY3PlvSbCpmIQsrLTTEQ",
+ "exportado": "2026-12-09 vía MCP de Fusion, STL binario por pieza (malla alta), mm, Z arriba, frente hacia -Y; X centrado, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición (sin traslaciones)",
+ "dimensiones_mm": {
+  "ancho_x": 624.0,
+  "fondo_y": 476.0,
+  "alto_z": 480.0
+ },
+ "completo": "macao-63x48-completo.stl",
+ "notas": "Life y Class tienen la misma geometría en Fusion (PRG HUAHUA de cada uno con piezas y medidas iguales).",
+ "piezas": {
+  "parche-de-cajon-m-macao-63x48.stl": {
+   "pieza_fusion": "Parche de cajon m Macao 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 444
+  },
+  "puerta-derecha-m-macao-63x48.stl": {
+   "pieza_fusion": "Puerta derecha m Macao 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 588
+  },
+  "puerta-izquierda-m-macao-63x48.stl": {
+   "pieza_fusion": "Puerta izquierda m Macao 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 588
+  },
+  "lateral-derecho-m-macao-63x48.stl": {
+   "pieza_fusion": "Lateral derecho m Macao 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 776
+  },
+  "refuerzo-trasero-m-macao-de-63x48.stl": {
+   "pieza_fusion": "Refuerzo trasero m Macao de 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 692
+  },
+  "lateral-izquierdo-m-macao-63x48.stl": {
+   "pieza_fusion": "Lateral izquierdo m Macao 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 776
+  },
+  "refuerzo-delantero-m-macao-63x48.stl": {
+   "pieza_fusion": "Refuerzo delantero m Macao 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 536
+  },
+  "refuerzo-central-m-macao-63x48.stl": {
+   "pieza_fusion": "Refuerzo central m Macao 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 536
+  },
+  "base-m-macao-63x48.stl": {
+   "pieza_fusion": "Base m Macao 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 444
+  },
+  "lateral-de-cajon-derecho-m-macao-63x48.stl": {
+   "pieza_fusion": "Lateral de cajon derecho m Macao 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 668
+  },
+  "fondo-cajon-derecho-m-macao-63x48.stl": {
+   "pieza_fusion": "Fondo cajon derecho m Macao 63x48:1",
+   "grupo": "fondo_cajon",
+   "triangulos": 12
+  },
+  "trasero-de-cajon-der-macao-de-63x48.stl": {
+   "pieza_fusion": "Trasero de cajon der Macao de 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 12
+  },
+  "lateral-cajon-central-der-m-macao-63x48.stl": {
+   "pieza_fusion": "lateral cajon central der m Macao 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 720
+  },
+  "trasero-de-cajon-central-m-macao-de-63x48.stl": {
+   "pieza_fusion": "Trasero de cajon central m Macao de 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 760
+  },
+  "fondo-cajon-central-m-macao-63x48.stl": {
+   "pieza_fusion": "Fondo cajon central m Macao 63x48:1",
+   "grupo": "fondo_cajon",
+   "triangulos": 12
+  },
+  "fondo-cajon-izquierdo-m-macao-63x48.stl": {
+   "pieza_fusion": "Fondo cajon izquierdo m Macao 63x48:1",
+   "grupo": "fondo_cajon",
+   "triangulos": 12
+  },
+  "lateral-de-cajon-central-izq-m-macao-63x48.stl": {
+   "pieza_fusion": "Lateral de cajon central izq m Macao 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 720
+  },
+  "lateral-de-cajon-izuierdo-m-macao-63x48.stl": {
+   "pieza_fusion": "Lateral de cajon izuierdo m Macao 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 668
+  },
+  "trasero-de-cajon-izq-macao-de-63x48.stl": {
+   "pieza_fusion": "Trasero de cajon izq Macao de 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 12
+  }
+ }
+}

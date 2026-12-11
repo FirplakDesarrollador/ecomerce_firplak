@@ -1,0 +1,9 @@
+[Adjuntar: entradas/1-maestra-entrada.png y entradas/3-acabado-soder.png]
+Sin modificar arquitectura, colores, composición, ni cámaras mejora esta imagen para que sea como una foto realista de arquitectura profesional. Añade los detalles faltantes, para que sea muy real y corrige errores de iluminación y sombras.
+
+Condiciones (solo estas):
+- Es una edición de esta misma imagen: mismo encuadre y perspectiva; ningún objeto cambia de posición, tamaño ni contorno.
+- El lavamanos blanco conserva su forma exacta (poceta rectangular, borde, desagüe, perforación del grifo) y sigue blanco brillante.
+- El mueble conserva sus frentes y ranuras, y su madera debe ser exactamente el acabado de la segunda imagen adjunta (color y veta).
+- La toalla es de algodón de rizo liso color crema, sin estampado ni jacquard, con una franja tejida cerca del borde.
+- Puedes cambiar libremente la luz (incluida luz de sol filtrada por las hojas sobre pared, piso y productos), las sombras suaves y las texturas de pared, piso, matera y objetos.

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { type SeleccionD } from './catalogoOpcionD';
-import { AMBIENTES_D, CAPAS_PILOTO_D, LAVAMANOS_CAPAS_D, MUEBLES_CAPAS_D } from './capasPilotoD';
+import { AMBIENTES_D, CAPAS_PILOTO_D, LAVAMANOS_CAPAS_D, MUEBLES_CAPAS_D, ZONA_PRODUCTO_D } from './capasPilotoD';
 import { useDeslizamientoD } from './useDeslizamientoD';
 
 type Fila = 'lavamanos' | 'mueble';
@@ -75,7 +75,15 @@ export default function CarruselesD({ sel, ambiente, direcciones, animar, onPaso
   };
   const fallo = () => { setError(true); onCargado(); };
   // Se acerca TODO el ambiente en móvil, nunca las piezas por separado.
-  const ancho = Math.max(tam.w, tam.h * LIENZO.width / LIENZO.height) * (tam.w < 640 ? 1.35 : 1);
+  // El lienzo SIEMPRE cubre el escenario (nada de huecos ni relleno desenfocado). Va anclado abajo; si en
+  // una pantalla ancha y baja (p. ej. portátil de 14") eso deja el grifo fuera, se baja el lienzo lo justo
+  // para mostrar la zona del producto con aire arriba: lo que se pierde es piso bajo el mueble, que ya
+  // queda bajo el degradado del texto. EstudioF fija una altura mínima del escenario para que quepa entero.
+  const AR = LIENZO.width / LIENZO.height;
+  const ancho = Math.max(tam.w, tam.h * AR) * (tam.w < 640 ? 1.35 : 1);
+  const alto = ancho / AR;
+  const zTop = ZONA_PRODUCTO_D.top - 0.03; // aire sobre el grifo
+  const arriba = Math.max(tam.h - alto, -zTop * alto);
   const marco = {
     left: `${MARCO.x / LIENZO.width * 100}%`, top: `${MARCO.y / LIENZO.height * 100}%`,
     width: `${MARCO.width / LIENZO.width * 100}%`, height: `${MARCO.height / LIENZO.height * 100}%`,
@@ -103,8 +111,8 @@ export default function CarruselesD({ sel, ambiente, direcciones, animar, onPaso
         if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) onPaso(t.fila, dx < 0 ? 1 : -1);
       }}
       onPointerCancel={() => { toque.current = null; }}>
-      <div data-marco-ambiente className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2"
-        style={{ width: ancho, height: ancho * LIENZO.height / LIENZO.width }}>
+      <div data-marco-ambiente className="pointer-events-none absolute left-1/2 -translate-x-1/2"
+        style={{ width: ancho, height: alto, top: tam.h ? arriba : undefined, bottom: tam.h ? undefined : 0 }}>
         {/* Un nodo persistente por ambiente (placa + sombras de cada mueble en su lienzo completo).
             El entrante se funde encima; el saliente se oculta al terminar, sin trasladar nada. */}
         {AMBIENTES_D.map((a) => {

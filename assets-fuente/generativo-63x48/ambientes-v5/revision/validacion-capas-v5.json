@@ -5,7 +5,7 @@
     "sha256": "12729fdc53b5",
     "scene": "v5"
   },
-  "fuente": "render PBR (render-capas-v5.py, cámara ISO ortográfica); sin IA ni pulido en producto",
+  "fuente": "render PBR (render-capas-v5.py, cámara en perspectiva T2); sin IA ni pulido en producto",
   "pulido_ia": "NO APLICA (capas 100 % render CAD/GLB/STL)",
   "creditos_producto": 0,
   "cruces": 1,
@@ -23,21 +23,21 @@
         1200
       ],
       "alfa_max_borde_sup_izq_der": 0,
-      "alfa_max_borde_inferior_piso": 8,
-      "fraccion_lienzo_sin_sombra": 0.7588,
-      "salto_max_entre_pixeles_vecinos": 109,
+      "alfa_max_borde_inferior_piso": 63,
+      "fraccion_lienzo_sin_sombra": 0.4849,
+      "salto_max_entre_pixeles_vecinos": 234,
       "bbox": [
+        180,
         3,
-        5,
-        1794,
+        1799,
         1200
       ]
     }
   },
   "contorno_escena": {
     "vitelli-oslo": {
-      "iou": 0.99989,
-      "distancia_contorno_media_px": 0.013,
+      "iou": 0.9999,
+      "distancia_contorno_media_px": 0.012,
       "p95_px": 0.0,
       "max_px": 1.4,
       "alfa_dif_media": 0.00017,
@@ -65,10 +65,6 @@
     }
   },
   "huerfanos_borrados": [
-    "v5-ambiente-moderno-mini.91b94a77d135.webp",
-    "v5-ambiente-moderno.f96d5a925850.webp",
-    "v5-lavamanos-oslo.9b31fb480159.webp",
-    "v5-sombra-moderno-vitelli.195b12e7713f.webp",
-    "v5-vitelli-soder-cerrado.97ca1fbddb5d.webp"
+    "v5-sombra-moderno-vitelli.756532822218.webp"
   ]
 }

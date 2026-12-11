@@ -1,0 +1,59 @@
+{
+ "producto_web": "MUEBLE BASICO ELEVADO 63X48cm",
+ "fuente_fusion": "Muebles 63x48 combinados Firplak (proyecto Muebles) > Muebles 63x48:1 > Basico 63x48 Elevado 2P ens:1, urn:adsk.wipprod:dm.lineage:i0UY3PlvSbCpmIQsrLTTEQ",
+ "exportado": "2026-12-09 vía MCP de Fusion, STL binario por pieza (malla alta), mm, Z arriba, frente hacia -Y; X centrado, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición (sin traslaciones)",
+ "dimensiones_mm": {
+  "ancho_x": 624.0,
+  "fondo_y": 496.0,
+  "alto_z": 480.0
+ },
+ "completo": "basico-elevado-63x48-completo.stl",
+ "notas": "",
+ "piezas": {
+  "base-basico-63x48-elevado-2p.stl": {
+   "pieza_fusion": "Base Basico 63x48 Elevado 2P:1",
+   "grupo": "acabado",
+   "triangulos": 444
+  },
+  "lat-der-basico-63x48-elevado-2p.stl": {
+   "pieza_fusion": "Lat Der Basico 63x48 Elevado 2P:1",
+   "grupo": "acabado",
+   "triangulos": 564
+  },
+  "lat-izq-basico-63x48-2p.stl": {
+   "pieza_fusion": "Lat Izq Basico 63x48 2P:1",
+   "grupo": "acabado",
+   "triangulos": 564
+  },
+  "puerta-der-basico-63x48-elevado-2p.stl": {
+   "pieza_fusion": "Puerta Der Basico 63x48 Elevado 2P:1",
+   "grupo": "acabado",
+   "triangulos": 628
+  },
+  "puerta-izq-basico-63x48-elevado-2p.stl": {
+   "pieza_fusion": "Puerta Izq Basico 63x48 Elevado 2P:1",
+   "grupo": "acabado",
+   "triangulos": 628
+  },
+  "ref-del-basico-63x48-elevado-2p.stl": {
+   "pieza_fusion": "Ref Del Basico 63x48 Elevado 2P:1",
+   "grupo": "acabado",
+   "triangulos": 536
+  },
+  "ref-trasero-basico-63x48-elevado-2p.stl": {
+   "pieza_fusion": "Ref Trasero Basico 63x48 Elevado 2P:1",
+   "grupo": "acabado",
+   "triangulos": 640
+  },
+  "manija-curva-fpk.stl": {
+   "pieza_fusion": "Manija curva FPK:1",
+   "grupo": "manija",
+   "triangulos": 3416
+  },
+  "manija-curva-fpk-2.stl": {
+   "pieza_fusion": "Manija curva FPK:2",
+   "grupo": "manija",
+   "triangulos": 3416
+  }
+ }
+}

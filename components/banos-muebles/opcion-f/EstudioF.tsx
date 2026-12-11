@@ -204,7 +204,7 @@ export default function EstudioF() {
         {/* Ambiente persistente y una única combinación de capas intercambiables. */}
         <section
           aria-label={`Tu combinación: lavamanos ${n.lavamanos.nombre} sobre el mueble ${n.mueble.nombre} en acabado ${n.acabado.nombre}, ${abrir ? 'abierto' : 'cerrado'}, ambiente ${ambienteD(ambiente).nombre.toLowerCase()}`}
-          className="relative mt-4 h-[58svh] min-h-[340px] overflow-hidden rounded-[28px] lg:h-[calc(100svh-var(--cab)-232px)] lg:min-h-[440px]"
+          className="relative mt-4 h-[58svh] min-h-[340px] overflow-hidden rounded-[28px] lg:h-[calc(100svh-var(--cab)-232px)] lg:min-h-[max(440px,min(calc((100vw_-_4rem)*0.38),620px))]"
           style={VIDRIO}
         >
           <CarruselesD sel={sel} ambiente={ambiente} direcciones={direcciones} animar={listo} onPaso={pasar} onCargado={() => setListo(true)} />

@@ -1,0 +1,79 @@
+{
+ "producto_web": "MUEBLE MONET 63x48cm",
+ "fuente_fusion": "Muebles 63x48 combinados Firplak (proyecto Muebles) > Muebles 63x48:1 > Mueble Monet 63x48 FPK ens:1, urn:adsk.wipprod:dm.lineage:i0UY3PlvSbCpmIQsrLTTEQ",
+ "exportado": "2026-12-09 vía MCP de Fusion, STL binario por pieza (malla alta), mm, Z arriba, frente hacia -Y; X centrado, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición (sin traslaciones)",
+ "dimensiones_mm": {
+  "ancho_x": 624.0,
+  "fondo_y": 475.0,
+  "alto_z": 480.0
+ },
+ "completo": "monet-63x48-completo.stl",
+ "notas": "",
+ "piezas": {
+  "mueble-monet-63x48-fpk-base.stl": {
+   "pieza_fusion": "Mueble Monet 63x48 FPK Base:1",
+   "grupo": "acabado",
+   "triangulos": 692
+  },
+  "mueble-monet-63x48-fpk-divisor-central.stl": {
+   "pieza_fusion": "Mueble Monet 63x48 FPK Divisor Central:1",
+   "grupo": "acabado",
+   "triangulos": 136
+  },
+  "mueble-monet-63x48-fpk-fondo-de-cajon.stl": {
+   "pieza_fusion": "Mueble Monet 63x48 FPK Fondo de cajon:1",
+   "grupo": "fondo_cajon",
+   "triangulos": 12
+  },
+  "mueble-monet-63x48-fpk-frente-de-cajon.stl": {
+   "pieza_fusion": "Mueble Monet 63x48 FPK Frente de cajon:1",
+   "grupo": "acabado",
+   "triangulos": 468
+  },
+  "mueble-monet-63x48-fpk-lateral-derecho.stl": {
+   "pieza_fusion": "Mueble Monet 63x48 FPK Lateral derecho:1",
+   "grupo": "acabado",
+   "triangulos": 360
+  },
+  "mueble-monet-63x48-fpk-lateral-derecho-de-cajon.stl": {
+   "pieza_fusion": "Mueble Monet 63x48 FPK Lateral derecho de cajon:1",
+   "grupo": "acabado",
+   "triangulos": 608
+  },
+  "mueble-monet-63x48-fpk-lateral-izquierdo.stl": {
+   "pieza_fusion": "Mueble Monet 63x48 FPK Lateral izquierdo:1",
+   "grupo": "acabado",
+   "triangulos": 244
+  },
+  "mueble-monet-63x48-fpk-lateral-izquierdo-de-cajon.stl": {
+   "pieza_fusion": "Mueble Monet 63x48 FPK Lateral izquierdo de cajon:1",
+   "grupo": "acabado",
+   "triangulos": 608
+  },
+  "mueble-monet-63x48-fpk-puerta.stl": {
+   "pieza_fusion": "Mueble Monet 63x48 FPK Puerta:1",
+   "grupo": "acabado",
+   "triangulos": 428
+  },
+  "mueble-monet-63x48-fpk-soporte-horizontal.stl": {
+   "pieza_fusion": "Mueble Monet 63x48 FPK Soporte horizontal:1",
+   "grupo": "acabado",
+   "triangulos": 728
+  },
+  "mueble-monet-63x48-fpk-trasero-de-cajon.stl": {
+   "pieza_fusion": "Mueble Monet 63x48 FPK Trasero de cajon:1",
+   "grupo": "acabado",
+   "triangulos": 12
+  },
+  "mueble-monet-63x48-fpk-liston-frontal.stl": {
+   "pieza_fusion": "Mueble Monet 63x48 FPK Liston frontal:1",
+   "grupo": "acabado",
+   "triangulos": 536
+  },
+  "mueble-monet-63x48-fpk-liston-trasero.stl": {
+   "pieza_fusion": "Mueble Monet 63x48 FPK Liston trasero:1",
+   "grupo": "acabado",
+   "triangulos": 640
+  }
+ }
+}

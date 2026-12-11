@@ -1,0 +1,119 @@
+{
+ "producto_web": "MUEBLE ZACURA CLASS ELEVADO 63x48cm",
+ "fuente_fusion": "Render Mueble Zacura 63x48 (proyecto Muebles), urn:adsk.wipprod:dm.lineage:Yc8Z9KWNQoapMaGKZJQWWg",
+ "exportado": "2026-12-09 vía MCP de Fusion, STL binario por pieza (malla alta), mm, Z arriba, frente hacia -Y; X centrado, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición (sin traslaciones)",
+ "dimensiones_mm": {
+  "ancho_x": 618.0,
+  "fondo_y": 475.0,
+  "alto_z": 480.0
+ },
+ "completo": "zacura-63x48-completo.stl",
+ "notas": "El refuerzo trasero (D-REF TRAS) está oculto en el documento de render y se incluyó (existe en el PRG SCM). La base es una tira trasera de 100 mm por diseño. Excluidos los cajones duplicados en posición abierta (:2), los rieles y el lavamanos Parma/Trentino del render.",
+ "piezas": {
+  "a-base.stl": {
+   "pieza_fusion": "A-BASE:1",
+   "grupo": "acabado",
+   "triangulos": 536
+  },
+  "b-lat-der.stl": {
+   "pieza_fusion": "B-LAT DER:1",
+   "grupo": "acabado",
+   "triangulos": 564
+  },
+  "d-ref-tras.stl": {
+   "pieza_fusion": "D-REF TRAS:1",
+   "grupo": "acabado",
+   "triangulos": 692
+  },
+  "c-lat-izq.stl": {
+   "pieza_fusion": "C-LAT IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 560
+  },
+  "e-ref-del.stl": {
+   "pieza_fusion": "E-REF DEL:1",
+   "grupo": "acabado",
+   "triangulos": 536
+  },
+  "p-parche-sup.stl": {
+   "pieza_fusion": "P-PARCHE SUP:1",
+   "grupo": "acabado",
+   "triangulos": 604
+  },
+  "q-parche-inf.stl": {
+   "pieza_fusion": "Q-PARCHE  INF:1",
+   "grupo": "acabado",
+   "triangulos": 372
+  },
+  "f-lat-cajon-izq-sup.stl": {
+   "pieza_fusion": "F-LAT CAJON IZQ SUP:1",
+   "grupo": "acabado",
+   "triangulos": 532
+  },
+  "g-lat-cajon-sup-der.stl": {
+   "pieza_fusion": "G-LAT CAJON SUP DER:1",
+   "grupo": "acabado",
+   "triangulos": 532
+  },
+  "h-lat-cajon-cent-izq.stl": {
+   "pieza_fusion": "H-LAT CAJON CENT IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 580
+  },
+  "i-lat-cajon-centr-der.stl": {
+   "pieza_fusion": "I-LAT CAJON CENTR DER:1",
+   "grupo": "acabado",
+   "triangulos": 580
+  },
+  "j-lat-cajon-der-inf.stl": {
+   "pieza_fusion": "J-LAT CAJON DER INF :1",
+   "grupo": "acabado",
+   "triangulos": 526
+  },
+  "k-lat-cajon-inf-izq.stl": {
+   "pieza_fusion": "K-LAT CAJON INF IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 526
+  },
+  "l-trasero-cajon-inf.stl": {
+   "pieza_fusion": "L-TRASERO CAJON INF:1",
+   "grupo": "acabado",
+   "triangulos": 28
+  },
+  "m-tras-cajon-sup-der.stl": {
+   "pieza_fusion": "M-TRAS CAJON SUP DER:1",
+   "grupo": "acabado",
+   "triangulos": 96
+  },
+  "n-tras-cajon-izq.stl": {
+   "pieza_fusion": "N-TRAS CAJON IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 120
+  },
+  "o-trasero-cajon-sup-cent.stl": {
+   "pieza_fusion": "O- TRASERO CAJON SUP CENT:1",
+   "grupo": "acabado",
+   "triangulos": 768
+  },
+  "r-fondo-cajon-inf.stl": {
+   "pieza_fusion": "R -FONDO CAJON INF:1",
+   "grupo": "fondo_cajon",
+   "triangulos": 12
+  },
+  "s-fondo-cajon-sup-der.stl": {
+   "pieza_fusion": "S-FONDO CAJON SUP DER:1",
+   "grupo": "fondo_cajon",
+   "triangulos": 12
+  },
+  "t-fondo-cajon-sup-central.stl": {
+   "pieza_fusion": "T- FONDO CAJON SUP CENTRAL:1",
+   "grupo": "fondo_cajon",
+   "triangulos": 12
+  },
+  "u-fondo-de-cajon-sup-izq.stl": {
+   "pieza_fusion": "U- FONDO DE CAJON SUP IZQ:1",
+   "grupo": "fondo_cajon",
+   "triangulos": 12
+  }
+ }
+}

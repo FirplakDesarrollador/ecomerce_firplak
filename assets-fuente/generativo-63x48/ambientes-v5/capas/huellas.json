@@ -1,7 +1,10 @@
 {
-  "escena-vitelli-oslo.png": "12c1bec6343f3f0ed36f55a310de2f16ca1a5506e4c6e570571c336d21a25475",
-  "lavamanos-oslo.png": "a5e7d81469719602cbb2e513e85a3c98b4446a26a31bbd9e894a28bb12e4781f",
-  "sombra-moderno-vacio.png": "afa48c1c8e5166665b427245b50f5d8875edbcf562a72823a0529d7b3fee2f7d",
-  "sombra-moderno-vitelli.png": "1d41121effb5fef04652e21586fb4c94152ca44d4bf54cf809349a3ebb4e2fe9",
-  "vitelli-soder-cerrado.png": "3d1b0f377cba3b72c533149966a8bd010e3531424fc698c500d9c39662b946ef"
+  "escena-vitelli-oslo.png": "dfe117d53c5efd594c9cc0f90c456eb700ca7781131381b6aaa904f54b756780",
+  "lavamanos-genova.png": "c807c3e26d452f33a50700c5a6eee124e3e680b6f5053135a42c837f23d09a6b",
+  "lavamanos-oslo.png": "93625fb69f8cf47d92a1babaac9cc3b36dada081d48d5204fb2a4a181390cc00",
+  "sombra-moderno-tiziano.png": "570e122e21a1259efbfb41d6e67dd8b2ec6763c208b192398c9f56cbeb65d704",
+  "sombra-moderno-vacio.png": "9176b1a50d988adde2d52a405a9f004185edb3223935ea6f9ec33700f6369db0",
+  "sombra-moderno-vitelli.png": "55ad7216bf90d5016cff9de4c3def8dc7cc8b7332a62006ab80cba1aeccfab5a",
+  "tiziano-soder-cerrado.png": "d7b0807bab7b9edc3d78824a8a826673fcc43851fd82cdf39c4cff5731f5e144",
+  "vitelli-soder-cerrado.png": "5bd6e53b2ded03e3c9a3a617050f00649f1017475afa25a0b05e86aa2504ec1b"
 }

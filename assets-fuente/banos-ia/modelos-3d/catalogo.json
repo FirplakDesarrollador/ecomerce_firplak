@@ -1,7 +1,9 @@
 {
-  "actualizado": "2026-11-23",
+  "actualizado": "2026-12-09",
   "notas": {
-    "muebles/pollock-63x48": "piezas por separado; ensamblar con ensamble.json"
+    "muebles/pollock-63x48": "piezas por separado; ensamblar con ensamble.json",
+    "lavamanos-con-tapon": "tapón de desagüe instalado; <slug>-tapon.stl en el marco de lavamanos/<slug>.stl, <slug>-con-tapon.stl = ambos (genova incluye además genova-63x48-placa.stl); ver validacion-fusion.json",
+    "muebles/*-63x48": "18 muebles 63x48 de firplak.com exportados de Fusion 2026-12-09: una STL por pieza + <slug>-completo.stl + ensamble.json; índice web->carpeta en muebles/muebles-63x48-web.json"
   },
   "modelos": [
     {
@@ -95,6 +97,108 @@
       "sha256": "c17a9f9a69d0bd51"
     },
     {
+      "tipo": "lavamanos-con-tapon",
+      "archivo": "lavamanos-con-tapon/bari-63x48-con-tapon.stl",
+      "bytes": 1773384,
+      "sha256": "2a4fbf7dbeb114bd"
+    },
+    {
+      "tipo": "lavamanos-con-tapon",
+      "archivo": "lavamanos-con-tapon/bari-63x48-tapon.stl",
+      "bytes": 662984,
+      "sha256": "5094da980c2eee4a"
+    },
+    {
+      "tipo": "lavamanos-con-tapon",
+      "archivo": "lavamanos-con-tapon/doha-meca-vessel-doha-45x33-con-tapon.stl",
+      "bytes": 3873484,
+      "sha256": "0a0e7cff04570047"
+    },
+    {
+      "tipo": "lavamanos-con-tapon",
+      "archivo": "lavamanos-con-tapon/doha-meca-vessel-doha-45x33-tapon.stl",
+      "bytes": 662984,
+      "sha256": "0e30016a63dc0f77"
+    },
+    {
+      "tipo": "lavamanos-con-tapon",
+      "archivo": "lavamanos-con-tapon/doha-meca-vessel-meca-35x35-con-tapon.stl",
+      "bytes": 4600784,
+      "sha256": "a2f3eb5e2a31dc8a"
+    },
+    {
+      "tipo": "lavamanos-con-tapon",
+      "archivo": "lavamanos-con-tapon/doha-meca-vessel-meca-35x35-tapon.stl",
+      "bytes": 662984,
+      "sha256": "3d237cafc6bda2a0"
+    },
+    {
+      "tipo": "lavamanos-con-tapon",
+      "archivo": "lavamanos-con-tapon/genova-63x48-con-tapon.stl",
+      "bytes": 2281184,
+      "sha256": "a1f4f2ce9a7869d0"
+    },
+    {
+      "tipo": "lavamanos-con-tapon",
+      "archivo": "lavamanos-con-tapon/genova-63x48-placa.stl",
+      "bytes": 541884,
+      "sha256": "16a42142d4f0ca8e"
+    },
+    {
+      "tipo": "lavamanos-con-tapon",
+      "archivo": "lavamanos-con-tapon/genova-63x48-tapon.stl",
+      "bytes": 662984,
+      "sha256": "68e7663a03199b7b"
+    },
+    {
+      "tipo": "lavamanos-con-tapon",
+      "archivo": "lavamanos-con-tapon/parma-63x48-con-tapon.stl",
+      "bytes": 4328084,
+      "sha256": "222d272e36a5970c"
+    },
+    {
+      "tipo": "lavamanos-con-tapon",
+      "archivo": "lavamanos-con-tapon/parma-63x48-tapon.stl",
+      "bytes": 662984,
+      "sha256": "cf5e65a6d2689a22"
+    },
+    {
+      "tipo": "lavamanos-con-tapon",
+      "archivo": "lavamanos-con-tapon/quadratto-63x48-con-tapon.stl",
+      "bytes": 6888284,
+      "sha256": "c1d8e129fb3f6d04"
+    },
+    {
+      "tipo": "lavamanos-con-tapon",
+      "archivo": "lavamanos-con-tapon/quadratto-63x48-tapon.stl",
+      "bytes": 662984,
+      "sha256": "fdf0a96dc4a1f8e4"
+    },
+    {
+      "tipo": "lavamanos-con-tapon",
+      "archivo": "lavamanos-con-tapon/siena-63x48-con-tapon.stl",
+      "bytes": 2037084,
+      "sha256": "334f553d0080e76a"
+    },
+    {
+      "tipo": "lavamanos-con-tapon",
+      "archivo": "lavamanos-con-tapon/siena-63x48-tapon.stl",
+      "bytes": 662984,
+      "sha256": "ef713cbfc982385f"
+    },
+    {
+      "tipo": "lavamanos-con-tapon",
+      "archivo": "lavamanos-con-tapon/trentino-63x48-con-tapon.stl",
+      "bytes": 2562984,
+      "sha256": "e37daafb132d1e5e"
+    },
+    {
+      "tipo": "lavamanos-con-tapon",
+      "archivo": "lavamanos-con-tapon/trentino-63x48-tapon.stl",
+      "bytes": 662984,
+      "sha256": "18a3bf157d7af9be"
+    },
+    {
       "tipo": "muebles",
       "archivo": "muebles/pollock-63x48/cuerpo-base.stl",
       "bytes": 73484,
@@ -159,6 +263,1938 @@
       "archivo": "muebles/tiziano-63x48.obj",
       "bytes": 1830743,
       "sha256": "f87fb138c7d91076"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-elevado-63x48/base-basico-63x48-elevado-2p.stl",
+      "bytes": 22284,
+      "sha256": "197a308ba6270391"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-elevado-63x48/basico-elevado-63x48-completo.stl",
+      "bytes": 541884,
+      "sha256": "b21461964f081ef0"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-elevado-63x48/ensamble.json",
+      "bytes": 1940,
+      "sha256": "48c6f192afd22533"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-elevado-63x48/lat-der-basico-63x48-elevado-2p.stl",
+      "bytes": 28284,
+      "sha256": "83fa78ba5f3c8a16"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-elevado-63x48/lat-izq-basico-63x48-2p.stl",
+      "bytes": 28284,
+      "sha256": "6f9604ae69824e61"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-elevado-63x48/manija-curva-fpk-2.stl",
+      "bytes": 170884,
+      "sha256": "4907ac51b09d1bf9"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-elevado-63x48/manija-curva-fpk.stl",
+      "bytes": 170884,
+      "sha256": "1ede286d7ca215d8"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-elevado-63x48/puerta-der-basico-63x48-elevado-2p.stl",
+      "bytes": 31484,
+      "sha256": "10c28385ac69534b"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-elevado-63x48/puerta-izq-basico-63x48-elevado-2p.stl",
+      "bytes": 31484,
+      "sha256": "c02a9fc1779db608"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-elevado-63x48/ref-del-basico-63x48-elevado-2p.stl",
+      "bytes": 26884,
+      "sha256": "ceeb74efbd3c64d0"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-elevado-63x48/ref-trasero-basico-63x48-elevado-2p.stl",
+      "bytes": 32084,
+      "sha256": "52b8f77f36e9727b"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-elevado-sin-manijas-63x48/basico-elevado-sin-manijas-63x48-completo.stl",
+      "bytes": 183884,
+      "sha256": "c6d0e43723582f41"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-elevado-sin-manijas-63x48/cuerpo1.stl",
+      "bytes": 28284,
+      "sha256": "41a5bbc2bd8d68bc"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-elevado-sin-manijas-63x48/cuerpo2.stl",
+      "bytes": 28284,
+      "sha256": "e4325eb190d3f119"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-elevado-sin-manijas-63x48/cuerpo3.stl",
+      "bytes": 26884,
+      "sha256": "63d5426c4f436e19"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-elevado-sin-manijas-63x48/cuerpo4.stl",
+      "bytes": 22284,
+      "sha256": "e01428c36bc4887a"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-elevado-sin-manijas-63x48/cuerpo5.stl",
+      "bytes": 26884,
+      "sha256": "48c7e8cc6932da19"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-elevado-sin-manijas-63x48/cuerpo6.stl",
+      "bytes": 25884,
+      "sha256": "cb5f2f9f8b49c09e"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-elevado-sin-manijas-63x48/cuerpo7.stl",
+      "bytes": 25884,
+      "sha256": "33d5c539f82dfa96"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-elevado-sin-manijas-63x48/ensamble.json",
+      "bytes": 1367,
+      "sha256": "2196c2da8711a417"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-piso-63x48/base-basico-63x48-piso.stl",
+      "bytes": 39884,
+      "sha256": "781918ba0152fd0b"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-piso-63x48/basico-piso-63x48-completo.stl",
+      "bytes": 2720084,
+      "sha256": "d11917099368fdfc"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-piso-63x48/ensamble.json",
+      "bytes": 3710,
+      "sha256": "927a6e607f80c201"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-piso-63x48/entrepano.stl",
+      "bytes": 684,
+      "sha256": "cb67a385d5c68c6f"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-piso-63x48/lat-der-basico-63x48-piso.stl",
+      "bytes": 28684,
+      "sha256": "1cc64b36693de559"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-piso-63x48/lat-izq-basico-63x48-piso.stl",
+      "bytes": 28684,
+      "sha256": "fb0f52400f21b525"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-piso-63x48/manija-curva-fpk-3.stl",
+      "bytes": 170884,
+      "sha256": "7c74b4ae2a465b20"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-piso-63x48/manija-curva-fpk-4.stl",
+      "bytes": 170884,
+      "sha256": "2dc208a064ad7a74"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-piso-63x48/pata-mueble-10-cm-1-cuerpo1.stl",
+      "bytes": 61984,
+      "sha256": "21bf3f8f27640d05"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-piso-63x48/pata-mueble-10-cm-1-cuerpo2.stl",
+      "bytes": 32684,
+      "sha256": "0ca072f26683bf7c"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-piso-63x48/pata-mueble-10-cm-1-cuerpo3.stl",
+      "bytes": 447984,
+      "sha256": "5e2c7d2b9f4944af"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-piso-63x48/pata-mueble-10-cm-2-cuerpo1.stl",
+      "bytes": 61984,
+      "sha256": "15224a35a3308fad"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-piso-63x48/pata-mueble-10-cm-2-cuerpo2.stl",
+      "bytes": 32684,
+      "sha256": "735533017fec93b5"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-piso-63x48/pata-mueble-10-cm-2-cuerpo3.stl",
+      "bytes": 447984,
+      "sha256": "96dbc7dd50630546"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-piso-63x48/pata-mueble-10-cm-3-cuerpo1.stl",
+      "bytes": 61984,
+      "sha256": "6ba49803c289cdf8"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-piso-63x48/pata-mueble-10-cm-3-cuerpo2.stl",
+      "bytes": 32684,
+      "sha256": "869956fd7613ff51"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-piso-63x48/pata-mueble-10-cm-3-cuerpo3.stl",
+      "bytes": 447984,
+      "sha256": "5ac507f2c23a38c8"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-piso-63x48/pata-mueble-10-cm-4-cuerpo1.stl",
+      "bytes": 61984,
+      "sha256": "3b25830427a4299b"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-piso-63x48/pata-mueble-10-cm-4-cuerpo2.stl",
+      "bytes": 32684,
+      "sha256": "c7f7e4f5dae6c885"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-piso-63x48/pata-mueble-10-cm-4-cuerpo3.stl",
+      "bytes": 447984,
+      "sha256": "d0427e055ca31c55"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-piso-63x48/puerta-derecha-basico-63x48-piso.stl",
+      "bytes": 26284,
+      "sha256": "7704d3940f94896d"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-piso-63x48/puerta-izquierda-basico-63x48-piso.stl",
+      "bytes": 26284,
+      "sha256": "b8a1581eec21a18e"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-piso-63x48/ref-del-basico-63x48-piso.stl",
+      "bytes": 26884,
+      "sha256": "2c4a30b971687b3e"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/basico-piso-63x48/ref-trasero-basico-63x48-piso.stl",
+      "bytes": 32084,
+      "sha256": "4c223ebc93ef00fe"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/godai-soporte-elevado-63x48/a-parche-sup.stl",
+      "bytes": 11084,
+      "sha256": "036e5d5f7d9eba92"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/godai-soporte-elevado-63x48/b-lat-der.stl",
+      "bytes": 33884,
+      "sha256": "c5c9eeae8963e2d8"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/godai-soporte-elevado-63x48/c-lat-izq.stl",
+      "bytes": 33884,
+      "sha256": "af10bad0adb5c151"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/godai-soporte-elevado-63x48/d-ref-tras.stl",
+      "bytes": 45484,
+      "sha256": "022bf6da9dea98fe"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/godai-soporte-elevado-63x48/ensamble.json",
+      "bytes": 1237,
+      "sha256": "452678098ea62191"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/godai-soporte-elevado-63x48/godai-soporte-elevado-63x48-completo.stl",
+      "bytes": 124084,
+      "sha256": "92ff986f12c88442"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/greco-63x48/base-greco-63x48.stl",
+      "bytes": 27084,
+      "sha256": "8de645c3b74e49c9"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/greco-63x48/ensamble.json",
+      "bytes": 3982,
+      "sha256": "daa92a73c24932e3"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/greco-63x48/fondo-cajon-inferior-greco-63x48.stl",
+      "bytes": 80884,
+      "sha256": "48bc940a897eb7bf"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/greco-63x48/fondo-cajon-sup-cen-greco-63x48.stl",
+      "bytes": 4284,
+      "sha256": "ab1b9be62f78ec4f"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/greco-63x48/fondo-cajon-sup-der-greco-63x48.stl",
+      "bytes": 4284,
+      "sha256": "466a4e72fa11af52"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/greco-63x48/fondo-cajon-sup-izq-greco-63x48.stl",
+      "bytes": 3884,
+      "sha256": "b3096a13d6e27a77"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/greco-63x48/greco-63x48-completo.stl",
+      "bytes": 605484,
+      "sha256": "6beeb3ea210575a6"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/greco-63x48/lateral-cajon-inf-der-greco-63x48.stl",
+      "bytes": 37484,
+      "sha256": "5a9df908a15fdda8"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/greco-63x48/lateral-cajon-inf-izq-greco-63x48.stl",
+      "bytes": 37484,
+      "sha256": "08db326b317bef7b"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/greco-63x48/lateral-cajon-sup-cen-der-greco-63x48.stl",
+      "bytes": 35684,
+      "sha256": "02d42f8b0f2f98bb"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/greco-63x48/lateral-cajon-sup-cen-izq-greco-63x48.stl",
+      "bytes": 35684,
+      "sha256": "310d3b7116b9fbe5"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/greco-63x48/lateral-cajon-sup-der-greco-63x48.stl",
+      "bytes": 33284,
+      "sha256": "94e65129c4a33771"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/greco-63x48/lateral-cajon-sup-izq-greco-63x48.stl",
+      "bytes": 33284,
+      "sha256": "5081f64bf5f6ca29"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/greco-63x48/lateral-derecho-greco-63x48.stl",
+      "bytes": 43684,
+      "sha256": "500cffd3ace18530"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/greco-63x48/lateral-izquierdo-greco-63x48.stl",
+      "bytes": 43684,
+      "sha256": "3064da0b7074e7ac"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/greco-63x48/parche-frontal-greco-63x48.stl",
+      "bytes": 29884,
+      "sha256": "e3b008fe08cd51f7"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/greco-63x48/parche-interno-greco-63x48.stl",
+      "bytes": 22284,
+      "sha256": "99542452d88b9f85"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/greco-63x48/refuerzo-delantero-greco-63x48.stl",
+      "bytes": 26884,
+      "sha256": "214b503d64fad348"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/greco-63x48/refuerzo-trasero-inf-greco-63x48.stl",
+      "bytes": 34684,
+      "sha256": "059c7a73acab1de0"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/greco-63x48/refuerzo-trasero-sup-greco-63x48.stl",
+      "bytes": 34684,
+      "sha256": "2179e7709c231671"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/greco-63x48/trasero-cajon-inf-greco-63x48.stl",
+      "bytes": 684,
+      "sha256": "ee85d422b8d81a7f"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/greco-63x48/trasero-cajon-sup-cen-greco-63x48.stl",
+      "bytes": 36084,
+      "sha256": "400be28f4d1889a4"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/greco-63x48/trasero-cajon-sup-der-greco-63x48.stl",
+      "bytes": 684,
+      "sha256": "93107cc4a8965db1"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/greco-63x48/trasero-cajon-sup-izq-greco-63x48.stl",
+      "bytes": 684,
+      "sha256": "110e9d015cd98761"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/macao-63x48/base-m-macao-63x48.stl",
+      "bytes": 22284,
+      "sha256": "e1a41330dbd42320"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/macao-63x48/ensamble.json",
+      "bytes": 3727,
+      "sha256": "1606bfde595700cd"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/macao-63x48/fondo-cajon-central-m-macao-63x48.stl",
+      "bytes": 684,
+      "sha256": "d06b0354f47487c8"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/macao-63x48/fondo-cajon-derecho-m-macao-63x48.stl",
+      "bytes": 684,
+      "sha256": "498f9f48e9329c8d"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/macao-63x48/fondo-cajon-izquierdo-m-macao-63x48.stl",
+      "bytes": 684,
+      "sha256": "b7000e043164115d"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/macao-63x48/lateral-cajon-central-der-m-macao-63x48.stl",
+      "bytes": 36084,
+      "sha256": "4c4cb058a1129cdb"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/macao-63x48/lateral-de-cajon-central-izq-m-macao-63x48.stl",
+      "bytes": 36084,
+      "sha256": "e44e9cfd88514b15"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/macao-63x48/lateral-de-cajon-derecho-m-macao-63x48.stl",
+      "bytes": 33484,
+      "sha256": "80e4f2374348a393"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/macao-63x48/lateral-de-cajon-izuierdo-m-macao-63x48.stl",
+      "bytes": 33484,
+      "sha256": "289efb3df0a7f4c9"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/macao-63x48/lateral-derecho-m-macao-63x48.stl",
+      "bytes": 38884,
+      "sha256": "488b7715dbf881e6"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/macao-63x48/lateral-izquierdo-m-macao-63x48.stl",
+      "bytes": 38884,
+      "sha256": "edd933c86eb65664"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/macao-63x48/macao-63x48-completo.stl",
+      "bytes": 448884,
+      "sha256": "9543f14861ec87af"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/macao-63x48/parche-de-cajon-m-macao-63x48.stl",
+      "bytes": 22284,
+      "sha256": "8f12a8b13bf5706b"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/macao-63x48/puerta-derecha-m-macao-63x48.stl",
+      "bytes": 29484,
+      "sha256": "231974f4d81e0efb"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/macao-63x48/puerta-izquierda-m-macao-63x48.stl",
+      "bytes": 29484,
+      "sha256": "89a3cef371bf4515"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/macao-63x48/refuerzo-central-m-macao-63x48.stl",
+      "bytes": 26884,
+      "sha256": "de9c5e05020d3444"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/macao-63x48/refuerzo-delantero-m-macao-63x48.stl",
+      "bytes": 26884,
+      "sha256": "bffecdf05d213990"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/macao-63x48/refuerzo-trasero-m-macao-de-63x48.stl",
+      "bytes": 34684,
+      "sha256": "450cec13d9ce98de"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/macao-63x48/trasero-de-cajon-central-m-macao-de-63x48.stl",
+      "bytes": 38084,
+      "sha256": "258c40e056ef7730"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/macao-63x48/trasero-de-cajon-der-macao-de-63x48.stl",
+      "bytes": 684,
+      "sha256": "5fcb9dd184e1ba8d"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/macao-63x48/trasero-de-cajon-izq-macao-de-63x48.stl",
+      "bytes": 684,
+      "sha256": "526931cbbe35bc77"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/misus-class-63x48/base-misus-de-63x48.stl",
+      "bytes": 27084,
+      "sha256": "110bffca1ab9c1cf"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/misus-class-63x48/ensamble.json",
+      "bytes": 4401,
+      "sha256": "fd24add2535b170f"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/misus-class-63x48/fondo-de-cajon-central-misus-de-63x48.stl",
+      "bytes": 38684,
+      "sha256": "097c242e2ac64142"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/misus-class-63x48/fondo-de-cajon-der-misus-de-63x48.stl",
+      "bytes": 66484,
+      "sha256": "feaf9b54836e7266"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/misus-class-63x48/fondo-de-cajon-inf-misus-de-63x48.stl",
+      "bytes": 63684,
+      "sha256": "11f8cbc4b027c284"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/misus-class-63x48/fondo-de-cajon-izq-misus-de-63x48.stl",
+      "bytes": 68884,
+      "sha256": "36913d28472c15d8"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/misus-class-63x48/lateral-de-cajon-central-der-misus-de-63x48.stl",
+      "bytes": 53484,
+      "sha256": "664ced3a2f0be877"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/misus-class-63x48/lateral-de-cajon-central-izq-misus-de-63x48.stl",
+      "bytes": 53484,
+      "sha256": "913988a5a27e1811"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/misus-class-63x48/lateral-de-cajon-der-superior-misus-de-63x48.stl",
+      "bytes": 37884,
+      "sha256": "4e808ce64317ac2a"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/misus-class-63x48/lateral-de-cajon-inf-der-misus-de-63x48.stl",
+      "bytes": 37884,
+      "sha256": "80ab716ce612ed37"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/misus-class-63x48/lateral-de-cajon-inf-izq-misus-de-63x48.stl",
+      "bytes": 37884,
+      "sha256": "206f01686607a996"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/misus-class-63x48/lateral-de-cajon-izq-misus-de-63x48.stl",
+      "bytes": 37884,
+      "sha256": "e8fa20b8ee7c46ed"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/misus-class-63x48/lateral-der-misus-de-63x48.stl",
+      "bytes": 38884,
+      "sha256": "c6b39c9175777b31"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/misus-class-63x48/lateral-izq-misus-de-63x48.stl",
+      "bytes": 38884,
+      "sha256": "c8800b78a0eca860"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/misus-class-63x48/manija-larga-2.stl",
+      "bytes": 16084,
+      "sha256": "4735480d39b565c2"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/misus-class-63x48/manija-larga.stl",
+      "bytes": 16084,
+      "sha256": "97c1d2faa3a73dd6"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/misus-class-63x48/misus-class-63x48-completo.stl",
+      "bytes": 834284,
+      "sha256": "0f3a7ce232a97300"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/misus-class-63x48/parche-de-cajon-inferior-misus-de-63x48.stl",
+      "bytes": 29084,
+      "sha256": "ab688a6e6a19a703"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/misus-class-63x48/parche-de-cajon-superior-misus-de-63x48.stl",
+      "bytes": 39484,
+      "sha256": "a0822ebc7c480703"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/misus-class-63x48/ref-delantero-misus-de-63x48.stl",
+      "bytes": 26884,
+      "sha256": "7d45076fcdcbabd8"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/misus-class-63x48/ref-inferior-trasero-misus-de-63x48.stl",
+      "bytes": 34684,
+      "sha256": "c396d93e72399ad1"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/misus-class-63x48/ref-trasero-misus-de-63x48.stl",
+      "bytes": 34684,
+      "sha256": "fbbc1847f3e77c2e"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/misus-class-63x48/trasero-de-cajon-central-misus-de-63x48.stl",
+      "bytes": 36084,
+      "sha256": "e9cbde276fc529df"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/misus-class-63x48/trasero-de-cajon-der-misus-de-63x48.stl",
+      "bytes": 684,
+      "sha256": "de9dc783518d00d1"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/misus-class-63x48/trasero-de-cajon-inf-misus-de-63x48.stl",
+      "bytes": 684,
+      "sha256": "4416dbc72d4ba03f"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/misus-class-63x48/trasero-de-cajon-izq-misus-de-63x48.stl",
+      "bytes": 684,
+      "sha256": "ccabe5774ce68f82"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/monet-63x48/ensamble.json",
+      "bytes": 2783,
+      "sha256": "aea9f44946ef332f"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/monet-63x48/monet-63x48-completo.stl",
+      "bytes": 273684,
+      "sha256": "3c17a12dbe6b8293"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/monet-63x48/mueble-monet-63x48-fpk-base.stl",
+      "bytes": 34684,
+      "sha256": "4a65784579c8ce9c"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/monet-63x48/mueble-monet-63x48-fpk-divisor-central.stl",
+      "bytes": 6884,
+      "sha256": "559b12f99feb8068"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/monet-63x48/mueble-monet-63x48-fpk-fondo-de-cajon.stl",
+      "bytes": 684,
+      "sha256": "d3b23523296491b6"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/monet-63x48/mueble-monet-63x48-fpk-frente-de-cajon.stl",
+      "bytes": 23484,
+      "sha256": "e6b0c1d0de6555e0"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/monet-63x48/mueble-monet-63x48-fpk-lateral-derecho-de-cajon.stl",
+      "bytes": 30484,
+      "sha256": "52ad8c755efc37d8"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/monet-63x48/mueble-monet-63x48-fpk-lateral-derecho.stl",
+      "bytes": 18084,
+      "sha256": "674cc7d3aed133d2"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/monet-63x48/mueble-monet-63x48-fpk-lateral-izquierdo-de-cajon.stl",
+      "bytes": 30484,
+      "sha256": "dd481144a2238279"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/monet-63x48/mueble-monet-63x48-fpk-lateral-izquierdo.stl",
+      "bytes": 12284,
+      "sha256": "3ce9b3db92a955d9"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/monet-63x48/mueble-monet-63x48-fpk-liston-frontal.stl",
+      "bytes": 26884,
+      "sha256": "26515e6d41acefc0"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/monet-63x48/mueble-monet-63x48-fpk-liston-trasero.stl",
+      "bytes": 32084,
+      "sha256": "94425a0daf2667fe"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/monet-63x48/mueble-monet-63x48-fpk-puerta.stl",
+      "bytes": 21484,
+      "sha256": "70151e9512e7e707"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/monet-63x48/mueble-monet-63x48-fpk-soporte-horizontal.stl",
+      "bytes": 36484,
+      "sha256": "94bb69981799d223"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/monet-63x48/mueble-monet-63x48-fpk-trasero-de-cajon.stl",
+      "bytes": 684,
+      "sha256": "a4302ac88c887bbb"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/otus-piso-63x48/a-base.stl",
+      "bytes": 52284,
+      "sha256": "b5ec878d4862929d"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/otus-piso-63x48/b-lat-der.stl",
+      "bytes": 64684,
+      "sha256": "cda468f6e08fdef3"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/otus-piso-63x48/c-lat-izq.stl",
+      "bytes": 64684,
+      "sha256": "06701445ac6963ad"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/otus-piso-63x48/d-ref-tras.stl",
+      "bytes": 32484,
+      "sha256": "beac996b01be0b53"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/otus-piso-63x48/e-ref-del.stl",
+      "bytes": 27284,
+      "sha256": "07c994dc455dbe24"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/otus-piso-63x48/ensamble.json",
+      "bytes": 3876,
+      "sha256": "513b71cc3472b2ed"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/otus-piso-63x48/f-gola-cent.stl",
+      "bytes": 27284,
+      "sha256": "9bcd7e492c36f465"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/otus-piso-63x48/g-lat-cajon-izq-sup.stl",
+      "bytes": 33484,
+      "sha256": "255d20a6c2b85c35"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/otus-piso-63x48/h-lat-cajon-der-sup.stl",
+      "bytes": 33484,
+      "sha256": "11e6a87dccb3215e"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/otus-piso-63x48/i-lat-cajon-der-inf.stl",
+      "bytes": 33484,
+      "sha256": "a40d5f060f2c02c6"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/otus-piso-63x48/j-lat-cajon-cent-izq.stl",
+      "bytes": 35684,
+      "sha256": "aaf469d8aa2edf1a"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/otus-piso-63x48/k-lat-cajon-cent-der.stl",
+      "bytes": 35684,
+      "sha256": "49a1a389c3b9bec6"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/otus-piso-63x48/l-lat-cajon-izq-inf.stl",
+      "bytes": 33484,
+      "sha256": "ab31587e7f13b078"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/otus-piso-63x48/m-trasero-cajon-izq.stl",
+      "bytes": 684,
+      "sha256": "b8193b20fcf3e30e"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/otus-piso-63x48/n-trasero-cajon-der.stl",
+      "bytes": 684,
+      "sha256": "7794c501d0e0efea"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/otus-piso-63x48/o-trasero-cajon-inf.stl",
+      "bytes": 684,
+      "sha256": "3feb27fc00e34b04"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/otus-piso-63x48/otus-piso-63x48-completo.stl",
+      "bytes": 604484,
+      "sha256": "94296499570c76db"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/otus-piso-63x48/p-trasero-cajon-sup-cent.stl",
+      "bytes": 38484,
+      "sha256": "38109907964d6879"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/otus-piso-63x48/q-parche-cajon-sup.stl",
+      "bytes": 22284,
+      "sha256": "e00f95327e54af1c"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/otus-piso-63x48/r-parche-cajon-inf.stl",
+      "bytes": 11884,
+      "sha256": "c3b0d4fd779589b7"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/otus-piso-63x48/s-pata-der-del.stl",
+      "bytes": 11284,
+      "sha256": "e3a9c4b8c309601a"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/otus-piso-63x48/t-pata-der-tras.stl",
+      "bytes": 16284,
+      "sha256": "88fb3598a000895e"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/otus-piso-63x48/u-pata-izq-del.stl",
+      "bytes": 11284,
+      "sha256": "54f7306b0d612c8e"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/otus-piso-63x48/v-pata-izq-tras.stl",
+      "bytes": 16284,
+      "sha256": "11902a0aa244bc9f"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/otus-piso-63x48/w-fondo-cajon-sup-der.stl",
+      "bytes": 684,
+      "sha256": "b02f7e0bc3cd4b15"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/otus-piso-63x48/x-fondo-cajon-sup-izq.stl",
+      "bytes": 684,
+      "sha256": "fee6f8700eadceb5"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/otus-piso-63x48/y-fondo-cajon-cent.stl",
+      "bytes": 684,
+      "sha256": "e2dae519bbb2e1c4"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/otus-piso-63x48/z-fondo-cajon-inf.stl",
+      "bytes": 684,
+      "sha256": "4960b01f1dcd9876"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/picasso-63x48/a-base.stl",
+      "bytes": 22284,
+      "sha256": "5dc74b119787b49e"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/picasso-63x48/b-lat-der.stl",
+      "bytes": 29284,
+      "sha256": "ec45d0f0463f5318"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/picasso-63x48/c-lat-izq.stl",
+      "bytes": 29284,
+      "sha256": "03ea0da9e55edc1d"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/picasso-63x48/d-ref-del.stl",
+      "bytes": 26884,
+      "sha256": "b5e5596904b19ddf"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/picasso-63x48/e-ref-tra.stl",
+      "bytes": 34684,
+      "sha256": "5a7a86fc39472902"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/picasso-63x48/ensamble.json",
+      "bytes": 2822,
+      "sha256": "1538e9bb14960b34"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/picasso-63x48/f-ref-cent.stl",
+      "bytes": 26884,
+      "sha256": "e254e4862317043e"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/picasso-63x48/g-lat-cajon-cent-der.stl",
+      "bytes": 29084,
+      "sha256": "30737909f3de68b1"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/picasso-63x48/h-lat-cajon-cent-izq.stl",
+      "bytes": 29084,
+      "sha256": "34fb02097676159a"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/picasso-63x48/i-lat-cajon-der.stl",
+      "bytes": 26484,
+      "sha256": "bb3001ab6ce408a9"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/picasso-63x48/j-lat-cajon-izq.stl",
+      "bytes": 26484,
+      "sha256": "dd6d0939092e93d5"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/picasso-63x48/k-trasero-cajon-izq.stl",
+      "bytes": 684,
+      "sha256": "ff89b9e97bd6216d"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/picasso-63x48/l-trasero-cajon-cent.stl",
+      "bytes": 37484,
+      "sha256": "b537589d16bda929"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/picasso-63x48/m-trasero-cajon-der.stl",
+      "bytes": 684,
+      "sha256": "f4c7cfade9a1401c"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/picasso-63x48/manija-made-negra-128.stl",
+      "bytes": 10684,
+      "sha256": "2e7715d033f41435"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/picasso-63x48/n-parche-cajon.stl",
+      "bytes": 31084,
+      "sha256": "16e610958e24862d"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/picasso-63x48/o-fondo-cajon-der.stl",
+      "bytes": 684,
+      "sha256": "a4aac8da8c1b7ec7"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/picasso-63x48/p-fondo-cajon-izq.stl",
+      "bytes": 684,
+      "sha256": "478db7bf9618ba67"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/picasso-63x48/picasso-63x48-completo.stl",
+      "bytes": 361684,
+      "sha256": "472d168b09e4a945"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/picasso-63x48/q-fondo-cajon-cent.stl",
+      "bytes": 684,
+      "sha256": "abe55b0c665fbc40"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/rayo-elevado-63x48/cuerpo1.stl",
+      "bytes": 684,
+      "sha256": "06157eb4f32a2da7"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/rayo-elevado-63x48/cuerpo2.stl",
+      "bytes": 684,
+      "sha256": "e1fd5f4b0ad967a0"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/rayo-elevado-63x48/cuerpo3.stl",
+      "bytes": 684,
+      "sha256": "8732423bc2659af4"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/rayo-elevado-63x48/cuerpo4.stl",
+      "bytes": 684,
+      "sha256": "bd747074f683170e"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/rayo-elevado-63x48/cuerpo5.stl",
+      "bytes": 684,
+      "sha256": "bcde6a164c05f961"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/rayo-elevado-63x48/ensamble.json",
+      "bytes": 1107,
+      "sha256": "fff0db8f6b980c89"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/rayo-elevado-63x48/rayo-elevado-63x48-completo.stl",
+      "bytes": 3084,
+      "sha256": "6c7871fa25120185"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tapa-vessel-63x48/ensamble.json",
+      "bytes": 787,
+      "sha256": "7e04cb05787be016"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tapa-vessel-63x48/tapa-63x48.stl",
+      "bytes": 52284,
+      "sha256": "5e4971891cd30bf2"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tapa-vessel-63x48/tapa-vessel-63x48-completo.stl",
+      "bytes": 52284,
+      "sha256": "5e4971891cd30bf2"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tiziano-63x48/cuerpo1.stl",
+      "bytes": 62484,
+      "sha256": "e9763cff662168ff"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tiziano-63x48/cuerpo10.stl",
+      "bytes": 33284,
+      "sha256": "ff59a027ce3606f4"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tiziano-63x48/cuerpo11.stl",
+      "bytes": 29684,
+      "sha256": "d639999eee9b7f04"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tiziano-63x48/cuerpo12.stl",
+      "bytes": 19084,
+      "sha256": "654b5476d0b64d61"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tiziano-63x48/cuerpo13.stl",
+      "bytes": 19084,
+      "sha256": "277f23ab2a5c16b7"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tiziano-63x48/cuerpo14.stl",
+      "bytes": 35884,
+      "sha256": "3090cce3ab7e8028"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tiziano-63x48/cuerpo15.stl",
+      "bytes": 684,
+      "sha256": "05e161a2239c4184"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tiziano-63x48/cuerpo16.stl",
+      "bytes": 684,
+      "sha256": "2bf5331839b00857"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tiziano-63x48/cuerpo17.stl",
+      "bytes": 41684,
+      "sha256": "7d90a8ce55b07fbd"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tiziano-63x48/cuerpo18.stl",
+      "bytes": 28284,
+      "sha256": "37d5347fe5be2b47"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tiziano-63x48/cuerpo2.stl",
+      "bytes": 684,
+      "sha256": "6f8746a56c7a7356"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tiziano-63x48/cuerpo3.stl",
+      "bytes": 684,
+      "sha256": "52c18c0087d80119"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tiziano-63x48/cuerpo4.stl",
+      "bytes": 34684,
+      "sha256": "627c1ba9e9eb8dec"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tiziano-63x48/cuerpo5.stl",
+      "bytes": 26884,
+      "sha256": "1215d95cc8e28fa3"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tiziano-63x48/cuerpo6.stl",
+      "bytes": 36084,
+      "sha256": "fdfb6c490ccf708b"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tiziano-63x48/cuerpo7.stl",
+      "bytes": 33284,
+      "sha256": "db120e4042cbbf1a"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tiziano-63x48/cuerpo8.stl",
+      "bytes": 33284,
+      "sha256": "24b2ad38abbf3ff5"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tiziano-63x48/cuerpo9.stl",
+      "bytes": 33284,
+      "sha256": "230242d37dede9ef"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tiziano-63x48/ensamble.json",
+      "bytes": 2556,
+      "sha256": "9f9a52e9f3f18e81"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tiziano-63x48/tiziano-63x48-completo.stl",
+      "bytes": 468284,
+      "sha256": "d89e078842e4e0d4"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tucano-63x48/a-base.stl",
+      "bytes": 26884,
+      "sha256": "c645b4e890424f62"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tucano-63x48/b-lat-der.stl",
+      "bytes": 27284,
+      "sha256": "d944d378132ac2e8"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tucano-63x48/c-lat-izq.stl",
+      "bytes": 27284,
+      "sha256": "c9621fca395c008c"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tucano-63x48/d-ref-tras.stl",
+      "bytes": 34684,
+      "sha256": "b3057f889559ef1f"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tucano-63x48/e-ref-del.stl",
+      "bytes": 26884,
+      "sha256": "713a52e5db271d19"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tucano-63x48/ensamble.json",
+      "bytes": 3224,
+      "sha256": "d62498707e2c9543"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tucano-63x48/f-parche-inf.stl",
+      "bytes": 17084,
+      "sha256": "0f1c40b2b878def3"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tucano-63x48/g-parche-sup.stl",
+      "bytes": 29084,
+      "sha256": "cf73724379ff43d0"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tucano-63x48/h-lat-cajon-der-inf.stl",
+      "bytes": 26384,
+      "sha256": "48a94f16d5b82622"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tucano-63x48/i-lat-cajon-izq-inf.stl",
+      "bytes": 26384,
+      "sha256": "4ea8aa20e45a124b"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tucano-63x48/j-trasero-cajon-inf.stl",
+      "bytes": 1484,
+      "sha256": "645a3b0ec2c86c8a"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tucano-63x48/k-lat-cajon-der-sup.stl",
+      "bytes": 26684,
+      "sha256": "afe6548650683b1b"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tucano-63x48/l-lat-cajon-izq-sup.stl",
+      "bytes": 26684,
+      "sha256": "2c935ce38931be17"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tucano-63x48/m-lat-cajon-cent-der.stl",
+      "bytes": 29084,
+      "sha256": "24beb8196e913fc1"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tucano-63x48/n-lat-cajon-cent-izq.stl",
+      "bytes": 29084,
+      "sha256": "f817494a57984db9"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tucano-63x48/o-tras-cajon-der.stl",
+      "bytes": 684,
+      "sha256": "a39f2655dcd7a87c"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tucano-63x48/p-tras-cajon-izq.stl",
+      "bytes": 684,
+      "sha256": "5dee0920450cb33a"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tucano-63x48/q-tras-cajon-sup-cent.stl",
+      "bytes": 38484,
+      "sha256": "96e6102c23820f8e"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tucano-63x48/r-fondo-cajon-inf.stl",
+      "bytes": 684,
+      "sha256": "d77eec15113926eb"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tucano-63x48/s-tras-cajon-sup-der.stl",
+      "bytes": 684,
+      "sha256": "913ee0f8b834401a"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tucano-63x48/t-tras-cajon-sup-izq.stl",
+      "bytes": 684,
+      "sha256": "9c155ca3a1d4fa04"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tucano-63x48/tucano-63x48-completo.stl",
+      "bytes": 395884,
+      "sha256": "14be2ac05dc703e0"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/tucano-63x48/u-tras-cajon-sup-cent.stl",
+      "bytes": 684,
+      "sha256": "1501530930470b02"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/valdez-piso-63x48/cuerpo1.stl",
+      "bytes": 684,
+      "sha256": "a626e533ab2f352d"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/valdez-piso-63x48/cuerpo10.stl",
+      "bytes": 33084,
+      "sha256": "70248eb1aa4f1eb4"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/valdez-piso-63x48/cuerpo11.stl",
+      "bytes": 38284,
+      "sha256": "bc02612f0bb5e9ce"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/valdez-piso-63x48/cuerpo12.stl",
+      "bytes": 38284,
+      "sha256": "b0df97a8ed0de8c6"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/valdez-piso-63x48/cuerpo13.stl",
+      "bytes": 42684,
+      "sha256": "dd472c50fc9e7d7e"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/valdez-piso-63x48/cuerpo2.stl",
+      "bytes": 684,
+      "sha256": "dc49c53f8cfc8106"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/valdez-piso-63x48/cuerpo3.stl",
+      "bytes": 26884,
+      "sha256": "506b02ae74c37427"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/valdez-piso-63x48/cuerpo4.stl",
+      "bytes": 15884,
+      "sha256": "03ec839ddbb5beea"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/valdez-piso-63x48/cuerpo5.stl",
+      "bytes": 34684,
+      "sha256": "597e46a25562370c"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/valdez-piso-63x48/cuerpo6.stl",
+      "bytes": 28084,
+      "sha256": "85a1b2cead7e5b5b"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/valdez-piso-63x48/cuerpo7.stl",
+      "bytes": 28084,
+      "sha256": "713fee0be95250ac"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/valdez-piso-63x48/cuerpo8.stl",
+      "bytes": 57484,
+      "sha256": "214015f2e728958f"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/valdez-piso-63x48/cuerpo9.stl",
+      "bytes": 33284,
+      "sha256": "88b85cdbac78d682"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/valdez-piso-63x48/ensamble.json",
+      "bytes": 1976,
+      "sha256": "f75faa9935b2e585"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/valdez-piso-63x48/valdez-piso-63x48-completo.stl",
+      "bytes": 377084,
+      "sha256": "de1ea3c7a0228660"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vega-piso-63x48/a-base.stl",
+      "bytes": 51484,
+      "sha256": "2205b9b603323b38"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vega-piso-63x48/b-lat-izq.stl",
+      "bytes": 38484,
+      "sha256": "cccecf836b6d3b8a"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vega-piso-63x48/c-lat-der.stl",
+      "bytes": 25084,
+      "sha256": "81d1bfbf52017c05"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vega-piso-63x48/d-division.stl",
+      "bytes": 31284,
+      "sha256": "ede5aa068d78f619"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vega-piso-63x48/e-ref-tras.stl",
+      "bytes": 32884,
+      "sha256": "7f05ec31b440950c"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vega-piso-63x48/ensamble.json",
+      "bytes": 3893,
+      "sha256": "59915932f360d510"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vega-piso-63x48/f-ref-del.stl",
+      "bytes": 26884,
+      "sha256": "4a10313986cceca1"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vega-piso-63x48/g-entrepano-izq.stl",
+      "bytes": 684,
+      "sha256": "69411e4c9a43e95e"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vega-piso-63x48/h-entrepano-der.stl",
+      "bytes": 684,
+      "sha256": "c73a77ac14015770"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vega-piso-63x48/i-gola.stl",
+      "bytes": 32684,
+      "sha256": "49fc430622a48a37"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vega-piso-63x48/j-puerta.stl",
+      "bytes": 13884,
+      "sha256": "93f45c057e2e9b62"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vega-piso-63x48/pata-niveladora-plastica-100-mm-gris-1-cuerpo1.stl",
+      "bytes": 59084,
+      "sha256": "00e927f16b37c253"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vega-piso-63x48/pata-niveladora-plastica-100-mm-gris-1-cuerpo2.stl",
+      "bytes": 61984,
+      "sha256": "05984a2d05a89642"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vega-piso-63x48/pata-niveladora-plastica-100-mm-gris-1-cuerpo3.stl",
+      "bytes": 428084,
+      "sha256": "a2c8a718206861fe"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vega-piso-63x48/pata-niveladora-plastica-100-mm-gris-2-cuerpo1.stl",
+      "bytes": 59084,
+      "sha256": "9fc20ed862e9e5c5"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vega-piso-63x48/pata-niveladora-plastica-100-mm-gris-2-cuerpo2.stl",
+      "bytes": 61984,
+      "sha256": "5781eaf7d0e36d6d"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vega-piso-63x48/pata-niveladora-plastica-100-mm-gris-2-cuerpo3.stl",
+      "bytes": 428084,
+      "sha256": "e22ae0f72068344a"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vega-piso-63x48/pata-niveladora-plastica-100-mm-gris-3-cuerpo1.stl",
+      "bytes": 59084,
+      "sha256": "dab2f5afe4e1f1da"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vega-piso-63x48/pata-niveladora-plastica-100-mm-gris-3-cuerpo2.stl",
+      "bytes": 61984,
+      "sha256": "7b3393551614c26d"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vega-piso-63x48/pata-niveladora-plastica-100-mm-gris-3-cuerpo3.stl",
+      "bytes": 428084,
+      "sha256": "3b9e1e012ca3d42d"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vega-piso-63x48/pata-niveladora-plastica-100-mm-gris-4-cuerpo1.stl",
+      "bytes": 59084,
+      "sha256": "2e554ba70028b035"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vega-piso-63x48/pata-niveladora-plastica-100-mm-gris-4-cuerpo2.stl",
+      "bytes": 61984,
+      "sha256": "e729a3041085202a"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vega-piso-63x48/pata-niveladora-plastica-100-mm-gris-4-cuerpo3.stl",
+      "bytes": 428084,
+      "sha256": "7a148079f077cd6b"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vega-piso-63x48/vega-piso-63x48-completo.stl",
+      "bytes": 2448884,
+      "sha256": "94d2d6aca137d7aa"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vitelli-63x48/base-viteli-63x48-class.stl",
+      "bytes": 33084,
+      "sha256": "ec9386897fda1a63"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vitelli-63x48/division-viteli-63x48-class.stl",
+      "bytes": 29884,
+      "sha256": "4e01d2214bcf78c2"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vitelli-63x48/ensamble.json",
+      "bytes": 3516,
+      "sha256": "b82f601f4a232241"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vitelli-63x48/fondo-cajon-1-viteli-63x48-class.stl",
+      "bytes": 83084,
+      "sha256": "2a12d075b408dc99"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vitelli-63x48/fondo-cajon-2-viteli-63x48-class.stl",
+      "bytes": 83084,
+      "sha256": "138ffc3b006ed634"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vitelli-63x48/gola-cajones-viteli-63x48-class.stl",
+      "bytes": 37084,
+      "sha256": "1c519d3fa6d8143e"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vitelli-63x48/gola-sup-viteli-63x48-class.stl",
+      "bytes": 26884,
+      "sha256": "a6600d92ce3c83a8"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vitelli-63x48/lat-cajon-der-1-viteli-63x48-class.stl",
+      "bytes": 47284,
+      "sha256": "72e31ea48bf381bb"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vitelli-63x48/lat-cajon-der-2-viteli-63x48-class.stl",
+      "bytes": 47284,
+      "sha256": "19eaef00b4b646ce"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vitelli-63x48/lat-cajon-izq-1-viteli-63x48-class.stl",
+      "bytes": 47284,
+      "sha256": "0572cbc0c51bfccc"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vitelli-63x48/lat-cajon-izq-2-viteli-63x48-class.stl",
+      "bytes": 47284,
+      "sha256": "c5448d887ff9085b"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vitelli-63x48/lat-der-viteli-63x48-class.stl",
+      "bytes": 50284,
+      "sha256": "a1217b6014a5a5e2"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vitelli-63x48/lat-izq-viteli-63x48-class.stl",
+      "bytes": 39684,
+      "sha256": "fe525768a1473ca3"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vitelli-63x48/parche-cajon-1-viteli-63x48-class.stl",
+      "bytes": 15084,
+      "sha256": "f2e020080dec0ecf"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vitelli-63x48/parche-cajon-2-viteli-63x48-class.stl",
+      "bytes": 15084,
+      "sha256": "c8dece40a56f54fd"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vitelli-63x48/puerta-viteli-63x48-class.stl",
+      "bytes": 15484,
+      "sha256": "eecd0f19982dd259"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vitelli-63x48/ref-sup-viteli-63x48-class.stl",
+      "bytes": 12684,
+      "sha256": "b2c4c2d82960f185"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vitelli-63x48/ref-trasero-viteli-63x48-class.stl",
+      "bytes": 34684,
+      "sha256": "ea10e5aca923eac8"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vitelli-63x48/trasero-de-cajon-1-viteli-63x48-class.stl",
+      "bytes": 39484,
+      "sha256": "8f6c3e6f4e8b990b"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vitelli-63x48/trasero-de-cajon-2-viteli-63x48-class.stl",
+      "bytes": 39484,
+      "sha256": "17a9024b6c062425"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/vitelli-63x48/vitelli-63x48-completo.stl",
+      "bytes": 742684,
+      "sha256": "abbdad95a4a307b8"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/zacura-63x48/a-base.stl",
+      "bytes": 26884,
+      "sha256": "ddbbd9a3cca6743d"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/zacura-63x48/b-lat-der.stl",
+      "bytes": 28284,
+      "sha256": "b231ad26c9e0b228"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/zacura-63x48/c-lat-izq.stl",
+      "bytes": 28084,
+      "sha256": "4b6a7b74bca7cea9"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/zacura-63x48/d-ref-tras.stl",
+      "bytes": 34684,
+      "sha256": "d5a92496f000432f"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/zacura-63x48/e-ref-del.stl",
+      "bytes": 26884,
+      "sha256": "70f553fa35289cf6"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/zacura-63x48/ensamble.json",
+      "bytes": 3465,
+      "sha256": "9e98488bf84c5516"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/zacura-63x48/f-lat-cajon-izq-sup.stl",
+      "bytes": 26684,
+      "sha256": "f7e3851841b35dc1"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/zacura-63x48/g-lat-cajon-sup-der.stl",
+      "bytes": 26684,
+      "sha256": "70405a64ac869e6d"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/zacura-63x48/h-lat-cajon-cent-izq.stl",
+      "bytes": 29084,
+      "sha256": "86659eb6d66c2fec"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/zacura-63x48/i-lat-cajon-centr-der.stl",
+      "bytes": 29084,
+      "sha256": "335e9740398bd197"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/zacura-63x48/j-lat-cajon-der-inf.stl",
+      "bytes": 26384,
+      "sha256": "e4314ff0e20e6ee0"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/zacura-63x48/k-lat-cajon-inf-izq.stl",
+      "bytes": 26384,
+      "sha256": "4a37096dce7a4a4b"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/zacura-63x48/l-trasero-cajon-inf.stl",
+      "bytes": 1484,
+      "sha256": "bc9e13b86f43fc3f"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/zacura-63x48/m-tras-cajon-sup-der.stl",
+      "bytes": 4884,
+      "sha256": "8d2700f353906c4e"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/zacura-63x48/n-tras-cajon-izq.stl",
+      "bytes": 6084,
+      "sha256": "c1dac535bd7a03fb"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/zacura-63x48/o-trasero-cajon-sup-cent.stl",
+      "bytes": 38484,
+      "sha256": "bf31b4b7bb3feafe"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/zacura-63x48/p-parche-sup.stl",
+      "bytes": 30284,
+      "sha256": "e550cc4750d28771"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/zacura-63x48/q-parche-inf.stl",
+      "bytes": 18684,
+      "sha256": "fad4468ab88bb261"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/zacura-63x48/r-fondo-cajon-inf.stl",
+      "bytes": 684,
+      "sha256": "7891c89579409347"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/zacura-63x48/s-fondo-cajon-sup-der.stl",
+      "bytes": 684,
+      "sha256": "18fdc2ffaee737bb"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/zacura-63x48/t-fondo-cajon-sup-central.stl",
+      "bytes": 684,
+      "sha256": "11041f67c1e3d14d"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/zacura-63x48/u-fondo-de-cajon-sup-izq.stl",
+      "bytes": 684,
+      "sha256": "281fa57cd0d1e61e"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/zacura-63x48/zacura-63x48-completo.stl",
+      "bytes": 410084,
+      "sha256": "0979b27f4d59ec8a"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/muebles-63x48-web.json",
+      "bytes": 4092,
+      "sha256": "6292cd08074f6cf9"
+    },
+    {
+      "tipo": "muebles",
+      "archivo": "muebles/hoja-contacto-muebles-63x48.png",
+      "bytes": 102461,
+      "sha256": "33976d72d3068366"
     }
   ]
 }

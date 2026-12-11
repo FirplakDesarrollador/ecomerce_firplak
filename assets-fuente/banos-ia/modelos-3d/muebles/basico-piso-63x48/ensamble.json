@@ -1,0 +1,124 @@
+{
+ "producto_web": "MUEBLE DE LAVAMANOS BASICO PISO 63X48cm",
+ "fuente_fusion": "Muebles 63x48 combinados Firplak (proyecto Muebles) > Muebles 63x48:1 > Mueble LVM Basico 63x48 ens:1, urn:adsk.wipprod:dm.lineage:i0UY3PlvSbCpmIQsrLTTEQ",
+ "exportado": "2026-12-09 vía MCP de Fusion, STL binario por pieza (malla alta), mm, Z arriba, frente hacia -Y; X centrado, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición (sin traslaciones)",
+ "dimensiones_mm": {
+  "ancho_x": 624.0,
+  "fondo_y": 496.0,
+  "alto_z": 860.0
+ },
+ "completo": "basico-piso-63x48-completo.stl",
+ "notas": "",
+ "piezas": {
+  "puerta-izquierda-basico-63x48-piso.stl": {
+   "pieza_fusion": "Puerta Izquierda Basico 63x48 Piso:1",
+   "grupo": "acabado",
+   "triangulos": 524
+  },
+  "puerta-derecha-basico-63x48-piso.stl": {
+   "pieza_fusion": "Puerta Derecha Basico 63x48 Piso:1",
+   "grupo": "acabado",
+   "triangulos": 524
+  },
+  "lat-der-basico-63x48-piso.stl": {
+   "pieza_fusion": "Lat Der Basico 63x48 Piso:1",
+   "grupo": "acabado",
+   "triangulos": 572
+  },
+  "ref-trasero-basico-63x48-piso.stl": {
+   "pieza_fusion": "Ref Trasero Basico 63x48 Piso:1",
+   "grupo": "acabado",
+   "triangulos": 640
+  },
+  "ref-del-basico-63x48-piso.stl": {
+   "pieza_fusion": "Ref Del Basico 63x48 Piso:1",
+   "grupo": "acabado",
+   "triangulos": 536
+  },
+  "lat-izq-basico-63x48-piso.stl": {
+   "pieza_fusion": "Lat Izq Basico 63x48 Piso:1",
+   "grupo": "acabado",
+   "triangulos": 572
+  },
+  "entrepano.stl": {
+   "pieza_fusion": "Entrepaño:1",
+   "grupo": "acabado",
+   "triangulos": 12
+  },
+  "base-basico-63x48-piso.stl": {
+   "pieza_fusion": "Base Basico 63x48 Piso:1",
+   "grupo": "acabado",
+   "triangulos": 796
+  },
+  "pata-mueble-10-cm-1-cuerpo1.stl": {
+   "pieza_fusion": "Pata Mueble 10 cm:1 Cuerpo1",
+   "grupo": "patas",
+   "triangulos": 1238
+  },
+  "pata-mueble-10-cm-1-cuerpo2.stl": {
+   "pieza_fusion": "Pata Mueble 10 cm:1 Cuerpo2",
+   "grupo": "patas",
+   "triangulos": 652
+  },
+  "pata-mueble-10-cm-1-cuerpo3.stl": {
+   "pieza_fusion": "Pata Mueble 10 cm:1 Cuerpo3",
+   "grupo": "patas",
+   "triangulos": 8958
+  },
+  "pata-mueble-10-cm-2-cuerpo1.stl": {
+   "pieza_fusion": "Pata Mueble 10 cm:2 Cuerpo1",
+   "grupo": "patas",
+   "triangulos": 1238
+  },
+  "pata-mueble-10-cm-2-cuerpo2.stl": {
+   "pieza_fusion": "Pata Mueble 10 cm:2 Cuerpo2",
+   "grupo": "patas",
+   "triangulos": 652
+  },
+  "pata-mueble-10-cm-2-cuerpo3.stl": {
+   "pieza_fusion": "Pata Mueble 10 cm:2 Cuerpo3",
+   "grupo": "patas",
+   "triangulos": 8958
+  },
+  "pata-mueble-10-cm-3-cuerpo1.stl": {
+   "pieza_fusion": "Pata Mueble 10 cm:3 Cuerpo1",
+   "grupo": "patas",
+   "triangulos": 1238
+  },
+  "pata-mueble-10-cm-3-cuerpo2.stl": {
+   "pieza_fusion": "Pata Mueble 10 cm:3 Cuerpo2",
+   "grupo": "patas",
+   "triangulos": 652
+  },
+  "pata-mueble-10-cm-3-cuerpo3.stl": {
+   "pieza_fusion": "Pata Mueble 10 cm:3 Cuerpo3",
+   "grupo": "patas",
+   "triangulos": 8958
+  },
+  "pata-mueble-10-cm-4-cuerpo1.stl": {
+   "pieza_fusion": "Pata Mueble 10 cm:4 Cuerpo1",
+   "grupo": "patas",
+   "triangulos": 1238
+  },
+  "pata-mueble-10-cm-4-cuerpo2.stl": {
+   "pieza_fusion": "Pata Mueble 10 cm:4 Cuerpo2",
+   "grupo": "patas",
+   "triangulos": 652
+  },
+  "pata-mueble-10-cm-4-cuerpo3.stl": {
+   "pieza_fusion": "Pata Mueble 10 cm:4 Cuerpo3",
+   "grupo": "patas",
+   "triangulos": 8958
+  },
+  "manija-curva-fpk-3.stl": {
+   "pieza_fusion": "Manija curva FPK:3",
+   "grupo": "manija",
+   "triangulos": 3416
+  },
+  "manija-curva-fpk-4.stl": {
+   "pieza_fusion": "Manija curva FPK:4",
+   "grupo": "manija",
+   "triangulos": 3416
+  }
+ }
+}

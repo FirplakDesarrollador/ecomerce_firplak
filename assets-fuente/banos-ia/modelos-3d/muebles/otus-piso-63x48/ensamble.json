@@ -1,0 +1,144 @@
+{
+ "producto_web": "MUEBLE OTUS PISO 63X48cm",
+ "fuente_fusion": "Muebles 63x48 combinados Firplak (proyecto Muebles) > Muebles 63x48:1 > MBL LVM OTUS PISO 63X48 RFE:1, urn:adsk.wipprod:dm.lineage:i0UY3PlvSbCpmIQsrLTTEQ",
+ "exportado": "2026-12-09 vía MCP de Fusion, STL binario por pieza (malla alta), mm, Z arriba, frente hacia -Y; X centrado, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición (sin traslaciones)",
+ "dimensiones_mm": {
+  "ancho_x": 618.0,
+  "fondo_y": 474.0,
+  "alto_z": 840.0
+ },
+ "completo": "otus-piso-63x48-completo.stl",
+ "notas": "",
+ "piezas": {
+  "a-base.stl": {
+   "pieza_fusion": "A - Base:1",
+   "grupo": "acabado",
+   "triangulos": 1044
+  },
+  "s-pata-der-del.stl": {
+   "pieza_fusion": "S - Pata Der Del:1",
+   "grupo": "patas",
+   "triangulos": 224
+  },
+  "t-pata-der-tras.stl": {
+   "pieza_fusion": "T - Pata Der Tras:1",
+   "grupo": "patas",
+   "triangulos": 324
+  },
+  "u-pata-izq-del.stl": {
+   "pieza_fusion": "U -Pata Izq Del:1",
+   "grupo": "patas",
+   "triangulos": 224
+  },
+  "v-pata-izq-tras.stl": {
+   "pieza_fusion": "V - Pata Izq Tras:1",
+   "grupo": "patas",
+   "triangulos": 324
+  },
+  "b-lat-der.stl": {
+   "pieza_fusion": "B  -Lat Der:1",
+   "grupo": "acabado",
+   "triangulos": 1292
+  },
+  "c-lat-izq.stl": {
+   "pieza_fusion": "C - Lat Izq:1",
+   "grupo": "acabado",
+   "triangulos": 1292
+  },
+  "d-ref-tras.stl": {
+   "pieza_fusion": "D - Ref Tras:1",
+   "grupo": "acabado",
+   "triangulos": 648
+  },
+  "e-ref-del.stl": {
+   "pieza_fusion": "E - Ref Del:1",
+   "grupo": "acabado",
+   "triangulos": 544
+  },
+  "f-gola-cent.stl": {
+   "pieza_fusion": "F - Gola Cent:1",
+   "grupo": "acabado",
+   "triangulos": 544
+  },
+  "q-parche-cajon-sup.stl": {
+   "pieza_fusion": "Q - Parche Cajon Sup:1",
+   "grupo": "acabado",
+   "triangulos": 444
+  },
+  "r-parche-cajon-inf.stl": {
+   "pieza_fusion": "R - Parche Cajon Inf:1",
+   "grupo": "acabado",
+   "triangulos": 236
+  },
+  "g-lat-cajon-izq-sup.stl": {
+   "pieza_fusion": "G - Lat Cajon Izq Sup:1",
+   "grupo": "acabado",
+   "triangulos": 668
+  },
+  "h-lat-cajon-der-sup.stl": {
+   "pieza_fusion": "H - Lat Cajon Der Sup:1",
+   "grupo": "acabado",
+   "triangulos": 668
+  },
+  "i-lat-cajon-der-inf.stl": {
+   "pieza_fusion": "I - Lat Cajon Der Inf:1",
+   "grupo": "acabado",
+   "triangulos": 668
+  },
+  "j-lat-cajon-cent-izq.stl": {
+   "pieza_fusion": "J - Lat Cajon Cent Izq:1",
+   "grupo": "acabado",
+   "triangulos": 712
+  },
+  "k-lat-cajon-cent-der.stl": {
+   "pieza_fusion": "K - Lat Cajon Cent Der:1",
+   "grupo": "acabado",
+   "triangulos": 712
+  },
+  "l-lat-cajon-izq-inf.stl": {
+   "pieza_fusion": "L - Lat Cajon Izq Inf:1",
+   "grupo": "acabado",
+   "triangulos": 668
+  },
+  "m-trasero-cajon-izq.stl": {
+   "pieza_fusion": "M -Trasero Cajon Izq:1",
+   "grupo": "acabado",
+   "triangulos": 12
+  },
+  "n-trasero-cajon-der.stl": {
+   "pieza_fusion": "N - Trasero Cajon Der:1",
+   "grupo": "acabado",
+   "triangulos": 12
+  },
+  "o-trasero-cajon-inf.stl": {
+   "pieza_fusion": "O - Trasero Cajon Inf:1",
+   "grupo": "acabado",
+   "triangulos": 12
+  },
+  "w-fondo-cajon-sup-der.stl": {
+   "pieza_fusion": "W - Fondo Cajon Sup Der:1",
+   "grupo": "fondo_cajon",
+   "triangulos": 12
+  },
+  "x-fondo-cajon-sup-izq.stl": {
+   "pieza_fusion": "X - Fondo Cajon Sup Izq:1",
+   "grupo": "fondo_cajon",
+   "triangulos": 12
+  },
+  "p-trasero-cajon-sup-cent.stl": {
+   "pieza_fusion": "P - Trasero Cajon Sup Cent:1",
+   "grupo": "acabado",
+   "triangulos": 768
+  },
+  "y-fondo-cajon-cent.stl": {
+   "pieza_fusion": "Y - Fondo Cajon Cent:1",
+   "grupo": "fondo_cajon",
+   "triangulos": 12
+  },
+  "z-fondo-cajon-inf.stl": {
+   "pieza_fusion": "Z -Fondo Cajon Inf:1",
+   "grupo": "fondo_cajon",
+   "triangulos": 12
+  }
+ }
+}

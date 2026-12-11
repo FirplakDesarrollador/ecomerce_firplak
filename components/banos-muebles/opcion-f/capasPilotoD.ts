@@ -26,7 +26,7 @@ interface ManifestV3 {
   environment?: { id: string; src: string; width: number; height: number };
   product_frame: { x: number; y: number; width: number; height: number; resolution: number };
   shadow_frame: { x: number; y: number; width: number; height: number };
-  basins: Record<string, { src: string; faucet: string; nombre?: string; forma?: string }>;
+  basins: Record<string, { src: string; faucet: string; nombre?: string; forma?: string; bounds?: number[] }>;
   cabinets: MueblesPublicados;
   /** Nombres desde el registro del catálogo (scripts/mix-match/catalogo-mix-match.json). */
   cabinet_info?: Record<string, { nombre: string; descripcion: string; medida: string }>;
@@ -64,6 +64,23 @@ export const AMBIENTE_INICIAL_D: string = manifest.default_environment ?? AMBIEN
 export const MUEBLES_CAPAS_D: MueblesPublicados = manifest.cabinets;
 export const LAVAMANOS_CAPAS_D: Record<string, { src: string; faucet: string; nombre?: string; forma?: string }> = manifest.basins;
 export const INFO_MUEBLES_CAPAS_D = manifest.cabinet_info ?? {};
+
+/** Zona ocupada por el producto (unión de los bounds publicados de lavamanos y muebles, grifo incluido)
+ * en fracción del lienzo. El escenario la usa para no recortar el producto en pantallas anchas y bajas. */
+export const ZONA_PRODUCTO_D = (() => {
+  const f = manifest.product_frame;
+  const lienzo = AMBIENTES_D[0];
+  const bounds = [
+    ...Object.values(manifest.basins).map((b) => b.bounds),
+    ...Object.values(manifest.cabinets).flatMap((acabados) => Object.values(acabados).map((e) => e.cerrado?.bounds)),
+  ].filter((b): b is number[] => Array.isArray(b) && b.length === 4);
+  const esc = f.width / f.resolution;
+  if (!lienzo || bounds.length === 0) return { top: f.y / (lienzo?.height || 1), bottom: (f.y + f.height) / (lienzo?.height || 1) };
+  return {
+    top: (f.y + Math.min(...bounds.map((b) => b[1])) * esc) / lienzo.height,
+    bottom: (f.y + Math.max(...bounds.map((b) => b[3])) * esc) / lienzo.height,
+  };
+})();
 
 /** Los parámetros de URL nunca se convierten en rutas: solo se aceptan ids publicados. */
 export function normalizarAmbienteD(id: string | null | undefined): string {

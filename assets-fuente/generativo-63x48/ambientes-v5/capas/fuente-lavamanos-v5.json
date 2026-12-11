@@ -28,5 +28,31 @@
       "cy": -0.035499999999999934,
       "diametro_mm": 31.0
     }
+  },
+  "genova": {
+    "archivo": "genova-63x48-con-tapon.stl",
+    "dims_mm": [
+      630.7,
+      480.3,
+      201.7
+    ],
+    "traslacion_m": [
+      0.0,
+      -0.23998,
+      0.46
+    ],
+    "contacto_mueble": {
+      "cx_mm": 0.0,
+      "atras_mm": 0.02,
+      "apoyo_mm": 480.0
+    },
+    "grifo_xy_mm": [
+      0.0,
+      -36.0
+    ],
+    "grifo_deck_z_mm": 560.0,
+    "grifo_dz_mm": 18.28,
+    "grifo_dy_mm": -0.04,
+    "perforacion": null
   }
 }

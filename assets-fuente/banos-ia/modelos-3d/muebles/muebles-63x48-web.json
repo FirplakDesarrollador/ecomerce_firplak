@@ -1,0 +1,107 @@
+{
+ "fuente": "firplak.com, categoría Muebles para lavamanos (3 páginas), consultada 2026-12-09",
+ "fusion": "proyecto Muebles > Muebles Lavamanos; la mayoría sale del documento 'Muebles 63x48 combinados Firplak' (carpeta Combinaciones LVM 63x48)",
+ "convencion": "STL binario por pieza, mm, Z arriba, frente hacia -Y; X centrado, Z=0 en el punto más bajo, Y=0 en la cara trasera. Cada carpeta trae ensamble.json (pieza -> grupo: acabado / manija / patas / fondo_cajon) y <slug>-completo.stl. Excepción: pollock-63x48 (exportado 2026-11-23, con traslacion_mm propias).",
+ "productos": [
+  {
+   "web": "MUEBLE DE LAVAMANOS BASICO PISO 63X48cm",
+   "url": "https://www.firplak.com/producto/mueble-de-lavamanos-basico-piso-63x48cm/",
+   "carpeta": "basico-piso-63x48"
+  },
+  {
+   "web": "MUEBLE MISUS CLASS ELEVADO 63x48cm",
+   "url": "https://www.firplak.com/producto/mueble-misus-63x48-cm/",
+   "carpeta": "misus-class-63x48"
+  },
+  {
+   "web": "MUEBLE TUCANO CLASS ELEVADO 63x48cm",
+   "url": "https://www.firplak.com/producto/mueble-tucano-class-elevado-63x48cm/",
+   "carpeta": "tucano-63x48"
+  },
+  {
+   "web": "MUEBLE ZACURA CLASS ELEVADO 63x48cm",
+   "url": "https://www.firplak.com/producto/mueble-zacura-class-elevado-63x48cm/",
+   "carpeta": "zacura-63x48"
+  },
+  {
+   "web": "MUEBLE OTUS PISO 63X48cm",
+   "url": "https://www.firplak.com/producto/mueble-otus-piso-63x48cm/",
+   "carpeta": "otus-piso-63x48"
+  },
+  {
+   "web": "MUEBLE VALDEZ PISO 63X48 cm",
+   "url": "https://www.firplak.com/producto/mueble-valdez-piso-63x48-cm/",
+   "carpeta": "valdez-piso-63x48"
+  },
+  {
+   "web": "MUEBLE VEGA PISO 63X48cm",
+   "url": "https://www.firplak.com/producto/mueble-vega-piso-63x48cm/",
+   "carpeta": "vega-piso-63x48"
+  },
+  {
+   "web": "MUEBLE MACAO LIFE 63x48cm",
+   "url": "https://www.firplak.com/producto/mueble-macao-life-63x48cm/",
+   "carpeta": "macao-63x48"
+  },
+  {
+   "web": "MUEBLE GODAI SOPORTE ELEVADO 63x48cm",
+   "url": "https://www.firplak.com/producto/mueble-para-bano-godai-soporte-elevado-63x48cm/",
+   "carpeta": "godai-soporte-elevado-63x48"
+  },
+  {
+   "web": "MUEBLE GRECO 63x48cm",
+   "url": "https://www.firplak.com/producto/mueble-greco-63x48cm/",
+   "carpeta": "greco-63x48"
+  },
+  {
+   "web": "MUEBLE TIZIANO ELEVADO 63X48cm",
+   "url": "https://www.firplak.com/producto/mueble-elevado-tiziano-elevado-63x48cm-mitte-tambo-copia/",
+   "carpeta": "tiziano-63x48"
+  },
+  {
+   "web": "MUEBLE MONET 63x48cm",
+   "url": "https://www.firplak.com/producto/mueble-monet-63x48cm/",
+   "carpeta": "monet-63x48"
+  },
+  {
+   "web": "MUEBLE PICASSO ELEVADO 63x48CM",
+   "url": "https://www.firplak.com/producto/mueble-picasso-elevado-63x48cm/",
+   "carpeta": "picasso-63x48"
+  },
+  {
+   "web": "MUEBLE POLOCK ELEVADO 63x48CM",
+   "url": "https://www.firplak.com/producto/mueble-polock-elevado-63x48cm/",
+   "carpeta": "pollock-63x48"
+  },
+  {
+   "web": "MUEBLE MACAO CLASS 63x48cm",
+   "url": "https://www.firplak.com/producto/mueble-macao-class-63x48cm/",
+   "carpeta": "macao-63x48"
+  },
+  {
+   "web": "MUEBLE RAYO ELEVADO 63X48 cm",
+   "url": "https://www.firplak.com/producto/mueble-rayo-elevado-48x38-cm-copia/",
+   "carpeta": "rayo-elevado-63x48"
+  },
+  {
+   "web": "MUEBLE BASICO ELEVADO SIN MANIJAS 63X48cm",
+   "url": "https://www.firplak.com/producto/mueble-basico-elevado-sin-manijas-63x48cm/",
+   "carpeta": "basico-elevado-sin-manijas-63x48"
+  },
+  {
+   "web": "MUEBLE BASICO ELEVADO 63X48cm",
+   "url": "https://www.firplak.com/producto/mueble-basico-elevado-63x48cm/",
+   "carpeta": "basico-elevado-63x48"
+  },
+  {
+   "web": "MUEBLE VITELLI ELEVADO 63X48cm",
+   "url": "https://www.firplak.com/producto/mueble-vitelli-elevado-63x48cm/",
+   "carpeta": "vitelli-63x48"
+  },
+  {
+   "web": "TAPA MESON PARA LAVAMANOS VESSEL + MUEBLE BASICO ELEVADO SIN MANIJAS 63X48cm",
+   "url": "https://www.firplak.com/producto/tapa-vessel-mueble-basico-elevado-sin-manijas-63x48cm/",
+   "carpeta": "tapa-vessel-63x48 + basico-elevado-sin-manijas-63x48"
+  }
+ ]
+}

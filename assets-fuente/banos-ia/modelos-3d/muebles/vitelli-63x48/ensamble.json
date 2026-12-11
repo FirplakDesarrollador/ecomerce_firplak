@@ -1,0 +1,109 @@
+{
+ "producto_web": "MUEBLE VITELLI ELEVADO 63X48cm",
+ "fuente_fusion": "Muebles 63x48 combinados Firplak (proyecto Muebles) > Muebles 63x48:1 > Mueble Vitelli 63x48 ens:1, urn:adsk.wipprod:dm.lineage:i0UY3PlvSbCpmIQsrLTTEQ",
+ "exportado": "2026-12-09 vía MCP de Fusion, STL binario por pieza (malla alta), mm, Z arriba, frente hacia -Y; X centrado, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición (sin traslaciones)",
+ "dimensiones_mm": {
+  "ancho_x": 624.0,
+  "fondo_y": 476.0,
+  "alto_z": 480.0
+ },
+ "completo": "vitelli-63x48-completo.stl",
+ "notas": "",
+ "piezas": {
+  "puerta-viteli-63x48-class.stl": {
+   "pieza_fusion": "Puerta Viteli 63x48 class:1",
+   "grupo": "acabado",
+   "triangulos": 308
+  },
+  "parche-cajon-1-viteli-63x48-class.stl": {
+   "pieza_fusion": "Parche cajon 1 Viteli 63x48 class:1",
+   "grupo": "acabado",
+   "triangulos": 300
+  },
+  "parche-cajon-2-viteli-63x48-class.stl": {
+   "pieza_fusion": "parche cajon 2 Viteli 63x48 class:1",
+   "grupo": "acabado",
+   "triangulos": 300
+  },
+  "lat-der-viteli-63x48-class.stl": {
+   "pieza_fusion": "Lat der Viteli 63x48 class:1",
+   "grupo": "acabado",
+   "triangulos": 1004
+  },
+  "lat-cajon-izq-1-viteli-63x48-class.stl": {
+   "pieza_fusion": "Lat cajon izq 1 Viteli 63x48 class:1",
+   "grupo": "acabado",
+   "triangulos": 944
+  },
+  "ref-sup-viteli-63x48-class.stl": {
+   "pieza_fusion": "Ref sup Viteli 63x48 class:1",
+   "grupo": "acabado",
+   "triangulos": 252
+  },
+  "lat-izq-viteli-63x48-class.stl": {
+   "pieza_fusion": "Lat izq Viteli 63x48 class:1",
+   "grupo": "acabado",
+   "triangulos": 792
+  },
+  "ref-trasero-viteli-63x48-class.stl": {
+   "pieza_fusion": "Ref trasero Viteli 63x48 class:1",
+   "grupo": "acabado",
+   "triangulos": 692
+  },
+  "gola-sup-viteli-63x48-class.stl": {
+   "pieza_fusion": "Gola sup Viteli 63x48 class:1",
+   "grupo": "acabado",
+   "triangulos": 536
+  },
+  "division-viteli-63x48-class.stl": {
+   "pieza_fusion": "Division Viteli 63x48 class:1",
+   "grupo": "acabado",
+   "triangulos": 596
+  },
+  "base-viteli-63x48-class.stl": {
+   "pieza_fusion": "Base Viteli 63x48 class:1",
+   "grupo": "acabado",
+   "triangulos": 660
+  },
+  "trasero-de-cajon-2-viteli-63x48-class.stl": {
+   "pieza_fusion": "Trasero de cajon 2 Viteli 63x48 class:1",
+   "grupo": "acabado",
+   "triangulos": 788
+  },
+  "fondo-cajon-2-viteli-63x48-class.stl": {
+   "pieza_fusion": "Fondo cajon 2 Viteli 63x48 class:1",
+   "grupo": "fondo_cajon",
+   "triangulos": 1660
+  },
+  "lat-cajon-der-2-viteli-63x48-class.stl": {
+   "pieza_fusion": "Lat cajon der 2 Viteli 63x48 class:1",
+   "grupo": "acabado",
+   "triangulos": 944
+  },
+  "lat-cajon-izq-2-viteli-63x48-class.stl": {
+   "pieza_fusion": "Lat cajon izq 2 Viteli 63x48 class:1",
+   "grupo": "acabado",
+   "triangulos": 944
+  },
+  "trasero-de-cajon-1-viteli-63x48-class.stl": {
+   "pieza_fusion": "Trasero de cajon 1 Viteli 63x48 class:1",
+   "grupo": "acabado",
+   "triangulos": 788
+  },
+  "gola-cajones-viteli-63x48-class.stl": {
+   "pieza_fusion": "Gola cajones Viteli 63x48 class:1",
+   "grupo": "acabado",
+   "triangulos": 740
+  },
+  "fondo-cajon-1-viteli-63x48-class.stl": {
+   "pieza_fusion": "Fondo cajon 1 Viteli 63x48 class:1",
+   "grupo": "fondo_cajon",
+   "triangulos": 1660
+  },
+  "lat-cajon-der-1-viteli-63x48-class.stl": {
+   "pieza_fusion": "Lat cajon der 1 Viteli 63x48 class:1",
+   "grupo": "acabado",
+   "triangulos": 944
+  }
+ }
+}

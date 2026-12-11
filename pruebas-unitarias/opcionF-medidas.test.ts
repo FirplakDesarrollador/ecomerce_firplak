@@ -1,0 +1,37 @@
+import { describe, it, expect } from 'vitest';
+import { MEDIDAS_D, MUEBLES_D, LAVAMANOS_D, lavamanosDe, medidaDeMueble, mueblesDeMedida } from '../components/banos-muebles/opcion-f/catalogoOpcionD';
+import { leerSeleccionD, nombresD, sorprenderD } from '../components/banos-muebles/opcion-f/opcionDLogica';
+
+// Opción F: el selector de medida sale del manifiesto v5 (cabinet_info.medida y basins.*.medida).
+describe('Opción F · selector de medida', () => {
+  it('una medida está disponible solo si tiene un mueble con un cruce verificado', () => {
+    for (const m of MEDIDAS_D) {
+      const conCruce = mueblesDeMedida(m.id).some((x) => lavamanosDe(x.id).length > 0);
+      expect(m.disponible).toBe(conCruce);
+    }
+    expect(MEDIDAS_D.find((m) => m.id === '63x48')?.disponible).toBe(true);
+  });
+
+  it('cada mueble solo cruza con lavamanos de su misma medida', () => {
+    for (const m of MUEBLES_D)
+      for (const l of lavamanosDe(m.id)) expect(l.medidaId).toBe(m.medidaId);
+  });
+
+  it('48 × 38: Básico elevado con Oslo 48x38, con medida legible', () => {
+    if (!MEDIDAS_D.find((m) => m.id === '48x38')?.disponible) return; // aún sin publicar en el manifiesto
+    expect(mueblesDeMedida('48x38').map((m) => m.id)).toContain('basico-elevado-48x38');
+    const sel = leerSeleccionD('?mueble=basico-elevado-48x38&lavamanos=oslo&acabado=soder');
+    expect(sel).toEqual({ mueble: 'basico-elevado-48x38', lavamanos: 'oslo-48x38', acabado: 'soder' });
+    const n = nombresD(sel);
+    expect(n.lavamanos.medida).toBe('48 × 38 cm');
+    expect(n.mueble.medida).toBe('48 × 38 cm');
+    expect(LAVAMANOS_D.find((l) => l.id === 'oslo')?.medida).toBe('63 × 48 cm');
+  });
+
+  it('Sorpréndeme no cambia de medida', () => {
+    for (const m of MUEBLES_D) {
+      const s = sorprenderD({ mueble: m.id, lavamanos: lavamanosDe(m.id)[0]?.id ?? '', acabado: 'soder' }, () => 0.5);
+      expect(medidaDeMueble(s.mueble)).toBe(m.medidaId);
+    }
+  });
+});

@@ -1,0 +1,28 @@
+{
+ "registro_px": [
+  0.16,
+  0.07
+ ],
+ "IA1_zonas_px": [
+  0.32,
+  0.17,
+  0.21,
+  0.36,
+  0.09,
+  0.28,
+  0.34,
+  0.15,
+  0.62
+ ],
+ "IA1_silueta_p90_px": 3.69,
+ "bordes_internos_3D_en_IA_p90_px": 4.78,
+ "bordes_internos_nuevos_frac": 0.577,
+ "IA2_dE_lavamanos": {
+  "final_vs_ia": 2.89,
+  "entrada_vs_ia": 13.18
+ },
+ "IA4_costura": {
+  "fuera": -0.069,
+  "dentro": 0.024
+ }
+}

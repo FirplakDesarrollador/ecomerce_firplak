@@ -6,6 +6,8 @@ import {
   MUEBLES_D,
   acabadosDe,
   lavamanosDe,
+  medidaDeMueble,
+  mueblesDeMedida,
   capaLavamanosD,
   capaMuebleD,
   type CajaD,
@@ -71,9 +73,9 @@ function otro<T extends { id: string }>(lista: T[], actual: string, azar: () => 
   return resto[Math.min(resto.length - 1, Math.floor(azar() * resto.length))].id;
 }
 
-/** "Sorpréndeme": otro lavamanos, otro mueble y uno de sus acabados. */
+/** "Sorpréndeme": otro lavamanos, otro mueble de la misma medida y uno de sus acabados. */
 export function sorprenderD(sel: SeleccionD, azar: () => number = Math.random): SeleccionD {
-  const mueble = otro(MUEBLES_D, sel.mueble, azar);
+  const mueble = otro(mueblesDeMedida(medidaDeMueble(sel.mueble)), sel.mueble, azar);
   return normalizarD({
     lavamanos: otro(lavamanosDe(mueble), sel.lavamanos, azar),
     mueble,

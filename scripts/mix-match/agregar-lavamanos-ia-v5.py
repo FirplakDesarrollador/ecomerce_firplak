@@ -1,7 +1,9 @@
 """Agrega un lavamanos a la Opción F (escena v5) con el pase fotorrealista por capas (flujo 87890707).
 
   1. Render 3D:  blender -b -P scripts/modelos-3d/render-capas-v5.py -- lavamanos --solo <id>
-  2. python scripts/mix-match/agregar-lavamanos-ia-v5.py preparar <id>
+  2. python scripts/mix-match/agregar-lavamanos-ia-v5.py preparar <id> [--mueble vitelli] [--acabado soder]
+     (Medida nueva sin mueble publicado, p. ej. 48x38: antes `publicar-3d <id>` publica la capa 3D sin
+     cruces para que agregar-mueble-ia-v5.py la use en su entrada; luego mueble IA y después este paso.)
      Compone la escena publicada (fondo IA + sombra IA + mueble re-iluminado) con el lavamanos 3D:
      generados/chatgpt-piloto/lavamanos/<id>/entrada.png. Se edita en ChatGPT Image con la maestra
      aceptada (v2/maestra-B-1800.png) como referencia de luz y texturas → ia.png en la misma carpeta.
@@ -21,8 +23,9 @@ A = ROOT / 'assets-fuente/generativo-63x48/ambientes-v5'
 PUB = ROOT / 'public/images/muebles/capas-63x48-v5'
 MAN = PUB / 'manifest.json'
 CAT = json.loads((ROOT / 'scripts/mix-match/catalogo-mix-match.json').read_text(encoding='utf-8'))
-MUEBLE, ACABADO, AMB = 'vitelli', 'soder', 'moderno'
 modo, LID = sys.argv[1], sys.argv[2]
+def arg(n, d): return sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
+MUEBLE, ACABADO, AMB = arg('--mueble', 'vitelli'), arg('--acabado', 'soder'), 'moderno'
 D = A / 'generados/chatgpt-piloto/lavamanos' / LID; D.mkdir(parents=True, exist_ok=True)
 man = json.loads(MAN.read_text(encoding='utf-8'))
 W, H = 1800, 1200
@@ -30,7 +33,30 @@ f = man['product_frame']; FX, FY, FS, RES = f['x'], f['y'], f['width'], f['resol
 gb = lambda x, s: cv2.GaussianBlur(x, (0, 0), s).reshape(x.shape)
 
 
-def arg(n, d): return sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
+def ficha(lid, capa):
+    """Entrada del manifiesto para un lavamanos (nombre, forma y medida del catálogo)."""
+    lc = next(l for l in CAT['lavamanos'] if l['id'] == lid)
+    e = {'nombre': lc['nombre'], 'forma': lc['forma'], 'faucet': 'Negro', 'bounds': list(Image.open(capa).getbbox())}
+    if lc.get('medida'):
+        e['medida'] = lc['medida']
+    return e
+
+
+def webp(ruta):
+    buf = io.BytesIO(); Image.open(ruta).save(buf, 'WEBP', lossless=True, quality=94, method=6)
+    dat = buf.getvalue(); dst = PUB / f'v5-lavamanos-{LID}.{hashlib.sha256(dat).hexdigest()[:12]}.webp'
+    if not dst.exists(): dst.write_bytes(dat)
+    return '/images/muebles/capas-63x48-v5/' + dst.name
+
+
+if modo == 'publicar-3d':
+    # Capa 3D sin cruces: no se ofrece en la web (lavamanosDe exige cruce verificado) hasta el paso IA.
+    capa = A / f'capas/lavamanos-{LID}.png'
+    man['basins'][LID] = {'src': webp(capa), **ficha(LID, capa)}
+    MAN.write_text(json.dumps(man, ensure_ascii=False, indent=2), encoding='utf-8')
+    print('PUBLICADO 3D', man['basins'][LID]); sys.exit(0)
+
+
 def pub(src, modo_='RGBA'): return np.asarray(Image.open(PUB / Path(src).name).convert(modo_), np.float32) / 255
 def lin(x): return np.where(x <= .04045, x / 12.92, ((x + .055) / 1.055) ** 2.4)
 def srgb(x): x = np.clip(x, 0, 1); return np.where(x <= .0031308, x * 12.92, 1.055 * x ** (1 / 2.4) - .055)
@@ -115,12 +141,8 @@ hoja.save(D / 'comparacion-entrada-ia-final.png')
 print(json.dumps(inf, indent=1))
 
 if '--publicar' in sys.argv:
-    buf = io.BytesIO(); Image.open(D / f'lavamanos-{LID}-ia.png').save(buf, 'WEBP', lossless=True, quality=94, method=6)
-    dat = buf.getvalue(); dst = PUB / f'v5-lavamanos-{LID}.{hashlib.sha256(dat).hexdigest()[:12]}.webp'
-    if not dst.exists(): dst.write_bytes(dat)
-    lc = next(l for l in CAT['lavamanos'] if l['id'] == LID)
-    man['basins'][LID] = {'src': '/images/muebles/capas-63x48-v5/' + dst.name, 'nombre': lc['nombre'], 'forma': lc['forma'],
-                          'faucet': 'Negro', 'bounds': list(Image.open(D / f'lavamanos-{LID}-ia.png').getbbox()),
+    capa = D / f'lavamanos-{LID}-ia.png'
+    man['basins'][LID] = {'src': webp(capa), **ficha(LID, capa),
                           'piloto_ia': {'medicion': inf, 'entrada': str((D / 'entrada.png').relative_to(ROOT).as_posix())}}
     cr = next(c for c in CAT['cruces'] if (c['mueble'], c['lavamanos'], c['acabado']) == (MUEBLE, LID, ACABADO))
     man['verified_combinations'] = [c for c in man['verified_combinations'] if (c['mueble'], c['lavamanos']) != (MUEBLE, LID)]

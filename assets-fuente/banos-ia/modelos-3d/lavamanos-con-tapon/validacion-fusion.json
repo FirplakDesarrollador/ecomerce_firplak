@@ -293,5 +293,41 @@
     "unidades": "mm",
     "nota": "malla del cuerpo sólido Cuerpo1 (calculador de malla de Fusion, calidad muy alta); la exportación STL de la ocurrencia daba solo una superficie abierta. Holgura sobre la cúpula del tapón: 3,1 mm",
     "exportado": "2026-12-09"
+  },
+  "oslo-48x38-tapon.stl": {
+    "sha256": "9bb35c25467b12244c908f9eeae03ca0bdb58f958a81ec753683daf82f47a628",
+    "triangulos": 10910,
+    "fuente_fusion": "Oslo 48x38 REAL ens v1 (Lavamanos/Oslo/Oslo 48x38), creado 2026-12-11; unión rígida 'Tapon'",
+    "base_pestana_mm": [
+      0.0,
+      -27.5,
+      -126.823
+    ],
+    "eje_arriba": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "unidades": "mm",
+    "exportado": "2026-12-11 STL binario, malla alta",
+    "nota": "Misma regla de asiento (avellanado a r=31,4 mm: -126,85 mm; ref. Oslo 63x48 +0,027). Cuerpo principal sin interferencia; la tuerca inferior cruza la base (2,7 cm3), no se ve desde arriba."
+  },
+  "oslo-48x38-con-tapon.stl": {
+    "sha256": "904a389843b957718e4e06bdd790e13d79893e4ecb016f4294c02c2c364ac66d",
+    "triangulos": 21044,
+    "fuente_fusion": "Oslo 48x38 REAL ens v1 (Lavamanos/Oslo/Oslo 48x38), creado 2026-12-11; unión rígida 'Tapon'",
+    "base_pestana_mm": [
+      0.0,
+      -27.5,
+      -126.823
+    ],
+    "eje_arriba": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "unidades": "mm",
+    "exportado": "2026-12-11 STL binario, malla alta",
+    "nota": "Misma regla de asiento (avellanado a r=31,4 mm: -126,85 mm; ref. Oslo 63x48 +0,027). Cuerpo principal sin interferencia; la tuerca inferior cruza la base (2,7 cm3), no se ve desde arriba."
   }
 }

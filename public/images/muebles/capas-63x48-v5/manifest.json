@@ -46,7 +46,8 @@
       "thumb": "/images/muebles/capas-63x48-v5/v5-ambiente-moderno-mini.a738434f859c.webp",
       "shadows": {
         "vitelli": "/images/muebles/capas-63x48-v5/v5-sombra-moderno-vitelli.e6e2b5f079d6.webp",
-        "tiziano": "/images/muebles/capas-63x48-v5/v5-sombra-moderno-tiziano.b2a3a7269c92.webp"
+        "tiziano": "/images/muebles/capas-63x48-v5/v5-sombra-moderno-tiziano.b2a3a7269c92.webp",
+        "basico-elevado-48x38": "/images/muebles/capas-63x48-v5/v5-sombra-moderno-basico-elevado-48x38.a126abf1d2b7.webp"
       }
     }
   ],
@@ -165,6 +166,50 @@
         },
         "entrada": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/lavamanos/bari/entrada.png"
       }
+    },
+    "oslo-48x38": {
+      "src": "/images/muebles/capas-63x48-v5/v5-lavamanos-oslo-48x38.14e0f80cd3df.webp",
+      "nombre": "Oslo",
+      "forma": "Poceta rectangular",
+      "faucet": "Negro",
+      "bounds": [
+        270,
+        132,
+        1246,
+        742
+      ],
+      "medida": "48x38",
+      "piloto_ia": {
+        "medicion": {
+          "registro_px": [
+            0.16,
+            0.07
+          ],
+          "IA1_zonas_px": [
+            0.32,
+            0.17,
+            0.21,
+            0.36,
+            0.09,
+            0.28,
+            0.34,
+            0.15,
+            0.62
+          ],
+          "IA1_silueta_p90_px": 3.69,
+          "bordes_internos_3D_en_IA_p90_px": 4.78,
+          "bordes_internos_nuevos_frac": 0.577,
+          "IA2_dE_lavamanos": {
+            "final_vs_ia": 2.89,
+            "entrada_vs_ia": 13.18
+          },
+          "IA4_costura": {
+            "fuera": -0.069,
+            "dentro": 0.024
+          }
+        },
+        "entrada": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/lavamanos/oslo-48x38/entrada.png"
+      }
     }
   },
   "cabinets": {
@@ -193,6 +238,19 @@
           ]
         }
       }
+    },
+    "basico-elevado-48x38": {
+      "soder": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x38-soder-cerrado.7b8ff93713ab.webp",
+          "bounds": [
+            271,
+            298,
+            1236,
+            1408
+          ]
+        }
+      }
     }
   },
   "cabinet_info": {
@@ -205,6 +263,11 @@
       "nombre": "Tiziano",
       "descripcion": "Elevado · puerta y dos cajones",
       "medida": "63x48"
+    },
+    "basico-elevado-48x38": {
+      "nombre": "Básico elevado",
+      "descripcion": "Elevado · una puerta",
+      "medida": "48x38"
     }
   },
   "finishes": {
@@ -253,6 +316,13 @@
       "acabado": "soder",
       "estado": "cerrado",
       "fuente": "firplak.com, LAVAMANOS BARI + MUEBLE VITELLI 63X48, consultado 2026-11-23"
+    },
+    {
+      "mueble": "basico-elevado-48x38",
+      "lavamanos": "oslo-48x38",
+      "acabado": "soder",
+      "estado": "cerrado",
+      "fuente": "Confirmado por el usuario (Mercadeo) 2026-12-11; firplak.com no publica el combo (consultado 2026-12-11: la ficha del mueble sugiere Eco 48x38). Soder por decisión del usuario; la web vende Carbono, Bali, Nola y Tambo."
     }
   ],
   "not_offered": [
@@ -346,6 +416,46 @@
         }
       },
       "entrada": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/muebles/tiziano-soder/entrada.png"
+    },
+    "basico-elevado-48x38-soder": {
+      "medicion": {
+        "registro_px": [
+          -0.08,
+          -0.6
+        ],
+        "IA1_zonas_px": [
+          0.29,
+          0.38,
+          0.35,
+          0.2,
+          0.23,
+          0.13,
+          0.14,
+          0.32,
+          0.24
+        ],
+        "IA1_silueta_mueble_p90_px": 2.87,
+        "tono_ia_vs_fondo": 1.014,
+        "IA2_dE_mueble": {
+          "final_vs_ia": 9.54,
+          "entrada_vs_ia": 13.58
+        },
+        "IA2_dE_zona_sombra": {
+          "final_vs_ia": 2.13,
+          "entrada_vs_ia": 4.53
+        },
+        "S3_contacto": {
+          "izq": 0.19,
+          "der": -0.027
+        },
+        "IA5_halo_borde": 0.103,
+        "IA5_halo_donde_px": [
+          1016,
+          968
+        ],
+        "IA5_estado": "OK"
+      },
+      "entrada": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/muebles/basico-elevado-48x38-soder/entrada.png"
     }
   }
 }

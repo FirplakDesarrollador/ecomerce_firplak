@@ -84,5 +84,35 @@
       "cy": -0.04249999999999994,
       "diametro_mm": 29.0
     }
+  },
+  "oslo-48x38": {
+    "archivo": "oslo-48x38-con-tapon.stl",
+    "dims_mm": [
+      480.0,
+      380.3,
+      211.8
+    ],
+    "traslacion_m": [
+      0.0,
+      -0.19024,
+      0.51
+    ],
+    "contacto_mueble": {
+      "cx_mm": 0.0,
+      "atras_mm": 0.02,
+      "apoyo_mm": 480.0
+    },
+    "grifo_xy_mm": [
+      0.0,
+      -48.5
+    ],
+    "grifo_deck_z_mm": 510.0,
+    "grifo_dz_mm": -31.72,
+    "grifo_dy_mm": -12.54,
+    "perforacion": {
+      "cx": 2.7755575615628914e-17,
+      "cy": -0.048499999999999946,
+      "diametro_mm": 31.0
+    }
   }
 }

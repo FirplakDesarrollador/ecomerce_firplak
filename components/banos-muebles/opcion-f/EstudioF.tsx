@@ -13,11 +13,11 @@ import { AMBIENTES_D, AMBIENTE_INICIAL_D, ambienteD, escribirAmbienteD, leerAmbi
 import {
   INICIAL_D,
   MEDIDAS_D,
-  MEDIDA_INICIAL_D,
-  MUEBLES_D,
   TOTAL_COMBINACIONES_D,
   acabadosDe,
   lavamanosDe,
+  medidaDeMueble,
+  mueblesDeMedida,
   capaLavamanosD,
   capaMuebleD,
   type EstadoD,
@@ -75,7 +75,7 @@ export default function EstudioF() {
         return lista.findIndex((p) => p.id === siguiente[fila]) >= lista.findIndex((p) => p.id === anterior.sel[fila]) ? 1 : -1;
       };
       return { sel: siguiente, direcciones: {
-        mueble: direccion('mueble', MUEBLES_D),
+        mueble: direccion('mueble', mueblesDeMedida(medidaDeMueble(siguiente.mueble))),
         lavamanos: direccion('lavamanos', lavamanosDe(siguiente.mueble)),
       } };
     }), []);
@@ -84,7 +84,6 @@ export default function EstudioF() {
   const [ambiente, setAmbiente] = useState(AMBIENTE_INICIAL_D);
   const [listo, setListo] = useState(false);
   const [galeria, setGaleria] = useState<Galeria>(null);
-  const [medida, setMedida] = useState(MEDIDA_INICIAL_D);
   const [aviso, setAviso] = useState<string | null>(null);
   const [copiado, setCopiado] = useState(false);
   const [cab, setCab] = useState(0);
@@ -94,6 +93,9 @@ export default function EstudioF() {
   const n = nombresD(sel);
   const acabados = acabadosDe(sel.mueble);
   const lavamanos = lavamanosDe(sel.mueble);
+  // La medida la define el mueble elegido: el carrusel y la galería de muebles solo muestran esa medida.
+  const medida = medidaDeMueble(sel.mueble);
+  const muebles = mueblesDeMedida(medida);
   const hayAbierto = !!capaMuebleD(sel.mueble, sel.acabado, 'abierto');
   const abrir = estado === 'abierto' && hayAbierto;
 
@@ -131,7 +133,13 @@ export default function EstudioF() {
   const pasar = (fila: 'lavamanos' | 'mueble', paso: number) =>
     fila === 'lavamanos'
       ? setSel((s) => normalizarD({ ...s, lavamanos: rotar(lavamanosDe(s.mueble), s.lavamanos, paso) }), { fila, sentido: paso })
-      : setSel((s) => normalizarD({ ...s, mueble: rotar(MUEBLES_D, s.mueble, paso) }), { fila, sentido: paso });
+      : setSel((s) => normalizarD({ ...s, mueble: rotar(mueblesDeMedida(medidaDeMueble(s.mueble)), s.mueble, paso) }), { fila, sentido: paso });
+  // Cambiar de medida: primer mueble de esa medida con su primer lavamanos compatible y el acabado vigente si lo tiene.
+  const elegirMedida = (id: string) => {
+    if (id === medida) return;
+    const primero = mueblesDeMedida(id)[0];
+    if (primero) setSel((s) => normalizarD({ ...s, mueble: primero.id, lavamanos: '' }));
+  };
 
   const urlCombinacion = () => `${window.location.origin}${RUTA_ESTUDIO_D}${escribirAmbienteD(escribirSeleccionD('', sel), ambiente)}`;
   const cotizar = () => window.open(enlaceCotizacionD(sel, urlCombinacion()), '_blank', 'noopener,noreferrer');
@@ -181,7 +189,7 @@ export default function EstudioF() {
                     aria-checked={elegida}
                     aria-disabled={!m.disponible}
                     title={m.disponible ? `${m.nombre} cm` : `${m.nombre} cm · pronto`}
-                    onClick={() => (m.disponible ? setMedida(m.id) : setAviso(`Las piezas de ${m.nombre} cm llegan pronto al estudio. Por ahora puedes combinar las de 63 × 48 cm.`))}
+                    onClick={() => (m.disponible ? elegirMedida(m.id) : setAviso(`Las piezas de ${m.nombre} cm llegan pronto al estudio. Por ahora puedes combinar las de ${MEDIDAS_D.filter((x) => x.disponible).map((x) => x.nombre).join(' y ')} cm.`))}
                     className={`relative flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 px-1 py-1 text-xs tracking-wide transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                       elegida
                         ? 'font-semibold text-white after:absolute after:inset-x-0 after:bottom-2 after:h-[1.5px] after:bg-white'
@@ -239,9 +247,11 @@ export default function EstudioF() {
             )}
           </div>
 
-          <p className="pointer-events-none absolute bottom-4 left-1/2 z-20 hidden -translate-x-1/2 text-[11px] text-white/45 lg:block">
-            Desliza o usa las flechas para cambiar el lavamanos o el mueble
-          </p>
+          {(lavamanos.length > 1 || muebles.length > 1) && (
+            <p className="pointer-events-none absolute bottom-4 left-1/2 z-20 hidden -translate-x-1/2 text-[11px] text-white/45 lg:block">
+              Desliza o usa las flechas para cambiar {lavamanos.length > 1 && muebles.length > 1 ? 'el lavamanos o el mueble' : lavamanos.length > 1 ? 'el lavamanos' : 'el mueble'}
+            </p>
+          )}
 
           {!listo && (
             <div className="absolute inset-0 z-30 flex items-center justify-center" role="status">
@@ -270,7 +280,7 @@ export default function EstudioF() {
         >
           <div>
             <div id="galeria-d" className="flex gap-2 overflow-x-auto rounded-2xl p-2" style={VIDRIO_DENSO} role="radiogroup" aria-label={galeria === 'muebles' ? 'Galería de muebles' : 'Galería de lavamanos'}>
-              {(galeria === 'muebles' ? MUEBLES_D : lavamanos).map((item) => {
+              {(galeria === 'muebles' ? muebles : lavamanos).map((item) => {
                 const esMueble = galeria === 'muebles';
                 const elegido = esMueble ? item.id === sel.mueble : item.id === sel.lavamanos;
                 const src = esMueble ? capaMuebleD(item.id, acabadoVisibleD(item.id, sel.acabado), 'cerrado')!.src

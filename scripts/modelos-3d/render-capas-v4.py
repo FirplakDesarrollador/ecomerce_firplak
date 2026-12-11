@@ -40,6 +40,21 @@ RENDER_VERSION = 'v4.2-registro'  # subir si cambia la lógica de render: invali
 
 ROOT = Path(__file__).resolve().parents[2]
 CATALOGO = json.loads((ROOT / 'scripts/mix-match/catalogo-mix-match.json').read_text(encoding='utf-8'))
+
+
+def solo_escena(cat):
+    """Entradas del registro de esta escena: las que traen `escenas` (p. ej., la medida 48x38, solo v5) se
+    omiten en las demás. Sin `escenas` aplica a todas (las entradas de la Opción D no cambian ni su huella)."""
+    eid = cat['escena']['id']
+    en = lambda x: eid in x.get('escenas', [eid])  # noqa: E731
+    cat = dict(cat, muebles=[m for m in cat['muebles'] if en(m)], lavamanos=[x for x in cat['lavamanos'] if en(x)],
+               cruces=[c for c in cat['cruces'] if en(c)], grupos_corte={k: g for k, g in cat['grupos_corte'].items() if en(g)})
+    ids = {m['id'] for m in cat['muebles']} | {x['id'] for x in cat['lavamanos']}
+    casos = [c for c in cat['publicacion']['casos_contorno'] if set(c) <= ids]
+    return dict(cat, publicacion=dict(cat['publicacion'], casos_contorno=casos))
+
+
+CATALOGO = solo_escena(CATALOGO)
 V4 = ROOT / CATALOGO['escena']['carpeta']
 
 _src = ROOT / 'scripts/modelos-3d/escena-v4.py'
@@ -72,14 +87,27 @@ GLB_VITELLI = 'public/models/muebles/vitelli-63.glb'
 # Anclaje unificado de lavamanos STL por geometrías reales de contacto (mueble <-> lavamanos <-> grifo).
 BORDE = 0.003
 GRIFO_Y_SIN_PERFORACION = -0.036
-# Límites de carcasa en planta donde los muebles del grupo tapa-48 alojan la poceta sin fugas.
+# Límites de carcasa en planta donde los muebles del grupo tapa-48 alojan la poceta sin fugas
+# (otro grupo los declara en `poceta_limites_m`).
 POCETA_LIMITES_M = {'x_min': -0.312, 'x_max': 0.312, 'y_min': -0.472, 'y_max': 0.0}
 
-assert len(GRUPOS) == 1, ('Un segundo grupo de corte exige capas de lavamanos por grupo en el manifiesto '
-                          'y en la web; hoy hay un solo grupo.')
+# Grupos de corte: el primero (tapa-48, Vitelli del GLB) es el de siempre. Otro grupo (tapa-38, medida 48x38)
+# usa un mueble STL como corte, anclado al mismo plano de contacto (centro, espalda y tapa); cada lavamanos
+# dice su grupo (por defecto el primero) y se renderiza con el mueble de corte de su grupo como holdout.
 GRUPO_ID, GRUPO = next(iter(GRUPOS.items()))
+assert MUEBLES[GRUPO['mueble_corte']]['fuente']['tipo'] == 'glb_vitelli', 'el primer grupo de corte es el del GLB'
+for _gid, _g in GRUPOS.items():
+    assert MUEBLES[_g['mueble_corte']]['grupo_corte'] == _gid, _gid
+for _l in LAVAMANOS.values():
+    assert _l.get('grupo_corte', GRUPO_ID) in GRUPOS, _l['id']
+
+
+def grupo_de(lid):
+    return LAVAMANOS[lid].get('grupo_corte', GRUPO_ID)
+
+
 for _m in MUEBLES.values():
-    assert _m['grupo_corte'] == GRUPO_ID, _m['id']
+    assert _m['grupo_corte'] in GRUPOS, _m['id']
     assert _m['estados'] == ['cerrado'], f"{_m['id']}: solo hay capas del estado cerrado"
     for _a in _m['acabados']:
         assert _a in ACABADOS, (_m['id'], _a)
@@ -138,10 +166,11 @@ def entradas_producto():
 
 
 def entradas_lavamanos(lid):
-    corte = GRUPO['mueble_corte']
+    grupo = GRUPOS[grupo_de(lid)]
+    corte = grupo['mueble_corte']
     return {'lavamanos': LAVAMANOS[lid], 'stl_sha': sha_archivo(LAVAMANOS[lid]['fuente']['archivo']),
             'griferia': CATALOGO['griferia'], 'griferia_sha': sha_archivo(CATALOGO['griferia']['fuente']),
-            'grupo': GRUPO, 'corte': entradas_mueble(corte)}
+            'grupo': grupo, 'corte': entradas_mueble(corte)}
 
 
 # ---- Escena ----------------------------------------------------------------------------------------
@@ -301,14 +330,15 @@ def importar_stl(fuente, suavizar=True):
     return nuevos
 
 
-def uv_planas(mesh):
-    """UV físicas en metros (repetición de 0,7 m del material), por eje dominante de cada cara."""
+def uv_planas(mesh, k=1.0):
+    """UV físicas en metros (repetición de 0,7 m del material), por eje dominante de cada cara. `k` pasa las
+    coordenadas de la malla a metros (el importador STL de Blender 5 deja la escala mm->m en el objeto)."""
     uv = mesh.uv_layers.get('UVMap') or mesh.uv_layers.new(name='UVMap')
     for polygon in mesh.polygons:
         axis = max(range(3), key=lambda i: abs(polygon.normal[i]))
         for i in polygon.loop_indices:
             x, y, z = mesh.vertices[mesh.loops[i].vertex_index].co
-            uv.data[i].uv = ((-y if axis == 0 else x), (y if axis == 2 else z))
+            uv.data[i].uv = ((-y if axis == 0 else x) * k, (y if axis == 2 else z) * k)
 
 
 def importar_obj(m, textura, acabado=None):
@@ -371,20 +401,35 @@ def importar_mueble(mid, acabado, glb=None):
     if tipo == 'obj':
         return importar_obj(m, textura, acabado)
     if tipo == 'stl':
-        # Mueble nuevo en STL (Fusion, mm): se ancla al plano de contacto del grupo de corte
-        # (centro X, espalda contra la pared y tapa a la altura del grupo). Sin probar aún con un mueble real.
-        corte = [o for o in (glb or cargar_glb()) if o.name.startswith('Carcasa_') and not o.hide_render]
+        # Mueble en STL (Fusion, mm): se ancla al plano de contacto del GLB (centro X, espalda contra la pared y
+        # tapa a la altura del grupo tapa-48); así un grupo de otra medida queda en el mismo sitio, a escala real.
+        # Con `ensamble` (ensamble.json de la exportación) se importa pieza por pieza: grupo `acabado` con el
+        # acabado y `manija` en aluminio; sin él, el STL completo va todo con el acabado.
+        glb = glb or cargar_glb()
+        corte = [o for o in glb if o.name.startswith('Carcasa_')]
         ref = marco_contacto(corte)
-        objs = importar_stl(m['fuente'], suavizar=False)
+        material = aplicar_ajuste_acabado(lib['material_acabado'](textura), acabado)
+        manija = lib['principled']('ManijaAluminioSTL', (0.78, 0.78, 0.77), 0.28, metal=1.0)
+        if m['fuente'].get('ensamble'):
+            ens = json.loads((ROOT / m['fuente']['ensamble']).read_text(encoding='utf-8'))
+            carpeta = Path(m['fuente']['ensamble']).parent
+            objs, grupos_ = [], []
+            for archivo, pieza in ens['piezas'].items():
+                nuevos = importar_stl(dict(m['fuente'], archivo=(carpeta / archivo).as_posix()), suavizar=False)
+                objs += nuevos
+                grupos_ += [pieza['grupo']] * len(nuevos)
+        else:
+            objs = importar_stl(m['fuente'], suavizar=False)
+            grupos_ = ['acabado'] * len(objs)
         pts = vertices(objs)
         mn, mx = pts.min(0), pts.max(0)
         delta = Vector((ref['cx'] - (mn[0] + mx[0]) / 2, ref['atras'] - mx[1], ref['tope'] - mx[2]))
-        material = aplicar_ajuste_acabado(lib['material_acabado'](textura), acabado)
-        for o in objs:
+        for o, g in zip(objs, grupos_):
             o.location += delta
             o.data.materials.clear()
-            o.data.materials.append(material)
-            uv_planas(o.data)
+            o.data.materials.append(manija if g == 'manija' else material)
+            uv_planas(o.data, o.scale[0])
+            o['mueble_id'] = mid
         bpy.context.view_layer.update()
         return objs
     raise ValueError(f'{mid}: tipo de fuente no soportado: {tipo}')
@@ -459,6 +504,12 @@ def lavamanos_stl(objs, lid, ref_cab=None):
     """Importa el STL de ingeniería, lo ancla al plano de contacto del mueble y asienta el grifo."""
     oslo_glb = [o for o in objs if o.name.startswith('Lavamanos_') and not o.hide_render]
     grifo = [o for o in objs if o.name.startswith('Grifo_') and not o.hide_render]
+    grupo = GRUPOS[grupo_de(lid)]
+    limites = grupo.get('poceta_limites_m', POCETA_LIMITES_M)
+    if ref_cab is None and MUEBLES[grupo['mueble_corte']]['fuente']['tipo'] != 'glb_vitelli':
+        corte = [o for o in bpy.data.objects if o.get('mueble_id') == grupo['mueble_corte']]
+        assert corte, f"{lid}: importar antes el mueble de corte {grupo['mueble_corte']}"
+        ref_cab = marco_contacto(corte)
     if ref_cab is None:
         ref_cab = marco_contacto([o for o in objs if o.name.startswith('Carcasa_') and not o.hide_render])
     for o in oslo_glb:
@@ -480,8 +531,8 @@ def lavamanos_stl(objs, lid, ref_cab=None):
     assert abs(a2['apoyo'] - ref_cab['tope']) < 1e-4, (lid, a2['apoyo'], ref_cab['tope'])
     poceta = pts_anclados[pts_anclados[:, 2] < ref_cab['tope'] - 0.0005]
     if len(poceta):
-        assert poceta[:, 0].min() >= POCETA_LIMITES_M['x_min'] and poceta[:, 0].max() <= POCETA_LIMITES_M['x_max'], lid
-        assert poceta[:, 1].min() >= POCETA_LIMITES_M['y_min'] and poceta[:, 1].max() <= POCETA_LIMITES_M['y_max'], lid
+        assert poceta[:, 0].min() >= limites['x_min'] and poceta[:, 0].max() <= limites['x_max'], lid
+        assert poceta[:, 1].min() >= limites['y_min'] and poceta[:, 1].max() <= limites['y_max'], lid
     info_grifo = asentar_grifo(grifo, stl, ref_cab['cx'])
     return stl, {
         'archivo': Path(LAVAMANOS[lid]['fuente']['archivo']).name,
@@ -516,18 +567,26 @@ def fase_muebles():
 
 
 def comprobar_grupo():
-    """Todos los muebles del grupo comparten plano de contacto con el mueble de corte (±0,5 mm)."""
+    """Todos los muebles de cada grupo comparten plano de contacto con su mueble de corte (±0,5 mm)."""
     preparar_producto()
     glb = cargar_glb()
     ref = marco_contacto([o for o in glb if o.name.startswith('Carcasa_') and not o.hide_render])
+    refs = {GRUPO_ID: ref}
+    for gid, g in GRUPOS.items():
+        if gid != GRUPO_ID:
+            objs = importar_mueble(g['mueble_corte'], MUEBLES[g['mueble_corte']]['acabados'][0], glb)
+            refs[gid] = marco_contacto(objs)
+            for o in objs:
+                o.hide_render = True
     marcos = {}
     for mid in MUEBLES:
-        if mid == GRUPO['mueble_corte']:
+        g = MUEBLES[mid]['grupo_corte']
+        if mid == GRUPOS[g]['mueble_corte']:
             continue
         objs = importar_mueble(mid, MUEBLES[mid]['acabados'][0], glb)
         marcos[mid] = marco_contacto(objs)
         for k in ('cx', 'atras', 'tope'):
-            assert abs(marcos[mid][k] - ref[k]) <= 0.0005, (mid, k, marcos[mid][k], ref[k])
+            assert abs(marcos[mid][k] - refs[g][k]) <= 0.0005, (mid, k, marcos[mid][k], refs[g][k])
         for o in objs:
             o.hide_render = True
     return ref, marcos
@@ -549,6 +608,13 @@ def fase_lavamanos():
         for o in objs:
             if kind(o) == 'mueble':
                 o.is_holdout = True  # el mueble de corte tapa la parte del lavamanos que queda dentro
+        corte = GRUPOS[grupo_de(lid)]['mueble_corte']
+        if MUEBLES[corte]['fuente']['tipo'] != 'glb_vitelli':  # grupo de otra medida: su mueble STL es el corte
+            for o in importar_mueble(corte, MUEBLES[corte]['acabados'][0], objs):
+                o.is_holdout = True
+            for o in objs:
+                if kind(o) == 'mueble':
+                    o.hide_render = True
         _, info[lid] = lavamanos_stl(objs, lid)
         render(s, *todo[lid])
     if not prueba:
@@ -602,8 +668,17 @@ def fase_escena():
         s = preparar_producto()
         esc['camara_ambiente'](s)
         glb = cargar_glb()
-        lavamanos_stl(glb, lid)
-        if mid != GRUPO['mueble_corte']:
+        corte = GRUPOS[grupo_de(lid)]['mueble_corte']
+        if MUEBLES[corte]['fuente']['tipo'] != 'glb_vitelli':  # grupo de otra medida (p. ej., 48x38)
+            assert mid == corte, ('solo el mueble de corte tiene caso de contorno en ese grupo', mid, lid)
+            importar_mueble(mid, acabado, glb)
+            for o in glb:
+                if kind(o) == 'mueble':
+                    o.hide_render = True
+            lavamanos_stl(glb, lid)
+        else:
+            lavamanos_stl(glb, lid)
+        if mid != GRUPO['mueble_corte'] and mid != corte:
             for o in glb:
                 if kind(o) == 'mueble':
                     o.hide_render = True

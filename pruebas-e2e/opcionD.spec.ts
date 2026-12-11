@@ -170,10 +170,11 @@ test('las piezas salen lateralmente, entran por el lado contrario y se pueden in
     await page.locator('[data-escena-capas]').evaluate(root => root.getAnimations({ subtree: true }).forEach(animation => animation.finish()));
     await expect.poll(() => page.locator('[data-escena-capas]').evaluate(root => root.getAnimations({ subtree: true }).length)).toBe(0);
   };
-  // Muebles en el orden publicado (registro del catálogo). Con dos, el segundo avance da la vuelta
-  // y mantiene el sentido; con más, simplemente avanza.
+  // Muebles en el orden publicado (registro del catálogo), solo los de la medida del primero: las flechas
+  // recorren la medida elegida. Con dos, el segundo avance da la vuelta y mantiene el sentido.
   const manifest = await (await page.request.get(`${BASE}/images/muebles/capas-63x48/manifest.json`)).json();
-  const m = Object.keys(manifest.cabinets);
+  const medidaInicial = manifest.cabinet_info[Object.keys(manifest.cabinets)[0]].medida;
+  const m = Object.keys(manifest.cabinets).filter(id => manifest.cabinet_info[id].medida === medidaInicial);
   const acabadoInicial = Object.keys(manifest.cabinets[m[0]])[0];
   for (const [boton, entra, sale, signo] of [
     ['Mueble siguiente', m[1], m[0], 1],
@@ -326,5 +327,26 @@ test('cada acabado publicado se compone en sus cruces y entra con fundido en el 
       await expect(page.locator('[data-capa="mueble"][data-activa="true"]')).toHaveAttribute('data-seleccion', `${mid}__${nuevo}`);
       expect(await lav!.evaluate(node => node === document.querySelector('[data-capa="lavamanos"][data-activa="true"]'))).toBe(true);
     }
+  }
+});
+
+test('el selector de medida cambia a los muebles de esa medida y sus lavamanos', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const manifest = await (await page.request.get(`${BASE}/images/muebles/capas-63x48/manifest.json`)).json();
+  const info = manifest.cabinet_info as Record<string, { medida: string }>;
+  const medidas = [...new Set(Object.values(info).map(i => i.medida))];
+  await page.goto(URL_ESTUDIO);
+  await expect(page.getByText('Cargando tu combinación', { exact: true })).toHaveCount(0);
+  for (const medida of [...medidas.slice(1), medidas[0]]) {
+    await page.getByRole('radio', { name: medida.replace('x', ' × '), exact: true }).click();
+    const mueble = Object.keys(info).find(id => info[id].medida === medida)!;
+    await expect(page.locator('[data-capa="mueble"][data-activa="true"]')).toHaveAttribute('data-pieza', mueble);
+    await expect(page).toHaveURL(new RegExp(`mueble=${mueble}`));
+    const lav = await page.locator('[data-capa="lavamanos"][data-activa="true"]').getAttribute('data-pieza');
+    expect(manifest.verified_combinations.some((c: { mueble: string; lavamanos: string }) => c.mueble === mueble && c.lavamanos === lav)).toBe(true);
+    // Las flechas de mueble no salen de la medida elegida.
+    await page.getByRole('button', { name: 'Mueble siguiente', exact: true }).click();
+    const siguiente = await page.locator('[data-capa="mueble"][data-activa="true"]').getAttribute('data-pieza');
+    expect(info[siguiente!].medida).toBe(medida);
   }
 });

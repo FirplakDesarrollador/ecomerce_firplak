@@ -13,13 +13,13 @@ import { AMBIENTES_D, AMBIENTE_INICIAL_D, ambienteD, escribirAmbienteD, leerAmbi
 import {
   INICIAL_D,
   MEDIDAS_D,
-  MEDIDA_INICIAL_D,
-  MUEBLES_D,
   TOTAL_COMBINACIONES_D,
   acabadosDe,
   lavamanosDe,
   capaLavamanosD,
   capaMuebleD,
+  medidaDe,
+  mueblesDeMedida,
   type EstadoD,
   type SeleccionD,
 } from './catalogoOpcionD';
@@ -75,7 +75,7 @@ export default function EstudioD() {
         return lista.findIndex((p) => p.id === siguiente[fila]) >= lista.findIndex((p) => p.id === anterior.sel[fila]) ? 1 : -1;
       };
       return { sel: siguiente, direcciones: {
-        mueble: direccion('mueble', MUEBLES_D),
+        mueble: direccion('mueble', mueblesDeMedida(medidaDe(siguiente.mueble))),
         lavamanos: direccion('lavamanos', lavamanosDe(siguiente.mueble)),
       } };
     }), []);
@@ -84,7 +84,6 @@ export default function EstudioD() {
   const [ambiente, setAmbiente] = useState(AMBIENTE_INICIAL_D);
   const [listo, setListo] = useState(false);
   const [galeria, setGaleria] = useState<Galeria>(null);
-  const [medida, setMedida] = useState(MEDIDA_INICIAL_D);
   const [aviso, setAviso] = useState<string | null>(null);
   const [copiado, setCopiado] = useState(false);
   const [cab, setCab] = useState(0);
@@ -92,6 +91,9 @@ export default function EstudioD() {
   const urlLeida = useRef(false);
 
   const n = nombresD(sel);
+  // La medida sigue al mueble elegido (también al abrir un enlace compartido).
+  const medida = medidaDe(sel.mueble);
+  const muebles = mueblesDeMedida(medida);
   const acabados = acabadosDe(sel.mueble);
   const lavamanos = lavamanosDe(sel.mueble);
   const hayAbierto = !!capaMuebleD(sel.mueble, sel.acabado, 'abierto');
@@ -131,7 +133,7 @@ export default function EstudioD() {
   const pasar = (fila: 'lavamanos' | 'mueble', paso: number) =>
     fila === 'lavamanos'
       ? setSel((s) => normalizarD({ ...s, lavamanos: rotar(lavamanosDe(s.mueble), s.lavamanos, paso) }), { fila, sentido: paso })
-      : setSel((s) => normalizarD({ ...s, mueble: rotar(MUEBLES_D, s.mueble, paso) }), { fila, sentido: paso });
+      : setSel((s) => normalizarD({ ...s, mueble: rotar(mueblesDeMedida(medidaDe(s.mueble)), s.mueble, paso) }), { fila, sentido: paso });
 
   const urlCombinacion = () => `${window.location.origin}${RUTA_ESTUDIO_D}${escribirAmbienteD(escribirSeleccionD('', sel), ambiente)}`;
   const cotizar = () => window.open(enlaceCotizacionD(sel, urlCombinacion()), '_blank', 'noopener,noreferrer');
@@ -181,7 +183,9 @@ export default function EstudioD() {
                     aria-checked={elegida}
                     aria-disabled={!m.disponible}
                     title={m.disponible ? `${m.nombre} cm` : `${m.nombre} cm · pronto`}
-                    onClick={() => (m.disponible ? setMedida(m.id) : setAviso(`Las piezas de ${m.nombre} cm llegan pronto al estudio. Por ahora puedes combinar las de 63 × 48 cm.`))}
+                    onClick={() => (m.disponible
+                      ? m.id !== medida && elegir({ mueble: mueblesDeMedida(m.id)[0].id })
+                      : setAviso(`Las piezas de ${m.nombre} cm llegan pronto al estudio. Por ahora puedes combinar las de ${MEDIDAS_D.filter((x) => x.disponible).map((x) => x.nombre).join(' y ')} cm.`))}
                     className={`relative flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 px-1 py-1 text-xs tracking-wide transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                       elegida
                         ? 'font-semibold text-white after:absolute after:inset-x-0 after:bottom-2 after:h-[1.5px] after:bg-white'
@@ -270,7 +274,7 @@ export default function EstudioD() {
         >
           <div>
             <div id="galeria-d" className="flex gap-2 overflow-x-auto rounded-2xl p-2" style={VIDRIO_DENSO} role="radiogroup" aria-label={galeria === 'muebles' ? 'Galería de muebles' : 'Galería de lavamanos'}>
-              {(galeria === 'muebles' ? MUEBLES_D : lavamanos).map((item) => {
+              {(galeria === 'muebles' ? muebles : lavamanos).map((item) => {
                 const esMueble = galeria === 'muebles';
                 const elegido = esMueble ? item.id === sel.mueble : item.id === sel.lavamanos;
                 const src = esMueble ? capaMuebleD(item.id, acabadoVisibleD(item.id, sel.acabado), 'cerrado')!.src

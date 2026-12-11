@@ -1,20 +1,21 @@
 {
-  "fecha": "2026-12-04",
+  "fecha": "2026-12-11",
   "catalogo": {
     "path": "scripts/mix-match/catalogo-mix-match.json",
-    "sha256": "12729fdc53b5",
+    "sha256": "3b9c048f3614",
     "scene": "v4"
   },
   "fuente": "render PBR (render-capas-v4.py); sin IA ni pulido en producto",
   "pulido_ia": "NO APLICA (capas 100 % render CAD/GLB/STL)",
   "creditos_producto": 0,
-  "cruces": 30,
+  "cruces": 31,
   "ambientes": [
     "moderno",
     "calido",
     "salvia"
   ],
   "ambiente_igual_fuera_de_producto_y_sombra": {
+    "moderno:basico-elevado-48x38-soder-eco": 0,
     "moderno:tiziano-gracia-genova": 0,
     "moderno:tiziano-soder-genova": 0,
     "moderno:tiziano-tauari-genova": 0,
@@ -45,6 +46,7 @@
     "moderno:vitelli-gracia-trentino": 0,
     "moderno:vitelli-soder-trentino": 0,
     "moderno:vitelli-tauari-trentino": 0,
+    "calido:basico-elevado-48x38-soder-eco": 0,
     "calido:tiziano-gracia-genova": 0,
     "calido:tiziano-soder-genova": 0,
     "calido:tiziano-tauari-genova": 0,
@@ -75,6 +77,7 @@
     "calido:vitelli-gracia-trentino": 0,
     "calido:vitelli-soder-trentino": 0,
     "calido:vitelli-tauari-trentino": 0,
+    "salvia:basico-elevado-48x38-soder-eco": 0,
     "salvia:tiziano-gracia-genova": 0,
     "salvia:tiziano-soder-genova": 0,
     "salvia:tiziano-tauari-genova": 0,
@@ -321,6 +324,22 @@
         1200
       ]
     },
+    "moderno:basico-elevado-48x38": {
+      "marco": [
+        1800,
+        1200
+      ],
+      "alfa_max_borde_sup_izq_der": 0,
+      "alfa_max_borde_inferior_piso": 2,
+      "fraccion_lienzo_sin_sombra": 0.871,
+      "salto_max_entre_pixeles_vecinos": 107,
+      "bbox": [
+        34,
+        25,
+        1479,
+        1200
+      ]
+    },
     "calido:vitelli": {
       "marco": [
         1800,
@@ -353,6 +372,22 @@
         1200
       ]
     },
+    "calido:basico-elevado-48x38": {
+      "marco": [
+        1800,
+        1200
+      ],
+      "alfa_max_borde_sup_izq_der": 0,
+      "alfa_max_borde_inferior_piso": 2,
+      "fraccion_lienzo_sin_sombra": 0.871,
+      "salto_max_entre_pixeles_vecinos": 107,
+      "bbox": [
+        34,
+        25,
+        1479,
+        1200
+      ]
+    },
     "salvia:vitelli": {
       "marco": [
         1800,
@@ -382,6 +417,22 @@
         34,
         4,
         1548,
+        1200
+      ]
+    },
+    "salvia:basico-elevado-48x38": {
+      "marco": [
+        1800,
+        1200
+      ],
+      "alfa_max_borde_sup_izq_der": 0,
+      "alfa_max_borde_inferior_piso": 2,
+      "fraccion_lienzo_sin_sombra": 0.8707,
+      "salto_max_entre_pixeles_vecinos": 109,
+      "bbox": [
+        15,
+        25,
+        1475,
         1200
       ]
     }
@@ -426,10 +477,19 @@
       "max_px": 1.0,
       "alfa_dif_media": 0.00016,
       "estado": "APROBADO"
+    },
+    "basico-elevado-48x38-eco": {
+      "iou": 0.99992,
+      "distancia_contorno_media_px": 0.006,
+      "p95_px": 0.0,
+      "max_px": 1.0,
+      "alfa_dif_media": 0.00016,
+      "estado": "APROBADO"
     }
   },
   "contacto_lavamanos": {
     "oslo": {
+      "mueble_corte": "vitelli",
       "contacto_mm": {
         "cx_mm": 0.0,
         "atras_mm": 0.02,
@@ -448,6 +508,7 @@
       "grifo_deck_z_mm": 540.0
     },
     "genova": {
+      "mueble_corte": "vitelli",
       "contacto_mm": {
         "cx_mm": 0.0,
         "atras_mm": 0.02,
@@ -466,6 +527,7 @@
       "grifo_deck_z_mm": 560.0
     },
     "bari": {
+      "mueble_corte": "vitelli",
       "contacto_mm": {
         "cx_mm": 0.0,
         "atras_mm": 0.02,
@@ -484,6 +546,7 @@
       "grifo_deck_z_mm": 530.0
     },
     "siena": {
+      "mueble_corte": "vitelli",
       "contacto_mm": {
         "cx_mm": 0.0,
         "atras_mm": 0.02,
@@ -502,6 +565,7 @@
       "grifo_deck_z_mm": 534.0
     },
     "trentino": {
+      "mueble_corte": "vitelli",
       "contacto_mm": {
         "cx_mm": 0.0,
         "atras_mm": 0.02,
@@ -520,6 +584,7 @@
       "grifo_deck_z_mm": 510.0
     },
     "quadratto": {
+      "mueble_corte": "vitelli",
       "contacto_mm": {
         "cx_mm": 0.0,
         "atras_mm": 0.02,
@@ -536,24 +601,26 @@
         -65.0
       ],
       "grifo_deck_z_mm": 496.0
+    },
+    "eco": {
+      "mueble_corte": "basico-elevado-48x38",
+      "contacto_mm": {
+        "cx_mm": 0.0,
+        "atras_mm": 0.02,
+        "apoyo_mm": 480.0
+      },
+      "bounds_1600": [
+        321,
+        196,
+        1200,
+        600
+      ],
+      "grifo_xy_mm": [
+        0.0,
+        -36.0
+      ],
+      "grifo_deck_z_mm": 510.0
     }
   },
-  "huerfanos_borrados": [
-    "v4-lavamanos-bari.ba3853d94163.webp",
-    "v4-lavamanos-genova.af72cff8629d.webp",
-    "v4-lavamanos-oslo.6c971edfb623.webp",
-    "v4-lavamanos-quadratto.8c1ab237102a.webp",
-    "v4-lavamanos-siena.2c096547a347.webp",
-    "v4-lavamanos-trentino.e128df2410c0.webp",
-    "v4-sombra-calido-tiziano.bb554bc8c6b1.webp",
-    "v4-sombra-calido-vitelli.fcac4e563612.webp",
-    "v4-sombra-moderno-tiziano.d5d0ee0bfb22.webp",
-    "v4-sombra-moderno-vitelli.5a13c366c7e1.webp",
-    "v4-sombra-salvia-tiziano.485e90a7d525.webp",
-    "v4-sombra-salvia-vitelli.7700b7cad192.webp",
-    "v4-tiziano-gracia-cerrado.0a23cf3b9c8e.webp",
-    "v4-tiziano-soder-cerrado.1c2958e38624.webp",
-    "v4-vitelli-gracia-cerrado.8fde0f0a0907.webp",
-    "v4-vitelli-soder-cerrado.d5a3d98e4b98.webp"
-  ]
+  "huerfanos_borrados": []
 }

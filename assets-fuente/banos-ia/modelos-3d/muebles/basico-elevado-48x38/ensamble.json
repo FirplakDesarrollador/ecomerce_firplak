@@ -1,0 +1,78 @@
+{
+ "producto_web": "MUEBLE BÁSICO ELEVADO 48X38cm (VBAN05-0001-000)",
+ "fuente_fusion": "MBL BASICO ELEVADO 48X38 (proyecto Muebles), urn:adsk.wipprod:dm.lineage:MK1vf9zcQoKLE3pxlt4lzw, versión guardada v31 CON CAMBIOS SIN GUARDAR del usuario al exportar (modified=True); pendiente re-exportar desde la versión guardada siguiente",
+ "exportado": "2026-12-11 vía MCP de Fusion, STL binario por pieza (malla alta), mm, Z arriba, frente hacia -Y; X centrado en la carcasa, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición (sin traslaciones)",
+ "traslacion_desde_fusion_mm": [
+  -3.0,
+  -796.78,
+  273.217
+ ],
+ "dimensiones_mm": {
+  "ancho_x": 474.0,
+  "fondo_y": 374.0,
+  "alto_z": 480.0,
+  "fondo_con_manija_y": 394.0
+ },
+ "tapa_z_mm": 480.0,
+ "lavamanos_en_fusion": {
+  "archivo": "LVM ECO 48x38 v7 (referenciado en el ensamble, unión rígida)",
+  "traslacion_mm": [
+   0.0,
+   -190.0,
+   435.0
+  ],
+  "rotacion": "eje Y del lavamanos -> Z del mueble; -Z del lavamanos (grifería) -> +Y (pared)",
+  "nota": "posición oficial del ECO sobre este mueble"
+ },
+ "excluidos": [
+  "LVM ECO 48x38:1 (oculto; se usa lavamanos/eco-48x38.stl)",
+  "DESPIECE_PLANO_PIEZAS_V5U:1 (oculto, 39 cuerpos de despiece plano)",
+  "ocurrencia vacía del escaneo 3D del ECO"
+ ],
+ "completo": "basico-elevado-48x38-completo.stl",
+ "completo_sha256": "f6fd20af874ff684f69378d1fea159460bf17b7e33ea0b79e36c761a408d2275",
+ "piezas": {
+  "base-basico-48x38-elevado.stl": {
+   "pieza_fusion": "A- BASE:1",
+   "grupo": "acabado",
+   "triangulos": 1468,
+   "sha256": "ee6af7a44e2c7031319573435a7ef265780325dd0497052b4679c417901bd1c5"
+  },
+  "lat-der-basico-48x38-elevado.stl": {
+   "pieza_fusion": "B- LAT DER:1",
+   "grupo": "acabado",
+   "triangulos": 1668,
+   "sha256": "02a13dced8655019983aa072927cefb4fc504ef7ea397b266b0a9b4e2679645c"
+  },
+  "lat-izq-basico-48x38-elevado.stl": {
+   "pieza_fusion": "C- LAT IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 1092,
+   "sha256": "bf9a5247c77ffea34ac2b499a3c2ffc03b8accd666483444d57a0e16e53bd78b"
+  },
+  "puerta-basico-48x38-elevado.stl": {
+   "pieza_fusion": "D- PUERTA:1",
+   "grupo": "acabado",
+   "triangulos": 868,
+   "sha256": "8a6850a00603c9e87fcce283ab330d8eeb35dcea47214314eeda7206a764c82e"
+  },
+  "ref-trasero-basico-48x38-elevado.stl": {
+   "pieza_fusion": "E- REF TRAS:1",
+   "grupo": "acabado",
+   "triangulos": 1764,
+   "sha256": "307841ddcf05ca243350b9d32575e30a49f974f89407590a87f5cd83c9751fbe"
+  },
+  "ref-del-basico-48x38-elevado.stl": {
+   "pieza_fusion": "F- REF DEL:1",
+   "grupo": "acabado",
+   "triangulos": 1324,
+   "sha256": "85088e164165aea345247a22d2cf4df643afeecebaacbc38ef761fea9f903aa3"
+  },
+  "manija-curva-fpk.stl": {
+   "pieza_fusion": "Manija curva FPK:1",
+   "grupo": "manija",
+   "triangulos": 30604,
+   "sha256": "b74e6861cbdfadccf6d6918705a084c1b5a0a573fde23cafdf2c1de6b98d0e87"
+  }
+ }
+}

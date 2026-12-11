@@ -28,10 +28,17 @@ muebles, lavamanos, cruces compatibles (con fuente) y cruces no ofrecidos. De é
 
 - **Nuevo lavamanos**: agregar en `lavamanos` (STL de Fusion en mm, eje `arriba`) y sus cruces con fuente.
   El render lo ancla por contacto sobre la tapa del grupo de corte y asienta la grifería en su perforación.
+  Si no es del primer grupo (`tapa-48`), declara `grupo_corte`; con `fuente.tapon` (STL en el mismo marco)
+  el tapón del desagüe sale con el material de la grifería. Solo cruza con muebles de su grupo.
 - **Nuevo mueble**: agregar en `muebles` con `fuente` (`obj` con su transformación, o `stl` en mm que se
-  ancla al plano de contacto del grupo), `grupo_corte`, `acabados`, `estados` y sus cruces. Se renderiza su
-  capa y su sombra en cada ambiente. Si su tapa difiere del grupo, el render falla con el motivo: un
-  segundo grupo de corte aún no está soportado en manifiesto ni web.
+  ancla al plano de contacto del grupo), `medida`, `grupo_corte`, `acabados`, `estados` y sus cruces. Se
+  renderiza su capa y su sombra en cada ambiente. Un `stl` puede ir en piezas (`carpeta` + `piezas`, cada
+  una con `veta` `vertical` u `horizontal` y la manija con `material: manija`). Si su tapa difiere del
+  grupo, el render falla con el motivo.
+- **Nueva medida (grupo de corte)**: agregar en `grupos_corte` el grupo con su `mueble_corte` y sus
+  `poceta_limites_m`; sus muebles y lavamanos lo declaran en `grupo_corte`. La web habilita la medida en el
+  selector cuando hay muebles de ella y las flechas recorren solo los muebles de la medida elegida.
+  Ejemplo: `tapa-48x38` (Básico elevado 48x38 + Eco, 2026-12-11).
 - **Nuevo acabado de mueble**: agregar en `acabados` (textura) y en `acabados` de cada mueble que lo
   ofrece, más los cruces con ese acabado. La muestra del selector debe existir en `ACABADOS_D`.
 - **Nuevo ambiente**: escribir `ambiente_<id>()` en `escena-v4.py` (elementos modelados en 3D, marcas
@@ -52,7 +59,6 @@ nuevo: greybox contra sí mismo = 0 px y un desplazamiento sintético conocido s
 
 ## Límites conocidos
 
-- Solo estado `cerrado` y un grupo de corte (`tapa-48`); el render lo comprueba y explica si no se cumple.
+- Solo estado `cerrado`; cada grupo de corte tiene su mueble de corte (`tapa-48`, `tapa-48x38`).
 - Lavamanos con un solo color y grifería negra dentro de su capa: un color nuevo de lavamanos o de
   grifería requiere decidir antes si la grifería pasa a capa propia (cambia manifiesto y UI).
-- El tipo de fuente `stl` para muebles está implementado pero aún no se ha probado con un mueble real.

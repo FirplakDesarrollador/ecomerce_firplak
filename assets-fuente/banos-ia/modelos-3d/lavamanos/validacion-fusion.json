@@ -282,5 +282,28 @@
     "unidades": "mm",
     "exportado": "2026-11-23 STL binario, refinamiento alto",
     "nota": "sin perforación de grifería"
+  },
+  "eco-48x38.stl": {
+    "sha256": "be28ced415eac281d78d7d3c3e1a645c279d14243ffe37b8f371f7b3a0e0f781",
+    "triangulos": 46556,
+    "dim_mm_xyz": [
+      480.0,
+      157.5,
+      380.0
+    ],
+    "min_mm": [
+      -240.0,
+      -80.0,
+      -190.0
+    ],
+    "volumen_cm3": 1860.1,
+    "producto_web": "LAVAMANOS ECO 48x38 (pendiente confirmar nombre comercial)",
+    "fuente_fusion": "LVM ECO 48x38 v7 (Lavamanos/ECO 48x38), cuerpo 'Lavamanos ECO 48x38'; se excluye la superficie 'Superficie pintura' y la ocurrencia vacía del escaneo",
+    "arriba": "Y",
+    "unidades": "mm",
+    "transformacion": "cuerpo en el componente raíz: identidad, sin traslación",
+    "desague": "centro X 0, Z -40 mm, Ø50 mm (fondo Y -80)",
+    "griferia": "5 perforaciones marcadas Ø31,75 mm en Z -152,4 (borde trasero = -Z)",
+    "exportado": "2026-12-11 STL binario, refinamiento alto"
   }
 }

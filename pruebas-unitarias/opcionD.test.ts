@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { describe, it, expect } from 'vitest';
-import { ACABADOS_D, INICIAL_D, MEDIDAS_D, MUEBLES_D, LAVAMANOS_D, TOTAL_COMBINACIONES_D, acabadosDe, lavamanosDe, capaMuebleD, capaLavamanosD } from '../components/banos-muebles/opcion-d/catalogoOpcionD';
+import { ACABADOS_D, INICIAL_D, MEDIDAS_D, MUEBLES_D, LAVAMANOS_D, TOTAL_COMBINACIONES_D, acabadosDe, lavamanosDe, capaMuebleD, capaLavamanosD, medidaDe, mueblesDeMedida } from '../components/banos-muebles/opcion-d/catalogoOpcionD';
 import { AMBIENTES_D, AMBIENTE_INICIAL_D, CAPAS_PILOTO_D, capasSeleccionD, combinacionVerificadaD, escribirAmbienteD, leerAmbienteD, normalizarAmbienteD } from '../components/banos-muebles/opcion-d/capasPilotoD';
 import { leerSeleccionD, escribirSeleccionD, normalizarD, nombresD, sorprenderD, rotar, enlaceCotizacionD } from '../components/banos-muebles/opcion-d/opcionDLogica';
 
@@ -218,7 +218,15 @@ describe('Alejandro · ambiente persistente y productos intercambiables', () => 
     for (const nombre of ['Génova', 'Tiziano', 'Soder', 'https://x.test/mix-match']) expect(texto).toContain(nombre);
   });
 
-  it('ofrece únicamente la medida de las fuentes verificadas', () => {
-    expect(MEDIDAS_D.filter(m => m.disponible).map(m => m.id)).toEqual(['63x48']);
+  it('ofrece únicamente las medidas con muebles del registro y filtra los muebles por medida', () => {
+    const medidasRegistro = [...new Set(catalogo.muebles.map(m => m.medida))].sort();
+    expect(MEDIDAS_D.filter(m => m.disponible).map(m => m.id).sort()).toEqual(medidasRegistro);
+    for (const m of catalogo.muebles) {
+      expect(medidaDe(m.id)).toBe(m.medida);
+      expect(mueblesDeMedida(m.medida).map(x => x.id)).toContain(m.id);
+      expect(mueblesDeMedida(m.medida).every(x => x.medidaId === m.medida)).toBe(true);
+      // Cada lavamanos compatible lleva la medida de su mueble.
+      for (const l of lavamanosDe(m.id)) expect(l.medida).toBe(MUEBLES_D.find(x => x.id === m.id)!.medida);
+    }
   });
 });

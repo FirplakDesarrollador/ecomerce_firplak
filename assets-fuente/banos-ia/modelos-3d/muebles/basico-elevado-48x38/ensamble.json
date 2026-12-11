@@ -1,0 +1,57 @@
+{
+ "producto_web": "MUEBLE BÁSICO ELEVADO 48X38cm",
+ "url_web": "https://www.firplak.com/producto/mueble-para-bano-basico-elevado-48x38cm/",
+ "fuente_fusion": "Ensamble Combinación Muebles 48x38 (proyecto Muebles > Muebles Lavamanos > Combinaciones LVM 48x38) > MBL BASICO ELEVADO 48X38:1 (sin LVM ECO ni DESPIECE, ocultos)",
+ "exportado": "2026-12-11 vía MCP de Fusion, STL binario por pieza (malla alta), mm, Z arriba, frente hacia -Y; X centrado, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición (sin traslaciones)",
+ "dimensiones_mm": {
+  "ancho_x": 474.0,
+  "fondo_y": 394.0,
+  "alto_z": 480.0
+ },
+ "completo": "basico-elevado-48x38-completo.stl",
+ "notas": "Una puerta con manija curva FPK a la izquierda (web: 1 puerta, 0 cajones). Colores web: Carbono, Bali, Nola, Tambo; en Mix & Match F se renderiza en Soder por decisión del usuario (2026-12-11).",
+ "piezas": {
+  "a-base.stl": {
+   "pieza_fusion": "A- BASE:1",
+   "grupo": "acabado",
+   "triangulos": 492,
+   "sha256": "e8ec6b3d8f40"
+  },
+  "b-lat-der.stl": {
+   "pieza_fusion": "B- LAT DER:1",
+   "grupo": "acabado",
+   "triangulos": 588,
+   "sha256": "0ab59b461ba5"
+  },
+  "c-lat-izq.stl": {
+   "pieza_fusion": "C- LAT IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 396,
+   "sha256": "647fb10c731c"
+  },
+  "d-puerta.stl": {
+   "pieza_fusion": "D- PUERTA:1",
+   "grupo": "acabado",
+   "triangulos": 388,
+   "sha256": "9dbdf33db7d8"
+  },
+  "e-ref-tras.stl": {
+   "pieza_fusion": "E- REF TRAS:1",
+   "grupo": "acabado",
+   "triangulos": 712,
+   "sha256": "a9d91091514c"
+  },
+  "f-ref-del.stl": {
+   "pieza_fusion": "F- REF DEL:1",
+   "grupo": "acabado",
+   "triangulos": 584,
+   "sha256": "33ae7dd188c8"
+  },
+  "manija-curva-fpk.stl": {
+   "pieza_fusion": "Manija curva FPK:1",
+   "grupo": "manija",
+   "triangulos": 3096,
+   "sha256": "f32212c553bb"
+  }
+ }
+}

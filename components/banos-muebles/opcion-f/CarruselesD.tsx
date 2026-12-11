@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { type SeleccionD } from './catalogoOpcionD';
+import { lavamanosDe, medidaDeMueble, mueblesDeMedida, type SeleccionD } from './catalogoOpcionD';
 import { AMBIENTES_D, CAPAS_PILOTO_D, LAVAMANOS_CAPAS_D, MUEBLES_CAPAS_D, ZONA_PRODUCTO_D } from './capasPilotoD';
 import { useDeslizamientoD } from './useDeslizamientoD';
 
@@ -139,10 +139,15 @@ export default function CarruselesD({ sel, ambiente, direcciones, animar, onPaso
         </div>
       </div>
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/80 to-transparent" />
-      <Flecha lado="izq" fila="lavamanos" etiqueta="Lavamanos anterior" onClick={() => onPaso('lavamanos', -1)} />
-      <Flecha lado="der" fila="lavamanos" etiqueta="Lavamanos siguiente" onClick={() => onPaso('lavamanos', 1)} />
-      <Flecha lado="izq" fila="mueble" etiqueta="Mueble anterior" onClick={() => onPaso('mueble', -1)} />
-      <Flecha lado="der" fila="mueble" etiqueta="Mueble siguiente" onClick={() => onPaso('mueble', 1)} />
+      {/* Sin flechas en una fila con una sola pieza (p. ej. 48 × 38): no habría a dónde pasar. */}
+      {lavamanosDe(sel.mueble).length > 1 && <>
+        <Flecha lado="izq" fila="lavamanos" etiqueta="Lavamanos anterior" onClick={() => onPaso('lavamanos', -1)} />
+        <Flecha lado="der" fila="lavamanos" etiqueta="Lavamanos siguiente" onClick={() => onPaso('lavamanos', 1)} />
+      </>}
+      {mueblesDeMedida(medidaDeMueble(sel.mueble)).length > 1 && <>
+        <Flecha lado="izq" fila="mueble" etiqueta="Mueble anterior" onClick={() => onPaso('mueble', -1)} />
+        <Flecha lado="der" fila="mueble" etiqueta="Mueble siguiente" onClick={() => onPaso('mueble', 1)} />
+      </>}
       {error && <div role="alert" style={VIDRIO_CONTROLES} className="glass-panel-dark absolute inset-x-4 top-4 z-20 rounded-xl p-4 text-sm text-white">
         No se pudieron cargar todas las piezas. <button type="button" className="min-h-11 px-3 underline" onClick={() => window.location.reload()}>Volver a cargar</button>
       </div>}

@@ -73,6 +73,12 @@
     "tapa-48": {
       "mueble_corte": "vitelli",
       "nota": "Los lavamanos se renderizan con este mueble como holdout. Todo mueble del grupo debe tener el mismo plano de contacto (centro, espalda y tapa a ±0,5 mm); el render lo comprueba."
+    },
+    "tapa-38": {
+      "mueble_corte": "basico-elevado-48x38",
+      "escenas": ["v5"],
+      "poceta_limites_m": {"x_min": -0.234, "x_max": 0.234, "y_min": -0.371, "y_max": 0.0},
+      "nota": "Medida 48x38 (2026-12-11), solo escena v5. El mueble de corte se ancla al plano de contacto de tapa-48 (centro X, espalda contra la pared y tapa a la misma altura): escala real en el mismo sitio. Sus lavamanos se renderizan con este mueble como holdout."
     }
   },
   "muebles": [
@@ -105,6 +111,25 @@
       "grupo_corte": "tapa-48",
       "acabados": ["soder", "gracia", "tauari"],
       "estados": ["cerrado"]
+    },
+    {
+      "id": "basico-elevado-48x38",
+      "nombre": "Básico elevado",
+      "descripcion": "Elevado · una puerta",
+      "medida": "48x38",
+      "escenas": ["v5"],
+      "fuente": {
+        "tipo": "stl",
+        "archivo": "assets-fuente/banos-ia/modelos-3d/muebles/basico-elevado-48x38/basico-elevado-48x38-completo.stl",
+        "arriba": "Z",
+        "unidades": "mm",
+        "escala": 0.001,
+        "ensamble": "assets-fuente/banos-ia/modelos-3d/muebles/basico-elevado-48x38/ensamble.json",
+        "fusion": "Ensamble Combinación Muebles 48x38 > MBL BASICO ELEVADO 48X38:1 (exportado 2026-12-11)"
+      },
+      "grupo_corte": "tapa-38",
+      "acabados": ["soder"],
+      "estados": ["cerrado"]
     }
   ],
   "lavamanos": [
@@ -113,7 +138,8 @@
     {"id": "bari", "nombre": "Bari", "forma": "Poceta de líneas suaves", "fuente": {"tipo": "stl", "archivo": "assets-fuente/banos-ia/modelos-3d/lavamanos/bari-63x48.stl", "arriba": "Y"}},
     {"id": "siena", "nombre": "Siena", "forma": "Poceta de frente curvo", "fuente": {"tipo": "stl", "archivo": "assets-fuente/banos-ia/modelos-3d/lavamanos/siena-63x48.stl", "arriba": "Z"}},
     {"id": "trentino", "nombre": "Trentino", "forma": "Poceta con desagüe a la vista", "fuente": {"tipo": "stl", "archivo": "assets-fuente/banos-ia/modelos-3d/lavamanos/trentino-63x48.stl", "arriba": "Y"}},
-    {"id": "quadratto", "nombre": "Quadratto", "forma": "Poceta ovalada · blanco", "fuente": {"tipo": "stl", "archivo": "assets-fuente/banos-ia/modelos-3d/lavamanos/quadratto-63x48.stl", "arriba": "Y"}}
+    {"id": "quadratto", "nombre": "Quadratto", "forma": "Poceta ovalada · blanco", "fuente": {"tipo": "stl", "archivo": "assets-fuente/banos-ia/modelos-3d/lavamanos/quadratto-63x48.stl", "arriba": "Y"}},
+    {"id": "oslo-48x38", "nombre": "Oslo", "forma": "Poceta rectangular", "medida": "48x38", "grupo_corte": "tapa-38", "escenas": ["v5"], "fuente": {"tipo": "stl", "archivo": "assets-fuente/banos-ia/modelos-3d/lavamanos/oslo-48x38.stl", "arriba": "Z", "fusion": "Oslo 48x38 REAL (Lavamanos/Oslo/Oslo 48x38); con tapón: Oslo 48x38 REAL ens"}}
   ],
   "cruces": [
     {"mueble": "vitelli", "lavamanos": "oslo", "acabado": "soder", "estado": "cerrado", "fuente": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3"},
@@ -145,7 +171,8 @@
     {"mueble": "vitelli", "lavamanos": "trentino", "acabado": "tauari", "estado": "cerrado", "fuente": "firplak.com, LAVAMANOS TRENTINO + MUEBLE VITELLI 63X48, consultado 2026-11-23; acabado Tauarí aprobado por el usuario 2026-12-04"},
     {"mueble": "tiziano", "lavamanos": "siena", "acabado": "tauari", "estado": "cerrado", "fuente": "firplak.com, LAVAMANOS SIENA + MUEBLE TIZIANO 63X48, consultado 2026-11-23; acabado Tauarí aprobado por el usuario 2026-12-04"},
     {"mueble": "tiziano", "lavamanos": "trentino", "acabado": "tauari", "estado": "cerrado", "fuente": "firplak.com, LAVAMANOS TRENTINO + MUEBLE TIZIANO 63X48, consultado 2026-11-23; acabado Tauarí aprobado por el usuario 2026-12-04"},
-    {"mueble": "tiziano", "lavamanos": "quadratto", "acabado": "tauari", "estado": "cerrado", "fuente": "firplak.com, LAVAMANOS QUADRATTO + MUEBLE TIZIANO 63X48, consultado 2026-11-24; acabado Tauarí aprobado por el usuario 2026-12-04"}
+    {"mueble": "tiziano", "lavamanos": "quadratto", "acabado": "tauari", "estado": "cerrado", "fuente": "firplak.com, LAVAMANOS QUADRATTO + MUEBLE TIZIANO 63X48, consultado 2026-11-24; acabado Tauarí aprobado por el usuario 2026-12-04"},
+    {"mueble": "basico-elevado-48x38", "lavamanos": "oslo-48x38", "acabado": "soder", "estado": "cerrado", "escenas": ["v5"], "fuente": "Confirmado por el usuario (Mercadeo) 2026-12-11; firplak.com no publica el combo (consultado 2026-12-11: la ficha del mueble sugiere Eco 48x38). Soder por decisión del usuario; la web vende Carbono, Bali, Nola y Tambo."}
   ],
   "no_ofrecidos": [
     {"mueble": "vitelli", "lavamanos": "quadratto", "motivo": "Decisión del usuario 2026-11-24"},
@@ -154,6 +181,6 @@
   "compatibilidad_resumen": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3; Bari, Siena, Trentino y Quadratto: firplak.com (ver fuente por cruce)",
   "publicacion": {
     "sombra_k": 0.62,
-    "casos_contorno": [["vitelli", "oslo"], ["vitelli", "genova"], ["tiziano", "genova"], ["tiziano", "quadratto"], ["vitelli", "siena"]]
+    "casos_contorno": [["vitelli", "oslo"], ["vitelli", "genova"], ["tiziano", "genova"], ["tiziano", "quadratto"], ["vitelli", "siena"], ["basico-elevado-48x38", "oslo-48x38"]]
   }
 }

@@ -5,7 +5,17 @@ import { ACABADOS_D, INICIAL_D, MEDIDAS_D, MUEBLES_D, LAVAMANOS_D, TOTAL_COMBINA
 import { AMBIENTES_D, AMBIENTE_INICIAL_D, CAPAS_PILOTO_D, capasSeleccionD, combinacionVerificadaD, escribirAmbienteD, leerAmbienteD, normalizarAmbienteD } from '../components/banos-muebles/opcion-d/capasPilotoD';
 import { leerSeleccionD, escribirSeleccionD, normalizarD, nombresD, sorprenderD, rotar, enlaceCotizacionD } from '../components/banos-muebles/opcion-d/opcionDLogica';
 
-import catalogo from '../scripts/mix-match/catalogo-mix-match.json';
+import registro from '../scripts/mix-match/catalogo-mix-match.json';
+
+// La Opción D publica la escena v4: las piezas marcadas solo para otra escena (`escenas`, p. ej. la
+// medida 48x38 solo en v5) no entran, igual que en solo_escena() de render-capas-v4.py.
+const enV4 = (x: { escenas?: string[] }) => !x.escenas || x.escenas.includes('v4');
+const catalogo = {
+  ...registro,
+  muebles: registro.muebles.filter(enV4),
+  lavamanos: registro.lavamanos.filter(enV4),
+  cruces: registro.cruces.filter(enV4),
+};
 
 const publico = (url: string) => path.join(process.cwd(), 'public', url);
 

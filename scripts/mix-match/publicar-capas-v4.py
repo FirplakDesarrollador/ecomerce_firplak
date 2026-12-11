@@ -28,6 +28,10 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[2]
 RUTA_CATALOGO = ROOT / 'scripts/mix-match/catalogo-mix-match.json'
 CATALOGO = json.loads(RUTA_CATALOGO.read_text(encoding='utf-8'))
+_src_render = (ROOT / 'scripts/modelos-3d/render-capas-v4.py').read_text(encoding='utf-8-sig')
+_ns = {}
+exec(_src_render[_src_render.index('def solo_escena'):_src_render.index('CATALOGO = solo_escena(CATALOGO)')], _ns)
+CATALOGO = _ns['solo_escena'](CATALOGO)  # entradas de otra escena (p. ej., medida 48x38 solo en v5) fuera
 V4 = ROOT / CATALOGO['escena']['carpeta']
 CAPAS = V4 / 'capas'
 REV = V4 / 'revision'
@@ -235,9 +239,9 @@ for mueble, lid in CATALOGO['publicacion']['casos_contorno']:
 # ---- Alineación por contacto de todos los lavamanos contra el mueble de corte -------------------
 fuente_lav = json.loads((CAPAS / 'fuente-lavamanos-v4.json').read_text(encoding='utf-8'))
 informe['contacto_lavamanos'] = {}
-corte = GRUPO['mueble_corte']
-b_corte = manifest['cabinets'][corte][MUEBLES[corte]['acabados'][0]]['cerrado']['bounds']
 for lid in LAVAMANOS:
+    corte = CATALOGO['grupos_corte'][LAVAMANOS[lid].get('grupo_corte', next(iter(CATALOGO['grupos_corte'])))]['mueble_corte']
+    b_corte = manifest['cabinets'][corte][MUEBLES[corte]['acabados'][0]]['cerrado']['bounds']
     c = fuente_lav[lid]['contacto_mueble']
     assert abs(c['cx_mm']) <= 0.1 and abs(c['atras_mm']) <= 0.1 and abs(c['apoyo_mm'] - 480.0) <= 0.1, (lid, c)
     b_lav = manifest['basins'][lid]['bounds']

@@ -148,7 +148,8 @@
         "consola": "0 errores; capa Bari 200",
         "vitest": "96/96",
         "tsc": "0 errores",
-        "eslint": "0 errores, 13 avisos previos"
+        "eslint": "0 errores, 13 avisos previos",
+        "playwright": "URL_BASE=http://localhost:3000 npx playwright test pruebas-e2e/opcionD.spec.ts: 6/6 pasan (3,3 min, 1 worker), 2026-12-11"
       }
     }
   ],
@@ -263,6 +264,21 @@
       "meta": "100 %",
       "estado": "APROBADO",
       "fuente_fecha": "localhost:3000, 2026-12-11"
+    },
+    {
+      "kpi": "Validaciones con evidencia",
+      "id": "d1f1790c-9c54-4a35-ac80-25056b71d8e6",
+      "observado": "vitest 96/96, tsc 0, eslint 0 errores, playwright 6/6; navegador con 4 tamaños y cruces",
+      "meta": "100 %",
+      "estado": "APROBADO",
+      "fuente_fecha": "localhost:3000, 2026-12-11"
     }
-  ]
+  ],
+  "commit": {
+    "sha": "eb83783",
+    "rama": "Alejandro",
+    "autorizado_por": "usuario",
+    "tarea": "fd85048e-9d60-4d41-9553-3a8abe3b9693",
+    "fecha": "2026-12-11"
+  }
 }

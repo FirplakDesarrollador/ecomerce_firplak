@@ -1,0 +1,297 @@
+{
+  "_nota": "Tapón lavamanos (Fusion: Lavamanos/Accesorios/Tapon lavamanos v2) instalado en cada lavamanos con la misma unión que 'Lavamanos Oslo 63x48 ens'. Marco = el del STL de lavamanos/<slug>.stl (mm, mismo eje arriba). <slug>-con-tapon.stl = lavamanos/<slug>.stl sin cambios + <slug>-tapon.stl. Regla: la pestaña (Ø62) baja por el eje del desagüe hasta tocar con radio 31,4 mm (reproduce el Oslo a 0,1 mm) y sube si el cuerpo del tapón interfiere. La tuerca inferior del tapón tiene altura fija (espesor del Oslo) y se cruza con la base en bari, parma, siena, doha y meca; no se ve desde arriba. El mesón Oasis no tiene desagüe: sin tapón.",
+  "bari-63x48-tapon.stl": {
+    "sha256": "5094da980c2eee4aceddd694c9d9211bcd2f9e014753a198c82a0c348b6e0c2c",
+    "triangulos": 13258,
+    "fuente_fusion": "LVM Bari 63x48 ens v1 (Lavamanos/Bari)",
+    "base_pestana_mm": [
+      -115.0,
+      -51.7,
+      0.0
+    ],
+    "eje_arriba": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "unidades": "mm",
+    "exportado": "2026-12-09 STL binario, refinamiento alto"
+  },
+  "bari-63x48-con-tapon.stl": {
+    "sha256": "2a4fbf7dbeb114bd91184ab1714125f148c1ad69ae47234fdcf4a1ed4f1e9bd9",
+    "triangulos": 35466,
+    "fuente_fusion": "LVM Bari 63x48 ens v1 (Lavamanos/Bari)",
+    "base_pestana_mm": [
+      -115.0,
+      -51.7,
+      0.0
+    ],
+    "eje_arriba": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "unidades": "mm",
+    "exportado": "2026-12-09 STL binario, refinamiento alto",
+    "lavamanos": "lavamanos/bari-63x48.stl"
+  },
+  "genova-63x48-tapon.stl": {
+    "sha256": "68e7663a03199b7bd4d2f3711cde3500f77e95717bd4cd46e758ad998d91b9cb",
+    "triangulos": 13258,
+    "fuente_fusion": "LVM Genova 63x48 ens v2 (Lavamanos/Genova/Genova 63x48)",
+    "base_pestana_mm": [
+      0.0,
+      -16.7,
+      -102.76
+    ],
+    "eje_arriba": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "unidades": "mm",
+    "exportado": "2026-12-09 STL binario, refinamiento alto"
+  },
+  "genova-63x48-con-tapon.stl": {
+    "sha256": "a1f4f2ce9a7869d04a65aead91d8fa3a5f3b8ce4afb07d7350f7dd57fca241c1",
+    "triangulos": 45622,
+    "fuente_fusion": "LVM Genova 63x48 ens v2 (Lavamanos/Genova/Genova 63x48)",
+    "base_pestana_mm": [
+      0.0,
+      -16.7,
+      -102.76
+    ],
+    "eje_arriba": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "unidades": "mm",
+    "exportado": "2026-12-09 STL binario, refinamiento alto",
+    "incluye": [
+      "lavamanos/genova-63x48.stl",
+      "genova-63x48-placa.stl",
+      "genova-63x48-tapon.stl"
+    ]
+  },
+  "parma-63x48-tapon.stl": {
+    "sha256": "cf5e65a6d2689a22ce26ad45c514d4747b1a79e791356daff6fa3d829427f935",
+    "triangulos": 13258,
+    "fuente_fusion": "LVM Parma 63x48 v.2.2 Refuerzo X REAL ens v1 (Lavamanos/Parma 63x48)",
+    "base_pestana_mm": [
+      -72.5,
+      -45.1,
+      0.0
+    ],
+    "eje_arriba": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "unidades": "mm",
+    "exportado": "2026-12-09 STL binario, refinamiento alto"
+  },
+  "parma-63x48-con-tapon.stl": {
+    "sha256": "222d272e36a5970c44a2cfc0ef0c9187c4a95eb639128105c20965afe980850e",
+    "triangulos": 86560,
+    "fuente_fusion": "LVM Parma 63x48 v.2.2 Refuerzo X REAL ens v1 (Lavamanos/Parma 63x48)",
+    "base_pestana_mm": [
+      -72.5,
+      -45.1,
+      0.0
+    ],
+    "eje_arriba": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "unidades": "mm",
+    "exportado": "2026-12-09 STL binario, refinamiento alto",
+    "lavamanos": "lavamanos/parma-63x48.stl"
+  },
+  "quadratto-63x48-tapon.stl": {
+    "sha256": "fdf0a96dc4a1f8e47ced52b1cade327fca36fb66b8d127231eff5a643d587d68",
+    "triangulos": 13258,
+    "fuente_fusion": "Lavamanos Quadratto 63x48 REAL ens v1 (Lavamanos/Quadratto/Quadratto 63x48)",
+    "base_pestana_mm": [
+      0.0,
+      -55.56,
+      -57.0
+    ],
+    "eje_arriba": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "unidades": "mm",
+    "exportado": "2026-12-09 STL binario, refinamiento alto"
+  },
+  "quadratto-63x48-con-tapon.stl": {
+    "sha256": "c1d8e129fb3f6d0422e09c5590274718cf7f2c5e555cda587e406920aa039ac2",
+    "triangulos": 137764,
+    "fuente_fusion": "Lavamanos Quadratto 63x48 REAL ens v1 (Lavamanos/Quadratto/Quadratto 63x48)",
+    "base_pestana_mm": [
+      0.0,
+      -55.56,
+      -57.0
+    ],
+    "eje_arriba": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "unidades": "mm",
+    "exportado": "2026-12-09 STL binario, refinamiento alto",
+    "lavamanos": "lavamanos/quadratto-63x48.stl"
+  },
+  "siena-63x48-tapon.stl": {
+    "sha256": "ef713cbfc982385f084e5b450419632bae81bbabd676aafb456412ec3a13345a",
+    "triangulos": 13258,
+    "fuente_fusion": "Siena 63x48 Real ens v1 (Lavamanos/Siena/Siena 63x48)",
+    "base_pestana_mm": [
+      0.0,
+      -10.5,
+      -21.91
+    ],
+    "eje_arriba": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "unidades": "mm",
+    "exportado": "2026-12-09 STL binario, refinamiento alto"
+  },
+  "siena-63x48-con-tapon.stl": {
+    "sha256": "334f553d0080e76afb0d05508e6373229ae4eff51f61bec8341e64f2cb5d09be",
+    "triangulos": 40740,
+    "fuente_fusion": "Siena 63x48 Real ens v1 (Lavamanos/Siena/Siena 63x48)",
+    "base_pestana_mm": [
+      0.0,
+      -10.5,
+      -21.91
+    ],
+    "eje_arriba": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "unidades": "mm",
+    "exportado": "2026-12-09 STL binario, refinamiento alto",
+    "lavamanos": "lavamanos/siena-63x48.stl"
+  },
+  "trentino-63x48-tapon.stl": {
+    "sha256": "18a3bf157d7af9beffcf577ba54d09e7f1f51aebc8290ef31fc2f91e09f42520",
+    "triangulos": 13258,
+    "fuente_fusion": "Trentino 63x48 Alto ens v1 (Lavamanos/Trentino/Trentino 63x48)",
+    "base_pestana_mm": [
+      0.0,
+      -10.93,
+      -89.99
+    ],
+    "eje_arriba": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "unidades": "mm",
+    "exportado": "2026-12-09 STL binario, refinamiento alto"
+  },
+  "trentino-63x48-con-tapon.stl": {
+    "sha256": "e37daafb132d1e5e0d9741bc0f163c3d7a2a5e5ba053f4b9223eb67a301e1ea2",
+    "triangulos": 51258,
+    "fuente_fusion": "Trentino 63x48 Alto ens v1 (Lavamanos/Trentino/Trentino 63x48)",
+    "base_pestana_mm": [
+      0.0,
+      -10.93,
+      -89.99
+    ],
+    "eje_arriba": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "unidades": "mm",
+    "exportado": "2026-12-09 STL binario, refinamiento alto",
+    "lavamanos": "lavamanos/trentino-63x48.stl"
+  },
+  "doha-meca-vessel-doha-45x33-tapon.stl": {
+    "sha256": "0e30016a63dc0f7708dff692fb4dd86e545ea49c0819093b15d54e96b75f6fb3",
+    "triangulos": 13258,
+    "fuente_fusion": "Doha Vessel 45x33 REAL ens v1 (Lavamanos/Doha 45x33)",
+    "base_pestana_mm": [
+      40.0,
+      28.09,
+      0.0
+    ],
+    "eje_arriba": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "unidades": "mm",
+    "exportado": "2026-12-09 STL binario, refinamiento alto"
+  },
+  "doha-meca-vessel-doha-45x33-con-tapon.stl": {
+    "sha256": "0a0e7cff04570047003b9aae0a43173db27f1a13a958ca6a8002099a0402a8a7",
+    "triangulos": 77468,
+    "fuente_fusion": "Doha Vessel 45x33 REAL ens v1 (Lavamanos/Doha 45x33)",
+    "base_pestana_mm": [
+      40.0,
+      28.09,
+      0.0
+    ],
+    "eje_arriba": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "unidades": "mm",
+    "exportado": "2026-12-09 STL binario, refinamiento alto",
+    "lavamanos": "lavamanos/doha-meca-vessel-doha-45x33.stl"
+  },
+  "doha-meca-vessel-meca-35x35-tapon.stl": {
+    "sha256": "3d237cafc6bda2a0dc2ee18458246c3a5466daa62f0b8412b0f6c33654952281",
+    "triangulos": 13258,
+    "fuente_fusion": "Meca Vessel 35x35 REAL ens v1 (Lavamanos/Meca 35x35)",
+    "base_pestana_mm": [
+      0.0,
+      -0.0,
+      -16.88
+    ],
+    "eje_arriba": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "unidades": "mm",
+    "exportado": "2026-12-09 STL binario, refinamiento alto"
+  },
+  "doha-meca-vessel-meca-35x35-con-tapon.stl": {
+    "sha256": "a2f3eb5e2a31dc8a9f772cc8bd654989277d6c8eeace333040fd1daa3b35120b",
+    "triangulos": 92014,
+    "fuente_fusion": "Meca Vessel 35x35 REAL ens v1 (Lavamanos/Meca 35x35)",
+    "base_pestana_mm": [
+      0.0,
+      -0.0,
+      -16.88
+    ],
+    "eje_arriba": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "unidades": "mm",
+    "exportado": "2026-12-09 STL binario, refinamiento alto",
+    "lavamanos": "lavamanos/doha-meca-vessel-meca-35x35.stl"
+  },
+  "genova-63x48-placa.stl": {
+    "sha256": "16a42142d4f0ca8e8787b5ed42aa2f74943e6fae05bd2dc7a60a52a5681bc610",
+    "triangulos": 10836,
+    "fuente_fusion": "Placa Genova 63x48 V2 REAL v8 (Lavamanos/Genova/Genova 63x48/Placa LVM Genova 63x48), posicionada en LVM Genova 63x48 ens v2",
+    "material": "mismo del lavamanos",
+    "volumen_cm3": 242.2,
+    "unidades": "mm",
+    "nota": "malla del cuerpo sólido Cuerpo1 (calculador de malla de Fusion, calidad muy alta); la exportación STL de la ocurrencia daba solo una superficie abierta. Holgura sobre la cúpula del tapón: 3,1 mm",
+    "exportado": "2026-12-09"
+  }
+}

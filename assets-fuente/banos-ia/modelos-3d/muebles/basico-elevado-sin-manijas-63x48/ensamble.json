@@ -1,0 +1,49 @@
+{
+ "producto_web": "MUEBLE BASICO ELEVADO SIN MANIJAS 63X48cm",
+ "fuente_fusion": "Muebles 63x48 combinados Firplak (proyecto Muebles) > Muebles 63x48:1 > Basico 63x48 Elevado 2P SM:1, urn:adsk.wipprod:dm.lineage:i0UY3PlvSbCpmIQsrLTTEQ",
+ "exportado": "2026-12-09 vía MCP de Fusion, STL binario por pieza (malla alta), mm, Z arriba, frente hacia -Y; X centrado, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición (sin traslaciones)",
+ "dimensiones_mm": {
+  "ancho_x": 618.0,
+  "fondo_y": 476.0,
+  "alto_z": 480.0
+ },
+ "completo": "basico-elevado-sin-manijas-63x48-completo.stl",
+ "notas": "",
+ "piezas": {
+  "cuerpo1.stl": {
+   "pieza_fusion": "Cuerpo1",
+   "grupo": "acabado",
+   "triangulos": 564
+  },
+  "cuerpo2.stl": {
+   "pieza_fusion": "Cuerpo2",
+   "grupo": "acabado",
+   "triangulos": 564
+  },
+  "cuerpo3.stl": {
+   "pieza_fusion": "Cuerpo3",
+   "grupo": "acabado",
+   "triangulos": 536
+  },
+  "cuerpo4.stl": {
+   "pieza_fusion": "Cuerpo4",
+   "grupo": "acabado",
+   "triangulos": 444
+  },
+  "cuerpo5.stl": {
+   "pieza_fusion": "Cuerpo5",
+   "grupo": "acabado",
+   "triangulos": 536
+  },
+  "cuerpo6.stl": {
+   "pieza_fusion": "Cuerpo6",
+   "grupo": "acabado",
+   "triangulos": 516
+  },
+  "cuerpo7.stl": {
+   "pieza_fusion": "Cuerpo7",
+   "grupo": "acabado",
+   "triangulos": 516
+  }
+ }
+}

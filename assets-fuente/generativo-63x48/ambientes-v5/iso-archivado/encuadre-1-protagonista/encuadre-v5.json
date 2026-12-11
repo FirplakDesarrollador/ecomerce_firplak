@@ -1,0 +1,53 @@
+{
+  "version": 5,
+  "modo": "propuesta paralela (no reemplaza a v4)",
+  "source_resolution": [
+    1800,
+    1200
+  ],
+  "camera_type": "ORTHO",
+  "camera_position": [
+    -1.5011247,
+    -1.7411261,
+    1.9075351
+  ],
+  "camera_rotation": [
+    0.955323398,
+    0.0,
+    -0.785398185
+  ],
+  "camera_note": "Variante A-orto-iso aprobada 2026-12-09: isométrica real ortográfica, yaw -45.0°, 35.264° hacia abajo; el desagüe de la Oslo se ve al 100 %",
+  "environment_ortho_scale": 2.146824,
+  "environment_shift": [
+    -1e-06,
+    0.002734
+  ],
+  "product_ortho_scale": 1.056374,
+  "product_shift": [
+    -0.0,
+    -0.10283
+  ],
+  "product_resolution": [
+    1600,
+    1600
+  ],
+  "product_crop_in_background": [
+    457.14373907872607,
+    253.14279622675053,
+    1342.8580848234042,
+    1138.8571419714285
+  ],
+  "product_bbox_vitelli_oslo_px": [
+    572.0180332660675,
+    323.9999771118164,
+    1227.9820203781128,
+    1068.0000275373459
+  ],
+  "margin_fraction_min": 0.08,
+  "verified_full_product_crop_inside_background": true,
+  "desague_visible_fraccion": 1.0,
+  "verticalidad_esquina_px": 0.0,
+  "base_scene": "referencia-ambiente-34-v3-completo.blend",
+  "set_oculto_a_camara": "Techo y pared lateral izquierda (siguen dando luz y sombra)",
+  "lights": "Sol y cielo del piloto sin cambios; apliques y LED solo de acento (apagados en capas de producto)"
+}

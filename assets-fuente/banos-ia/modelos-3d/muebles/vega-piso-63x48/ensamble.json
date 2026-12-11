@@ -1,0 +1,124 @@
+{
+ "producto_web": "MUEBLE VEGA PISO 63X48cm",
+ "fuente_fusion": "Muebles 63x48 combinados Firplak (proyecto Muebles) > Muebles 63x48:1 > MBL LVM VEGA PISO 63X48:1, urn:adsk.wipprod:dm.lineage:i0UY3PlvSbCpmIQsrLTTEQ",
+ "exportado": "2026-12-09 vía MCP de Fusion, STL binario por pieza (malla alta), mm, Z arriba, frente hacia -Y; X centrado, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición (sin traslaciones)",
+ "dimensiones_mm": {
+  "ancho_x": 618.0,
+  "fondo_y": 474.0,
+  "alto_z": 860.0
+ },
+ "completo": "vega-piso-63x48-completo.stl",
+ "notas": "",
+ "piezas": {
+  "j-puerta.stl": {
+   "pieza_fusion": "J - PUERTA:1",
+   "grupo": "acabado",
+   "triangulos": 276
+  },
+  "pata-niveladora-plastica-100-mm-gris-1-cuerpo1.stl": {
+   "pieza_fusion": "Pata niveladora plastica 100 mm gris:1 Cuerpo1",
+   "grupo": "patas",
+   "triangulos": 1180
+  },
+  "pata-niveladora-plastica-100-mm-gris-1-cuerpo2.stl": {
+   "pieza_fusion": "Pata niveladora plastica 100 mm gris:1 Cuerpo2",
+   "grupo": "patas",
+   "triangulos": 1238
+  },
+  "pata-niveladora-plastica-100-mm-gris-1-cuerpo3.stl": {
+   "pieza_fusion": "Pata niveladora plastica 100 mm gris:1 Cuerpo3",
+   "grupo": "patas",
+   "triangulos": 8560
+  },
+  "pata-niveladora-plastica-100-mm-gris-2-cuerpo1.stl": {
+   "pieza_fusion": "Pata niveladora plastica 100 mm gris:2 Cuerpo1",
+   "grupo": "patas",
+   "triangulos": 1180
+  },
+  "pata-niveladora-plastica-100-mm-gris-2-cuerpo2.stl": {
+   "pieza_fusion": "Pata niveladora plastica 100 mm gris:2 Cuerpo2",
+   "grupo": "patas",
+   "triangulos": 1238
+  },
+  "pata-niveladora-plastica-100-mm-gris-2-cuerpo3.stl": {
+   "pieza_fusion": "Pata niveladora plastica 100 mm gris:2 Cuerpo3",
+   "grupo": "patas",
+   "triangulos": 8560
+  },
+  "pata-niveladora-plastica-100-mm-gris-3-cuerpo1.stl": {
+   "pieza_fusion": "Pata niveladora plastica 100 mm gris:3 Cuerpo1",
+   "grupo": "patas",
+   "triangulos": 1180
+  },
+  "pata-niveladora-plastica-100-mm-gris-3-cuerpo2.stl": {
+   "pieza_fusion": "Pata niveladora plastica 100 mm gris:3 Cuerpo2",
+   "grupo": "patas",
+   "triangulos": 1238
+  },
+  "pata-niveladora-plastica-100-mm-gris-3-cuerpo3.stl": {
+   "pieza_fusion": "Pata niveladora plastica 100 mm gris:3 Cuerpo3",
+   "grupo": "patas",
+   "triangulos": 8560
+  },
+  "pata-niveladora-plastica-100-mm-gris-4-cuerpo1.stl": {
+   "pieza_fusion": "Pata niveladora plastica 100 mm gris:4 Cuerpo1",
+   "grupo": "patas",
+   "triangulos": 1180
+  },
+  "pata-niveladora-plastica-100-mm-gris-4-cuerpo2.stl": {
+   "pieza_fusion": "Pata niveladora plastica 100 mm gris:4 Cuerpo2",
+   "grupo": "patas",
+   "triangulos": 1238
+  },
+  "pata-niveladora-plastica-100-mm-gris-4-cuerpo3.stl": {
+   "pieza_fusion": "Pata niveladora plastica 100 mm gris:4 Cuerpo3",
+   "grupo": "patas",
+   "triangulos": 8560
+  },
+  "a-base.stl": {
+   "pieza_fusion": "A - BASE:1",
+   "grupo": "acabado",
+   "triangulos": 1028
+  },
+  "b-lat-izq.stl": {
+   "pieza_fusion": "B - LAT IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 768
+  },
+  "c-lat-der.stl": {
+   "pieza_fusion": "C - LAT DER:1",
+   "grupo": "acabado",
+   "triangulos": 500
+  },
+  "d-division.stl": {
+   "pieza_fusion": "D - DIVISION:1",
+   "grupo": "acabado",
+   "triangulos": 624
+  },
+  "e-ref-tras.stl": {
+   "pieza_fusion": "E - REF TRAS:1",
+   "grupo": "acabado",
+   "triangulos": 656
+  },
+  "f-ref-del.stl": {
+   "pieza_fusion": "F - REF DEL:1",
+   "grupo": "acabado",
+   "triangulos": 536
+  },
+  "g-entrepano-izq.stl": {
+   "pieza_fusion": "G -ENTREPAÑO IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 12
+  },
+  "h-entrepano-der.stl": {
+   "pieza_fusion": "H - ENTREPAÑO DER:1",
+   "grupo": "acabado",
+   "triangulos": 12
+  },
+  "i-gola.stl": {
+   "pieza_fusion": "I - GOLA:1",
+   "grupo": "acabado",
+   "triangulos": 652
+  }
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "escena": "v5 (propuesta paralela ISO, flujo dffb6324)",
+ "fecha": "2026-12-09",
+ "modelo": "gpt_image_2_6 (high, 2k, 3:2)",
+ "cotizacion": "2 creditos/imagen (estimate_image_cost 2026-12-09)",
+ "tope": {
+  "intentos": 2,
+  "creditos": 4
+ },
+ "saldo_inicial": 14.46,
+ "referencias": {
+  "6e34e8cd-8b1a-4a94-99a6-36dd89f7fa3f": "greybox-moderno-vacio.png v5 (unica autoridad de camara, geometria y luz)",
+  "a025a3ff-5cb6-4c6e-b25b-c5ea26417410": "ambientes-v4/placa-moderno.png (solo material y color)"
+ },
+ "trabajos": [
+  {
+   "ambiente": "moderno",
+   "intento": 1,
+   "job_id": "397d2115-2e34-45a0-9d84-e3373953271a",
+   "cargo": 2,
+   "validacion": "Arquitectura APROBADA (ventana 1,41; union pared-piso 1,5 = linea base del greybox; espejo 1,0). FALLO en decoracion: apliques 3,16 px, planta 5,1 px (NCC 0,34, redibujada).",
+   "archivo": "generados/moderno-1-397d2115.png",
+   "normalizado": "generados/moderno-1-norm.png",
+   "aprobacion": "APROBADO por el usuario 2026-12-09 pese a decoracion fuera de meta (aplique 3,16 px; planta 5,1 px), lejos del espacio de montaje"
+  },
+  {
+   "ambiente": "moderno",
+   "encuadre": 2,
+   "intento": 1,
+   "job_id": "30830a3c-b8f5-447a-b0dd-da0f0e897d95",
+   "cargo": 2,
+   "validacion": "APROBADO ventana 1,41; union pared-piso 2,5; apliques 2,24; planta 1,41; repisa 1,41. FALLO esquina derecha 7,5 px (casi oculta tras la matera; borde tenue) y espejo 10,2 px (bordes coinciden 1-3 px en la superposicion; el halo LED arrastra el chamfer).",
+   "archivo": "generados/moderno-e2-1-30830a3c.png",
+   "normalizado": "generados/moderno-e2-1-norm.png",
+   "aprobacion": "ARCHIVADO: el usuario cambió la cámara ISO por la de su foto de referencia (2026-12-09)"
+  },
+  {
+   "ambiente": "moderno",
+   "camara": "D1-persp-cerca",
+   "intento": 1,
+   "job_id": "7a775610-8716-400c-b944-e8d98758da56",
+   "cargo": 2,
+   "validacion": "ventana 2,0; unión pared-piso 2,0; unión derecha 0; esquina 1,0; apliques 1,41; planta 1,0; repisa 1,0; espejo 5,66 px (el validador mide 5,0 px en el greybox contra sí mismo: desvío real ~0,7 px).",
+   "archivo": "generados/moderno-d1-1-7a775610.png",
+   "normalizado": "generados/moderno-d1-1-norm.png",
+   "aprobacion": "ARCHIVADO: el usuario vio el mueble deforme con D1 (gran angular nivelada) y eligió T2 (2026-12-09); en d1-archivado/"
+  },
+  {
+   "ambiente": "moderno",
+   "camara": "T2-tele-5m",
+   "intento": 2,
+   "job_id": "f613e38c-c8ee-4125-a867-fcd9c45a9398",
+   "cargo": 2,
+   "validacion": "ventana 1,0; esquina 0; repisa 0; planta 2,24; unión pared-piso 3,5 (el greybox contra sí mismo da 2,5: desvío real ~1 px); espejo 6,32 y apliques 5,39 = traslación (-6,+2)/(-5,+2) px de la zona alta, mediana espejo 2 px. Sin efecto en el apoyo del producto.",
+   "archivo": "generados/moderno-t2-1-f613e38c.png",
+   "normalizado": "generados/moderno-t2-1-norm.png",
+   "aprobacion": "APROBADO por el usuario 2026-12-09 (revisado en la web: 1440x900, 1280x800 y móvil)"
+  }
+ ],
+ "gasto_total": 10,
+ "intentos_usados": 4,
+ "normalizacion": "2048x1360 -> 1800x1200 estirando (igual que v4)",
+ "validador": "validar-fondo-v4.py --escena v5; autoprueba greybox contra si mismo: 0 px salvo union pared-piso 1,5 px (borde suave del contacto); desplazamiento sintetico 5 px -> 5 px",
+ "placas": {
+  "moderno": {
+   "archivo": "placa-moderno.png",
+   "origen": "generados/moderno-t2-1-norm.png",
+   "job_id": "f613e38c-c8ee-4125-a867-fcd9c45a9398",
+   "camara": "T2-tele-5m",
+   "aprobado": "2026-12-09"
+  }
+ },
+ "placas_encuadre_1": {
+  "moderno": {
+   "archivo": "placa-moderno.png",
+   "sha256": "0e66ca22e1252a7f2e85ef2cbb1b7efeb15cfd79f57ff38b2113e39768a1040d",
+   "origen": "generados/moderno-1-norm.png (job 397d2115)",
+   "estado": "ARCHIVADA en encuadre-1-protagonista/ (2026-12-09: el escenario web ~2,5:1 cortaba el lavamanos)"
+  }
+ },
+ "encuadre_2": {
+  "motivo": "Producto al 52 % del alto, centro (0,50; 0,71), margen 0,05; cuarto 1 m mas alto solo en v5. Aprobado por el usuario: Reencuadrar (2 cr.)",
+  "referencias": {
+   "8f3f0bfe-6c4f-4a3b-ae10-62145cad8b4c": "greybox-moderno-vacio.png encuadre 2 (autoridad de camara, geometria y luz)",
+   "b0caa575-b5b1-4e48-8c53-c9f00b289c65": "encuadre-1-protagonista/placa-moderno.png (solo material y color, aprobada)"
+  }
+ },
+ "camara_referencia": {
+  "fecha": "2026-12-09",
+  "motivo": "El usuario pidió la perspectiva y cámara de una foto de referencia (frente-izquierda, ~38° hacia abajo, verticales rectas). Variante D1-persp-cerca (lente 18,97 mm, ~1,9 m) aprobada; la ISO quedó en iso-archivado/.",
+  "tope": "2 intentos / 4 cr.",
+  "referencia_greybox_media_id": "469de397-9d04-4acf-b407-8053f06e9690"
+ },
+ "camara_t2": {
+  "fecha": "2026-12-09",
+  "motivo": "D1 deformaba el mueble. Nuevas referencias de catálogo: cámara inclinada con teleobjetivo. Variante T2-tele-5m (yaw -30°, 30° abajo, ~5 m, lente 80 mm) elegida; el usuario acepta desagüe parcial (38 %).",
+  "referencia_greybox_media_id": "1a12b945-c923-45f5-a134-7ea7879cf529"
+ },
+ "ajustes": [
+  {
+   "fecha": "2026-12-09",
+   "ambiente": "moderno",
+   "ajuste": "toallero + toalla al nivel del lavamanos, a la derecha del mueble (x 0,44-0,72 m)",
+   "metodo": "composición 3D sobre placa-moderno-base.png (aplicar-ajustes-placa-v5.py)",
+   "creditos": 0,
+   "placa_anterior": "t2-sin-toallero/placa-moderno.png",
+   "historial": "2026-12-09 primero a la izquierda (x -0,70 a -0,42); el usuario lo pidió a la derecha"
+  }
+ ],
+ "capas_ia": [
+  {
+   "fecha": "2026-12-09",
+   "capa": "lavamanos-oslo (sobre el compuesto moderno-vitelli-soder)",
+   "modelo": "gpt_image_2_6 (high, 2k, 3:2)",
+   "job_id": "f8365cb8-e5e3-4dc0-b748-3c9fd3a0255a",
+   "referencia": "3f3c7332-f766-47c3-bef0-5ed6bca2d8e9 (revision/compuesto-moderno-vitelli-oslo.png)",
+   "cargo": 2,
+   "archivo": "generados/capas-ia/oslo-1-f8365cb8.png",
+   "normalizado": "generados/capas-ia/oslo-1-norm.png",
+   "comparacion": "generados/capas-ia/oslo-1-comparacion.png",
+   "medicion": {
+    "silueta_exterior_p90_px": 1.37,
+    "traslacion_px": [
+     -0.2,
+     -0.39
+    ],
+    "bordes_nuevos_de_la_ia_p90_px": 22.9,
+    "lum_lineal_p50_render_vs_ia": [
+     0.612,
+     0.47
+    ]
+   },
+   "resultado": "NO APTO: la silueta exterior coincide (~1 px), pero la IA redibuja el interior del Oslo (forma y borde de la poceta, posición del desagüe, canto frontal redondeado) y agrisa el blanco. Cambia el producto; las capas de producto siguen siendo render PBR."
+  }
+ ]
+}

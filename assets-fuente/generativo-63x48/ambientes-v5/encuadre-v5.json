@@ -1,0 +1,53 @@
+{
+  "version": 5,
+  "modo": "propuesta paralela (no reemplaza a v4)",
+  "source_resolution": [
+    1800,
+    1200
+  ],
+  "camera_type": "PERSP",
+  "camera_position": [
+    -2.5,
+    -4.5292363,
+    3.2371106
+  ],
+  "camera_rotation": [
+    1.04719758,
+    0.0,
+    -0.52359879
+  ],
+  "camera_note": "Variante T2-tele-5m aprobada: Inclinada, 30° abajo, frente-izquierda, teleobjetivo a ~5 m (como las referencias). yaw -30.0°, 30.0° hacia abajo",
+  "environment_lens_mm": 80.079346,
+  "environment_shift": [
+    0.009156,
+    0.115617
+  ],
+  "product_lens_mm": 207.89831,
+  "product_shift": [
+    0.02377,
+    -0.0633
+  ],
+  "product_resolution": [
+    1600,
+    1600
+  ],
+  "product_crop_in_background": [
+    553.3321895443896,
+    505.33175807346896,
+    1246.6654924793543,
+    1198.6650610084334
+  ],
+  "product_bbox_vitelli_oslo_px": [
+    623.6409544944763,
+    539.9999856948853,
+    1176.3591527938843,
+    1163.9999583363533
+  ],
+  "margin_fraction_min": 0.05,
+  "verified_full_product_crop_inside_background": true,
+  "desague_visible_fraccion": 0.385,
+  "verticalidad_esquina_px": 159.257,
+  "base_scene": "referencia-ambiente-34-v3-completo.blend",
+  "set_oculto_a_camara": "Techo y pared lateral izquierda (siguen dando luz y sombra)",
+  "lights": "Sol y cielo del piloto sin cambios; apliques y LED solo de acento (apagados en capas de producto)"
+}

@@ -1,0 +1,39 @@
+{
+ "producto_web": "MUEBLE RAYO ELEVADO 63X48 cm",
+ "fuente_fusion": "Rayo 63x48 Elevado (proyecto Muebles), urn:adsk.wipprod:dm.lineage:upX_C4_FQymsqGq6REOpJA",
+ "exportado": "2026-12-09 vía MCP de Fusion, STL binario por pieza (malla alta), mm, Z arriba, frente hacia -Y; X centrado, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición (sin traslaciones)",
+ "dimensiones_mm": {
+  "ancho_x": 624.0,
+  "fondo_y": 474.0,
+  "alto_z": 400.0
+ },
+ "completo": "rayo-elevado-63x48-completo.stl",
+ "notas": "Cuerpos sin nombre de pieza (Cuerpo1..5).",
+ "piezas": {
+  "cuerpo1.stl": {
+   "pieza_fusion": "Cuerpo1",
+   "grupo": "acabado",
+   "triangulos": 12
+  },
+  "cuerpo2.stl": {
+   "pieza_fusion": "Cuerpo2",
+   "grupo": "acabado",
+   "triangulos": 12
+  },
+  "cuerpo3.stl": {
+   "pieza_fusion": "Cuerpo3",
+   "grupo": "acabado",
+   "triangulos": 12
+  },
+  "cuerpo4.stl": {
+   "pieza_fusion": "Cuerpo4",
+   "grupo": "acabado",
+   "triangulos": 12
+  },
+  "cuerpo5.stl": {
+   "pieza_fusion": "Cuerpo5",
+   "grupo": "acabado",
+   "triangulos": 12
+  }
+ }
+}

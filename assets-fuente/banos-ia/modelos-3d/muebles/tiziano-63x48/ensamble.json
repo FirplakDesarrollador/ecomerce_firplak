@@ -1,0 +1,104 @@
+{
+ "producto_web": "MUEBLE TIZIANO ELEVADO 63X48cm",
+ "fuente_fusion": "Muebles 63x48 combinados Firplak (proyecto Muebles) > Muebles 63x48:1 > Tiziano 63x48 Elevado:1, urn:adsk.wipprod:dm.lineage:i0UY3PlvSbCpmIQsrLTTEQ",
+ "exportado": "2026-12-09 vía MCP de Fusion, STL binario por pieza (malla alta), mm, Z arriba, frente hacia -Y; X centrado, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición (sin traslaciones)",
+ "dimensiones_mm": {
+  "ancho_x": 624.0,
+  "fondo_y": 472.0,
+  "alto_z": 480.0
+ },
+ "completo": "tiziano-63x48-completo.stl",
+ "notas": "Reemplaza en formato al tiziano-63x48.obj anterior (cm); se conserva el OBJ.",
+ "piezas": {
+  "cuerpo1.stl": {
+   "pieza_fusion": "Cuerpo1",
+   "grupo": "acabado",
+   "triangulos": 1248
+  },
+  "cuerpo2.stl": {
+   "pieza_fusion": "Cuerpo2",
+   "grupo": "acabado",
+   "triangulos": 12
+  },
+  "cuerpo3.stl": {
+   "pieza_fusion": "Cuerpo3",
+   "grupo": "acabado",
+   "triangulos": 12
+  },
+  "cuerpo4.stl": {
+   "pieza_fusion": "Cuerpo4",
+   "grupo": "acabado",
+   "triangulos": 692
+  },
+  "cuerpo5.stl": {
+   "pieza_fusion": "Cuerpo5",
+   "grupo": "acabado",
+   "triangulos": 536
+  },
+  "cuerpo6.stl": {
+   "pieza_fusion": "Cuerpo6",
+   "grupo": "acabado",
+   "triangulos": 720
+  },
+  "cuerpo7.stl": {
+   "pieza_fusion": "Cuerpo7",
+   "grupo": "acabado",
+   "triangulos": 664
+  },
+  "cuerpo8.stl": {
+   "pieza_fusion": "Cuerpo8",
+   "grupo": "acabado",
+   "triangulos": 664
+  },
+  "cuerpo9.stl": {
+   "pieza_fusion": "Cuerpo9",
+   "grupo": "acabado",
+   "triangulos": 664
+  },
+  "cuerpo10.stl": {
+   "pieza_fusion": "Cuerpo10",
+   "grupo": "acabado",
+   "triangulos": 664
+  },
+  "cuerpo11.stl": {
+   "pieza_fusion": "Cuerpo11",
+   "grupo": "acabado",
+   "triangulos": 592
+  },
+  "cuerpo12.stl": {
+   "pieza_fusion": "Cuerpo12",
+   "grupo": "acabado",
+   "triangulos": 380
+  },
+  "cuerpo13.stl": {
+   "pieza_fusion": "Cuerpo13",
+   "grupo": "acabado",
+   "triangulos": 380
+  },
+  "cuerpo14.stl": {
+   "pieza_fusion": "Cuerpo14",
+   "grupo": "acabado",
+   "triangulos": 716
+  },
+  "cuerpo15.stl": {
+   "pieza_fusion": "Cuerpo15",
+   "grupo": "acabado",
+   "triangulos": 12
+  },
+  "cuerpo16.stl": {
+   "pieza_fusion": "Cuerpo16",
+   "grupo": "acabado",
+   "triangulos": 12
+  },
+  "cuerpo17.stl": {
+   "pieza_fusion": "Cuerpo17",
+   "grupo": "acabado",
+   "triangulos": 832
+  },
+  "cuerpo18.stl": {
+   "pieza_fusion": "Cuerpo18",
+   "grupo": "acabado",
+   "triangulos": 564
+  }
+ }
+}

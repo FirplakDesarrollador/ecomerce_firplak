@@ -1,0 +1,19 @@
+{
+ "producto_web": "TAPA MESON PARA LAVAMANOS VESSEL (+ MUEBLE BASICO ELEVADO SIN MANIJAS 63X48cm)",
+ "fuente_fusion": "Tapa LVM Vessel 63x48 SODIMAC (proyecto Muebles), urn:adsk.wipprod:dm.lineage:6z8saN0mRVWTDozorMkPmw",
+ "exportado": "2026-12-09 vía MCP de Fusion, STL binario por pieza (malla alta), mm, Z arriba, frente hacia -Y; X centrado, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición (sin traslaciones)",
+ "dimensiones_mm": {
+  "ancho_x": 627.0,
+  "fondo_y": 479.0,
+  "alto_z": 15.0
+ },
+ "completo": "tapa-vessel-63x48-completo.stl",
+ "notas": "Solo la tapa; el mueble es basico-elevado-sin-manijas-63x48.",
+ "piezas": {
+  "tapa-63x48.stl": {
+   "pieza_fusion": "Tapa 63x48:1",
+   "grupo": "acabado",
+   "triangulos": 1044
+  }
+ }
+}

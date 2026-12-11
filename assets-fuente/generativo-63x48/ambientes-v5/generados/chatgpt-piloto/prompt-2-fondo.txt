@@ -1,0 +1,10 @@
+Two images are attached. Edit the FIRST image only. The SECOND image is the style reference: the same bathroom already finished as a professional architectural photo.
+
+Make the FIRST image look exactly as photographic as the SECOND: same materials, same micro-textures on wall and floor, same light quality, same colour and white balance, same exposure.
+
+KEEP EXACTLY in the first image (pixel-aligned, nothing moves):
+- Same framing, crop, camera position and perspective. Same 3:2 landscape format.
+- Every object in the same position, size and outline: window, sconces, backlit mirror, shelf and its objects, towel bar and towel, plant and pot, floor tile joints.
+- Its own light: daylight from the left window, the warm sconce and mirror glow, and the soft sunlight patches on the floor, in the same places.
+
+The wall and floor below the mirror must stay EMPTY: do not add the vanity cabinet, the washbasin, the faucet or their shadows, and do not add any other object. Do not add people, text or watermarks. No depth-of-field blur, vignetting, heavy grain, lens flare or HDR look.

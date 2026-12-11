@@ -1,0 +1,138 @@
+{
+  "ambiente": "moderno",
+  "lienzo": [
+    1800,
+    1200
+  ],
+  "variantes": [
+    {
+      "id": "D1-persp-cerca",
+      "tipo": "PERSP",
+      "yaw": -30.0,
+      "elev": 38.0,
+      "dist": 1.9,
+      "nota": "Como la referencia, cámara cerca (~1,9 m): perspectiva marcada.",
+      "camera_type": "PERSP",
+      "camera_position": [
+        -0.95001,
+        -1.88546,
+        1.89088
+      ],
+      "camera_rotation": [
+        1.5707964,
+        0.0,
+        -0.5235988
+      ],
+      "lens_mm": 18.97,
+      "ortho_scale": null,
+      "shift": [
+        0.00282,
+        -0.33239
+      ],
+      "product_bbox_px": [
+        704.3,
+        540.0,
+        1095.7,
+        1164.0
+      ],
+      "desague_mundo": [
+        -0.0,
+        -0.24,
+        0.4064
+      ],
+      "desague_px": [
+        894.9,
+        742.8
+      ],
+      "desague_visible_fraccion": 1.0,
+      "verticalidad_esquina_px": 0.0,
+      "producto_dentro_del_lienzo": true
+    },
+    {
+      "id": "D2-persp-media",
+      "tipo": "PERSP",
+      "yaw": -30.0,
+      "elev": 38.0,
+      "dist": 2.7,
+      "nota": "Como la referencia, distancia media (~2,7 m).",
+      "camera_type": "PERSP",
+      "camera_position": [
+        -1.35001,
+        -2.57828,
+        2.51591
+      ],
+      "camera_rotation": [
+        1.5707964,
+        0.0,
+        -0.5235988
+      ],
+      "lens_mm": 27.916,
+      "ortho_scale": null,
+      "shift": [
+        0.00206,
+        -0.51918
+      ],
+      "product_bbox_px": [
+        697.4,
+        540.0,
+        1102.6,
+        1164.0
+      ],
+      "desague_mundo": [
+        -0.0,
+        -0.24,
+        0.4064
+      ],
+      "desague_px": [
+        896.3,
+        756.0
+      ],
+      "desague_visible_fraccion": 1.0,
+      "verticalidad_esquina_px": 0.0,
+      "producto_dentro_del_lienzo": true
+    },
+    {
+      "id": "D3-persp-lejos",
+      "tipo": "PERSP",
+      "yaw": -30.0,
+      "elev": 38.0,
+      "dist": 3.5,
+      "nota": "Como la referencia, cámara lejos (~3,5 m): perspectiva suave, casi ISO.",
+      "camera_type": "PERSP",
+      "camera_position": [
+        -1.75001,
+        -3.2711,
+        3.14094
+      ],
+      "camera_rotation": [
+        1.5707964,
+        0.0,
+        -0.5235988
+      ],
+      "lens_mm": 36.801,
+      "ortho_scale": null,
+      "shift": [
+        0.00161,
+        -0.70805
+      ],
+      "product_bbox_px": [
+        694.0,
+        540.0,
+        1106.0,
+        1164.0
+      ],
+      "desague_mundo": [
+        -0.0,
+        -0.24,
+        0.4064
+      ],
+      "desague_px": [
+        897.1,
+        763.1
+      ],
+      "desague_visible_fraccion": 1.0,
+      "verticalidad_esquina_px": 0.0,
+      "producto_dentro_del_lienzo": true
+    }
+  ]
+}

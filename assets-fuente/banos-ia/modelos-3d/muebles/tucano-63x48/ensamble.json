@@ -1,0 +1,119 @@
+{
+ "producto_web": "MUEBLE TUCANO CLASS ELEVADO 63x48cm",
+ "fuente_fusion": "MBL LVM TUCANO 63X48 SCM (proyecto Muebles), urn:adsk.wipprod:dm.lineage:ztD1UQVATSOOpR_-Z6rqDg",
+ "exportado": "2026-12-09 vía MCP de Fusion, STL binario por pieza (malla alta), mm, Z arriba, frente hacia -Y; X centrado, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición (sin traslaciones)",
+ "dimensiones_mm": {
+  "ancho_x": 618.0,
+  "fondo_y": 474.0,
+  "alto_z": 480.0
+ },
+ "completo": "tucano-63x48-completo.stl",
+ "notas": "Fuente: MBL LVM TUCANO 63X48 SCM (no hay documento de render); sin tarugos ni minifix.",
+ "piezas": {
+  "a-base.stl": {
+   "pieza_fusion": "A:BASE:1",
+   "grupo": "acabado",
+   "triangulos": 536
+  },
+  "b-lat-der.stl": {
+   "pieza_fusion": "B:LAT DER:1",
+   "grupo": "acabado",
+   "triangulos": 544
+  },
+  "c-lat-izq.stl": {
+   "pieza_fusion": "C:LAT IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 544
+  },
+  "d-ref-tras.stl": {
+   "pieza_fusion": "D:REF TRAS:1",
+   "grupo": "acabado",
+   "triangulos": 692
+  },
+  "e-ref-del.stl": {
+   "pieza_fusion": "E:REF DEL:1",
+   "grupo": "acabado",
+   "triangulos": 536
+  },
+  "f-parche-inf.stl": {
+   "pieza_fusion": "F:PARCHE INF:1",
+   "grupo": "acabado",
+   "triangulos": 340
+  },
+  "g-parche-sup.stl": {
+   "pieza_fusion": "G: PARCHE SUP:1",
+   "grupo": "acabado",
+   "triangulos": 580
+  },
+  "h-lat-cajon-der-inf.stl": {
+   "pieza_fusion": "H:LAT CAJON DER INF:1",
+   "grupo": "acabado",
+   "triangulos": 526
+  },
+  "i-lat-cajon-izq-inf.stl": {
+   "pieza_fusion": "I:LAT CAJON IZQ INF:1",
+   "grupo": "acabado",
+   "triangulos": 526
+  },
+  "j-trasero-cajon-inf.stl": {
+   "pieza_fusion": "J:TRASERO CAJON INF:1",
+   "grupo": "acabado",
+   "triangulos": 28
+  },
+  "k-lat-cajon-der-sup.stl": {
+   "pieza_fusion": "K:LAT CAJON DER SUP:1",
+   "grupo": "acabado",
+   "triangulos": 532
+  },
+  "l-lat-cajon-izq-sup.stl": {
+   "pieza_fusion": "L:LAT CAJON IZQ SUP:1",
+   "grupo": "acabado",
+   "triangulos": 532
+  },
+  "m-lat-cajon-cent-der.stl": {
+   "pieza_fusion": "M:LAT CAJON CENT DER:1",
+   "grupo": "acabado",
+   "triangulos": 580
+  },
+  "n-lat-cajon-cent-izq.stl": {
+   "pieza_fusion": "N:LAT CAJON CENT IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 580
+  },
+  "o-tras-cajon-der.stl": {
+   "pieza_fusion": "O:TRAS CAJON DER:1",
+   "grupo": "acabado",
+   "triangulos": 12
+  },
+  "p-tras-cajon-izq.stl": {
+   "pieza_fusion": "P:TRAS CAJON IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 12
+  },
+  "q-tras-cajon-sup-cent.stl": {
+   "pieza_fusion": "Q:TRAS CAJON SUP CENT:1",
+   "grupo": "acabado",
+   "triangulos": 768
+  },
+  "r-fondo-cajon-inf.stl": {
+   "pieza_fusion": "R:FONDO CAJON INF:1",
+   "grupo": "fondo_cajon",
+   "triangulos": 12
+  },
+  "s-tras-cajon-sup-der.stl": {
+   "pieza_fusion": "S:TRAS CAJON SUP DER:1",
+   "grupo": "acabado",
+   "triangulos": 12
+  },
+  "t-tras-cajon-sup-izq.stl": {
+   "pieza_fusion": "T:TRAS CAJON SUP IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 12
+  },
+  "u-tras-cajon-sup-cent.stl": {
+   "pieza_fusion": "U:TRAS CAJON SUP CENT:1",
+   "grupo": "acabado",
+   "triangulos": 12
+  }
+ }
+}

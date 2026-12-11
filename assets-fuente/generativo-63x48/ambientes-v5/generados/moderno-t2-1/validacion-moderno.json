@@ -1,0 +1,83 @@
+{
+  "ambiente": "moderno",
+  "fondo": "moderno-t2-1-f613e38c.png",
+  "tamano_original": [
+    2048,
+    1360
+  ],
+  "normalizacion": "estirar",
+  "aspecto_original_vs_3_2_pct": 0.392,
+  "meta_px": 3.0,
+  "rasgos": {
+    "ventana": {
+      "metodo": "plantilla de gradiente (NCC) contra greybox sin juntas",
+      "desvio_px": 1.0,
+      "traslacion_optima": [
+        1,
+        0
+      ],
+      "ncc": 0.394,
+      "estado": "FALLÓ"
+    },
+    "union_fondo": {
+      "metodo": "borde paralelo más cercano a la línea proyectada desde el 3D (histograma a lo largo de la línea)",
+      "desvio_px": 3.5,
+      "desplazamiento_px": -3.5,
+      "diagnostico_greybox_px": -2.5,
+      "muestras": 1031,
+      "estado": "FALLÓ"
+    },
+    "esquina": {
+      "metodo": "borde paralelo más cercano a la línea proyectada desde el 3D (histograma a lo largo de la línea)",
+      "desvio_px": 0.0,
+      "desplazamiento_px": 0.0,
+      "diagnostico_greybox_px": 4.0,
+      "muestras": 817,
+      "estado": "APROBADO"
+    },
+    "espejo": {
+      "desvio_px": 6.32,
+      "traslacion_optima": [
+        -6,
+        2
+      ],
+      "chamfer_medio_optimo": 1.37,
+      "mediana_px": 2.0,
+      "p90_px": 6.0,
+      "pct_a_3px": 61.1,
+      "puntos": 1003,
+      "estado": "FALLÓ"
+    },
+    "apliques": {
+      "metodo": "plantilla de gradiente (NCC) contra greybox sin juntas",
+      "desvio_px": 5.39,
+      "traslacion_optima": [
+        -5,
+        2
+      ],
+      "ncc": 0.634,
+      "estado": "FALLÓ"
+    },
+    "planta": {
+      "metodo": "plantilla de gradiente (NCC) contra greybox sin juntas",
+      "desvio_px": 2.24,
+      "traslacion_optima": [
+        1,
+        2
+      ],
+      "ncc": 0.457,
+      "estado": "FALLÓ"
+    },
+    "repisa": {
+      "metodo": "plantilla de gradiente (NCC) contra greybox sin juntas",
+      "desvio_px": 0.0,
+      "traslacion_optima": [
+        0,
+        0
+      ],
+      "ncc": 0.755,
+      "estado": "APROBADO"
+    }
+  },
+  "resultado": "FALLÓ"
+}

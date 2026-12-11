@@ -1,0 +1,2 @@
+[Adjuntar: salidas/1-maestra.png de la corrida v2]
+Elimina de esta foto el mueble, el lavamanos, el grifo y las sombras que proyectan. Deja la pared y el piso vacíos y continuos, con la misma textura, la misma luz (incluidas las manchas de sol) y el mismo color que el resto de la foto. No cambies nada más: mismo encuadre, mismos objetos, misma toalla.

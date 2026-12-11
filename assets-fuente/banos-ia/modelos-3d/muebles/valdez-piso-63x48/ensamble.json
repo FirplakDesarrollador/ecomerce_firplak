@@ -1,0 +1,79 @@
+{
+ "producto_web": "MUEBLE VALDEZ PISO 63X48 cm",
+ "fuente_fusion": "Mueble Valdez 63x48 Piso Firplak (proyecto Muebles), urn:adsk.wipprod:dm.lineage:UhoywNNnQ7akd4crXD-4kQ",
+ "exportado": "2026-12-09 vía MCP de Fusion, STL binario por pieza (malla alta), mm, Z arriba, frente hacia -Y; X centrado, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición (sin traslaciones)",
+ "dimensiones_mm": {
+  "ancho_x": 618.0,
+  "fondo_y": 476.0,
+  "alto_z": 760.0
+ },
+ "completo": "valdez-piso-63x48-completo.stl",
+ "notas": "Los cuerpos en Fusion no tienen nombre de pieza (Cuerpo1..13).",
+ "piezas": {
+  "cuerpo1.stl": {
+   "pieza_fusion": "Cuerpo1",
+   "grupo": "acabado",
+   "triangulos": 12
+  },
+  "cuerpo2.stl": {
+   "pieza_fusion": "Cuerpo2",
+   "grupo": "acabado",
+   "triangulos": 12
+  },
+  "cuerpo3.stl": {
+   "pieza_fusion": "Cuerpo3",
+   "grupo": "acabado",
+   "triangulos": 536
+  },
+  "cuerpo4.stl": {
+   "pieza_fusion": "Cuerpo4",
+   "grupo": "acabado",
+   "triangulos": 316
+  },
+  "cuerpo5.stl": {
+   "pieza_fusion": "Cuerpo5",
+   "grupo": "acabado",
+   "triangulos": 692
+  },
+  "cuerpo6.stl": {
+   "pieza_fusion": "Cuerpo6",
+   "grupo": "acabado",
+   "triangulos": 560
+  },
+  "cuerpo7.stl": {
+   "pieza_fusion": "Cuerpo7",
+   "grupo": "acabado",
+   "triangulos": 560
+  },
+  "cuerpo8.stl": {
+   "pieza_fusion": "Cuerpo8",
+   "grupo": "acabado",
+   "triangulos": 1148
+  },
+  "cuerpo9.stl": {
+   "pieza_fusion": "Cuerpo9",
+   "grupo": "acabado",
+   "triangulos": 664
+  },
+  "cuerpo10.stl": {
+   "pieza_fusion": "Cuerpo10",
+   "grupo": "acabado",
+   "triangulos": 660
+  },
+  "cuerpo11.stl": {
+   "pieza_fusion": "Cuerpo11",
+   "grupo": "acabado",
+   "triangulos": 764
+  },
+  "cuerpo12.stl": {
+   "pieza_fusion": "Cuerpo12",
+   "grupo": "acabado",
+   "triangulos": 764
+  },
+  "cuerpo13.stl": {
+   "pieza_fusion": "Cuerpo13",
+   "grupo": "acabado",
+   "triangulos": 852
+  }
+ }
+}

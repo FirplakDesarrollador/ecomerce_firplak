@@ -35,6 +35,9 @@ banos-ia/
 | Kits | doha-meca (ensambles doha y meca, mesón y salpicadero QZ); vitelli-63 + oslo (GLB) | Fusion / `public/models/muebles/vitelli-63.glb` |
 | Muebles | tiziano 63×48 (OBJ + MTL, en cm) | `assets-fuente/generativo-63x48/piloto-capas/modelos` |
 
+## Muebles 63×48 de firplak.com (09-12-2026)
+Los 18 muebles 63×48 que publica firplak.com (Muebles para lavamanos) se exportaron de Fusion (proyecto Muebles > Muebles Lavamanos) por el MCP de Fusion: `modelos-3d/muebles/<slug>/`, una STL por pieza + `<slug>-completo.stl` + `ensamble.json` (pieza → grupo: acabado / manija / patas / fondo_cajon). Convención: mm, Z arriba, frente hacia -Y, X centrado, Z=0 abajo, Y=0 cara trasera (las piezas ya vienen en posición). Índice producto web → carpeta y URL: `modelos-3d/muebles/muebles-63x48-web.json`; vista rápida: `hoja-contacto-muebles-63x48.png`. Macao Life y Class comparten geometría (`macao-63x48`); Pollock es el de 2026-11-23.
+
 Los binarios no se versionan en git (igual que el resto de `assets-fuente/`); la copia de seguridad la hace OneDrive.
 
 ## Lecciones (sesión 2026-11-23, Pollock 63x48 Tauari + Oslo 63x48)

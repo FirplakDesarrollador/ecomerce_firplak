@@ -1,0 +1,36 @@
+{
+ "fondo_traslacion_global_px": [
+  -0.39,
+  -0.25
+ ],
+ "fondo_desplazamiento_por_zona_px": [
+  1.01,
+  1.04,
+  0.27,
+  1.48,
+  0.76,
+  0.17,
+  2.23,
+  0.44,
+  1.0
+ ],
+ "registro_maestra_px": [
+  -0.68,
+  -0.41
+ ],
+ "IA2_dE_lavamanos": {
+  "piloto_vs_maestra": 0.29,
+  "render_vs_maestra": 1.89,
+  "piloto_vs_render": 1.8
+ },
+ "IA2_dE_mueble": {
+  "piloto_vs_maestra": 10.09,
+  "render_vs_maestra": 9.93,
+  "piloto_vs_render": 3.43
+ },
+ "IA2_dE_fondo": {
+  "piloto_vs_maestra": 1.39,
+  "render_vs_maestra": 6.76,
+  "piloto_vs_render": 7.03
+ }
+}

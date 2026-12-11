@@ -1,0 +1,53 @@
+{
+  "version": 5,
+  "modo": "propuesta paralela (no reemplaza a v4)",
+  "source_resolution": [
+    1800,
+    1200
+  ],
+  "camera_type": "PERSP",
+  "camera_position": [
+    -0.9500068,
+    -1.8854567,
+    1.8908815
+  ],
+  "camera_rotation": [
+    1.570796371,
+    0.0,
+    -0.52359879
+  ],
+  "camera_note": "Variante D1-persp-cerca aprobada: Como la referencia, cámara cerca (~1,9 m): perspectiva marcada. yaw -30.0°, 38.0° hacia abajo",
+  "environment_lens_mm": 18.970213,
+  "environment_shift": [
+    0.002819,
+    -0.332391
+  ],
+  "product_lens_mm": 49.249593,
+  "product_shift": [
+    0.00732,
+    -1.2264
+  ],
+  "product_resolution": [
+    1600,
+    1600
+  ],
+  "product_crop_in_background": [
+    553.3338332287472,
+    505.33320409456877,
+    1246.6671411307652,
+    1198.666511996587
+  ],
+  "product_bbox_vitelli_oslo_px": [
+    704.2968571186066,
+    540.000057220459,
+    1095.7030892372131,
+    1164.0000343322754
+  ],
+  "margin_fraction_min": 0.05,
+  "verified_full_product_crop_inside_background": true,
+  "desague_visible_fraccion": 1.0,
+  "verticalidad_esquina_px": 0.0,
+  "base_scene": "referencia-ambiente-34-v3-completo.blend",
+  "set_oculto_a_camara": "Techo y pared lateral izquierda (siguen dando luz y sombra)",
+  "lights": "Sol y cielo del piloto sin cambios; apliques y LED solo de acento (apagados en capas de producto)"
+}

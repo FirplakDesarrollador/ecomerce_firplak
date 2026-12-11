@@ -1,0 +1,34 @@
+{
+ "producto_web": "MUEBLE GODAI SOPORTE ELEVADO 63x48cm",
+ "fuente_fusion": "MBLE SOPORTE GODAI 63X48 PRG HUAHUA (proyecto Muebles), urn:adsk.wipprod:dm.lineage:y5pmyZvJTU622buuQGfZvQ",
+ "exportado": "2026-12-09 vía MCP de Fusion, STL binario por pieza (malla alta), mm, Z arriba, frente hacia -Y; X centrado, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición (sin traslaciones)",
+ "dimensiones_mm": {
+  "ancho_x": 624.0,
+  "fondo_y": 476.0,
+  "alto_z": 150.0
+ },
+ "completo": "godai-soporte-elevado-63x48-completo.stl",
+ "notas": "Fuente: MBLE SOPORTE GODAI 63X48 PRG HUAHUA. Marco (faldón) de 150 mm de alto bajo el lavamanos: parche frontal, laterales y refuerzo trasero; se combina con Cubo o Cubo+Cajón Godai (no incluidos).",
+ "piezas": {
+  "a-parche-sup.stl": {
+   "pieza_fusion": "A- PARCHE SUP:1",
+   "grupo": "acabado",
+   "triangulos": 220
+  },
+  "b-lat-der.stl": {
+   "pieza_fusion": "B- LAT DER:1",
+   "grupo": "acabado",
+   "triangulos": 676
+  },
+  "d-ref-tras.stl": {
+   "pieza_fusion": "D- REF TRAS:1",
+   "grupo": "acabado",
+   "triangulos": 908
+  },
+  "c-lat-izq.stl": {
+   "pieza_fusion": "C- LAT IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 676
+  }
+ }
+}

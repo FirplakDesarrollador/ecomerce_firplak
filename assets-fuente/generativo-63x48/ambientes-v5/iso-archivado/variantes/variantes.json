@@ -1,0 +1,136 @@
+{
+  "ambiente": "moderno",
+  "lienzo": [
+    1800,
+    1200
+  ],
+  "variantes": [
+    {
+      "id": "A-orto-iso",
+      "tipo": "ORTHO",
+      "yaw": -45.0,
+      "elev": 35.264,
+      "nota": "Isométrica real (ortográfica, 45°/35,26°): sin puntos de fuga, verticales siempre rectas.",
+      "camera_type": "ORTHO",
+      "camera_position": [
+        -1.50112,
+        -1.74113,
+        1.90754
+      ],
+      "camera_rotation": [
+        0.9553234,
+        0.0,
+        -0.7853982
+      ],
+      "lens_mm": null,
+      "ortho_scale": 2.1468,
+      "shift": [
+        -0.0,
+        0.00273
+      ],
+      "product_bbox_px": [
+        572.0,
+        324.0,
+        1228.0,
+        1068.0
+      ],
+      "desague_mundo": [
+        -0.0,
+        -0.24,
+        0.4064
+      ],
+      "desague_px": [
+        900.0,
+        604.9
+      ],
+      "desague_visible_fraccion": 1.0,
+      "verticalidad_esquina_px": 0.0,
+      "producto_dentro_del_lienzo": true
+    },
+    {
+      "id": "B-orto-suave",
+      "tipo": "ORTHO",
+      "yaw": -30.0,
+      "elev": 38.0,
+      "nota": "Ortográfica más cercana al lado de la vista actual (yaw −30°, 38° hacia abajo).",
+      "camera_type": "ORTHO",
+      "camera_position": [
+        -1.02442,
+        -2.01435,
+        2.00716
+      ],
+      "camera_rotation": [
+        0.9075712,
+        0.0,
+        -0.5235988
+      ],
+      "lens_mm": null,
+      "ortho_scale": 2.1592,
+      "shift": [
+        0.0,
+        0.01029
+      ],
+      "product_bbox_px": [
+        573.5,
+        324.0,
+        1226.5,
+        1068.0
+      ],
+      "desague_mundo": [
+        -0.0,
+        -0.24,
+        0.4064
+      ],
+      "desague_px": [
+        900.0,
+        618.5
+      ],
+      "desague_visible_fraccion": 1.0,
+      "verticalidad_esquina_px": 0.0,
+      "producto_dentro_del_lienzo": true
+    },
+    {
+      "id": "C-persp-elevada",
+      "tipo": "PERSP",
+      "yaw": -30.0,
+      "elev": 38.0,
+      "dist": 1.9,
+      "nota": "Perspectiva con cámara nivelada (verticales rectas) alta y cercana, encuadre por shift.",
+      "camera_type": "PERSP",
+      "camera_position": [
+        -0.95001,
+        -1.88546,
+        1.89088
+      ],
+      "camera_rotation": [
+        1.5707964,
+        0.0,
+        -0.5235988
+      ],
+      "lens_mm": 22.618,
+      "ortho_scale": null,
+      "shift": [
+        0.00336,
+        -0.5099
+      ],
+      "product_bbox_px": [
+        666.7,
+        324.0,
+        1133.3,
+        1068.0
+      ],
+      "desague_mundo": [
+        -0.0,
+        -0.24,
+        0.4064
+      ],
+      "desague_px": [
+        893.9,
+        565.7
+      ],
+      "desague_visible_fraccion": 1.0,
+      "verticalidad_esquina_px": 0.0,
+      "producto_dentro_del_lienzo": true
+    }
+  ]
+}

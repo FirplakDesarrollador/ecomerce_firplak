@@ -1,0 +1,19 @@
+Edit this image. It is a 3D render of a bathroom for a product catalog; turn it into a photograph that is indistinguishable from a professional architectural interior photo, while keeping it a strict edit of this exact image.
+
+KEEP EXACTLY (pixel-aligned, nothing moves):
+- Same framing, crop, camera position, lens and perspective. Same 3:2 landscape format. Do not zoom, re-frame or straighten.
+- Every object in the same position, size and outline: window, wall sconces, backlit mirror, floating shelf with books and vases, towel bar and towel, plant in white pot, floor tiles and their joints.
+- The washbasin is a real catalog product: bright white glossy cast-marble top with a rectangular bowl, flat sloped bowl floor, thin front rim, one faucet hole at the back left and a small drain near the front of the bowl. Keep its exact shape, edges, proportions and bowl geometry. Keep it pure bright white, not grey.
+- The vanity cabinet is a real catalog product: wall-hung, light natural wood-grain finish with soft horizontal flowing grain, handleless fronts with finger-pull gaps: one full-width top drawer, one large door on the left, two small drawers on the right. Keep every front, gap, edge and the grain direction and colour exactly.
+- The matte black single-lever faucet: same shape and position.
+- Lighting direction and mood: soft daylight from the window on the left, warm glow from the two sconces and the LED behind the mirror. Keep every shadow where it is, with the same shape and direction, including the cabinet shadow on the wall and floor.
+
+IMPROVE (realism only):
+- Physically correct light: soft contact shadows and ambient occlusion where objects meet the wall and floor, natural light falloff, subtle bounce light.
+- Materials: fine microcement texture on the walls, large-format porcelain floor with very subtle reflections, crisp glossy reflections and soft shading inside the white basin, realistic melamine wood texture with thin edge banding on the cabinet, satin black metal, brushed brass sconces, soft terry texture on the towel, natural detail in the plant leaves and soil, real ceramic and paper textures on the shelf.
+- Clean, sharp, evenly exposed image like a high-end catalog photo.
+
+DO NOT:
+- Add, remove or replace any object. No people, text, logos or watermarks.
+- Change colours, white balance or the time of day.
+- Add depth-of-field blur, vignetting, heavy film grain, lens flare, bloom or an HDR look.

@@ -1,0 +1,104 @@
+{
+ "producto_web": "MUEBLE PICASSO ELEVADO 63x48CM",
+ "fuente_fusion": "Muebles 63x48 combinados Firplak (proyecto Muebles) > Muebles 63x48:1 > MBL LVM PICASSO 63X48:1, urn:adsk.wipprod:dm.lineage:i0UY3PlvSbCpmIQsrLTTEQ",
+ "exportado": "2026-12-09 vía MCP de Fusion, STL binario por pieza (malla alta), mm, Z arriba, frente hacia -Y; X centrado, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición (sin traslaciones)",
+ "dimensiones_mm": {
+  "ancho_x": 618.0,
+  "fondo_y": 498.0,
+  "alto_z": 480.0
+ },
+ "completo": "picasso-63x48-completo.stl",
+ "notas": "",
+ "piezas": {
+  "a-base.stl": {
+   "pieza_fusion": "A - BASE:1",
+   "grupo": "acabado",
+   "triangulos": 444
+  },
+  "b-lat-der.stl": {
+   "pieza_fusion": "B - LAT DER:1",
+   "grupo": "acabado",
+   "triangulos": 584
+  },
+  "c-lat-izq.stl": {
+   "pieza_fusion": "C - LAT IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 584
+  },
+  "d-ref-del.stl": {
+   "pieza_fusion": "D - REF DEL:1",
+   "grupo": "acabado",
+   "triangulos": 536
+  },
+  "e-ref-tra.stl": {
+   "pieza_fusion": "E - REF TRA:1",
+   "grupo": "acabado",
+   "triangulos": 692
+  },
+  "f-ref-cent.stl": {
+   "pieza_fusion": "F - REF CENT:1",
+   "grupo": "acabado",
+   "triangulos": 536
+  },
+  "n-parche-cajon.stl": {
+   "pieza_fusion": "N - PARCHE CAJON:1",
+   "grupo": "acabado",
+   "triangulos": 620
+  },
+  "g-lat-cajon-cent-der.stl": {
+   "pieza_fusion": "G - LAT CAJON CENT DER:1",
+   "grupo": "acabado",
+   "triangulos": 580
+  },
+  "h-lat-cajon-cent-izq.stl": {
+   "pieza_fusion": "H - LAT CAJON CENT IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 580
+  },
+  "i-lat-cajon-der.stl": {
+   "pieza_fusion": "I - LAT CAJON DER:1",
+   "grupo": "acabado",
+   "triangulos": 528
+  },
+  "j-lat-cajon-izq.stl": {
+   "pieza_fusion": "J- LAT CAJON iZQ:1",
+   "grupo": "acabado",
+   "triangulos": 528
+  },
+  "k-trasero-cajon-izq.stl": {
+   "pieza_fusion": "K - TRASERO CAJON IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 12
+  },
+  "l-trasero-cajon-cent.stl": {
+   "pieza_fusion": "L - TRASERO CAJON CENT:1",
+   "grupo": "acabado",
+   "triangulos": 748
+  },
+  "m-trasero-cajon-der.stl": {
+   "pieza_fusion": "M - TRASERO CAJON DER:1",
+   "grupo": "acabado",
+   "triangulos": 12
+  },
+  "o-fondo-cajon-der.stl": {
+   "pieza_fusion": "O - FONDO CAJON DER:1",
+   "grupo": "fondo_cajon",
+   "triangulos": 12
+  },
+  "p-fondo-cajon-izq.stl": {
+   "pieza_fusion": "P - FONDO CAJON IZQ:1",
+   "grupo": "fondo_cajon",
+   "triangulos": 12
+  },
+  "q-fondo-cajon-cent.stl": {
+   "pieza_fusion": "Q - FONDO CAJON CENT:1",
+   "grupo": "fondo_cajon",
+   "triangulos": 12
+  },
+  "manija-made-negra-128.stl": {
+   "pieza_fusion": "Manija made negra 128:1",
+   "grupo": "manija",
+   "triangulos": 212
+  }
+ }
+}

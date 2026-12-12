@@ -36,14 +36,17 @@ CATALOGO_V5['escena'] = {'id': 'v5', 'carpeta': CARPETA_V5, 'encuadre': 'encuadr
                          'nota': 'Propuesta paralela ISO; no reemplaza a v4.'}
 CATALOGO_V5['ambientes'] = [a for a in _cat['ambientes'] if (ROOT / CARPETA_V5 / a['placa']).exists()]
 assert any(a['id'] == 'moderno' for a in CATALOGO_V5['ambientes']), 'falta la placa v5 de moderno'
-# Tapón (2026-12-10): en v5 cada lavamanos va con su tapón instalado (ensambles "<lavamanos> ens" de
-# Fusion). Si existe `lavamanos-con-tapon/<slug>-con-tapon.stl` (mismo marco que el STL del catálogo; en
-# Génova incluye la placa del desagüe) se usa ese. El catálogo de la Opción D no cambia.
+# Tapón (2026-12-10; material corregido 2026-12-11): en v5 cada lavamanos va con su tapón instalado
+# (ensambles "<lavamanos> ens" de Fusion). `lavamanos-con-tapon/<slug>-tapon.stl` (mismo marco que el STL
+# del catálogo) se importa APARTE con el material de la grifería (flujo 87890707: el tapón es parte de la
+# grifería); `<slug>-placa.stl` (Génova) con el esmalte del lavamanos. Antes se usaba `-con-tapon.stl`,
+# una sola malla, y el tapón salía blanco. El catálogo de la Opción D no cambia.
 for _l in CATALOGO_V5['lavamanos']:
     _a = Path(_l['fuente']['archivo'])
-    _ct = _a.parent.parent / 'lavamanos-con-tapon' / (_a.stem + '-con-tapon.stl')
-    if (ROOT / _ct).exists():
-        _l['fuente']['archivo'] = _ct.as_posix()
+    for _clave in ('tapon', 'placa'):
+        _p = _a.parent.parent / 'lavamanos-con-tapon' / f'{_a.stem}-{_clave}.stl'
+        if (ROOT / _p).exists():
+            _l['fuente'][_clave] = _p.as_posix()
 
 # ---- 2. Escena v5 con la interfaz que espera el render v4 ------------------------------------------
 _src5 = ROOT / 'scripts/modelos-3d/escena-v5.py'
@@ -242,7 +245,17 @@ AUX_GEOMETRIA = os.environ.get('AUX_GEOMETRIA') == '1'
 _src4 = ROOT / 'scripts/modelos-3d/render-capas-v4.py'
 codigo = _src4.read_text(encoding='utf-8-sig')
 SUSTITUCIONES = [
-    ("RENDER_VERSION = 'v4.2-registro'", "RENDER_VERSION = 'v5.4-sombra-cociente-luz'"),
+    # 0. Altura del mueble (2026-12-11): el OBJ (Tiziano) trae su altura fija del registro (tapa en z 0,48);
+    #    en v5 se lleva al mismo tope que el GLB subido en escena-v5.py: PISO_Z + ALTURA_TAPA_PISO (80 cm).
+    ('''    if tipo == 'obj':
+        return importar_obj(m, textura, acabado)''', '''    if tipo == 'obj':
+        objs = importar_obj(m, textura, acabado)
+        dz = TAPA_Z_V5 - marco_contacto(objs)['tope']
+        for o in objs:
+            o.location.z += dz
+        bpy.context.view_layer.update()
+        return objs'''),
+    ("RENDER_VERSION = 'v4.2-registro'", "RENDER_VERSION = 'v5.5-tapa-80cm'"),
     ("CATALOGO = json.loads((ROOT / 'scripts/mix-match/catalogo-mix-match.json').read_text(encoding='utf-8'))",
      "CATALOGO = CATALOGO_V5"),
     ("exec(compile(_src.read_text(encoding='utf-8-sig'), str(_src), 'exec'), esc)", "esc = ESC_V5"),
@@ -290,5 +303,5 @@ for viejo, nuevo in SUSTITUCIONES:
     codigo = codigo.replace(viejo, nuevo)
 
 g = {'__file__': str(_src4), '__name__': '__main__', 'CATALOGO_V5': CATALOGO_V5, 'ESC_V5': ESC_V5,
-     'luz_producto_v5': luz_producto_v5, 'geometria_aux': geometria_aux, 'sombra_luz_v5': sombra_luz_v5, 'AUX_GEOMETRIA': AUX_GEOMETRIA}
+     'TAPA_Z_V5': v5['v4']['PISO_Z'] + v5['ALTURA_TAPA_PISO'], 'luz_producto_v5': luz_producto_v5, 'geometria_aux': geometria_aux, 'sombra_luz_v5': sombra_luz_v5, 'AUX_GEOMETRIA': AUX_GEOMETRIA}
 exec(compile(codigo, str(_src4), 'exec'), g)

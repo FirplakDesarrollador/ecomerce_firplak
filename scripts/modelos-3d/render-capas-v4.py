@@ -168,9 +168,13 @@ def entradas_producto():
 def entradas_lavamanos(lid):
     grupo = GRUPOS[grupo_de(lid)]
     corte = grupo['mueble_corte']
-    return {'lavamanos': LAVAMANOS[lid], 'stl_sha': sha_archivo(LAVAMANOS[lid]['fuente']['archivo']),
-            'griferia': CATALOGO['griferia'], 'griferia_sha': sha_archivo(CATALOGO['griferia']['fuente']),
-            'grupo': grupo, 'corte': entradas_mueble(corte)}
+    e = {'lavamanos': LAVAMANOS[lid], 'stl_sha': sha_archivo(LAVAMANOS[lid]['fuente']['archivo']),
+         'griferia': CATALOGO['griferia'], 'griferia_sha': sha_archivo(CATALOGO['griferia']['fuente']),
+         'grupo': grupo, 'corte': entradas_mueble(corte)}
+    for clave in ('tapon', 'placa'):  # piezas del desagüe (solo si la escena las declara)
+        if LAVAMANOS[lid]['fuente'].get(clave):
+            e[f'{clave}_sha'] = sha_archivo(LAVAMANOS[lid]['fuente'][clave])
+    return e
 
 
 # ---- Escena ----------------------------------------------------------------------------------------
@@ -534,6 +538,23 @@ def lavamanos_stl(objs, lid, ref_cab=None):
         assert poceta[:, 0].min() >= limites['x_min'] and poceta[:, 0].max() <= limites['x_max'], lid
         assert poceta[:, 1].min() >= limites['y_min'] and poceta[:, 1].max() <= limites['y_max'], lid
     info_grifo = asentar_grifo(grifo, stl, ref_cab['cx'])
+    # Desagüe (flujo 87890707): el tapón es parte de la grifería y lleva su mismo material; la placa de
+    # Génova es del lavamanos. Mismo marco que el STL del lavamanos: misma traslación.
+    for clave in ('tapon', 'placa'):
+        archivo = LAVAMANOS[lid]['fuente'].get(clave)
+        if not archivo:
+            continue
+        mats = [ms.material for o in grifo for ms in o.material_slots if ms.material]
+        assert clave == 'placa' or mats, f'{lid}: grifería sin material para el tapón'
+        mat = esmalte if clave == 'placa' else max(set(mats), key=mats.count)
+        pieza = importar_stl({**LAVAMANOS[lid]['fuente'], 'archivo': archivo})
+        for o in pieza:
+            o.location += delta
+            o.data.materials.clear()
+            o.data.materials.append(mat)
+            o.name = f'Desague_{clave}_{lid}'
+        stl += pieza
+    bpy.context.view_layer.update()
     return stl, {
         'archivo': Path(LAVAMANOS[lid]['fuente']['archivo']).name,
         'dims_mm': a['dims_mm'],

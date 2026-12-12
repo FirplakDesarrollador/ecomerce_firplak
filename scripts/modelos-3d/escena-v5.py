@@ -37,6 +37,40 @@ v4['OUT'] = OUT  # cualquier salida de la biblioteca v4 cae en la carpeta v5, nu
 AMB_RES = v4['AMB_RES']  # mismo lienzo 1800 x 1200 (decisión del usuario)
 lib = v4['lib']
 
+# Altura del mueble (regla del usuario 2026-12-11, flujo 87890707): la parte superior del mueble queda a
+# 80 cm del piso. El GLB del Vitelli trae la tapa en z 0,48 (77 cm sobre el piso v4 en z −0,29); al cargarlo
+# se sube entero hasta `PISO_Z + 0,80`. Todos los muebles y lavamanos se anclan a esa carcasa
+# (`marco_contacto` en render-capas-v4.py), así que greybox, capas y sombras quedan a la misma altura.
+ALTURA_TAPA_PISO = 0.80
+_cargar_producto_glb = lib['cargar_producto']
+
+
+def tope_carcasa(objs):
+    bpy.context.view_layer.update()
+    zs = [(o.matrix_world @ v.co).z for o in objs if o.type == 'MESH' and o.name.startswith('Carcasa_')
+          for v in o.data.vertices]
+    assert zs, 'el GLB no trae Carcasa_'
+    return max(zs)
+
+
+def cargar_producto_80(*a, **k):
+    objs = _cargar_producto_glb(*a, **k)
+    dz = v4['PISO_Z'] + ALTURA_TAPA_PISO - tope_carcasa(objs)
+    raices = set()
+    for o in objs:  # la lista no trae los vacíos raíz del GLB: se suben sus ancestros sin padre
+        while o.parent is not None:
+            o = o.parent
+        raices.add(o)
+    for o in raices:
+        o.location.z += dz
+    altura = tope_carcasa(objs) - v4['PISO_Z']
+    assert abs(altura - ALTURA_TAPA_PISO) < 1e-4, f'tapa a {altura:.4f} m del piso'
+    print(f'ALTURA_TAPA_PISO_MM {altura * 1000:.1f}', flush=True)
+    return objs
+
+
+lib['cargar_producto'] = cargar_producto_80
+
 # Encuadre "producto protagonista": alto del producto en el lienzo y posición de su centro.
 ALTO_PRODUCTO = 0.52  # 2026-12-09 reencuadre (0,46 y 0,50 veían más allá del extremo de la pared izquierda): el escenario web (~2,5:1 en escritorio) muestra solo el 55-60 % inferior del lienzo
 CENTRO_PRODUCTO = (0.50, 0.71)  # y en móvil solo la franja central x 0,32-0,68 (mismo hueco que v4). Encuadre 1 archivado en encuadre-1-protagonista/
@@ -357,7 +391,8 @@ def ampliar_cuarto():
 # A LA DERECHA del mueble (x 0,315), antes de la planta (x 1,13). Pedido del usuario sobre la Opción F
 # (primero quedó a la izquierda, entre la ventana y el mueble; el usuario lo pidió a la derecha).
 AJUSTES_AMBIENTE = {'moderno': {'agregar': ['toallero'], 'quitar': []}}
-TOALLERO = {'x0': 0.44, 'x1': 0.72, 'y': -0.065, 'z': 0.52, 'caida_frente': 0.32, 'caida_atras': 0.25}
+TOALLERO = {'x0': 0.44, 'x1': 0.72, 'y': -0.065, 'z': 0.55,  # +3 cm con la tapa a 80 cm (2026-12-11)
+             'caida_frente': 0.32, 'caida_atras': 0.25}
 
 
 def _girar(o, rot):

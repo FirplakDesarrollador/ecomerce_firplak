@@ -26,33 +26,33 @@
     }
   },
   "S2_bordes_de_sombra": {
-    "px_salto": 1426,
-    "px_sin_respaldo": 0,
-    "fraccion_sin_respaldo": 0.0,
+    "px_salto": 496,
+    "px_sin_respaldo": 11,
+    "fraccion_sin_respaldo": 0.0222,
     "estado": "OK"
   },
   "B1_luz_del_ambiente": {
-    "r_luminancia": 0.493,
+    "r_luminancia": 0.489,
     "estado": "AVISO",
     "nota": "fondo y sombra IA: la luz no se compara contra el greybox"
   },
   "B2_brillo_del_producto": {
-    "lavamanos_vs_pared": 1.923,
+    "lavamanos_vs_pared": 1.916,
     "lavamanos_p995_lineal": 0.975,
-    "fraccion_saturada": 0.0045,
+    "fraccion_saturada": 0.0044,
     "veta_vs_muestra": 0.853,
     "estado": "OK"
   },
   "B3_volumen_de_la_poceta": {
     "caras_srgb": {
-      "fondo": 0.863,
-      "pared_lateral_+x": 0.789,
-      "pared_del_fondo": 0.817
+      "fondo": 0.857,
+      "pared_lateral_+x": 0.8,
+      "pared_del_fondo": 0.813
     },
-    "contraste": 0.086,
-    "estado": "OK"
+    "contraste": 0.067,
+    "estado": "FALLA"
   },
-  "resultado": "OK",
+  "resultado": "FALLA",
   "umbrales": {
     "S1_p90_px": 3.0,
     "S1_min_px_sombra": 150,

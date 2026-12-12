@@ -1,0 +1,23 @@
+{
+ "nota": "La IA dibujó el desagüe sobre el borde frontal; en el 3D el tapón real queda oculto tras ese borde desde esta cámara. Decisión del usuario 2026-12-11: mostrarlo pintado como la grifería (negro mate).",
+ "borrar_ia": {
+  "centro": [
+   887,
+   748
+  ],
+  "semiejes": [
+   25,
+   13
+  ],
+  "angulo": -7,
+  "centro_77cm": [
+   887,
+   767
+  ]
+ },
+ "tapon": {
+  "x_m": 0.032,
+  "diametro_mm": 62,
+  "holgura_mm": 4
+ }
+}

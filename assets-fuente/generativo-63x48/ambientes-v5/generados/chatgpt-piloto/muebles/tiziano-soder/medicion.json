@@ -1,37 +1,37 @@
 {
  "registro_px": [
-  -0.51,
-  -0.52
+  -0.2,
+  -0.14
  ],
  "IA1_zonas_px": [
-  0.81,
-  0.17,
-  0.36,
-  0.64,
-  0.45,
+  0.29,
+  0.38,
+  0.28,
+  0.28,
+  0.15,
   0.2,
-  0.55,
-  0.61,
-  0.26
+  0.26,
+  0.35,
+  0.46
  ],
- "IA1_silueta_mueble_p90_px": 3.82,
+ "IA1_silueta_mueble_p90_px": 2.32,
  "tono_ia_vs_fondo": 1.06,
  "IA2_dE_mueble": {
-  "final_vs_ia": 11.29,
-  "entrada_vs_ia": 13.2
+  "final_vs_ia": 11.25,
+  "entrada_vs_ia": 13.08
  },
  "IA2_dE_zona_sombra": {
-  "final_vs_ia": 3.15,
-  "entrada_vs_ia": 5.23
+  "final_vs_ia": 4.38,
+  "entrada_vs_ia": 5.66
  },
  "S3_contacto": {
-  "izq": 0.192,
-  "der": 0.121
+  "izq": 0.191,
+  "der": 0.17
  },
- "IA5_halo_borde": 0.123,
+ "IA5_halo_borde": 0.098,
  "IA5_halo_donde_px": [
-  545,
-  764
+  688,
+  737
  ],
  "IA5_estado": "OK"
 }

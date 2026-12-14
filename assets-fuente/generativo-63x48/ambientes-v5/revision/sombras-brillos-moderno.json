@@ -37,19 +37,19 @@
     "nota": "fondo y sombra IA: la luz no se compara contra el greybox"
   },
   "B2_brillo_del_producto": {
-    "lavamanos_vs_pared": 1.806,
-    "lavamanos_p995_lineal": 0.96,
-    "fraccion_saturada": 0.0026,
+    "lavamanos_vs_pared": 1.813,
+    "lavamanos_p995_lineal": 0.968,
+    "fraccion_saturada": 0.0097,
     "veta_vs_muestra": 0.853,
     "estado": "OK"
   },
   "B3_volumen_de_la_poceta": {
     "caras_srgb": {
-      "fondo": 0.824,
-      "pared_lateral_-x": 0.894,
+      "fondo": 0.825,
+      "pared_lateral_-x": 0.891,
       "pared_del_fondo": 0.801
     },
-    "contraste": 0.104,
+    "contraste": 0.101,
     "estado": "OK"
   },
   "resultado": "OK",

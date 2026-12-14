@@ -177,7 +177,7 @@ r = np.where(m > 0, r, gb((r - 1) * m, 4) / (gb(m, 4) + 1e-6) + 1).astype(np.flo
 bas2 = bas.copy(); bas2[..., :3] = srgb(lin(bas[..., :3]) * a_capa(r).reshape(RES, RES, 3))
 # --brillo k (indicador B2, validar-sombras-brillos-v5.py): curva lineal y = k·x / (1 + (k-1)·x), que sube los
 # medios y deja el blanco en 1 (no quema brillos). Solo en la cerámica: el peso sube con la luminancia (0,04-0,12
-# lineal), así la grifería y el tapón negros no se aclaran. Oslo 63x48 (2026-12-14): k = 1,17 lleva B2 de 1,67 a 1,81 con IA-2 2,94 (≤3); k = 1,4 daba B2 1,96 pero IA-2 4,96.
+# lineal), así la grifería y el tapón negros no se aclaran. Oslo 63x48 con tapón en su sitio real (2026-12-14): k = 1,18 da B2 1,81, IA-2 2,97 (≤3) y 0,97 % saturado (≤1 %); k = 1,2 pasa de IA-2 3 y k = 1,16 no llega a B2 1,8.
 K_BRILLO = float(arg('--brillo', '1'))
 if K_BRILLO != 1:
     y = lin(bas2[..., :3])

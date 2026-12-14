@@ -66,7 +66,7 @@
   },
   "basins": {
     "oslo": {
-      "src": "/images/muebles/capas-63x48-v5/v5-lavamanos-oslo.d5399681c4ee.webp",
+      "src": "/images/muebles/capas-63x48-v5/v5-lavamanos-oslo.ab79d3087a0f.webp",
       "nombre": "Oslo",
       "forma": "Poceta rectangular",
       "faucet": "Negro",
@@ -79,36 +79,36 @@
       "piloto_ia": {
         "medicion": {
           "registro_px": [
-            -0.45,
-            -0.28
+            -0.18,
+            -0.24
           ],
           "IA1_zonas_px": [
-            0.71,
-            0.2,
-            0.07,
-            0.64,
-            0.13,
-            0.07,
-            0.48,
+            0.46,
             0.43,
-            0.27
+            0.77,
+            0.26,
+            0.05,
+            0.53,
+            0.14,
+            0.38,
+            0.43
           ],
-          "IA1_silueta_p90_px": 0.95,
-          "bordes_internos_3D_en_IA_p90_px": 7.64,
-          "bordes_internos_nuevos_frac": 0.558,
-          "brillo_k": 1.17,
+          "IA1_silueta_p90_px": 1.91,
+          "bordes_internos_3D_en_IA_p90_px": 3.69,
+          "bordes_internos_nuevos_frac": 0.532,
+          "brillo_k": 1.18,
           "IA2_dE_lavamanos": {
-            "final_vs_ia": 2.94,
-            "entrada_vs_ia": 8.5
+            "final_vs_ia": 2.97,
+            "entrada_vs_ia": 9.64
           },
           "IA4_costura": {
-            "fuera": -0.083,
-            "dentro": 0.036
+            "fuera": -0.082,
+            "dentro": 0.039
           }
         },
         "entrada": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/lavamanos/oslo/entrada.png"
       },
-      "src_con_griferia": "/images/muebles/capas-63x48-v5/v5-lavamanos-oslo.53708a2003d1.webp"
+      "src_con_griferia": "/images/muebles/capas-63x48-v5/v5-lavamanos-oslo.7a84cbd6c865.webp"
     },
     "genova": {
       "src": "/images/muebles/capas-63x48-v5/v5-lavamanos-genova.1265d8cc11cb.webp",
@@ -574,18 +574,18 @@
     "layers": {
       "oslo": {
         "negro": {
-          "src": "/images/muebles/capas-63x48-v5/v5-griferia-oslo-negro.0cb448844abe.webp",
+          "src": "/images/muebles/capas-63x48-v5/v5-griferia-oslo-negro.67953c2167ae.webp",
           "bounds": [
             592,
             37,
-            808,
-            589
+            827,
+            593
           ],
           "grifo": [
             592,
             37,
             780,
-            299
+            302
           ],
           "migracion": {
             "registro_px": [
@@ -594,27 +594,27 @@
             ],
             "registro_resp": 1.0,
             "iou_publicada_vs_3d": 1.0,
-            "huella_px": 37281,
-            "alfa_griferia_extra_px": 1328,
-            "residuo_oscuro_en_lavamanos_px": 4462,
+            "huella_px": 32691,
+            "alfa_griferia_extra_px": 951,
+            "residuo_oscuro_en_lavamanos_px": 2227,
             "kpi_producto": {
               "cruce": "oslo (marco de producto)",
               "fuera_dif_max_255": 0,
               "fuera_px_distintos": 0,
               "dentro_dE76_medio": 0.006,
-              "dentro_dE76_p99": 0.3,
-              "dentro_fuera_borde_dE76_max": 0.386,
+              "dentro_dE76_p99": 0.267,
+              "dentro_fuera_borde_dE76_max": 0.376,
               "dentro_fuera_borde_px_dE_gt3": 0
             }
           }
         },
         "cromo": {
-          "src": "/images/muebles/capas-63x48-v5/v5-griferia-oslo-cromo.06b43f6cb6cf.webp",
+          "src": "/images/muebles/capas-63x48-v5/v5-griferia-oslo-cromo.e1e14f67575a.webp",
           "bounds": [
             592,
             37,
-            806,
-            587
+            825,
+            591
           ],
           "grifo": [
             592,
@@ -627,10 +627,10 @@
               -0.0,
               0.0
             ],
-            "saturados_pct": 0.022,
+            "saturados_pct": 0.024,
             "iou_contorno_vs_negro_3d": 0.9999,
-            "luminancia_grifo": 0.3504,
-            "luminancia_tapon": 0.4216,
+            "luminancia_grifo": 0.3439,
+            "luminancia_tapon": 0.5322,
             "estado_saturacion": "APROBADO"
           }
         }

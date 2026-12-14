@@ -66,7 +66,10 @@ for _l in CATALOGO_V5['lavamanos']:
 # toca la pendiente frontal, residuo del plano 3,4 mm; 70 mm: 0,15 mm). A diferencia del 48x38, el agujero real
 # asoma desde la cámara: `<slug>-parche-desague.stl` (disco de cerámica que continúa el embudo del fondo) lo
 # tapa y entra como la placa de Génova, con el esmalte del lavamanos. No es una pieza del producto.
-DESAGUE_VISIBLE_DY_M = {'oslo-48x38': 0.068, 'oslo': 0.070}
+# Revisión del usuario (2026-12-14, mismo día): "no importa que no se vea entero... ponlo donde debería ir".
+# El Oslo 63x48 vuelve a su posición real (fuera de este diccionario): sin corrimiento ni parche; el tapón
+# real tapa el desagüe. El parche y `DESAGUE_DY_PRUEBA` quedan para calibrar si se vuelve a pedir.
+DESAGUE_VISIBLE_DY_M = {'oslo-48x38': 0.068}
 import os as _os
 if _os.environ.get('DESAGUE_DY_PRUEBA'):  # calibración, solo con --prueba: DESAGUE_DY_PRUEBA='{"oslo": 0.07}'
     assert '--prueba' in __import__('sys').argv, 'DESAGUE_DY_PRUEBA solo con --prueba'

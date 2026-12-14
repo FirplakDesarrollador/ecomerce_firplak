@@ -9,16 +9,16 @@
    ],
    "registro_resp": 1.0,
    "iou_publicada_vs_3d": 1.0,
-   "huella_px": 37281,
-   "alfa_griferia_extra_px": 1328,
-   "residuo_oscuro_en_lavamanos_px": 4462,
+   "huella_px": 32691,
+   "alfa_griferia_extra_px": 951,
+   "residuo_oscuro_en_lavamanos_px": 2227,
    "kpi_producto": {
     "cruce": "oslo (marco de producto)",
     "fuera_dif_max_255": 0,
     "fuera_px_distintos": 0,
     "dentro_dE76_medio": 0.006,
-    "dentro_dE76_p99": 0.3,
-    "dentro_fuera_borde_dE76_max": 0.386,
+    "dentro_dE76_p99": 0.267,
+    "dentro_fuera_borde_dE76_max": 0.376,
     "dentro_fuera_borde_px_dE_gt3": 0
    }
   }
@@ -28,8 +28,8 @@
    "cruce": "tiziano+oslo (soder)",
    "fuera_dif_max_255": 0,
    "fuera_px_distintos": 0,
-   "dentro_dE76_medio": 0.03,
-   "dentro_dE76_p99": 0.79,
+   "dentro_dE76_medio": 0.025,
+   "dentro_dE76_p99": 0.69,
    "dentro_fuera_borde_dE76_max": 0.0,
    "dentro_fuera_borde_px_dE_gt3": 0,
    "estado": "APROBADO"
@@ -38,8 +38,8 @@
    "cruce": "vitelli+oslo (soder)",
    "fuera_dif_max_255": 0,
    "fuera_px_distintos": 0,
-   "dentro_dE76_medio": 0.03,
-   "dentro_dE76_p99": 0.79,
+   "dentro_dE76_medio": 0.025,
+   "dentro_dE76_p99": 0.688,
    "dentro_fuera_borde_dE76_max": 0.0,
    "dentro_fuera_borde_px_dE_gt3": 0,
    "estado": "APROBADO"

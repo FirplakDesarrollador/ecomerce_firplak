@@ -26,9 +26,9 @@
     }
   },
   "S2_bordes_de_sombra": {
-    "px_salto": 496,
-    "px_sin_respaldo": 11,
-    "fraccion_sin_respaldo": 0.0222,
+    "px_salto": 548,
+    "px_sin_respaldo": 14,
+    "fraccion_sin_respaldo": 0.0255,
     "estado": "OK"
   },
   "B1_luz_del_ambiente": {
@@ -37,20 +37,20 @@
     "nota": "fondo y sombra IA: la luz no se compara contra el greybox"
   },
   "B2_brillo_del_producto": {
-    "lavamanos_vs_pared": 1.916,
-    "lavamanos_p995_lineal": 0.975,
-    "fraccion_saturada": 0.0044,
+    "lavamanos_vs_pared": 1.699,
+    "lavamanos_p995_lineal": 0.967,
+    "fraccion_saturada": 0.0079,
     "veta_vs_muestra": 0.853,
-    "estado": "OK"
+    "estado": "FALLA"
   },
   "B3_volumen_de_la_poceta": {
     "caras_srgb": {
-      "fondo": 0.857,
-      "pared_lateral_+x": 0.8,
-      "pared_del_fondo": 0.813
+      "fondo": 0.817,
+      "pared_lateral_-x": 0.887,
+      "pared_del_fondo": 0.789
     },
-    "contraste": 0.067,
-    "estado": "FALLA"
+    "contraste": 0.11,
+    "estado": "OK"
   },
   "resultado": "FALLA",
   "umbrales": {

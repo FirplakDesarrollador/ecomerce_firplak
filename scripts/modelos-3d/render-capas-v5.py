@@ -47,6 +47,61 @@ for _l in CATALOGO_V5['lavamanos']:
         _p = _a.parent.parent / 'lavamanos-con-tapon' / f'{_a.stem}-{_clave}.stl'
         if (ROOT / _p).exists():
             _l['fuente'][_clave] = _p.as_posix()
+# Tapón a la vista (2026-12-14, pedido del usuario): desde la cámara v5 el desagüe real de algunos lavamanos
+# queda oculto tras el borde frontal (Oslo 48x38: su punto más alto, 2 cm bajo lo visible). El usuario pidió
+# que el tapón MODELADO se vea: se corre hacia atrás hasta el fondo visible y se asienta sobre él con
+# `desague_visible` (no se pinta). Desplazamiento elegido con rayos de cámara: tapa 100 % visible, 90 % de
+# lo que asoma, sin cruces con la poceta (Oslo 48x38: 68 mm; inclinación del fondo 11,3°). Ojo: deja el
+# tapón 68 mm detrás de su posición real en el producto.
+DESAGUE_VISIBLE_DY_M = {'oslo-48x38': 0.068}
+for _l in CATALOGO_V5['lavamanos']:
+    if _l['id'] in DESAGUE_VISIBLE_DY_M and _l['fuente'].get('tapon'):
+        _l['fuente']['tapon_visible_dy_m'] = DESAGUE_VISIBLE_DY_M[_l['id']]
+
+
+def desague_visible(pieza, lavamanos, dy, radio=0.0314, holgura=0.0002):
+    """Corre el tapón `dy` m hacia atrás (+y) hasta la zona del fondo que ve la cámara y lo asienta sobre el
+    fondo de la poceta: plano ajustado con rayos verticales al centro y a un anillo de radio `radio`
+    (asiento de la pestaña), eje alineado con su normal y base de la pestaña `holgura` m sobre él."""
+    import bpy
+    from mathutils import Vector, Matrix
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    vs = [o.matrix_world @ v.co for o in pieza for v in o.data.vertices]
+    cx = (min(v.x for v in vs) + max(v.x for v in vs)) / 2
+    cy = (min(v.y for v in vs) + max(v.y for v in vs)) / 2
+    r = lambda v: ((v.x - cx) ** 2 + (v.y - cy) ** 2) ** .5
+    rmax = max(r(v) for v in vs)
+    base_z = min(v.z for v in vs if r(v) > rmax - 0.0008)          # cara inferior de la pestaña
+    origen = Vector((cx, cy, base_z))
+    c = Vector((cx, cy + dy))
+    def bajar(x, y):
+        mejor = None
+        for o in lavamanos:
+            inv = o.matrix_world.inverted()
+            a = inv @ Vector((x, y, 1.0)); b = inv @ Vector((x, y, 0.0))
+            ok, loc, n, _i = o.ray_cast(a, (b - a).normalized())
+            if ok:
+                p = o.matrix_world @ loc
+                mejor = p if mejor is None or p.z > mejor.z else mejor
+        assert mejor is not None, ('sin fondo bajo', x, y)
+        return mejor
+    import math
+    muestras = [bajar(c.x, c.y)] + [bajar(c.x + radio * math.cos(2 * math.pi * i / 16), c.y + radio * math.sin(2 * math.pi * i / 16)) for i in range(16)]
+    # plano z = a x + b y + d por mínimos cuadrados
+    import numpy as np
+    A = np.array([[p.x, p.y, 1.0] for p in muestras]); z = np.array([p.z for p in muestras])
+    (pa, pb, pd), *_ = np.linalg.lstsq(A, z, rcond=None)
+    resid = float(np.abs(A @ np.array([pa, pb, pd]) - z).max())
+    n = Vector((-pa, -pb, 1.0)).normalized()
+    destino = Vector((c.x, c.y, pa * c.x + pb * c.y + pd)) + n * holgura
+    T = Matrix.Translation(destino) @ Vector((0, 0, 1)).rotation_difference(n).to_matrix().to_4x4() @ Matrix.Translation(-origen)
+    for o in pieza:
+        o.matrix_world = T @ o.matrix_world
+    bpy.context.view_layer.update()
+    return {'dy_mm': round(dy * 1000, 1), 'centro_m': [round(c.x, 4), round(c.y, 4), round(destino.z, 4)],
+            'inclinacion_grados': round(math.degrees(n.angle(Vector((0, 0, 1)))), 2),
+            'residuo_plano_mm': round(resid * 1000, 2), 'base_pestana_original_m': round(base_z, 4)}
 
 # ---- 2. Escena v5 con la interfaz que espera el render v4 ------------------------------------------
 _src5 = ROOT / 'scripts/modelos-3d/escena-v5.py'
@@ -255,6 +310,12 @@ SUSTITUCIONES = [
             o.location.z += dz
         bpy.context.view_layer.update()
         return objs'''),
+    # 0b. Tapón a la vista (ver DESAGUE_VISIBLE_DY_M).
+    ('''            o.name = f'Desague_{clave}_{lid}'
+        stl += pieza''', '''            o.name = f'Desague_{clave}_{lid}'
+        if clave == 'tapon' and LAVAMANOS[lid]['fuente'].get('tapon_visible_dy_m'):
+            print('DESAGUE_VISIBLE', lid, desague_visible(pieza, stl, LAVAMANOS[lid]['fuente']['tapon_visible_dy_m']), flush=True)
+        stl += pieza'''),
     ("RENDER_VERSION = 'v4.2-registro'", "RENDER_VERSION = 'v5.5-tapa-80cm'"),
     ("CATALOGO = json.loads((ROOT / 'scripts/mix-match/catalogo-mix-match.json').read_text(encoding='utf-8'))",
      "CATALOGO = CATALOGO_V5"),
@@ -303,5 +364,5 @@ for viejo, nuevo in SUSTITUCIONES:
     codigo = codigo.replace(viejo, nuevo)
 
 g = {'__file__': str(_src4), '__name__': '__main__', 'CATALOGO_V5': CATALOGO_V5, 'ESC_V5': ESC_V5,
-     'TAPA_Z_V5': v5['v4']['PISO_Z'] + v5['ALTURA_TAPA_PISO'], 'luz_producto_v5': luz_producto_v5, 'geometria_aux': geometria_aux, 'sombra_luz_v5': sombra_luz_v5, 'AUX_GEOMETRIA': AUX_GEOMETRIA}
+     'TAPA_Z_V5': v5['v4']['PISO_Z'] + v5['ALTURA_TAPA_PISO'], 'luz_producto_v5': luz_producto_v5, 'geometria_aux': geometria_aux, 'sombra_luz_v5': sombra_luz_v5, 'desague_visible': desague_visible, 'AUX_GEOMETRIA': AUX_GEOMETRIA}
 exec(compile(codigo, str(_src4), 'exec'), g)

@@ -181,7 +181,7 @@
       }
     },
     "oslo-48x38": {
-      "src": "/images/muebles/capas-63x48-v5/v5-lavamanos-oslo-48x38.ccc8e1cd480f.webp",
+      "src": "/images/muebles/capas-63x48-v5/v5-lavamanos-oslo-48x38.1d22d1b7d6e9.webp",
       "nombre": "Oslo",
       "forma": "Poceta rectangular",
       "faucet": "Negro",
@@ -195,40 +195,26 @@
       "piloto_ia": {
         "medicion": {
           "registro_px": [
-            0.05,
-            0.13
+            0.33,
+            -0.41
           ],
           "IA1_zonas_px": [
-            0.15,
-            0.13,
-            0.13,
-            0.18,
-            0.09,
-            0.13,
-            0.09,
             0.24,
-            0.44
+            0.39,
+            0.6,
+            0.23,
+            0.2,
+            0.32,
+            0.13,
+            0.22,
+            0.4
           ],
-          "IA1_silueta_p90_px": 3.28,
-          "bordes_internos_3D_en_IA_p90_px": 3.69,
-          "bordes_internos_nuevos_frac": 0.539,
-          "desague": {
-            "diametro_mm": 62,
-            "centro_m": [
-              0.032,
-              -0.1351,
-              0.4249
-            ],
-            "px_visibles": 4051,
-            "color_griferia_srgb": [
-              37,
-              30,
-              20
-            ]
-          },
+          "IA1_silueta_p90_px": 2.87,
+          "bordes_internos_3D_en_IA_p90_px": 2.87,
+          "bordes_internos_nuevos_frac": 0.437,
           "IA2_dE_lavamanos": {
-            "final_vs_ia": 3.86,
-            "entrada_vs_ia": 13.14
+            "final_vs_ia": 1.97,
+            "entrada_vs_ia": 9.05
           },
           "IA4_costura": {
             "fuera": -0.075,

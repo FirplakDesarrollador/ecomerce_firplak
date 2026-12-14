@@ -1,0 +1,59 @@
+{
+ "acabado": "cromo",
+ "material": {
+  "base": [
+   0.9,
+   0.9,
+   0.9
+  ],
+  "metalico": 1.0,
+  "rugosidad": 0.05
+ },
+ "lavamanos": {
+  "oslo": {
+   "registro_px": [
+    -0.059,
+    0.342
+   ],
+   "saturados_pct": 0.0,
+   "iou_contorno_vs_negro_3d": 1.0,
+   "luminancia_grifo": 0.346,
+   "luminancia_tapon": 0.6038,
+   "estado_saturacion": "APROBADO"
+  },
+  "genova": {
+   "registro_px": [
+    0.0,
+    -0.0
+   ],
+   "saturados_pct": 0.022,
+   "iou_contorno_vs_negro_3d": 0.9999,
+   "luminancia_grifo": 0.3479,
+   "luminancia_tapon": 0.5506,
+   "estado_saturacion": "APROBADO"
+  },
+  "bari": {
+   "registro_px": [
+    -0.104,
+    0.261
+   ],
+   "saturados_pct": 0.004,
+   "iou_contorno_vs_negro_3d": 0.9999,
+   "luminancia_grifo": 0.3362,
+   "luminancia_tapon": 0.5683,
+   "estado_saturacion": "APROBADO"
+  },
+  "oslo-48x38": {
+   "registro_px": [
+    0.0,
+    -0.0
+   ],
+   "tapon_pintado_px": 4051,
+   "saturados_pct": 0.028,
+   "iou_contorno_vs_negro_3d": 0.9998,
+   "luminancia_grifo": 0.3083,
+   "luminancia_tapon": 0.2151,
+   "estado_saturacion": "APROBADO"
+  }
+ }
+}

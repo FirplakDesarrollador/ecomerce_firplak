@@ -32,6 +32,13 @@ interface ManifestV3 {
   cabinet_info?: Record<string, { nombre: string; descripcion: string; medida: string }>;
   verified_combinations: Array<{ mueble: string; lavamanos: string; acabado: string; estado: string; fuente: string }>;
   compatibility_source: string;
+  /** Grifería en capa propia (encima del lavamanos). `basins[*].src` es el lavamanos SIN grifería. */
+  faucets?: {
+    finishes: Record<string, { nombre: string; muestra: number[] }>;
+    default: string;
+    /** `grifo`: caja del grifo solo (sin el tapón), para encuadrar miniaturas. */
+    layers: Record<string, Record<string, { src: string; bounds?: number[]; grifo?: number[] }>>;
+  };
 }
 
 const manifest = manifestJson as unknown as ManifestV3;
@@ -72,6 +79,8 @@ export const ZONA_PRODUCTO_D = (() => {
   const lienzo = AMBIENTES_D[0];
   const bounds = [
     ...Object.values(manifest.basins).map((b) => b.bounds),
+    // El grifo ya no va en la capa del lavamanos: sin sus bounds el escenario lo recortaría.
+    ...Object.values(manifest.faucets?.layers ?? {}).flatMap((acabados) => Object.values(acabados).map((g) => g.bounds)),
     ...Object.values(manifest.cabinets).flatMap((acabados) => Object.values(acabados).map((e) => e.cerrado?.bounds)),
   ].filter((b): b is number[] => Array.isArray(b) && b.length === 4);
   const esc = f.width / f.resolution;
@@ -81,6 +90,60 @@ export const ZONA_PRODUCTO_D = (() => {
     bottom: (f.y + Math.max(...bounds.map((b) => b[3])) * esc) / lienzo.height,
   };
 })();
+
+export interface AcabadoGriferiaD { id: string; nombre: string; muestra: number[] }
+
+const GRIFERIAS = manifest.faucets;
+/** Acabados de grifería en el orden del manifiesto. */
+export const ACABADOS_GRIFERIA_D: AcabadoGriferiaD[] = Object.entries(GRIFERIAS?.finishes ?? {})
+  .map(([id, f]) => ({ id, nombre: f.nombre, muestra: f.muestra }));
+export const GRIFERIA_INICIAL_D: string = GRIFERIAS?.default ?? ACABADOS_GRIFERIA_D[0]?.id ?? '';
+
+/** Solo los acabados con capa publicada para ese lavamanos. */
+export function acabadosGriferiaD(lavamanos: string): AcabadoGriferiaD[] {
+  const capas = GRIFERIAS?.layers[lavamanos] ?? {};
+  return ACABADOS_GRIFERIA_D.filter((a) => a.id in capas);
+}
+
+/** Conserva el acabado si el lavamanos lo ofrece; si no, el de por defecto (o el primero publicado). */
+export function normalizarGriferiaD(lavamanos: string, id: string | null | undefined): string {
+  const disponibles = acabadosGriferiaD(lavamanos);
+  const limpio = id?.trim().toLowerCase();
+  if (disponibles.some((a) => a.id === limpio)) return limpio!;
+  return disponibles.some((a) => a.id === GRIFERIA_INICIAL_D) ? GRIFERIA_INICIAL_D : disponibles[0]?.id ?? '';
+}
+
+/** Capas de grifería publicadas: una por lavamanos y acabado. */
+export const CAPAS_GRIFERIA_D: Array<{ lavamanos: string; acabado: string; src: string }> = Object.entries(GRIFERIAS?.layers ?? {})
+  .flatMap(([lavamanos, acabados]) => Object.entries(acabados).map(([acabado, g]) => ({ lavamanos, acabado, src: g.src })));
+
+export function capaGriferiaD(lavamanos: string, acabado: string): string | null {
+  return GRIFERIAS?.layers[lavamanos]?.[normalizarGriferiaD(lavamanos, acabado)]?.src ?? null;
+}
+
+/** Caja del grifo (sin tapón) en el marco de producto, con su resolución; para encuadrar miniaturas. */
+export function cajaGriferiaD(lavamanos: string, acabado: string): { caja: number[]; resolucion: number } | null {
+  const capa = GRIFERIAS?.layers[lavamanos]?.[normalizarGriferiaD(lavamanos, acabado)];
+  const caja = capa?.grifo ?? capa?.bounds;
+  return caja && caja.length === 4 ? { caja, resolucion: manifest.product_frame.resolution } : null;
+}
+
+export function nombreGriferiaD(lavamanos: string, acabado: string): string | null {
+  const id = normalizarGriferiaD(lavamanos, acabado);
+  return ACABADOS_GRIFERIA_D.find((a) => a.id === id)?.nombre ?? null;
+}
+
+/** Grifería compartida por enlace (?griferia=); un valor no publicado cae al acabado por defecto. */
+export function leerGriferiaD(search: string): string {
+  return new URLSearchParams(search).get('griferia')?.trim().toLowerCase() ?? GRIFERIA_INICIAL_D;
+}
+
+export function escribirGriferiaD(search: string, lavamanos: string, acabado: string): string {
+  const p = new URLSearchParams(search);
+  const id = normalizarGriferiaD(lavamanos, acabado);
+  if (id) p.set('griferia', id); else p.delete('griferia');
+  return `?${p.toString()}`;
+}
 
 /** Los parámetros de URL nunca se convierten en rutas: solo se aceptan ids publicados. */
 export function normalizarAmbienteD(id: string | null | undefined): string {
@@ -98,7 +161,7 @@ export function combinacionVerificadaD(mueble: string, lavamanos: string, acabad
 }
 
 /** Capas de una selección en un ambiente. El fondo depende solo del ambiente; la sombra, del mueble y el ambiente. */
-export function capasSeleccionD(sel: { mueble: string; lavamanos: string; acabado: string }, ambiente = AMBIENTE_INICIAL_D) {
+export function capasSeleccionD(sel: { mueble: string; lavamanos: string; acabado: string }, ambiente = AMBIENTE_INICIAL_D, griferia = GRIFERIA_INICIAL_D) {
   if (!combinacionVerificadaD(sel.mueble, sel.lavamanos, sel.acabado)) return null;
   const cabinet = MUEBLES_CAPAS_D[sel.mueble]?.[sel.acabado]?.cerrado;
   const basin = LAVAMANOS_CAPAS_D[sel.lavamanos];
@@ -107,6 +170,7 @@ export function capasSeleccionD(sel: { mueble: string; lavamanos: string; acabad
   return cabinet && basin && sombra ? {
     ambiente: amb.src,
     lavamanos: basin.src,
+    griferia: capaGriferiaD(sel.lavamanos, griferia),
     mueble: cabinet.src,
     sombra,
   } : null;

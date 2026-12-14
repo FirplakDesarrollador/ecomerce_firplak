@@ -2,22 +2,22 @@
  "fecha": "2026-12-14",
  "metodo": "(composición exacta, como la hace el navegador: `over` en sRGB con alfa recto):\n  - Huella F = alfa de la grifería 3D (registrada sub-píxel contra la capa publicada) dilatada 2 px; en el\n    Oslo 48x38 se suma el tapón pintado en 2D (desague.json -> geometría de pintar_tapon).\n  - Lavamanos sin grifería: fuera de F, la capa publicada píxel a píxel; dentro, el render sin grifo ni tapón\n    (que conserva su sombra) re-iluminado con el cociente publicada/3D de los vecinos (relleno por difusión).\n  - Grifería negra: el alfa mínimo (>= alfa 3D) y el color que, compuestos sobre el lavamanos nuevo,\n    reproducen la capa publicada: conserva exactamente la luz IA aprobada del grifo.",
  "lavamanos": {
-  "oslo": {
+  "oslo-48x38": {
    "registro_px": [
-    -0.0,
-    0.0
+    0.0,
+    -0.0
    ],
    "registro_resp": 1.0,
    "iou_publicada_vs_3d": 1.0,
-   "huella_px": 32691,
-   "alfa_griferia_extra_px": 951,
-   "residuo_oscuro_en_lavamanos_px": 2227,
+   "huella_px": 30926,
+   "alfa_griferia_extra_px": 630,
+   "residuo_oscuro_en_lavamanos_px": 1679,
    "kpi_producto": {
-    "cruce": "oslo (marco de producto)",
+    "cruce": "oslo-48x38 (marco de producto)",
     "fuera_dif_max_255": 0,
     "fuera_px_distintos": 0,
     "dentro_dE76_medio": 0.006,
-    "dentro_dE76_p99": 0.267,
+    "dentro_dE76_p99": 0.235,
     "dentro_fuera_borde_dE76_max": 0.376,
     "dentro_fuera_borde_px_dE_gt3": 0
    }
@@ -25,21 +25,11 @@
  },
  "cruces": [
   {
-   "cruce": "tiziano+oslo (soder)",
+   "cruce": "basico-elevado-48x38+oslo-48x38 (soder)",
    "fuera_dif_max_255": 0,
    "fuera_px_distintos": 0,
-   "dentro_dE76_medio": 0.025,
-   "dentro_dE76_p99": 0.69,
-   "dentro_fuera_borde_dE76_max": 0.0,
-   "dentro_fuera_borde_px_dE_gt3": 0,
-   "estado": "APROBADO"
-  },
-  {
-   "cruce": "vitelli+oslo (soder)",
-   "fuera_dif_max_255": 0,
-   "fuera_px_distintos": 0,
-   "dentro_dE76_medio": 0.025,
-   "dentro_dE76_p99": 0.688,
+   "dentro_dE76_medio": 0.026,
+   "dentro_dE76_p99": 0.607,
    "dentro_fuera_borde_dE76_max": 0.0,
    "dentro_fuera_borde_px_dE_gt3": 0,
    "estado": "APROBADO"

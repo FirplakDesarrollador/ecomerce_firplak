@@ -207,7 +207,7 @@
       "src_con_griferia": "/images/muebles/capas-63x48-v5/v5-lavamanos-bari.d539af241195.webp"
     },
     "oslo-48x38": {
-      "src": "/images/muebles/capas-63x48-v5/v5-lavamanos-oslo-48x38.3a1d7ac864a9.webp",
+      "src": "/images/muebles/capas-63x48-v5/v5-lavamanos-oslo-48x38.33e55dde1347.webp",
       "nombre": "Oslo",
       "forma": "Poceta rectangular",
       "faucet": "Negro",
@@ -222,34 +222,34 @@
         "medicion": {
           "registro_px": [
             0.33,
-            -0.41
+            0.11
           ],
           "IA1_zonas_px": [
-            0.24,
-            0.39,
-            0.6,
+            0.33,
             0.23,
+            0.89,
+            0.52,
             0.2,
-            0.32,
-            0.13,
-            0.22,
-            0.4
+            1.18,
+            0.53,
+            0.51,
+            0.61
           ],
           "IA1_silueta_p90_px": 2.87,
-          "bordes_internos_3D_en_IA_p90_px": 2.87,
-          "bordes_internos_nuevos_frac": 0.437,
+          "bordes_internos_3D_en_IA_p90_px": 3.82,
+          "bordes_internos_nuevos_frac": 0.458,
           "IA2_dE_lavamanos": {
-            "final_vs_ia": 1.97,
-            "entrada_vs_ia": 9.05
+            "final_vs_ia": 2.09,
+            "entrada_vs_ia": 8.99
           },
           "IA4_costura": {
-            "fuera": -0.075,
-            "dentro": 0.025
+            "fuera": -0.051,
+            "dentro": 0.015
           }
         },
         "entrada": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/lavamanos/oslo-48x38/entrada.png"
       },
-      "src_con_griferia": "/images/muebles/capas-63x48-v5/v5-lavamanos-oslo-48x38.1d22d1b7d6e9.webp"
+      "src_con_griferia": "/images/muebles/capas-63x48-v5/v5-lavamanos-oslo-48x38.b5c7b0494e4d.webp"
     }
   },
   "cabinets": {
@@ -359,18 +359,18 @@
       "fuente": "firplak.com, LAVAMANOS BARI + MUEBLE VITELLI 63X48, consultado 2026-11-23"
     },
     {
-      "mueble": "basico-elevado-48x38",
-      "lavamanos": "oslo-48x38",
-      "acabado": "soder",
-      "estado": "cerrado",
-      "fuente": "Confirmado por el usuario (Mercadeo) 2026-12-11; firplak.com no publica el combo (consultado 2026-12-11: la ficha del mueble sugiere Eco 48x38). Soder por decisión del usuario; la web vende Carbono, Bali, Nola y Tambo."
-    },
-    {
       "mueble": "vitelli",
       "lavamanos": "oslo",
       "acabado": "soder",
       "estado": "cerrado",
       "fuente": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3"
+    },
+    {
+      "mueble": "basico-elevado-48x38",
+      "lavamanos": "oslo-48x38",
+      "acabado": "soder",
+      "estado": "cerrado",
+      "fuente": "Confirmado por el usuario (Mercadeo) 2026-12-11; firplak.com no publica el combo (consultado 2026-12-11: la ficha del mueble sugiere Eco 48x38). Soder por decisión del usuario; la web vende Carbono, Bali, Nola y Tambo."
     }
   ],
   "not_offered": [
@@ -763,18 +763,18 @@
       },
       "oslo-48x38": {
         "negro": {
-          "src": "/images/muebles/capas-63x48-v5/v5-griferia-oslo-48x38-negro.683ad3d2364b.webp",
+          "src": "/images/muebles/capas-63x48-v5/v5-griferia-oslo-48x38-negro.5cc5cab37c8e.webp",
           "bounds": [
             602,
             88,
             793,
-            587
+            353
           ],
           "grifo": [
             602,
             89,
             793,
-            352
+            353
           ],
           "migracion": {
             "registro_px": [
@@ -783,27 +783,27 @@
             ],
             "registro_resp": 1.0,
             "iou_publicada_vs_3d": 1.0,
-            "huella_px": 35264,
-            "alfa_griferia_extra_px": 1207,
-            "residuo_oscuro_en_lavamanos_px": 3644,
+            "huella_px": 30926,
+            "alfa_griferia_extra_px": 630,
+            "residuo_oscuro_en_lavamanos_px": 1679,
             "kpi_producto": {
               "cruce": "oslo-48x38 (marco de producto)",
               "fuera_dif_max_255": 0,
               "fuera_px_distintos": 0,
-              "dentro_dE76_medio": 0.009,
-              "dentro_dE76_p99": 0.306,
-              "dentro_fuera_borde_dE76_max": 0.384,
+              "dentro_dE76_medio": 0.006,
+              "dentro_dE76_p99": 0.235,
+              "dentro_fuera_borde_dE76_max": 0.376,
               "dentro_fuera_borde_px_dE_gt3": 0
             }
           }
         },
         "cromo": {
-          "src": "/images/muebles/capas-63x48-v5/v5-griferia-oslo-48x38-cromo.d5ca6131fbb3.webp",
+          "src": "/images/muebles/capas-63x48-v5/v5-griferia-oslo-48x38-cromo.3c02e21438c5.webp",
           "bounds": [
             603,
             88,
             792,
-            585
+            351
           ],
           "grifo": [
             603,
@@ -816,10 +816,10 @@
               0.0,
               -0.0
             ],
-            "saturados_pct": 0.029,
+            "saturados_pct": 0.032,
             "iou_contorno_vs_negro_3d": 0.9998,
-            "luminancia_grifo": 0.3194,
-            "luminancia_tapon": 0.4201,
+            "luminancia_grifo": 0.3083,
+            "luminancia_tapon": 0.5414,
             "estado_saturacion": "APROBADO"
           }
         }

@@ -69,7 +69,9 @@ for _l in CATALOGO_V5['lavamanos']:
 # Revisión del usuario (2026-12-14, mismo día): "no importa que no se vea entero... ponlo donde debería ir".
 # El Oslo 63x48 vuelve a su posición real (fuera de este diccionario): sin corrimiento ni parche; el tapón
 # real tapa el desagüe. El parche y `DESAGUE_DY_PRUEBA` quedan para calibrar si se vuelve a pedir.
-DESAGUE_VISIBLE_DY_M = {'oslo-48x38': 0.068}
+# El usuario pidió lo mismo para el Oslo 48x38: en su sitio real el tapón queda oculto del todo tras el
+# borde frontal del fondo (no se ve desde la cámara v5) y así se deja. Ningún lavamanos se corre.
+DESAGUE_VISIBLE_DY_M = {}
 import os as _os
 if _os.environ.get('DESAGUE_DY_PRUEBA'):  # calibración, solo con --prueba: DESAGUE_DY_PRUEBA='{"oslo": 0.07}'
     assert '--prueba' in __import__('sys').argv, 'DESAGUE_DY_PRUEBA solo con --prueba'

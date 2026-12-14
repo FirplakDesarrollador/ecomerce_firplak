@@ -69,6 +69,22 @@
     "objetos": "Grifo_",
     "acabado": "Negro"
   },
+  "griferia_acabados": {
+    "nota": "Grifería en capa propia (flujo 87890707, rama 'Grifería en capa propia', 2026-12-14): material PBR del grifo y del tapón por acabado y lavamanos que lo muestran. Va aparte de `griferia` y de `lavamanos[]` para no cambiar las huellas de las capas de lavamanos de la Opción D ni de la F.",
+    "negro": {
+      "nombre": "Negro",
+      "material": "GLB",
+      "muestra_srgb": [37, 30, 20],
+      "lavamanos": ["oslo", "genova", "bari", "oslo-48x38"],
+      "fuente": "Grifería publicada en la Opción F (capa IA aprobada, migrada sin IA el 2026-12-14)."
+    },
+    "cromo": {
+      "nombre": "Cromo",
+      "material": {"base": [0.9, 0.9, 0.9], "metalico": 1.0, "rugosidad": 0.05},
+      "lavamanos": ["oslo", "genova", "bari", "oslo-48x38"],
+      "fuente": "Oslo, Génova y Bari: grifería Cromo en el catálogo comercial de la vista (components/banos-muebles/opcion-f/catalogoOpcionD.ts). Oslo 48x38: prueba pedida por el usuario 2026-12-14, oferta comercial sin verificar. Material = `Cromo` de render-en-ambiente.py."
+    }
+  },
   "grupos_corte": {
     "tapa-48": {
       "mueble_corte": "vitelli",

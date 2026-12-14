@@ -1,0 +1,542 @@
+{
+  "version": 3,
+  "catalog": {
+    "path": "scripts/mix-match/catalogo-mix-match.json",
+    "sha256": "12729fdc53b5",
+    "scene": "v5"
+  },
+  "default_environment": "moderno",
+  "camera": {
+    "camera_type": "PERSP",
+    "camera_position": [
+      -2.5,
+      -4.5292363,
+      3.2371106
+    ],
+    "camera_rotation": [
+      1.04719758,
+      0.0,
+      -0.52359879
+    ],
+    "environment_lens_mm": 80.079346,
+    "environment_shift": [
+      0.009156,
+      0.115617
+    ],
+    "product_lens_mm": 207.89831,
+    "product_shift": [
+      0.02377,
+      -0.0633
+    ],
+    "product_crop_in_background": [
+      553.3321895443896,
+      505.33175807346896,
+      1246.6654924793543,
+      1198.6650610084334
+    ]
+  },
+  "environments": [
+    {
+      "id": "moderno",
+      "nombre": "Moderno",
+      "descripcion": "Microcemento gris cálido, LED y repisa",
+      "src": "/images/muebles/capas-63x48-v5/v5-ambiente-moderno.5dfca9047914.webp",
+      "width": 1800,
+      "height": 1200,
+      "thumb": "/images/muebles/capas-63x48-v5/v5-ambiente-moderno-mini.ecc1265c960a.webp",
+      "shadows": {
+        "vitelli": "/images/muebles/capas-63x48-v5/v5-sombra-moderno-vitelli.7d8048ffe666.webp",
+        "tiziano": "/images/muebles/capas-63x48-v5/v5-sombra-moderno-tiziano.310e909fa49e.webp",
+        "basico-elevado-48x38": "/images/muebles/capas-63x48-v5/v5-sombra-moderno-basico-elevado-48x38.ca7c7b0d98b3.webp"
+      }
+    }
+  ],
+  "product_frame": {
+    "x": 553.3321895443896,
+    "y": 505.33175807346896,
+    "width": 693.3333029349646,
+    "height": 693.3333029349646,
+    "resolution": 1600
+  },
+  "shadow_frame": {
+    "x": 0,
+    "y": 0,
+    "width": 1800,
+    "height": 1200
+  },
+  "basins": {
+    "oslo": {
+      "src": "/images/muebles/capas-63x48-v5/v5-lavamanos-oslo.021f30dae800.webp",
+      "nombre": "Oslo",
+      "forma": "Poceta rectangular",
+      "faucet": "Negro",
+      "bounds": [
+        161,
+        37,
+        1438,
+        807
+      ],
+      "reanclado_80cm": {
+        "metodo": "capa IA aprobada (piloto) trasladada con el producto; la pasada del script de lavamanos la quemaba (15 % saturado)",
+        "d_marco_px": [
+          -0.09,
+          -43.13
+        ],
+        "iou_vs_3d_nuevo": 0.9958,
+        "sat": 0.0006
+      }
+    },
+    "genova": {
+      "src": "/images/muebles/capas-63x48-v5/v5-lavamanos-genova.8ac95c453c09.webp",
+      "nombre": "Génova",
+      "forma": "Poceta trapezoidal",
+      "faucet": "Negro",
+      "bounds": [
+        158,
+        8,
+        1442,
+        806
+      ],
+      "piloto_ia": {
+        "medicion": {
+          "registro_px": [
+            0.03,
+            -0.0
+          ],
+          "IA1_zonas_px": [
+            0.01,
+            0.01,
+            0.05,
+            0.05,
+            0.04,
+            0.09,
+            0.05,
+            0.35,
+            0.81
+          ],
+          "IA1_silueta_p90_px": 1.91,
+          "bordes_internos_3D_en_IA_p90_px": 2.32,
+          "bordes_internos_nuevos_frac": 0.282,
+          "IA2_dE_lavamanos": {
+            "final_vs_ia": 1.59,
+            "entrada_vs_ia": 6.57
+          },
+          "IA4_costura": {
+            "fuera": -0.04,
+            "dentro": 0.033
+          }
+        },
+        "entrada": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/lavamanos/genova/entrada.png"
+      }
+    },
+    "bari": {
+      "src": "/images/muebles/capas-63x48-v5/v5-lavamanos-bari.d539af241195.webp",
+      "nombre": "Bari",
+      "forma": "Poceta de líneas suaves",
+      "faucet": "Negro",
+      "bounds": [
+        160,
+        56,
+        1440,
+        807
+      ],
+      "piloto_ia": {
+        "medicion": {
+          "registro_px": [
+            1.07,
+            -0.55
+          ],
+          "IA1_zonas_px": [
+            1.3,
+            1.88,
+            1.59,
+            1.35,
+            0.36,
+            2.08,
+            0.86,
+            3.14,
+            4.68
+          ],
+          "IA1_silueta_p90_px": 4.11,
+          "bordes_internos_3D_en_IA_p90_px": 7.19,
+          "bordes_internos_nuevos_frac": 0.607,
+          "IA2_dE_lavamanos": {
+            "final_vs_ia": 2.02,
+            "entrada_vs_ia": 8.5
+          },
+          "IA4_costura": {
+            "fuera": -0.031,
+            "dentro": 0.032
+          }
+        },
+        "entrada": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/lavamanos/bari/entrada.png"
+      },
+      "reanclado_80cm": {
+        "metodo": "capa IA aprobada trasladada con el producto; la pasada nueva subía la saturación a 1,5 % y bajaba B3",
+        "d_marco_px": [
+          -0.05,
+          -43.15
+        ],
+        "iou_vs_3d_nuevo": 0.9956
+      }
+    },
+    "oslo-48x38": {
+      "src": "/images/muebles/capas-63x48-v5/v5-lavamanos-oslo-48x38.ccc8e1cd480f.webp",
+      "nombre": "Oslo",
+      "forma": "Poceta rectangular",
+      "faucet": "Negro",
+      "bounds": [
+        268,
+        88,
+        1247,
+        699
+      ],
+      "medida": "48x38",
+      "piloto_ia": {
+        "medicion": {
+          "registro_px": [
+            0.05,
+            0.13
+          ],
+          "IA1_zonas_px": [
+            0.15,
+            0.13,
+            0.13,
+            0.18,
+            0.09,
+            0.13,
+            0.09,
+            0.24,
+            0.44
+          ],
+          "IA1_silueta_p90_px": 3.28,
+          "bordes_internos_3D_en_IA_p90_px": 3.69,
+          "bordes_internos_nuevos_frac": 0.539,
+          "desague": {
+            "diametro_mm": 62,
+            "centro_m": [
+              0.032,
+              -0.1351,
+              0.4249
+            ],
+            "px_visibles": 4051,
+            "color_griferia_srgb": [
+              37,
+              30,
+              20
+            ]
+          },
+          "IA2_dE_lavamanos": {
+            "final_vs_ia": 3.86,
+            "entrada_vs_ia": 13.14
+          },
+          "IA4_costura": {
+            "fuera": -0.075,
+            "dentro": 0.025
+          }
+        },
+        "entrada": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/lavamanos/oslo-48x38/entrada.png"
+      }
+    }
+  },
+  "cabinets": {
+    "vitelli": {
+      "soder": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-vitelli-soder-cerrado.7345699d6959.webp",
+          "bounds": [
+            165,
+            230,
+            1431,
+            1479
+          ],
+          "reanclado_80cm": {
+            "metodo": "capa IA aprobada (piloto) trasladada con el producto; la pasada del script de muebles la quemaba (p95 0,99)",
+            "d_marco_px": [
+              0.6,
+              -41.24
+            ],
+            "iou_vs_3d_nuevo": 0.9934
+          }
+        }
+      }
+    },
+    "tiziano": {
+      "soder": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-tiziano-soder-cerrado.e09374b76242.webp",
+          "bounds": [
+            162,
+            230,
+            1431,
+            1482
+          ]
+        }
+      }
+    },
+    "basico-elevado-48x38": {
+      "soder": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x38-soder-cerrado.30943ecf3ace.webp",
+          "bounds": [
+            270,
+            257,
+            1237,
+            1367
+          ]
+        }
+      }
+    }
+  },
+  "cabinet_info": {
+    "vitelli": {
+      "nombre": "Vitelli",
+      "descripcion": "Elevado · puerta y dos cajones",
+      "medida": "63x48"
+    },
+    "tiziano": {
+      "nombre": "Tiziano",
+      "descripcion": "Elevado · puerta y dos cajones",
+      "medida": "63x48"
+    },
+    "basico-elevado-48x38": {
+      "nombre": "Básico elevado",
+      "descripcion": "Elevado · una puerta",
+      "medida": "48x38"
+    }
+  },
+  "finishes": {
+    "soder": {
+      "nombre": "Soder"
+    },
+    "gracia": {
+      "nombre": "Gracia"
+    },
+    "tauari": {
+      "nombre": "Tauarí"
+    }
+  },
+  "verified_combinations": [
+    {
+      "mueble": "tiziano",
+      "lavamanos": "oslo",
+      "acabado": "soder",
+      "estado": "cerrado",
+      "fuente": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3"
+    },
+    {
+      "mueble": "tiziano",
+      "lavamanos": "genova",
+      "acabado": "soder",
+      "estado": "cerrado",
+      "fuente": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3"
+    },
+    {
+      "mueble": "vitelli",
+      "lavamanos": "oslo",
+      "acabado": "soder",
+      "estado": "cerrado",
+      "fuente": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3"
+    },
+    {
+      "mueble": "vitelli",
+      "lavamanos": "genova",
+      "acabado": "soder",
+      "estado": "cerrado",
+      "fuente": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3"
+    },
+    {
+      "mueble": "vitelli",
+      "lavamanos": "bari",
+      "acabado": "soder",
+      "estado": "cerrado",
+      "fuente": "firplak.com, LAVAMANOS BARI + MUEBLE VITELLI 63X48, consultado 2026-11-23"
+    },
+    {
+      "mueble": "basico-elevado-48x38",
+      "lavamanos": "oslo-48x38",
+      "acabado": "soder",
+      "estado": "cerrado",
+      "fuente": "Confirmado por el usuario (Mercadeo) 2026-12-11; firplak.com no publica el combo (consultado 2026-12-11: la ficha del mueble sugiere Eco 48x38). Soder por decisión del usuario; la web vende Carbono, Bali, Nola y Tambo."
+    }
+  ],
+  "not_offered": [
+    {
+      "mueble": "vitelli",
+      "lavamanos": "quadratto",
+      "motivo": "Decisión del usuario 2026-11-24"
+    },
+    {
+      "mueble": "tiziano",
+      "lavamanos": "bari",
+      "motivo": "No publicado en firplak.com (consultado 2026-11-23)"
+    }
+  ],
+  "compatibility_source": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3; Bari, Siena, Trentino y Quadratto: firplak.com (ver fuente por cruce)",
+  "piloto_ia": {
+    "fuente": "ChatGPT Image (maestra + fondo), re-iluminación de capas PBR",
+    "medicion": {
+      "fondo_traslacion_global_px": [
+        -0.48,
+        -0.48
+      ],
+      "fondo_desplazamiento_por_zona_px": [
+        1.51,
+        0.71,
+        0.63,
+        1.08,
+        1.01,
+        0.45,
+        1.34,
+        4.75,
+        1.89
+      ],
+      "registro_maestra_px": [
+        -1.11,
+        -1.28
+      ],
+      "S3_contacto": {
+        "izq": 0.101,
+        "der": 0.089
+      },
+      "IA2_dE_lavamanos": {
+        "piloto_vs_maestra": 0.57,
+        "render_vs_maestra": 2.33,
+        "piloto_vs_render": 1.87
+      },
+      "IA2_dE_mueble": {
+        "piloto_vs_maestra": 2.87,
+        "render_vs_maestra": 4.87,
+        "piloto_vs_render": 2.45
+      },
+      "IA2_dE_fondo": {
+        "piloto_vs_maestra": 3.53,
+        "render_vs_maestra": 3.6,
+        "piloto_vs_render": 6.87
+      }
+    },
+    "revertir": "python scripts/mix-match/publicar-capas-v5.py"
+  },
+  "piloto_ia_muebles": {
+    "tiziano-soder": {
+      "medicion": {
+        "registro_px": [
+          -0.2,
+          -0.14
+        ],
+        "IA1_zonas_px": [
+          0.29,
+          0.38,
+          0.28,
+          0.28,
+          0.15,
+          0.2,
+          0.26,
+          0.35,
+          0.46
+        ],
+        "IA1_silueta_mueble_p90_px": 2.32,
+        "tono_ia_vs_fondo": 1.06,
+        "IA2_dE_mueble": {
+          "final_vs_ia": 11.25,
+          "entrada_vs_ia": 13.08
+        },
+        "IA2_dE_zona_sombra": {
+          "final_vs_ia": 4.38,
+          "entrada_vs_ia": 5.66
+        },
+        "S3_contacto": {
+          "izq": 0.191,
+          "der": 0.17
+        },
+        "IA5_halo_borde": 0.098,
+        "IA5_halo_donde_px": [
+          688,
+          737
+        ],
+        "IA5_estado": "OK"
+      },
+      "entrada": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/muebles/tiziano-soder/entrada.png"
+    },
+    "basico-elevado-48x38-soder": {
+      "medicion": {
+        "registro_px": [
+          0.08,
+          0.05
+        ],
+        "IA1_zonas_px": [
+          0.11,
+          0.07,
+          0.12,
+          0.11,
+          0.05,
+          0.12,
+          0.08,
+          0.53,
+          0.18
+        ],
+        "IA1_silueta_mueble_p90_px": 1.37,
+        "tono_ia_vs_fondo": 1.015,
+        "IA2_dE_mueble": {
+          "final_vs_ia": 9.62,
+          "entrada_vs_ia": 13.62
+        },
+        "IA2_dE_zona_sombra": {
+          "final_vs_ia": 2.29,
+          "entrada_vs_ia": 4.88
+        },
+        "S3_contacto": {
+          "izq": 0.189,
+          "der": -0.039
+        },
+        "IA5_halo_borde": 0.092,
+        "IA5_halo_donde_px": [
+          1090,
+          1099
+        ],
+        "IA5_estado": "OK"
+      },
+      "entrada": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/muebles/basico-elevado-48x38-soder/entrada.png"
+    },
+    "vitelli-soder": {
+      "medicion": {
+        "registro_px": [
+          0.0,
+          -0.28
+        ],
+        "IA1_zonas_px": [
+          0.28,
+          0.33,
+          0.27,
+          0.28,
+          0.12,
+          0.38,
+          0.24,
+          0.77,
+          0.17
+        ],
+        "IA1_silueta_mueble_p90_px": 1.37,
+        "tono_ia_vs_fondo": 0.812,
+        "IA2_dE_mueble": {
+          "final_vs_ia": 4.57,
+          "entrada_vs_ia": 7.98
+        },
+        "IA2_dE_zona_sombra": {
+          "final_vs_ia": 5.56,
+          "entrada_vs_ia": 6.34
+        },
+        "S3_contacto": {
+          "izq": 0.14,
+          "der": 0.115
+        },
+        "IA5_halo_borde": 0.184,
+        "IA5_halo_donde_px": [
+          846,
+          1199
+        ],
+        "IA5_estado": "OK"
+      },
+      "entrada": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/muebles/vitelli-soder/entrada.png"
+    }
+  }
+}

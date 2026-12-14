@@ -1,0 +1,229 @@
+{
+  "flujo": {
+    "id": "87890707-bd52-40a7-bda6-99f11af439a5",
+    "nombre": "Flujo de creación de renders para Mix & Match con IA",
+    "rama": "Grifería en capa propia",
+    "workspace_flow_id": "0ad7de95-e719-43b3-abf1-9e0f60912162",
+    "version_inicio": {
+      "seq": 2,
+      "version_id": "db9b3408-4ac1-4616-9355-2e1a1e391ec4",
+      "leida": "2026-12-14"
+    },
+    "version_cambio_durante_corrida": false
+  },
+  "entorno": {
+    "carpeta": "checkout principal (FIRPLAK e-commerce)",
+    "rama_git": "Alejandro",
+    "commit_base": "c6cba74",
+    "excepcion_worktree": {
+      "hecho": "La sesión de Claude arrancó en un worktree que no se puede mover; un hook bloquea las herramientas de archivo hacia la carpeta principal.",
+      "decision_usuario": "Autorizo escribir aquí",
+      "fecha": "2026-12-14",
+      "como": "Se escribe y ejecuta en la carpeta principal por la terminal (scripts del proyecto); el worktree no se toca."
+    },
+    "escritura": "APROBADO (esta bitácora es la prueba de escritura)",
+    "blender": "5.3.0 (C:/Program Files/Blender Foundation/Blender 5.3/blender.exe)",
+    "puerto": "localhost:3000 (sin servidor al iniciar; se levanta desde la carpeta principal para validar)",
+    "conectores": {
+      "vibeworkflow": "APROBADO",
+      "higgsfield": "NO APLICA (migración sin IA y cromo por render PBR: 0 créditos)",
+      "fusion": "NO APLICA (sin piezas nuevas; el MCP de Fusion además no arrancó)"
+    }
+  },
+  "alta": {
+    "tipo": "Grifería en capa propia (migración única) + acabado de grifería nuevo",
+    "acabado_nuevo": "cromo (misma grifería Grifo_ del GLB Vitelli)",
+    "lavamanos": [
+      "oslo",
+      "genova",
+      "bari",
+      "oslo-48x38"
+    ],
+    "presupuesto_creditos": 0,
+    "aprobador": "Mercadeo (aprobador) = usuario",
+    "decisiones_previas": "Selector de acabado de grifería con círculos de muestra APROBADO por el usuario (2026-12-14, sesión de planeación)."
+  },
+  "acciones": [
+    {
+      "id": "d87d0ad8-8da5-4c23-91a8-a46ba23d35c8",
+      "nombre": "Verificar el entorno de trabajo de la sesión",
+      "estado": "APROBADO (con excepción de worktree autorizada)"
+    },
+    {
+      "id": "70e328d3-cec4-4cf6-b403-5b5f6b8fec35",
+      "nombre": "Cargar la escena vigente",
+      "estado": "APROBADO",
+      "nota": "Escena v5: encuadre-v5.json coincide con manifest.camera del manifiesto v5 publicado en las 8 claves; no se mueve cámara ni luz."
+    },
+    {
+      "id": "f050422c-b458-4039-b8e0-5c3392752e06",
+      "nombre": "Separar la grifería en capa propia (migración única)",
+      "inicio": "2026-12-14",
+      "estado": "APROBADO y publicado en local (usuario: \"Aprobado, publica local\")",
+      "items": {
+        "render auxiliar": "HECHO: render-capas-v5.py fases lavamanos-sin-griferia y griferia (4 lavamanos, 160 muestras)",
+        "lavamanos sin griferia + griferia negra": "HECHO: separar-griferia-v5.py -> capas/griferia/migracion/",
+        "tapon pintado Oslo 48x38": "HECHO: 4051 px pasan a la capa de griferia",
+        "regresion": "HECHO: 6/6 cruces APROBADO",
+        "publicar con respaldo": "HECHO: manifiesto v5 con faucets; respaldo en ambientes-v5/revision/respaldo-pre-griferia/manifest.json",
+        "antes/despues al usuario": "HECHO: revision/migracion-griferia/hoja-antes-despues.png"
+      },
+      "kpi": [
+        {
+          "kpi": "Regresión de la grifería separada",
+          "observado": {
+            "tiziano+oslo (soder)": {
+              "fuera_dif_max_255": 0,
+              "dentro_dE76_medio": 0.193,
+              "dentro_fuera_borde_px_dE_gt3": 0
+            },
+            "tiziano+genova (soder)": {
+              "fuera_dif_max_255": 0,
+              "dentro_dE76_medio": 0.022,
+              "dentro_fuera_borde_px_dE_gt3": 0
+            },
+            "vitelli+oslo (soder)": {
+              "fuera_dif_max_255": 0,
+              "dentro_dE76_medio": 0.195,
+              "dentro_fuera_borde_px_dE_gt3": 0
+            },
+            "vitelli+genova (soder)": {
+              "fuera_dif_max_255": 0,
+              "dentro_dE76_medio": 0.022,
+              "dentro_fuera_borde_px_dE_gt3": 0
+            },
+            "vitelli+bari (soder)": {
+              "fuera_dif_max_255": 0,
+              "dentro_dE76_medio": 0.224,
+              "dentro_fuera_borde_px_dE_gt3": 0
+            },
+            "basico-elevado-48x38+oslo-48x38 (soder)": {
+              "fuera_dif_max_255": 0,
+              "dentro_dE76_medio": 0.024,
+              "dentro_fuera_borde_px_dE_gt3": 0
+            }
+          },
+          "meta": "fuera 0 (máx 1/255); dentro ΔE76 medio ≤1; 0 px >3 fuera del borde de 1 px",
+          "estado": "APROBADO",
+          "fuente": "separar-griferia-v5.py 2026-12-14",
+          "evidencia": "ambientes-v5/revision/migracion-griferia.json"
+        }
+      ],
+      "incidencias": [
+        "Primer intento: registro por gris dio −46 px espurios en Oslo y Bari (luz IA); se cambió a registro por silueta con tope ±3 px.",
+        "Al publicar, WebP sin pérdida descartaba el RGB bajo alfa 0 (bug 029): se agregó exact=True y se borró el archivo huérfano."
+      ]
+    },
+    {
+      "id": "3db33983-01c7-499c-a6f9-5c1b4f69acbc",
+      "nombre": "Definir el nuevo acabado de grifería (cromo)",
+      "inicio": "2026-12-14",
+      "estado": "APROBADO y publicado en local",
+      "items": {
+        "capas migradas": "HECHO localmente (no publicadas aún)",
+        "fuente y lavamanos": "catalogoOpcionD.ts (Opción F) marca Oslo, Génova y Bari con grifería Cromo; Oslo 48x38 = prueba pedida por el usuario",
+        "material": "catalogo-mix-match.json -> griferia_acabados.cromo (base 0,9 / metálico 1 / rugosidad 0,05). Desvío: va en clave propia y no en griferia.acabados ni lavamanos[].griferia_acabados para no cambiar las huellas de capas v4/v5.",
+        "render": "render-capas-v5.py -- griferia (4 lavamanos)",
+        "medir": "HECHO",
+        "aprobacion": "HECHO: usuario \"Aprobado, publica local\""
+      },
+      "kpi": [
+        {
+          "kpi": "Metal sin quemar",
+          "observado": {
+            "oslo": 0.0,
+            "genova": 0.022,
+            "bari": 0.004,
+            "oslo-48x38": 0.028
+          },
+          "meta": "≤2 %",
+          "estado": "APROBADO"
+        },
+        {
+          "kpi": "Contorno de la grifería",
+          "observado": {
+            "oslo": 1.0,
+            "genova": 0.9999,
+            "bari": 0.9999,
+            "oslo-48x38": 0.9998
+          },
+          "meta": "IoU ≥0,99",
+          "estado": "APROBADO contra la grifería 3D negra (misma geometría); contra escena-<mueble>-<lavamanos>: NO MEDIDO (esa pasada no separa el grifo)"
+        },
+        {
+          "kpi": "Tono del tapón vs grifo",
+          "estado": "NO MEDIDO a igual luz en Oslo/Génova/Bari (tapón casi oculto tras el borde); Oslo 48x38 pintado con la luminancia mediana del grifo por construcción"
+        }
+      ],
+      "hallazgos": [
+        "Las capas de sombra publicadas (vitelli, tiziano, basico-elevado-48x38) traen un triángulo negro (~21x23 px, alfa 0,85) detrás del grifo, heredado de la pasada IA. Con grifo negro se confunde con él; con cromo se ve entre el caño y el cuerpo. Corregirlo toca las sombras: se consulta al usuario."
+      ]
+    },
+    {
+      "id": "cc73a07d-7c7d-4ed9-8380-66d2010e7758",
+      "nombre": "Integrar capas en la vista de revisión",
+      "inicio": "2026-12-14",
+      "estado": "HECHO en localhost (sin commit)",
+      "cambios": [
+        "capasPilotoD.ts: faucets, acabadosGriferiaD/normalizarGriferiaD/capaGriferiaD, ?griferia=, ZONA_PRODUCTO con bounds de grifería",
+        "CarruselesD.tsx: capas de grifería en z-[3], fila del lavamanos con selección lavamanos__acabado, TOTAL_CAPAS",
+        "useDeslizamientoD.ts: fundido 320 ms solo de la grifería; desliza con su lavamanos; cambio a mitad de deslizamiento sincronizado; fundido interrumpido se oculta",
+        "EstudioF.tsx: selector de grifería (círculos ≥44 px) junto al lavamanos, texto 'Grifería en …', URL compartida y miniaturas con grifería",
+        "opcionDLogica.ts: nombresD y cotización por WhatsApp con la grifería elegida",
+        "pruebas-unitarias/opcionF-griferia.test.ts (6 pruebas)"
+      ],
+      "verificacion": {
+        "tsc": "OK",
+        "eslint": "OK",
+        "vitest": "29/29 (F medidas, F grifería, resorte, D)",
+        "navegador": "localhost:3000 mix-match-f: negro/cromo en Oslo, Bari y Oslo 48x38; ?griferia=CROMO→cromo, oro→negro; móvil 375 px; consola sin errores; animaciones muestreadas con currentTime (el panel no pintaba cuadros)"
+      },
+      "bug_enforcer": "029 aplicado (exact=True); 044 zona de producto conserva top=8; 021 nombres con huella; 023 compuerta de carga cuenta las capas de grifería",
+      "incidencias": [
+        "Usuario: \"la grifería quedó detrás del lavamanos\". Causa: `.z-[3]` no estaba en el CSS servido (z-index auto). Corregido con zIndex en línea; verificado z 1/2/3 computado. Bug 046.",
+        "Usuario: \"quedó una sombra negra indeseada entre el lavamanos y la grifería\". Era el triángulo (alfa 0,85, bordes duros) de la pasada IA en las 3 sombras del ambiente moderno. scripts/mix-match/limpiar-triangulo-sombra-v5.py: inpaint del alfa en 337-421 px, resto idéntico (verificado); WebP exacto con huella; respaldo en revision/respaldo-pre-sombra-triangulo/. Hojas en revision/sombra-triangulo/."
+      ]
+    }
+  ],
+  "creditos": {
+    "usados": 0
+  },
+  "flujo_actualizado": {
+    "fecha": "2026-12-14",
+    "pedido": "con lo que aprendimos actualiza el flujo",
+    "tarjetas": {
+      "f050422c": "pasos reales (render, registro por silueta ±3 px, composición exacta, WebP exact), resultado y aprendizaje del triángulo de sombra",
+      "3db33983": "griferia_acabados de primer nivel (por qué), comandos render/agregar, resultado cromo, tapón 2D neutro, KPI de contorno NO MEDIDO contra escena",
+      "cc73a07d": "z-index 3 en línea (bug 046), selección lavamanos__acabado, cambio a mitad de deslizamiento, fundido interrumpido, ZONA_PRODUCTO, miniaturas, verificación de animación",
+      "1d149778": "punto 5 manchas de bordes duros en sombras, punto 9 z-index computado en el navegador, resultado y aprendizaje"
+    }
+  },
+  "microgaleria_griferia": {
+    "fecha": "2026-12-14",
+    "pedido": "quiero visualizar las griferías al igual que los lavamanos en una microgalería desplegable",
+    "confirmacion_ui": "Sí, modifícala; reemplazar los círculos",
+    "cambios": [
+      "botón Grifería en la barra + microgalería (EstudioF.tsx, MiniaturaGriferia)",
+      "cajaGriferiaD (capasPilotoD.ts)",
+      "manifest faucets.layers[*][*].grifo",
+      "caja_grifo() en separar/agregar-griferia-v5.py",
+      "prueba nueva en opcionF-griferia.test.ts"
+    ],
+    "verificacion": {
+      "tsc": "OK",
+      "eslint": "OK",
+      "vitest": "7/7 grifería + medidas OK",
+      "navegador": "Oslo cromo→negro: URL, capa activa oslo__negro, radios correctos; botones 44 px; móvil 375 px sin desborde; consola sin errores"
+    },
+    "commit": "464f185"
+  },
+  "commit": {
+    "fecha": "2026-12-14",
+    "autorizacion": "adelante con commit",
+    "rama": "Alejandro",
+    "hash": "464f185",
+    "archivos": 86,
+    "push": "no",
+    "despliegue": "no"
+  }
+}

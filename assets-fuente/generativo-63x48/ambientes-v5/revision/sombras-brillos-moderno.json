@@ -37,9 +37,9 @@
     "nota": "fondo y sombra IA: la luz no se compara contra el greybox"
   },
   "B2_brillo_del_producto": {
-    "lavamanos_vs_pared": 1.699,
+    "lavamanos_vs_pared": 1.662,
     "lavamanos_p995_lineal": 0.967,
-    "fraccion_saturada": 0.0079,
+    "fraccion_saturada": 0.0078,
     "veta_vs_muestra": 0.853,
     "estado": "FALLA"
   },

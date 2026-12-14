@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { lavamanosDe, medidaDeMueble, mueblesDeMedida, type SeleccionD } from './catalogoOpcionD';
-import { AMBIENTES_D, CAPAS_PILOTO_D, LAVAMANOS_CAPAS_D, MUEBLES_CAPAS_D, ZONA_PRODUCTO_D } from './capasPilotoD';
+import { AMBIENTES_D, CAPAS_GRIFERIA_D, CAPAS_PILOTO_D, LAVAMANOS_CAPAS_D, MUEBLES_CAPAS_D, ZONA_PRODUCTO_D, normalizarGriferiaD } from './capasPilotoD';
 import { useDeslizamientoD } from './useDeslizamientoD';
 
 type Fila = 'lavamanos' | 'mueble';
@@ -18,7 +18,7 @@ const MUEBLES = Object.entries(MUEBLES_CAPAS_D).flatMap(([mueble, acabados]) =>
 const LAVAMANOS = Object.entries(LAVAMANOS_CAPAS_D);
 const TOTAL_CAPAS = new Set([
   ...AMBIENTES_D.flatMap((a) => [a.src, ...MUEBLES.map((m) => a.shadows[m.mueble]).filter(Boolean)]),
-  ...MUEBLES.map((m) => m.src), ...LAVAMANOS.map(([, l]) => l.src),
+  ...MUEBLES.map((m) => m.src), ...LAVAMANOS.map(([, l]) => l.src), ...CAPAS_GRIFERIA_D.map((g) => g.src),
 ]).size;
 const VIDRIO_CONTROLES = {
   backgroundColor: 'rgba(15, 23, 42, 0.94)', backdropFilter: 'blur(20px)',
@@ -42,6 +42,8 @@ interface CarruselesDProps {
   sel: SeleccionD;
   /** Ambiente activo: cambia solo el nodo de ambiente; las piezas no se recargan ni se mueven. */
   ambiente: string;
+  /** Acabado de grifería elegido; se normaliza a los publicados para el lavamanos activo. */
+  griferia: string;
   direcciones: Record<Fila, number>;
   animar: boolean;
   onPaso: (fila: Fila, paso: number) => void;
@@ -51,7 +53,7 @@ interface CarruselesDProps {
 /** Una sola combinación activa; el ambiente nunca depende de la selección.
  * Todas las piezas comparten cámara y marco, y permanecen precargadas.
  */
-export default function CarruselesD({ sel, ambiente, direcciones, animar, onPaso, onCargado }: CarruselesDProps) {
+export default function CarruselesD({ sel, ambiente, griferia, direcciones, animar, onPaso, onCargado }: CarruselesDProps) {
   const escenario = useRef<HTMLDivElement>(null);
   const [tam, setTam] = useState({ w: 0, h: 0 });
   const [error, setError] = useState(false);
@@ -59,7 +61,10 @@ export default function CarruselesD({ sel, ambiente, direcciones, animar, onPaso
   const toque = useRef<{ x: number; y: number; fila: Fila } | null>(null);
 
   useDeslizamientoD(escenario, 'mueble', `${sel.mueble}__${sel.acabado}`, direcciones.mueble, animar);
-  useDeslizamientoD(escenario, 'lavamanos', sel.lavamanos, direcciones.lavamanos, animar);
+  // La fila del lavamanos lleva su grifería: `lavamanos__acabado` desliza ambas al cambiar de lavamanos
+  // y funde solo la grifería en el sitio al cambiar su acabado.
+  const grifo = normalizarGriferiaD(sel.lavamanos, griferia);
+  useDeslizamientoD(escenario, 'lavamanos', `${sel.lavamanos}__${grifo}`, direcciones.lavamanos, animar);
 
   useEffect(() => {
     const el = escenario.current;
@@ -127,14 +132,20 @@ export default function CarruselesD({ sel, ambiente, direcciones, animar, onPaso
           );
         })}
         {/* Piezas compartidas por todos los ambientes, encima de ellos.
-            Muebles y lavamanos en contextos de apilamiento propios para que el lavamanos
-            permanezca siempre por encima del mueble incluso durante el fundido de acabados. */}
+            Muebles, lavamanos y grifería en contextos de apilamiento propios (z-[1], z-[2], z-[3]) para
+            que cada uno permanezca por encima del anterior incluso durante los fundidos de acabado. */}
         <div className="absolute inset-0 z-[2]">
           <div className="absolute inset-0 z-[1]">
             {MUEBLES.map((m) => capa(m.src, 'mueble', m.mueble, sel.mueble === m.mueble && sel.acabado === m.acabado, `${m.mueble}__${m.acabado}`))}
           </div>
           <div className="absolute inset-0 z-[2]">
             {LAVAMANOS.map(([id, l]) => capa(l.src, 'lavamanos', id, sel.lavamanos === id))}
+          </div>
+          {/* Grifería (grifo + tapón) en su propio contexto, siempre encima del lavamanos.
+              z-index en línea: con el servidor corriendo Tailwind no generó `z-[3]` (bug 008) y la grifería
+              quedaba con z-index auto, pintada DEBAJO del mueble y del lavamanos. */}
+          <div className="absolute inset-0" style={{ zIndex: 3 }} data-contexto="griferia">
+            {CAPAS_GRIFERIA_D.map((g) => capa(g.src, 'griferia', g.lavamanos, sel.lavamanos === g.lavamanos && grifo === g.acabado, `${g.lavamanos}__${g.acabado}`))}
           </div>
         </div>
       </div>

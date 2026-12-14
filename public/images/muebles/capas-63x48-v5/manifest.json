@@ -45,9 +45,9 @@
       "height": 1200,
       "thumb": "/images/muebles/capas-63x48-v5/v5-ambiente-moderno-mini.ecc1265c960a.webp",
       "shadows": {
-        "vitelli": "/images/muebles/capas-63x48-v5/v5-sombra-moderno-vitelli.7d8048ffe666.webp",
-        "tiziano": "/images/muebles/capas-63x48-v5/v5-sombra-moderno-tiziano.310e909fa49e.webp",
-        "basico-elevado-48x38": "/images/muebles/capas-63x48-v5/v5-sombra-moderno-basico-elevado-48x38.ca7c7b0d98b3.webp"
+        "vitelli": "/images/muebles/capas-63x48-v5/v5-sombra-moderno-vitelli.73808603ea44.webp",
+        "tiziano": "/images/muebles/capas-63x48-v5/v5-sombra-moderno-tiziano.339d72991242.webp",
+        "basico-elevado-48x38": "/images/muebles/capas-63x48-v5/v5-sombra-moderno-basico-elevado-48x38.2e55c4cc6a57.webp"
       }
     }
   ],
@@ -66,7 +66,7 @@
   },
   "basins": {
     "oslo": {
-      "src": "/images/muebles/capas-63x48-v5/v5-lavamanos-oslo.021f30dae800.webp",
+      "src": "/images/muebles/capas-63x48-v5/v5-lavamanos-oslo.8ce057093473.webp",
       "nombre": "Oslo",
       "forma": "Poceta rectangular",
       "faucet": "Negro",
@@ -84,16 +84,17 @@
         ],
         "iou_vs_3d_nuevo": 0.9958,
         "sat": 0.0006
-      }
+      },
+      "src_con_griferia": "/images/muebles/capas-63x48-v5/v5-lavamanos-oslo.021f30dae800.webp"
     },
     "genova": {
-      "src": "/images/muebles/capas-63x48-v5/v5-lavamanos-genova.8ac95c453c09.webp",
+      "src": "/images/muebles/capas-63x48-v5/v5-lavamanos-genova.1265d8cc11cb.webp",
       "nombre": "Génova",
       "forma": "Poceta trapezoidal",
       "faucet": "Negro",
       "bounds": [
         158,
-        8,
+        122,
         1442,
         806
       ],
@@ -127,10 +128,11 @@
           }
         },
         "entrada": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/lavamanos/genova/entrada.png"
-      }
+      },
+      "src_con_griferia": "/images/muebles/capas-63x48-v5/v5-lavamanos-genova.8ac95c453c09.webp"
     },
     "bari": {
-      "src": "/images/muebles/capas-63x48-v5/v5-lavamanos-bari.d539af241195.webp",
+      "src": "/images/muebles/capas-63x48-v5/v5-lavamanos-bari.13108d6cebef.webp",
       "nombre": "Bari",
       "forma": "Poceta de líneas suaves",
       "faucet": "Negro",
@@ -178,16 +180,17 @@
           -43.15
         ],
         "iou_vs_3d_nuevo": 0.9956
-      }
+      },
+      "src_con_griferia": "/images/muebles/capas-63x48-v5/v5-lavamanos-bari.d539af241195.webp"
     },
     "oslo-48x38": {
-      "src": "/images/muebles/capas-63x48-v5/v5-lavamanos-oslo-48x38.1d22d1b7d6e9.webp",
+      "src": "/images/muebles/capas-63x48-v5/v5-lavamanos-oslo-48x38.3a1d7ac864a9.webp",
       "nombre": "Oslo",
       "forma": "Poceta rectangular",
       "faucet": "Negro",
       "bounds": [
         268,
-        88,
+        218,
         1247,
         699
       ],
@@ -222,7 +225,8 @@
           }
         },
         "entrada": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/lavamanos/oslo-48x38/entrada.png"
-      }
+      },
+      "src_con_griferia": "/images/muebles/capas-63x48-v5/v5-lavamanos-oslo-48x38.1d22d1b7d6e9.webp"
     }
   },
   "cabinets": {
@@ -524,5 +528,280 @@
       },
       "entrada": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/muebles/vitelli-soder/entrada.png"
     }
+  },
+  "faucets": {
+    "finishes": {
+      "negro": {
+        "nombre": "Negro",
+        "muestra": [
+          37,
+          30,
+          20
+        ]
+      },
+      "cromo": {
+        "nombre": "Cromo",
+        "muestra": [
+          243,
+          243,
+          243
+        ]
+      }
+    },
+    "layers": {
+      "oslo": {
+        "negro": {
+          "src": "/images/muebles/capas-63x48-v5/v5-griferia-oslo-negro.39cfa2bb9581.webp",
+          "bounds": [
+            591,
+            37,
+            816,
+            593
+          ],
+          "migracion": {
+            "registro_px": [
+              -0.059,
+              0.342
+            ],
+            "registro_resp": 0.901,
+            "iou_publicada_vs_3d": 0.9957,
+            "huella_px": 32442,
+            "alfa_griferia_extra_px": 787,
+            "residuo_oscuro_en_lavamanos_px": 1794,
+            "kpi_producto": {
+              "cruce": "oslo (marco de producto)",
+              "fuera_dif_max_255": 0,
+              "fuera_px_distintos": 0,
+              "dentro_dE76_medio": 0.216,
+              "dentro_dE76_p99": 8.531,
+              "dentro_fuera_borde_dE76_max": 0.58,
+              "dentro_fuera_borde_px_dE_gt3": 0
+            }
+          },
+          "grifo": [
+            592,
+            37,
+            780,
+            302
+          ]
+        },
+        "cromo": {
+          "src": "/images/muebles/capas-63x48-v5/v5-griferia-oslo-cromo.fe94a4ebaa82.webp",
+          "bounds": [
+            591,
+            37,
+            814,
+            592
+          ],
+          "kpi": {
+            "registro_px": [
+              -0.059,
+              0.342
+            ],
+            "saturados_pct": 0.0,
+            "iou_contorno_vs_negro_3d": 1.0,
+            "luminancia_grifo": 0.346,
+            "luminancia_tapon": 0.6038,
+            "estado_saturacion": "APROBADO"
+          },
+          "grifo": [
+            592,
+            37,
+            780,
+            300
+          ]
+        }
+      },
+      "genova": {
+        "negro": {
+          "src": "/images/muebles/capas-63x48-v5/v5-griferia-genova-negro.4fcffb1d74b9.webp",
+          "bounds": [
+            592,
+            8,
+            782,
+            512
+          ],
+          "migracion": {
+            "registro_px": [
+              0.0,
+              -0.0
+            ],
+            "registro_resp": 1.0,
+            "iou_publicada_vs_3d": 1.0,
+            "huella_px": 31380,
+            "alfa_griferia_extra_px": 626,
+            "residuo_oscuro_en_lavamanos_px": 1819,
+            "kpi_producto": {
+              "cruce": "genova (marco de producto)",
+              "fuera_dif_max_255": 0,
+              "fuera_px_distintos": 0,
+              "dentro_dE76_medio": 0.003,
+              "dentro_dE76_p99": 0.0,
+              "dentro_fuera_borde_dE76_max": 0.519,
+              "dentro_fuera_borde_px_dE_gt3": 0
+            }
+          },
+          "grifo": [
+            592,
+            8,
+            781,
+            274
+          ]
+        },
+        "cromo": {
+          "src": "/images/muebles/capas-63x48-v5/v5-griferia-genova-cromo.9d2797869a7d.webp",
+          "bounds": [
+            592,
+            8,
+            782,
+            510
+          ],
+          "kpi": {
+            "registro_px": [
+              0.0,
+              -0.0
+            ],
+            "saturados_pct": 0.022,
+            "iou_contorno_vs_negro_3d": 0.9999,
+            "luminancia_grifo": 0.3479,
+            "luminancia_tapon": 0.5506,
+            "estado_saturacion": "APROBADO"
+          },
+          "grifo": [
+            593,
+            8,
+            781,
+            271
+          ]
+        }
+      },
+      "bari": {
+        "negro": {
+          "src": "/images/muebles/capas-63x48-v5/v5-griferia-bari-negro.fca43056bb96.webp",
+          "bounds": [
+            593,
+            55,
+            788,
+            648
+          ],
+          "migracion": {
+            "registro_px": [
+              -0.104,
+              0.261
+            ],
+            "registro_resp": 0.889,
+            "iou_publicada_vs_3d": 0.9955,
+            "huella_px": 31714,
+            "alfa_griferia_extra_px": 718,
+            "residuo_oscuro_en_lavamanos_px": 1807,
+            "kpi_producto": {
+              "cruce": "bari (marco de producto)",
+              "fuera_dif_max_255": 0,
+              "fuera_px_distintos": 0,
+              "dentro_dE76_medio": 0.235,
+              "dentro_dE76_p99": 9.256,
+              "dentro_fuera_borde_dE76_max": 0.523,
+              "dentro_fuera_borde_px_dE_gt3": 0
+            }
+          },
+          "grifo": [
+            597,
+            56,
+            788,
+            321
+          ]
+        },
+        "cromo": {
+          "src": "/images/muebles/capas-63x48-v5/v5-griferia-bari-cromo.975a4c0ec56e.webp",
+          "bounds": [
+            595,
+            55,
+            787,
+            646
+          ],
+          "kpi": {
+            "registro_px": [
+              -0.104,
+              0.261
+            ],
+            "saturados_pct": 0.004,
+            "iou_contorno_vs_negro_3d": 0.9999,
+            "luminancia_grifo": 0.3362,
+            "luminancia_tapon": 0.5683,
+            "estado_saturacion": "APROBADO"
+          },
+          "grifo": [
+            598,
+            56,
+            786,
+            319
+          ]
+        }
+      },
+      "oslo-48x38": {
+        "negro": {
+          "src": "/images/muebles/capas-63x48-v5/v5-griferia-oslo-48x38-negro.683ad3d2364b.webp",
+          "bounds": [
+            602,
+            88,
+            793,
+            587
+          ],
+          "grifo": [
+            602,
+            89,
+            793,
+            352
+          ],
+          "migracion": {
+            "registro_px": [
+              0.0,
+              -0.0
+            ],
+            "registro_resp": 1.0,
+            "iou_publicada_vs_3d": 1.0,
+            "huella_px": 35264,
+            "alfa_griferia_extra_px": 1207,
+            "residuo_oscuro_en_lavamanos_px": 3644,
+            "kpi_producto": {
+              "cruce": "oslo-48x38 (marco de producto)",
+              "fuera_dif_max_255": 0,
+              "fuera_px_distintos": 0,
+              "dentro_dE76_medio": 0.009,
+              "dentro_dE76_p99": 0.306,
+              "dentro_fuera_borde_dE76_max": 0.384,
+              "dentro_fuera_borde_px_dE_gt3": 0
+            }
+          }
+        },
+        "cromo": {
+          "src": "/images/muebles/capas-63x48-v5/v5-griferia-oslo-48x38-cromo.d5ca6131fbb3.webp",
+          "bounds": [
+            603,
+            88,
+            792,
+            585
+          ],
+          "grifo": [
+            603,
+            89,
+            791,
+            350
+          ],
+          "kpi": {
+            "registro_px": [
+              0.0,
+              -0.0
+            ],
+            "saturados_pct": 0.029,
+            "iou_contorno_vs_negro_3d": 0.9998,
+            "luminancia_grifo": 0.3194,
+            "luminancia_tapon": 0.4201,
+            "estado_saturacion": "APROBADO"
+          }
+        }
+      }
+    },
+    "default": "negro"
   }
 }

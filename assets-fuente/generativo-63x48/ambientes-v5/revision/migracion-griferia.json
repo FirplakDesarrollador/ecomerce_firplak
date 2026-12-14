@@ -10,15 +10,15 @@
    "registro_resp": 1.0,
    "iou_publicada_vs_3d": 1.0,
    "huella_px": 37281,
-   "alfa_griferia_extra_px": 1326,
-   "residuo_oscuro_en_lavamanos_px": 4484,
+   "alfa_griferia_extra_px": 1328,
+   "residuo_oscuro_en_lavamanos_px": 4462,
    "kpi_producto": {
     "cruce": "oslo (marco de producto)",
     "fuera_dif_max_255": 0,
     "fuera_px_distintos": 0,
-    "dentro_dE76_medio": 0.007,
-    "dentro_dE76_p99": 0.303,
-    "dentro_fuera_borde_dE76_max": 0.374,
+    "dentro_dE76_medio": 0.006,
+    "dentro_dE76_p99": 0.3,
+    "dentro_fuera_borde_dE76_max": 0.386,
     "dentro_fuera_borde_px_dE_gt3": 0
    }
   }
@@ -29,7 +29,7 @@
    "fuera_dif_max_255": 0,
    "fuera_px_distintos": 0,
    "dentro_dE76_medio": 0.03,
-   "dentro_dE76_p99": 0.784,
+   "dentro_dE76_p99": 0.79,
    "dentro_fuera_borde_dE76_max": 0.0,
    "dentro_fuera_borde_px_dE_gt3": 0,
    "estado": "APROBADO"
@@ -39,7 +39,7 @@
    "fuera_dif_max_255": 0,
    "fuera_px_distintos": 0,
    "dentro_dE76_medio": 0.03,
-   "dentro_dE76_p99": 0.777,
+   "dentro_dE76_p99": 0.79,
    "dentro_fuera_borde_dE76_max": 0.0,
    "dentro_fuera_borde_px_dE_gt3": 0,
    "estado": "APROBADO"

@@ -175,6 +175,16 @@ r = (gb(lin(ia) * m, sigma) / den + 1e-4) / (gb(lin(entrada) * m, sigma) / den +
 r = np.clip(r, .55, 1.8) * m + (1 - m)
 r = np.where(m > 0, r, gb((r - 1) * m, 4) / (gb(m, 4) + 1e-6) + 1).astype(np.float32)
 bas2 = bas.copy(); bas2[..., :3] = srgb(lin(bas[..., :3]) * a_capa(r).reshape(RES, RES, 3))
+# --brillo k (indicador B2, validar-sombras-brillos-v5.py): curva lineal y = k·x / (1 + (k-1)·x), que sube los
+# medios y deja el blanco en 1 (no quema brillos). Solo en la cerámica: el peso sube con la luminancia (0,04-0,12
+# lineal), así la grifería y el tapón negros no se aclaran. Oslo 63x48 (2026-12-14): k = 1,17 lleva B2 de 1,67 a 1,81 con IA-2 2,94 (≤3); k = 1,4 daba B2 1,96 pero IA-2 4,96.
+K_BRILLO = float(arg('--brillo', '1'))
+if K_BRILLO != 1:
+    y = lin(bas2[..., :3])
+    w = np.clip(((y @ np.float32([.2126, .7152, .0722])) - .04) / .08, 0, 1)[..., None]
+    w = w * w * (3 - 2 * w)
+    bas2[..., :3] = srgb(y + w * (y * K_BRILLO / (1 + (K_BRILLO - 1) * y) - y))
+    inf['brillo_k'] = K_BRILLO
 if DES.get('tapon'):
     bas2, inf['desague'] = pintar_tapon(bas2, DES['tapon'])
 final = sobre(sobre(sobre(fondo, sombra), cab_c), a_lienzo(bas2))

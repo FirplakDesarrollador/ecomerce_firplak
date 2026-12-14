@@ -66,7 +66,7 @@
   },
   "basins": {
     "oslo": {
-      "src": "/images/muebles/capas-63x48-v5/v5-lavamanos-oslo.433cc9c44515.webp",
+      "src": "/images/muebles/capas-63x48-v5/v5-lavamanos-oslo.d5399681c4ee.webp",
       "nombre": "Oslo",
       "forma": "Poceta rectangular",
       "faucet": "Negro",
@@ -96,18 +96,19 @@
           "IA1_silueta_p90_px": 0.95,
           "bordes_internos_3D_en_IA_p90_px": 7.64,
           "bordes_internos_nuevos_frac": 0.558,
+          "brillo_k": 1.17,
           "IA2_dE_lavamanos": {
-            "final_vs_ia": 1.51,
+            "final_vs_ia": 2.94,
             "entrada_vs_ia": 8.5
           },
           "IA4_costura": {
-            "fuera": -0.085,
-            "dentro": 0.038
+            "fuera": -0.083,
+            "dentro": 0.036
           }
         },
         "entrada": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/lavamanos/oslo/entrada.png"
       },
-      "src_con_griferia": "/images/muebles/capas-63x48-v5/v5-lavamanos-oslo.a2aa5f32942f.webp"
+      "src_con_griferia": "/images/muebles/capas-63x48-v5/v5-lavamanos-oslo.53708a2003d1.webp"
     },
     "genova": {
       "src": "/images/muebles/capas-63x48-v5/v5-lavamanos-genova.1265d8cc11cb.webp",
@@ -573,7 +574,7 @@
     "layers": {
       "oslo": {
         "negro": {
-          "src": "/images/muebles/capas-63x48-v5/v5-griferia-oslo-negro.c98efb106cca.webp",
+          "src": "/images/muebles/capas-63x48-v5/v5-griferia-oslo-negro.0cb448844abe.webp",
           "bounds": [
             592,
             37,
@@ -594,15 +595,15 @@
             "registro_resp": 1.0,
             "iou_publicada_vs_3d": 1.0,
             "huella_px": 37281,
-            "alfa_griferia_extra_px": 1326,
-            "residuo_oscuro_en_lavamanos_px": 4484,
+            "alfa_griferia_extra_px": 1328,
+            "residuo_oscuro_en_lavamanos_px": 4462,
             "kpi_producto": {
               "cruce": "oslo (marco de producto)",
               "fuera_dif_max_255": 0,
               "fuera_px_distintos": 0,
-              "dentro_dE76_medio": 0.007,
-              "dentro_dE76_p99": 0.303,
-              "dentro_fuera_borde_dE76_max": 0.374,
+              "dentro_dE76_medio": 0.006,
+              "dentro_dE76_p99": 0.3,
+              "dentro_fuera_borde_dE76_max": 0.386,
               "dentro_fuera_borde_px_dE_gt3": 0
             }
           }

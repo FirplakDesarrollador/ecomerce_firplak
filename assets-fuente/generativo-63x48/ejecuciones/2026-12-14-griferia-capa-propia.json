@@ -215,6 +215,15 @@
       "vitest": "7/7 grifería + medidas OK",
       "navegador": "Oslo cromo→negro: URL, capa activa oslo__negro, radios correctos; botones 44 px; móvil 375 px sin desborde; consola sin errores"
     },
-    "commit": "no"
+    "commit": "464f185"
+  },
+  "commit": {
+    "fecha": "2026-12-14",
+    "autorizacion": "adelante con commit",
+    "rama": "Alejandro",
+    "hash": "464f185",
+    "archivos": 86,
+    "push": "no",
+    "despliegue": "no"
   }
 }

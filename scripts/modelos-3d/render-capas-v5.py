@@ -59,10 +59,25 @@ for _l in CATALOGO_V5['lavamanos']:
 # `desague_visible` (no se pinta). Desplazamiento elegido con rayos de cámara: tapa 100 % visible, 90 % de
 # lo que asoma, sin cruces con la poceta (Oslo 48x38: 68 mm; inclinación del fondo 11,3°). Ojo: deja el
 # tapón 68 mm detrás de su posición real en el producto.
-DESAGUE_VISIBLE_DY_M = {'oslo-48x38': 0.068}
+#
+# Oslo 63x48 (2026-12-14): su tapón no se había exportado de Fusion; `lavamanos-con-tapon/oslo-63x48-tapon.stl`
+# sale de scripts/modelos-3d/colocar-tapon-lavamanos.py (misma pieza y regla de asiento, validada con Bari a
+# 0,01 mm). En su sitio real la mitad del tapón queda tras el borde frontal del fondo: se corre 70 mm (60 mm
+# toca la pendiente frontal, residuo del plano 3,4 mm; 70 mm: 0,15 mm). A diferencia del 48x38, el agujero real
+# asoma desde la cámara: `<slug>-parche-desague.stl` (disco de cerámica que continúa el embudo del fondo) lo
+# tapa y entra como la placa de Génova, con el esmalte del lavamanos. No es una pieza del producto.
+DESAGUE_VISIBLE_DY_M = {'oslo-48x38': 0.068, 'oslo': 0.070}
+import os as _os
+if _os.environ.get('DESAGUE_DY_PRUEBA'):  # calibración, solo con --prueba: DESAGUE_DY_PRUEBA='{"oslo": 0.07}'
+    assert '--prueba' in __import__('sys').argv, 'DESAGUE_DY_PRUEBA solo con --prueba'
+    DESAGUE_VISIBLE_DY_M.update(json.loads(_os.environ['DESAGUE_DY_PRUEBA']))
 for _l in CATALOGO_V5['lavamanos']:
     if _l['id'] in DESAGUE_VISIBLE_DY_M and _l['fuente'].get('tapon'):
         _l['fuente']['tapon_visible_dy_m'] = DESAGUE_VISIBLE_DY_M[_l['id']]
+        _p = Path(_l['fuente']['tapon']).with_name(Path(_l['fuente']['archivo']).stem + '-parche-desague.stl')
+        if (ROOT / _p).exists():
+            assert not _l['fuente'].get('placa'), (_l['id'], 'placa y parche a la vez')
+            _l['fuente']['placa'] = _p.as_posix()
 
 
 def desague_visible(pieza, lavamanos, dy, radio=0.0314, holgura=0.0002):

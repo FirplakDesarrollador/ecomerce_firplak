@@ -10,15 +10,15 @@
   "rugosidad": 0.05
  },
  "lavamanos": {
-  "oslo-48x38": {
+  "oslo": {
    "registro_px": [
-    0.0,
-    -0.0
+    -0.0,
+    0.0
    ],
-   "saturados_pct": 0.029,
-   "iou_contorno_vs_negro_3d": 0.9998,
-   "luminancia_grifo": 0.3194,
-   "luminancia_tapon": 0.4201,
+   "saturados_pct": 0.022,
+   "iou_contorno_vs_negro_3d": 0.9999,
+   "luminancia_grifo": 0.3504,
+   "luminancia_tapon": 0.4216,
    "estado_saturacion": "APROBADO"
   }
  }

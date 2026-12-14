@@ -1,28 +1,28 @@
 {
  "registro_px": [
-  0.05,
-  0.12
+  -0.45,
+  -0.28
  ],
  "IA1_zonas_px": [
-  0.19,
+  0.71,
+  0.2,
+  0.07,
+  0.64,
   0.13,
-  0.15,
-  0.23,
-  0.06,
-  0.08,
-  0.1,
-  0.24,
-  0.36
+  0.07,
+  0.48,
+  0.43,
+  0.27
  ],
- "IA1_silueta_p90_px": 2.32,
- "bordes_internos_3D_en_IA_p90_px": 2.87,
- "bordes_internos_nuevos_frac": 0.429,
+ "IA1_silueta_p90_px": 0.95,
+ "bordes_internos_3D_en_IA_p90_px": 7.64,
+ "bordes_internos_nuevos_frac": 0.558,
  "IA2_dE_lavamanos": {
-  "final_vs_ia": 2.13,
-  "entrada_vs_ia": 7.6
+  "final_vs_ia": 1.51,
+  "entrada_vs_ia": 8.5
  },
  "IA4_costura": {
-  "fuera": -0.102,
-  "dentro": 0.019
+  "fuera": -0.085,
+  "dentro": 0.038
  }
 }

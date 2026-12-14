@@ -66,26 +66,48 @@
   },
   "basins": {
     "oslo": {
-      "src": "/images/muebles/capas-63x48-v5/v5-lavamanos-oslo.8ce057093473.webp",
+      "src": "/images/muebles/capas-63x48-v5/v5-lavamanos-oslo.433cc9c44515.webp",
       "nombre": "Oslo",
       "forma": "Poceta rectangular",
       "faucet": "Negro",
       "bounds": [
-        161,
-        37,
-        1438,
-        807
+        159,
+        150,
+        1441,
+        806
       ],
-      "reanclado_80cm": {
-        "metodo": "capa IA aprobada (piloto) trasladada con el producto; la pasada del script de lavamanos la quemaba (15 % saturado)",
-        "d_marco_px": [
-          -0.09,
-          -43.13
-        ],
-        "iou_vs_3d_nuevo": 0.9958,
-        "sat": 0.0006
+      "piloto_ia": {
+        "medicion": {
+          "registro_px": [
+            -0.45,
+            -0.28
+          ],
+          "IA1_zonas_px": [
+            0.71,
+            0.2,
+            0.07,
+            0.64,
+            0.13,
+            0.07,
+            0.48,
+            0.43,
+            0.27
+          ],
+          "IA1_silueta_p90_px": 0.95,
+          "bordes_internos_3D_en_IA_p90_px": 7.64,
+          "bordes_internos_nuevos_frac": 0.558,
+          "IA2_dE_lavamanos": {
+            "final_vs_ia": 1.51,
+            "entrada_vs_ia": 8.5
+          },
+          "IA4_costura": {
+            "fuera": -0.085,
+            "dentro": 0.038
+          }
+        },
+        "entrada": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/lavamanos/oslo/entrada.png"
       },
-      "src_con_griferia": "/images/muebles/capas-63x48-v5/v5-lavamanos-oslo.021f30dae800.webp"
+      "src_con_griferia": "/images/muebles/capas-63x48-v5/v5-lavamanos-oslo.a2aa5f32942f.webp"
     },
     "genova": {
       "src": "/images/muebles/capas-63x48-v5/v5-lavamanos-genova.1265d8cc11cb.webp",
@@ -323,13 +345,6 @@
     },
     {
       "mueble": "vitelli",
-      "lavamanos": "oslo",
-      "acabado": "soder",
-      "estado": "cerrado",
-      "fuente": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3"
-    },
-    {
-      "mueble": "vitelli",
       "lavamanos": "genova",
       "acabado": "soder",
       "estado": "cerrado",
@@ -348,6 +363,13 @@
       "acabado": "soder",
       "estado": "cerrado",
       "fuente": "Confirmado por el usuario (Mercadeo) 2026-12-11; firplak.com no publica el combo (consultado 2026-12-11: la ficha del mueble sugiere Eco 48x38). Soder por decisión del usuario; la web vende Carbono, Bali, Nola y Tambo."
+    },
+    {
+      "mueble": "vitelli",
+      "lavamanos": "oslo",
+      "acabado": "soder",
+      "estado": "cerrado",
+      "fuente": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3"
     }
   ],
   "not_offered": [
@@ -551,65 +573,65 @@
     "layers": {
       "oslo": {
         "negro": {
-          "src": "/images/muebles/capas-63x48-v5/v5-griferia-oslo-negro.39cfa2bb9581.webp",
+          "src": "/images/muebles/capas-63x48-v5/v5-griferia-oslo-negro.c98efb106cca.webp",
           "bounds": [
-            591,
+            592,
             37,
-            816,
-            593
+            808,
+            589
+          ],
+          "grifo": [
+            592,
+            37,
+            780,
+            299
           ],
           "migracion": {
             "registro_px": [
-              -0.059,
-              0.342
+              -0.0,
+              0.0
             ],
-            "registro_resp": 0.901,
-            "iou_publicada_vs_3d": 0.9957,
-            "huella_px": 32442,
-            "alfa_griferia_extra_px": 787,
-            "residuo_oscuro_en_lavamanos_px": 1794,
+            "registro_resp": 1.0,
+            "iou_publicada_vs_3d": 1.0,
+            "huella_px": 37281,
+            "alfa_griferia_extra_px": 1326,
+            "residuo_oscuro_en_lavamanos_px": 4484,
             "kpi_producto": {
               "cruce": "oslo (marco de producto)",
               "fuera_dif_max_255": 0,
               "fuera_px_distintos": 0,
-              "dentro_dE76_medio": 0.216,
-              "dentro_dE76_p99": 8.531,
-              "dentro_fuera_borde_dE76_max": 0.58,
+              "dentro_dE76_medio": 0.007,
+              "dentro_dE76_p99": 0.303,
+              "dentro_fuera_borde_dE76_max": 0.374,
               "dentro_fuera_borde_px_dE_gt3": 0
             }
-          },
+          }
+        },
+        "cromo": {
+          "src": "/images/muebles/capas-63x48-v5/v5-griferia-oslo-cromo.06b43f6cb6cf.webp",
+          "bounds": [
+            592,
+            37,
+            806,
+            587
+          ],
           "grifo": [
             592,
             37,
             780,
-            302
-          ]
-        },
-        "cromo": {
-          "src": "/images/muebles/capas-63x48-v5/v5-griferia-oslo-cromo.fe94a4ebaa82.webp",
-          "bounds": [
-            591,
-            37,
-            814,
-            592
+            299
           ],
           "kpi": {
             "registro_px": [
-              -0.059,
-              0.342
+              -0.0,
+              0.0
             ],
-            "saturados_pct": 0.0,
-            "iou_contorno_vs_negro_3d": 1.0,
-            "luminancia_grifo": 0.346,
-            "luminancia_tapon": 0.6038,
+            "saturados_pct": 0.022,
+            "iou_contorno_vs_negro_3d": 0.9999,
+            "luminancia_grifo": 0.3504,
+            "luminancia_tapon": 0.4216,
             "estado_saturacion": "APROBADO"
-          },
-          "grifo": [
-            592,
-            37,
-            780,
-            300
-          ]
+          }
         }
       },
       "genova": {

@@ -47,8 +47,11 @@ def solo_escena(cat):
     omiten en las demás. Sin `escenas` aplica a todas (las entradas de la Opción D no cambian ni su huella)."""
     eid = cat['escena']['id']
     en = lambda x: eid in x.get('escenas', [eid])  # noqa: E731
-    cat = dict(cat, muebles=[m for m in cat['muebles'] if en(m)], lavamanos=[x for x in cat['lavamanos'] if en(x)],
-               cruces=[c for c in cat['cruces'] if en(c)], grupos_corte={k: g for k, g in cat['grupos_corte'].items() if en(g)})
+    # Un acabado con `escenas` (p. ej. Nola, solo v5) sale también de la lista de cada mueble y de sus cruces.
+    acabados = {k: a for k, a in cat['acabados'].items() if en(a)}
+    muebles = [dict(m, acabados=[a for a in m['acabados'] if a in acabados]) for m in cat['muebles'] if en(m)]
+    cat = dict(cat, acabados=acabados, muebles=muebles, lavamanos=[x for x in cat['lavamanos'] if en(x)],
+               cruces=[c for c in cat['cruces'] if en(c) and c['acabado'] in acabados], grupos_corte={k: g for k, g in cat['grupos_corte'].items() if en(g)})
     ids = {m['id'] for m in cat['muebles']} | {x['id'] for x in cat['lavamanos']}
     casos = [c for c in cat['publicacion']['casos_contorno'] if set(c) <= ids]
     return dict(cat, publicacion=dict(cat['publicacion'], casos_contorno=casos))
@@ -279,6 +282,9 @@ def cargar_glb(acabado='soder'):
     aplicar_ajuste_acabado(bpy.data.materials.get('AcabadoMadera'), acabado)
     for o in objs:
         o.visible_camera = True
+    if veta_hdr(acabado):
+        bpy.context.view_layer.update()
+        uv_veta_hdr([o for o in objs if kind(o) == 'mueble'])
     return objs
 
 
@@ -345,6 +351,29 @@ def uv_planas(mesh, k=1.0):
             uv.data[i].uv = ((-y if axis == 0 else x) * k, (y if axis == 2 else z) * k)
 
 
+def veta_hdr(acabado):
+    return bool(acabado) and ACABADOS.get(acabado, {}).get('veta') == 'hdr'
+
+
+def uv_veta_hdr(objs):
+    """Regla de vetas según HDR (flujo 87890707, tarea Preparar y aprobar el acabado nuevo; pedida por el usuario
+    el 2026-12-14 para Nola): laterales con veta VERTICAL; frente, puerta, cajones, base y refuerzos HORIZONTAL. Las texturas del catálogo traen
+    la veta a lo largo de U, así que en las caras laterales (normal en X) U va por la altura. UV en metros del
+    mundo (repetición de 0,7 m del material), por eje dominante de la normal de cada cara."""
+    for o in objs:
+        if o.type != 'MESH':
+            continue
+        me, mw = o.data, o.matrix_world
+        rot = mw.to_3x3()
+        uv = me.uv_layers.active or me.uv_layers.new(name='UVMap')
+        for p in me.polygons:
+            n = rot @ p.normal
+            axis = max(range(3), key=lambda i: abs(n[i]))
+            for i in p.loop_indices:
+                x, y, z = mw @ me.vertices[me.loops[i].vertex_index].co
+                uv.data[i].uv = (z, -y) if axis == 0 else ((x, z) if axis == 1 else (x, y))
+
+
 def importar_obj(m, textura, acabado=None):
     """OBJ de ingeniería (p. ej., Tiziano en cm, Z arriba) con la transformación registrada."""
     f = m['fuente']
@@ -379,6 +408,9 @@ def importar_obj(m, textura, acabado=None):
         bpy.context.collection.objects.link(obj)
         mesh.materials.append(material)
         objects.append(obj)
+    if veta_hdr(acabado):
+        bpy.context.view_layer.update()
+        uv_veta_hdr(objects)
     return objects
 
 
@@ -435,6 +467,8 @@ def importar_mueble(mid, acabado, glb=None):
             uv_planas(o.data, o.scale[0])
             o['mueble_id'] = mid
         bpy.context.view_layer.update()
+        if veta_hdr(acabado):
+            uv_veta_hdr([o for o, g in zip(objs, grupos_) if g != 'manija'])
         return objs
     raise ValueError(f'{mid}: tipo de fuente no soportado: {tipo}')
 

@@ -1,4 +1,5 @@
 {
+  "basico-elevado-48x38-nola-cerrado.png": "67061f7222fb90a03d95743cfe1f72ab07f32fa6be79fe0c0692ae36fa738bef",
   "basico-elevado-48x38-soder-cerrado.png": "90eead19cc0ea4cffd5a2908f235715919c51591c52ad3a7e2dca7b993ffb1a3",
   "escena-basico-elevado-48x38-oslo-48x38.png": "5ef696ab8f44333f3290cd76024d91902fae60d4bf5470e4cba5ee0e87e8db05",
   "escena-tiziano-genova.png": "95f3ff8b7e5973f18c5a775ddd6bb16915bf88009a2767a94f2326db94b31eea",
@@ -30,9 +31,11 @@
   "sombra-moderno-vacio.png": "f7638698a66ce79383f348857f8689876311bd10c646da3c22ec1162206b789f",
   "sombra-moderno-vitelli.png": "6c17a2b2c2a8c494dada5a37748ab0f164d4b777c423154adfce3fe6207988a7",
   "tiziano-gracia-cerrado.png": "a0f8e717a89124a5f8148f4fae46cf17faed1e12d50b4044163f8f13c27a56d4",
+  "tiziano-nola-cerrado.png": "8f80613dd11a9af083d8e9c9e4655ebc9a73ebbc73d896fbca774f78dee55405",
   "tiziano-soder-cerrado.png": "504b3f73b348a27babfe2e44ee35acbb946b1b7875c5cdea120379a85b0be894",
   "tiziano-tauari-cerrado.png": "4cb6e2c05388cae4df570c0331c7e0dc5c2631f94c60792e181239175c28ce8b",
   "vitelli-gracia-cerrado.png": "79085a178d6b216a12b523d63f585232b04dd3cff0837502fa3a91f4c0dfce8a",
+  "vitelli-nola-cerrado.png": "01452e258d13e1432ea089349c2c8c6b80224feaf79c0267e5fdd88e76242314",
   "vitelli-soder-cerrado.png": "dbd32061b82a0ba80d87dd91332217e12e9a75838eb3a5330169d7d2ceae0579",
   "vitelli-tauari-cerrado.png": "8886bf4c6da8687e68d30a56d818098317e9105e8989faa68ef72d4e2c1d52e7"
 }

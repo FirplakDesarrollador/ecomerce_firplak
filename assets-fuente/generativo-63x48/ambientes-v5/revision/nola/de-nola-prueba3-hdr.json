@@ -1,0 +1,92 @@
+{
+  "vitelli": {
+    "capa": "assets-fuente/generativo-63x48/ambientes-v5/capas/vitelli-nola-cerrado.png",
+    "mascara": "FRENTES_V5 vitelli",
+    "pixeles": 244132,
+    "lab_frente_nola": [
+      29.75,
+      8.13,
+      15.92
+    ],
+    "sd_L_frente": 4.3,
+    "lab_textura_plana": [
+      40.34,
+      6.98,
+      16.34
+    ],
+    "sd_L_textura": 6.55,
+    "dE76_vs_textura_plana": 10.66,
+    "luz_escena_frente_medida_con_soder_lineal": [
+      0.5398,
+      0.4641,
+      0.4122
+    ],
+    "lab_esperado_textura_bajo_luz_escena": [
+      28.3,
+      7.93,
+      15.54
+    ],
+    "dE76_vs_textura_bajo_luz_escena": 1.51,
+    "estado": "APROBADO"
+  },
+  "tiziano": {
+    "capa": "assets-fuente/generativo-63x48/ambientes-v5/capas/tiziano-nola-cerrado.png",
+    "mascara": "FRENTES_V5 tiziano",
+    "pixeles": 219302,
+    "lab_frente_nola": [
+      28.89,
+      8.26,
+      15.74
+    ],
+    "sd_L_frente": 4.18,
+    "lab_textura_plana": [
+      40.34,
+      6.98,
+      16.34
+    ],
+    "sd_L_textura": 6.55,
+    "dE76_vs_textura_plana": 11.54,
+    "luz_escena_frente_medida_con_soder_lineal": [
+      0.528,
+      0.4539,
+      0.4003
+    ],
+    "lab_esperado_textura_bajo_luz_escena": [
+      27.97,
+      7.86,
+      15.53
+    ],
+    "dE76_vs_textura_bajo_luz_escena": 1.02,
+    "estado": "APROBADO"
+  },
+  "basico-elevado-48x38": {
+    "capa": "assets-fuente/generativo-63x48/ambientes-v5/capas/basico-elevado-48x38-nola-cerrado.png",
+    "mascara": "FRENTES_V5 basico-elevado-48x38",
+    "pixeles": 236061,
+    "lab_frente_nola": [
+      29.26,
+      8.09,
+      15.73
+    ],
+    "sd_L_frente": 4.06,
+    "lab_textura_plana": [
+      40.34,
+      6.98,
+      16.34
+    ],
+    "sd_L_textura": 6.55,
+    "dE76_vs_textura_plana": 11.15,
+    "luz_escena_frente_medida_con_soder_lineal": [
+      0.528,
+      0.4539,
+      0.3994
+    ],
+    "lab_esperado_textura_bajo_luz_escena": [
+      27.97,
+      7.85,
+      15.56
+    ],
+    "dE76_vs_textura_bajo_luz_escena": 1.32,
+    "estado": "APROBADO"
+  }
+}

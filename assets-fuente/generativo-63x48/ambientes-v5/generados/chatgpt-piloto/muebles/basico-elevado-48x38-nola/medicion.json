@@ -1,0 +1,33 @@
+{
+ "metodo": "luz IA heredada de la capa publicada soder (sin pase IA nuevo)",
+ "capa_base": "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x38-soder-cerrado.30943ecf3ace.webp",
+ "desfase_capa_vs_render_px": [
+  -0.0,
+  -0.0
+ ],
+ "iou_capa_vs_render": 0.9945,
+ "correlacion_detalle_capa_vs_render": 0.983,
+ "luz_por": "cociente por píxel σ1,5",
+ "luz_pct_1_50_99": [
+  [
+   0.551,
+   0.551,
+   0.551
+  ],
+  [
+   1.0,
+   1.0,
+   1.0
+  ],
+  [
+   1.798,
+   1.797,
+   1.797
+  ]
+ ],
+ "control_dE_luz_sigma3": 0.12,
+ "control_dE_por_pixel": 0.57,
+ "control_estado": "OK",
+ "dE_nuevo_vs_render_3d": 4.69,
+ "dE_base_publicada_vs_render_3d": 6.01
+}

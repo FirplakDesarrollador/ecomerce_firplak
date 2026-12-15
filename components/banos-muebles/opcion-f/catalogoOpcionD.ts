@@ -122,6 +122,8 @@ export const ACABADOS_D: AcabadoD[] = [
   // Tauarí no está en el archivo de renders anterior: su muestra sale del frente de la capa v4
   // (vitelli-tauari-cerrado, centro de la puerta), con huella de contenido en el nombre.
   { id: 'tauari', nombre: 'Tauarí', muestra: `${RUTA_D}/acabados/tauari.01dacb77.webp` },
+  // Nola (2026-12-14, solo Opción F): muestra del centro de la puerta de la capa v5 vitelli-nola, mismo criterio.
+  { id: 'nola', nombre: 'Nola', muestra: `${RUTA_D}/acabados/nola.1f93752c.webp` },
   { id: 'tribeca', nombre: 'Tribeca', muestra: urlD('acabados/tribeca') },
   { id: 'mitte', nombre: 'Mitte', muestra: urlD('acabados/mitte') },
   { id: 'carbono', nombre: 'Carbono', muestra: urlD('acabados/carbono') },

@@ -62,6 +62,15 @@
         "bump_fuerza": 0.22,
         "coat": 0.12
       }
+    },
+    "nola": {
+      "nombre": "Nola",
+      "textura": "public/images/muebles/vitelli-63/acabados/nola.webp",
+      "fuente": "Textura entregada por el usuario el 2026-12-14 (assets-fuente/generativo-63x48/acabados/nola-referencia-usuario-2026-12-14.jpg, sha256 65f62f9d); coincide con public/images/muebles/opcion-e/acabado-nola.webp (ΔE76 de la media 0,26). Girada 90° para dejar la veta horizontal, como las demás texturas del catálogo",
+      "escenas": ["v5"],
+      "veta": "hdr",
+      "veta_nota": "Regla de vetas según HDR (flujo 87890707, tarea Preparar y aprobar el acabado nuevo) y pedido del usuario 2026-12-14 para Nola: laterales vertical; frente, puerta, cajones, base y refuerzos horizontal. uv_veta_hdr() en render-capas-v4.py.",
+      "ajuste_color": {"roughness_veta": [0.34, 0.64], "bump_fuerza": 0.22, "coat": 0.12}
     }
   },
   "griferia": {
@@ -108,7 +117,7 @@
         "archivo": "public/models/muebles/vitelli-63.glb"
       },
       "grupo_corte": "tapa-48",
-      "acabados": ["soder", "gracia", "tauari"],
+      "acabados": ["soder", "gracia", "tauari", "nola"],
       "estados": ["cerrado"]
     },
     {
@@ -125,7 +134,7 @@
         "z_extra_m": 0.48
       },
       "grupo_corte": "tapa-48",
-      "acabados": ["soder", "gracia", "tauari"],
+      "acabados": ["soder", "gracia", "tauari", "nola"],
       "estados": ["cerrado"]
     },
     {
@@ -144,7 +153,7 @@
         "fusion": "Ensamble Combinación Muebles 48x38 > MBL BASICO ELEVADO 48X38:1 (exportado 2026-12-11)"
       },
       "grupo_corte": "tapa-38",
-      "acabados": ["soder"],
+      "acabados": ["soder", "nola"],
       "estados": ["cerrado"]
     }
   ],
@@ -188,7 +197,18 @@
     {"mueble": "tiziano", "lavamanos": "siena", "acabado": "tauari", "estado": "cerrado", "fuente": "firplak.com, LAVAMANOS SIENA + MUEBLE TIZIANO 63X48, consultado 2026-11-23; acabado Tauarí aprobado por el usuario 2026-12-04"},
     {"mueble": "tiziano", "lavamanos": "trentino", "acabado": "tauari", "estado": "cerrado", "fuente": "firplak.com, LAVAMANOS TRENTINO + MUEBLE TIZIANO 63X48, consultado 2026-11-23; acabado Tauarí aprobado por el usuario 2026-12-04"},
     {"mueble": "tiziano", "lavamanos": "quadratto", "acabado": "tauari", "estado": "cerrado", "fuente": "firplak.com, LAVAMANOS QUADRATTO + MUEBLE TIZIANO 63X48, consultado 2026-11-24; acabado Tauarí aprobado por el usuario 2026-12-04"},
-    {"mueble": "basico-elevado-48x38", "lavamanos": "oslo-48x38", "acabado": "soder", "estado": "cerrado", "escenas": ["v5"], "fuente": "Confirmado por el usuario (Mercadeo) 2026-12-11; firplak.com no publica el combo (consultado 2026-12-11: la ficha del mueble sugiere Eco 48x38). Soder por decisión del usuario; la web vende Carbono, Bali, Nola y Tambo."}
+    {"mueble": "basico-elevado-48x38", "lavamanos": "oslo-48x38", "acabado": "soder", "estado": "cerrado", "escenas": ["v5"], "fuente": "Confirmado por el usuario (Mercadeo) 2026-12-11; firplak.com no publica el combo (consultado 2026-12-11: la ficha del mueble sugiere Eco 48x38). Soder por decisión del usuario; la web vende Carbono, Bali, Nola y Tambo."},
+    {"mueble": "vitelli", "lavamanos": "oslo", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"},
+    {"mueble": "vitelli", "lavamanos": "genova", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"},
+    {"mueble": "tiziano", "lavamanos": "oslo", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"},
+    {"mueble": "tiziano", "lavamanos": "genova", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"},
+    {"mueble": "vitelli", "lavamanos": "bari", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, LAVAMANOS BARI + MUEBLE VITELLI 63X48, consultado 2026-11-23; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"},
+    {"mueble": "vitelli", "lavamanos": "siena", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, LAVAMANOS SIENA + MUEBLE VITELLI 63X48, consultado 2026-11-23; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"},
+    {"mueble": "vitelli", "lavamanos": "trentino", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, LAVAMANOS TRENTINO + MUEBLE VITELLI 63X48, consultado 2026-11-23; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"},
+    {"mueble": "tiziano", "lavamanos": "siena", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, LAVAMANOS SIENA + MUEBLE TIZIANO 63X48, consultado 2026-11-23; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"},
+    {"mueble": "tiziano", "lavamanos": "trentino", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, LAVAMANOS TRENTINO + MUEBLE TIZIANO 63X48, consultado 2026-11-23; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"},
+    {"mueble": "tiziano", "lavamanos": "quadratto", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, LAVAMANOS QUADRATTO + MUEBLE TIZIANO 63X48, consultado 2026-11-24; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"},
+    {"mueble": "basico-elevado-48x38", "lavamanos": "oslo-48x38", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "Confirmado por el usuario (Mercadeo) 2026-12-11; firplak.com vende el mueble en Nola; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"}
   ],
   "no_ofrecidos": [
     {"mueble": "vitelli", "lavamanos": "quadratto", "motivo": "Decisión del usuario 2026-11-24"},

@@ -272,6 +272,18 @@
             "iou_vs_3d_nuevo": 0.9934
           }
         }
+      },
+      "nola": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-vitelli-nola-cerrado.cfc0f7e26ad4.webp",
+          "bounds": [
+            162,
+            230,
+            1432,
+            1480
+          ],
+          "luz_heredada_de": "soder"
+        }
       }
     },
     "tiziano": {
@@ -285,6 +297,18 @@
             1482
           ]
         }
+      },
+      "nola": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-tiziano-nola-cerrado.6ac289d11a17.webp",
+          "bounds": [
+            162,
+            230,
+            1431,
+            1482
+          ],
+          "luz_heredada_de": "soder"
+        }
       }
     },
     "basico-elevado-48x38": {
@@ -297,6 +321,18 @@
             1237,
             1367
           ]
+        }
+      },
+      "nola": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x38-nola-cerrado.db9cf3c954e8.webp",
+          "bounds": [
+            270,
+            257,
+            1237,
+            1367
+          ],
+          "luz_heredada_de": "soder"
         }
       }
     }
@@ -371,6 +407,48 @@
       "acabado": "soder",
       "estado": "cerrado",
       "fuente": "Confirmado por el usuario (Mercadeo) 2026-12-11; firplak.com no publica el combo (consultado 2026-12-11: la ficha del mueble sugiere Eco 48x38). Soder por decisión del usuario; la web vende Carbono, Bali, Nola y Tambo."
+    },
+    {
+      "mueble": "vitelli",
+      "lavamanos": "oslo",
+      "acabado": "nola",
+      "estado": "cerrado",
+      "fuente": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"
+    },
+    {
+      "mueble": "vitelli",
+      "lavamanos": "genova",
+      "acabado": "nola",
+      "estado": "cerrado",
+      "fuente": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"
+    },
+    {
+      "mueble": "vitelli",
+      "lavamanos": "bari",
+      "acabado": "nola",
+      "estado": "cerrado",
+      "fuente": "firplak.com, LAVAMANOS BARI + MUEBLE VITELLI 63X48, consultado 2026-11-23; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"
+    },
+    {
+      "mueble": "tiziano",
+      "lavamanos": "oslo",
+      "acabado": "nola",
+      "estado": "cerrado",
+      "fuente": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"
+    },
+    {
+      "mueble": "tiziano",
+      "lavamanos": "genova",
+      "acabado": "nola",
+      "estado": "cerrado",
+      "fuente": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"
+    },
+    {
+      "mueble": "basico-elevado-48x38",
+      "lavamanos": "oslo-48x38",
+      "acabado": "nola",
+      "estado": "cerrado",
+      "fuente": "Confirmado por el usuario (Mercadeo) 2026-12-11; firplak.com vende el mueble en Nola; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"
     }
   ],
   "not_offered": [
@@ -550,6 +628,114 @@
         "IA5_estado": "OK"
       },
       "entrada": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/muebles/vitelli-soder/entrada.png"
+    },
+    "vitelli-nola": {
+      "medicion": {
+        "metodo": "luz IA heredada de la capa publicada soder (sin pase IA nuevo)",
+        "capa_base": "/images/muebles/capas-63x48-v5/v5-vitelli-soder-cerrado.7345699d6959.webp",
+        "desfase_capa_vs_render_px": [
+          0.14,
+          0.68
+        ],
+        "iou_capa_vs_render": 0.9872,
+        "correlacion_detalle_capa_vs_render": 0.498,
+        "luz_por": "cociente de medias locales σ3 (la capa base no es el render actual)",
+        "luz_pct_1_50_99": [
+          [
+            0.55,
+            0.55,
+            0.55
+          ],
+          [
+            0.994,
+            0.992,
+            0.989
+          ],
+          [
+            1.251,
+            1.323,
+            1.435
+          ]
+        ],
+        "control_dE_luz_sigma3": 0.48,
+        "control_dE_por_pixel": 1.73,
+        "control_estado": "OK",
+        "dE_nuevo_vs_render_3d": 3.45,
+        "dE_base_publicada_vs_render_3d": 5.37
+      },
+      "metodo": "luz IA heredada de la capa publicada soder (sin pase IA nuevo)"
+    },
+    "tiziano-nola": {
+      "medicion": {
+        "metodo": "luz IA heredada de la capa publicada soder (sin pase IA nuevo)",
+        "capa_base": "/images/muebles/capas-63x48-v5/v5-tiziano-soder-cerrado.e09374b76242.webp",
+        "desfase_capa_vs_render_px": [
+          0.0,
+          0.0
+        ],
+        "iou_capa_vs_render": 0.9949,
+        "correlacion_detalle_capa_vs_render": 0.992,
+        "luz_por": "cociente por píxel σ1,5",
+        "luz_pct_1_50_99": [
+          [
+            0.551,
+            0.551,
+            0.551
+          ],
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.284,
+            1.366,
+            1.442
+          ]
+        ],
+        "control_dE_luz_sigma3": 0.09,
+        "control_dE_por_pixel": 0.57,
+        "control_estado": "OK",
+        "dE_nuevo_vs_render_3d": 3.74,
+        "dE_base_publicada_vs_render_3d": 4.77
+      },
+      "metodo": "luz IA heredada de la capa publicada soder (sin pase IA nuevo)"
+    },
+    "basico-elevado-48x38-nola": {
+      "medicion": {
+        "metodo": "luz IA heredada de la capa publicada soder (sin pase IA nuevo)",
+        "capa_base": "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x38-soder-cerrado.30943ecf3ace.webp",
+        "desfase_capa_vs_render_px": [
+          -0.0,
+          -0.0
+        ],
+        "iou_capa_vs_render": 0.9945,
+        "correlacion_detalle_capa_vs_render": 0.983,
+        "luz_por": "cociente por píxel σ1,5",
+        "luz_pct_1_50_99": [
+          [
+            0.551,
+            0.551,
+            0.551
+          ],
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.798,
+            1.797,
+            1.797
+          ]
+        ],
+        "control_dE_luz_sigma3": 0.12,
+        "control_dE_por_pixel": 0.57,
+        "control_estado": "OK",
+        "dE_nuevo_vs_render_3d": 4.69,
+        "dE_base_publicada_vs_render_3d": 6.01
+      },
+      "metodo": "luz IA heredada de la capa publicada soder (sin pase IA nuevo)"
     }
   },
   "faucets": {

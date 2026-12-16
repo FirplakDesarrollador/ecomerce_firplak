@@ -1,0 +1,33 @@
+{
+ "metodo": "luz IA heredada de la capa publicada soder (sin pase IA nuevo)",
+ "capa_base": "/images/muebles/capas-63x48-v5/v5-tiziano-soder-cerrado.e09374b76242.webp",
+ "desfase_capa_vs_render_px": [
+  0.0,
+  0.0
+ ],
+ "iou_capa_vs_render": 0.9949,
+ "correlacion_detalle_capa_vs_render": 0.992,
+ "luz_por": "cociente por píxel σ1,5",
+ "luz_pct_1_50_99": [
+  [
+   0.551,
+   0.551,
+   0.551
+  ],
+  [
+   1.0,
+   1.0,
+   1.0
+  ],
+  [
+   1.284,
+   1.366,
+   1.442
+  ]
+ ],
+ "control_dE_luz_sigma3": 0.09,
+ "control_dE_por_pixel": 0.57,
+ "control_estado": "OK",
+ "dE_nuevo_vs_render_3d": 3.74,
+ "dE_base_publicada_vs_render_3d": 4.77
+}

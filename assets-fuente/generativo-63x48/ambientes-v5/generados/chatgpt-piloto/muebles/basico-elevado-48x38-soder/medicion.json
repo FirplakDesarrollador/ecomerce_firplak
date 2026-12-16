@@ -1,0 +1,37 @@
+{
+ "registro_px": [
+  0.08,
+  0.05
+ ],
+ "IA1_zonas_px": [
+  0.11,
+  0.07,
+  0.12,
+  0.11,
+  0.05,
+  0.12,
+  0.08,
+  0.53,
+  0.18
+ ],
+ "IA1_silueta_mueble_p90_px": 1.37,
+ "tono_ia_vs_fondo": 1.015,
+ "IA2_dE_mueble": {
+  "final_vs_ia": 9.62,
+  "entrada_vs_ia": 13.62
+ },
+ "IA2_dE_zona_sombra": {
+  "final_vs_ia": 2.29,
+  "entrada_vs_ia": 4.88
+ },
+ "S3_contacto": {
+  "izq": 0.189,
+  "der": -0.039
+ },
+ "IA5_halo_borde": 0.092,
+ "IA5_halo_donde_px": [
+  1090,
+  1099
+ ],
+ "IA5_estado": "OK"
+}

@@ -23,6 +23,15 @@ FRENTES = {
     'vitelli': [[554, 839, 1004, 1299], [1054, 739, 1354, 949], [1054, 1039, 1354, 1309]],
     'tiziano': [[570, 880, 990, 1380], [1040, 760, 1320, 960], [1040, 1070, 1320, 1290]],
 }
+# Escena v5 (Opción F, cámara isométrica): el frente es un paralelogramo; polígonos [x, y] internos de puerta
+# y cajón inferior en la capa de 1600 px (sin bordes, juntas ni manijas). `--escena v5`.
+FRENTES_V5 = {
+    'vitelli': [[[580, 1000], [1010, 870], [1010, 1270], [580, 1410]],
+                [[1080, 1060], [1390, 984], [1390, 1190], [1080, 1300]]],
+    'tiziano': [[[600, 1000], [1000, 890], [1000, 1280], [600, 1410]],
+                [[1070, 1070], [1370, 1000], [1370, 1180], [1070, 1280]]],
+    'basico-elevado-48x38': [[[760, 720], [1200, 600], [1200, 1130], [760, 1260]]],
+}
 
 
 def a_lab(rgb8):
@@ -39,7 +48,8 @@ def a_lab(rgb8):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('capa')
-    ap.add_argument('mueble', choices=sorted(FRENTES))
+    ap.add_argument('mueble')
+    ap.add_argument('--escena', choices=['v4', 'v5'], default='v4')
     ap.add_argument('--ref-lab', nargs=3, type=float)
     ap.add_argument('--ref-img')
     ap.add_argument('--salida')
@@ -50,8 +60,15 @@ def main():
     im = np.asarray(Image.open(a.capa).convert('RGBA'))
     assert im.shape[:2] == (1600, 1600), f'Capa de producto esperada 1600×1600, llegó {im.shape[:2]}'
     mascara = np.zeros(im.shape[:2], bool)
-    for x0, y0, x1, y1 in FRENTES[a.mueble]:
-        mascara[y0:y1, x0:x1] = True
+    if a.escena == 'v5':
+        from PIL import ImageDraw
+        m = Image.new('L', (1600, 1600), 0)
+        for poli in FRENTES_V5[a.mueble]:
+            ImageDraw.Draw(m).polygon([tuple(p) for p in poli], fill=255)
+        mascara = np.asarray(m) > 0
+    else:
+        for x0, y0, x1, y1 in FRENTES[a.mueble]:
+            mascara[y0:y1, x0:x1] = True
     mascara &= im[..., 3] == 255
     lab = a_lab(im[..., :3][mascara])
 

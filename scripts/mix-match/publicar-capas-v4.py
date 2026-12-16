@@ -28,6 +28,10 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[2]
 RUTA_CATALOGO = ROOT / 'scripts/mix-match/catalogo-mix-match.json'
 CATALOGO = json.loads(RUTA_CATALOGO.read_text(encoding='utf-8'))
+_src_render = (ROOT / 'scripts/modelos-3d/render-capas-v4.py').read_text(encoding='utf-8-sig')
+_ns = {}
+exec(_src_render[_src_render.index('def solo_escena'):_src_render.index('CATALOGO = solo_escena(CATALOGO)')], _ns)
+CATALOGO = _ns['solo_escena'](CATALOGO)  # entradas de otra escena (p. ej., medida 48x38 solo en v5) fuera
 V4 = ROOT / CATALOGO['escena']['carpeta']
 CAPAS = V4 / 'capas'
 REV = V4 / 'revision'

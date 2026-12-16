@@ -9,15 +9,28 @@ import AccessFeedbackToast from '@/components/ui/AccessFeedbackToast';
 import PildoraPrototipos from '../PildoraPrototipos';
 import { RUTA_ESTUDIO_F as RUTA_ESTUDIO_D } from '../rutas'; // clon de D: enlaces y URL compartida a la Opción F
 import CarruselesD from './CarruselesD';
-import { AMBIENTES_D, AMBIENTE_INICIAL_D, ambienteD, escribirAmbienteD, leerAmbienteD } from './capasPilotoD';
+import {
+  AMBIENTES_D,
+  AMBIENTE_INICIAL_D,
+  GRIFERIA_INICIAL_D,
+  acabadosGriferiaD,
+  ambienteD,
+  cajaGriferiaD,
+  capaGriferiaD,
+  escribirAmbienteD,
+  escribirGriferiaD,
+  leerAmbienteD,
+  leerGriferiaD,
+  normalizarGriferiaD,
+} from './capasPilotoD';
 import {
   INICIAL_D,
   MEDIDAS_D,
-  MEDIDA_INICIAL_D,
-  MUEBLES_D,
   TOTAL_COMBINACIONES_D,
   acabadosDe,
   lavamanosDe,
+  medidaDeMueble,
+  mueblesDeMedida,
   capaLavamanosD,
   capaMuebleD,
   type EstadoD,
@@ -61,7 +74,34 @@ const MALLA: React.CSSProperties = {
   ].join(', '),
 };
 
-type Galeria = 'lavamanos' | 'muebles' | null;
+type Galeria = 'lavamanos' | 'griferia' | 'muebles' | null;
+
+/** Grifería encuadrada sobre su lavamanos (la cubierta da el contexto). El SVG recorta la caja del grifo
+ * dentro de las capas del marco de producto, sin generar imágenes nuevas. */
+function MiniaturaGriferia({ lavamanos, acabado, className }: { lavamanos: string; acabado: string; className?: string }) {
+  const grifo = capaGriferiaD(lavamanos, acabado);
+  const marco = cajaGriferiaD(lavamanos, acabado);
+  if (!grifo || !marco) return null;
+  const [x0, y0, x1, y1] = marco.caja;
+  const m = Math.max(x1 - x0, y1 - y0) * 0.12;
+  const r = marco.resolucion;
+  return (
+    <svg aria-hidden className={className} viewBox={`${x0 - m} ${y0 - m} ${x1 - x0 + 2 * m} ${y1 - y0 + 2 * m}`} preserveAspectRatio="xMidYMid meet">
+      <image href={capaLavamanosD(lavamanos).src} x={0} y={0} width={r} height={r} />
+      <image href={grifo} x={0} y={0} width={r} height={r} />
+    </svg>
+  );
+}
+
+/** Lavamanos sin grifería + su grifería encima (misma caja), para miniaturas. */
+function MiniaturaLavamanos({ src, griferia, sizes, className }: { src: string; griferia: string | null; sizes: string; className: string }) {
+  return (
+    <>
+      <Image src={src} alt="" fill sizes={sizes} className={className} />
+      {griferia && <Image src={griferia} alt="" fill sizes={sizes} className={className} />}
+    </>
+  );
+}
 
 export default function EstudioF() {
   const [navegacion, setNavegacion] = useState({ sel: INICIAL_D, direcciones: { mueble: 1, lavamanos: 1 } });
@@ -75,25 +115,31 @@ export default function EstudioF() {
         return lista.findIndex((p) => p.id === siguiente[fila]) >= lista.findIndex((p) => p.id === anterior.sel[fila]) ? 1 : -1;
       };
       return { sel: siguiente, direcciones: {
-        mueble: direccion('mueble', MUEBLES_D),
+        mueble: direccion('mueble', mueblesDeMedida(medidaDeMueble(siguiente.mueble))),
         lavamanos: direccion('lavamanos', lavamanosDe(siguiente.mueble)),
       } };
     }), []);
   const [estado, setEstado] = useState<EstadoD>('cerrado');
   // Nodo independiente de la selección: cambiar producto no cambia el ambiente y viceversa.
   const [ambiente, setAmbiente] = useState(AMBIENTE_INICIAL_D);
+  // Preferencia de grifería: se conserva al cambiar de lavamanos si el nuevo la ofrece; si no, se usa su por defecto.
+  const [griferiaElegida, setGriferia] = useState(GRIFERIA_INICIAL_D);
   const [listo, setListo] = useState(false);
   const [galeria, setGaleria] = useState<Galeria>(null);
-  const [medida, setMedida] = useState(MEDIDA_INICIAL_D);
   const [aviso, setAviso] = useState<string | null>(null);
   const [copiado, setCopiado] = useState(false);
   const [cab, setCab] = useState(0);
   const [menuAbierto, setMenuAbierto] = useState(false);
   const urlLeida = useRef(false);
 
-  const n = nombresD(sel);
+  const griferia = normalizarGriferiaD(sel.lavamanos, griferiaElegida);
+  const griferias = acabadosGriferiaD(sel.lavamanos);
+  const n = nombresD(sel, griferia);
   const acabados = acabadosDe(sel.mueble);
   const lavamanos = lavamanosDe(sel.mueble);
+  // La medida la define el mueble elegido: el carrusel y la galería de muebles solo muestran esa medida.
+  const medida = medidaDeMueble(sel.mueble);
+  const muebles = mueblesDeMedida(medida);
   const hayAbierto = !!capaMuebleD(sel.mueble, sel.acabado, 'abierto');
   const abrir = estado === 'abierto' && hayAbierto;
 
@@ -102,6 +148,7 @@ export default function EstudioF() {
     const id = requestAnimationFrame(() => {
       setSel(leerSeleccionD(window.location.search));
       setAmbiente(leerAmbienteD(window.location.search));
+      setGriferia(leerGriferiaD(window.location.search));
       urlLeida.current = true;
     });
     return () => cancelAnimationFrame(id);
@@ -109,8 +156,8 @@ export default function EstudioF() {
 
   useEffect(() => {
     if (!urlLeida.current) return;
-    window.history.replaceState(null, '', escribirAmbienteD(escribirSeleccionD(window.location.search, sel), ambiente));
-  }, [sel, ambiente]);
+    window.history.replaceState(null, '', escribirGriferiaD(escribirAmbienteD(escribirSeleccionD(window.location.search, sel), ambiente), sel.lavamanos, griferia));
+  }, [sel, ambiente, griferia]);
 
   // Alto del navbar fijo (Loomere): el contenido arranca debajo.
   useEffect(() => {
@@ -131,10 +178,16 @@ export default function EstudioF() {
   const pasar = (fila: 'lavamanos' | 'mueble', paso: number) =>
     fila === 'lavamanos'
       ? setSel((s) => normalizarD({ ...s, lavamanos: rotar(lavamanosDe(s.mueble), s.lavamanos, paso) }), { fila, sentido: paso })
-      : setSel((s) => normalizarD({ ...s, mueble: rotar(MUEBLES_D, s.mueble, paso) }), { fila, sentido: paso });
+      : setSel((s) => normalizarD({ ...s, mueble: rotar(mueblesDeMedida(medidaDeMueble(s.mueble)), s.mueble, paso) }), { fila, sentido: paso });
+  // Cambiar de medida: primer mueble de esa medida con su primer lavamanos compatible y el acabado vigente si lo tiene.
+  const elegirMedida = (id: string) => {
+    if (id === medida) return;
+    const primero = mueblesDeMedida(id)[0];
+    if (primero) setSel((s) => normalizarD({ ...s, mueble: primero.id, lavamanos: '' }));
+  };
 
-  const urlCombinacion = () => `${window.location.origin}${RUTA_ESTUDIO_D}${escribirAmbienteD(escribirSeleccionD('', sel), ambiente)}`;
-  const cotizar = () => window.open(enlaceCotizacionD(sel, urlCombinacion()), '_blank', 'noopener,noreferrer');
+  const urlCombinacion = () => `${window.location.origin}${RUTA_ESTUDIO_D}${escribirGriferiaD(escribirAmbienteD(escribirSeleccionD('', sel), ambiente), sel.lavamanos, griferia)}`;
+  const cotizar = () => window.open(enlaceCotizacionD(sel, urlCombinacion(), griferia), '_blank', 'noopener,noreferrer');
   const copiarEnlace = async () => {
     try {
       await navigator.clipboard.writeText(urlCombinacion());
@@ -181,7 +234,7 @@ export default function EstudioF() {
                     aria-checked={elegida}
                     aria-disabled={!m.disponible}
                     title={m.disponible ? `${m.nombre} cm` : `${m.nombre} cm · pronto`}
-                    onClick={() => (m.disponible ? setMedida(m.id) : setAviso(`Las piezas de ${m.nombre} cm llegan pronto al estudio. Por ahora puedes combinar las de 63 × 48 cm.`))}
+                    onClick={() => (m.disponible ? elegirMedida(m.id) : setAviso(`Las piezas de ${m.nombre} cm llegan pronto al estudio. Por ahora puedes combinar las de ${MEDIDAS_D.filter((x) => x.disponible).map((x) => x.nombre).join(' y ')} cm.`))}
                     className={`relative flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 px-1 py-1 text-xs tracking-wide transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                       elegida
                         ? 'font-semibold text-white after:absolute after:inset-x-0 after:bottom-2 after:h-[1.5px] after:bg-white'
@@ -203,11 +256,11 @@ export default function EstudioF() {
 
         {/* Ambiente persistente y una única combinación de capas intercambiables. */}
         <section
-          aria-label={`Tu combinación: lavamanos ${n.lavamanos.nombre} sobre el mueble ${n.mueble.nombre} en acabado ${n.acabado.nombre}, ${abrir ? 'abierto' : 'cerrado'}, ambiente ${ambienteD(ambiente).nombre.toLowerCase()}`}
+          aria-label={`Tu combinación: lavamanos ${n.lavamanos.nombre} con grifería en ${n.lavamanos.griferia.toLowerCase()} sobre el mueble ${n.mueble.nombre} en acabado ${n.acabado.nombre}, ${abrir ? 'abierto' : 'cerrado'}, ambiente ${ambienteD(ambiente).nombre.toLowerCase()}`}
           className="relative mt-4 h-[58svh] min-h-[340px] overflow-hidden rounded-[28px] lg:h-[calc(100svh-var(--cab)-232px)] lg:min-h-[max(440px,min(calc((100vw_-_4rem)*0.38),620px))]"
           style={VIDRIO}
         >
-          <CarruselesD sel={sel} ambiente={ambiente} direcciones={direcciones} animar={listo} onPaso={pasar} onCargado={() => setListo(true)} />
+          <CarruselesD sel={sel} ambiente={ambiente} griferia={griferia} direcciones={direcciones} animar={listo} onPaso={pasar} onCargado={() => setListo(true)} />
 
           {/* Nombres de la combinacion */}
           <div className="pointer-events-none absolute bottom-3 left-4 z-20 sm:bottom-4 sm:left-6">
@@ -239,9 +292,11 @@ export default function EstudioF() {
             )}
           </div>
 
-          <p className="pointer-events-none absolute bottom-4 left-1/2 z-20 hidden -translate-x-1/2 text-[11px] text-white/45 lg:block">
-            Desliza o usa las flechas para cambiar el lavamanos o el mueble
-          </p>
+          {(lavamanos.length > 1 || muebles.length > 1) && (
+            <p className="pointer-events-none absolute bottom-4 left-1/2 z-20 hidden -translate-x-1/2 text-[11px] text-white/45 lg:block">
+              Desliza o usa las flechas para cambiar {lavamanos.length > 1 && muebles.length > 1 ? 'el lavamanos o el mueble' : lavamanos.length > 1 ? 'el lavamanos' : 'el mueble'}
+            </p>
+          )}
 
           {!listo && (
             <div className="absolute inset-0 z-30 flex items-center justify-center" role="status">
@@ -269,12 +324,40 @@ export default function EstudioF() {
           inert={!galeria}
         >
           <div>
-            <div id="galeria-d" className="flex gap-2 overflow-x-auto rounded-2xl p-2" style={VIDRIO_DENSO} role="radiogroup" aria-label={galeria === 'muebles' ? 'Galería de muebles' : 'Galería de lavamanos'}>
-              {(galeria === 'muebles' ? MUEBLES_D : lavamanos).map((item) => {
+            <div id="galeria-d" className="flex gap-2 overflow-x-auto rounded-2xl p-2" style={VIDRIO_DENSO} role="radiogroup"
+              aria-label={galeria === 'muebles' ? 'Galería de muebles' : galeria === 'griferia' ? 'Galería de grifería' : 'Galería de lavamanos'}>
+              {/* Grifería: solo acabados con capa publicada para el lavamanos activo, sobre ese lavamanos. */}
+              {galeria === 'griferia' && griferias.map((g) => {
+                const elegido = g.id === griferia;
+                return (
+                  <button
+                    key={g.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={elegido}
+                    onClick={() => setGriferia(g.id)}
+                    className={`group relative w-[112px] shrink-0 overflow-hidden rounded-xl border text-left transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:w-[132px] ${
+                      elegido ? 'border-white/80 bg-white/15' : 'border-white/10 bg-white/5 hover:border-white/40 hover:bg-white/10'
+                    }`}
+                  >
+                    <span className="relative block aspect-[4/3]">
+                      <MiniaturaGriferia lavamanos={sel.lavamanos} acabado={g.id} className="absolute inset-0 h-full w-full p-2 drop-shadow-[0_6px_10px_rgba(0,0,0,0.35)] transition-transform duration-300 group-hover:scale-105" />
+                      {elegido && (
+                        <span className="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-white text-zinc-950">
+                          <Check className="h-3 w-3" aria-hidden />
+                        </span>
+                      )}
+                    </span>
+                    <span className="block truncate px-2 pb-2 text-[11px] font-semibold">{g.nombre}</span>
+                  </button>
+                );
+              })}
+              {galeria !== 'griferia' && (galeria === 'muebles' ? muebles : lavamanos).map((item) => {
                 const esMueble = galeria === 'muebles';
                 const elegido = esMueble ? item.id === sel.mueble : item.id === sel.lavamanos;
                 const src = esMueble ? capaMuebleD(item.id, acabadoVisibleD(item.id, sel.acabado), 'cerrado')!.src
                   : capaLavamanosD(item.id).src;
+                const grifo = esMueble ? null : capaGriferiaD(item.id, griferiaElegida);
                 return (
                   <button
                     key={item.id}
@@ -287,7 +370,7 @@ export default function EstudioF() {
                     }`}
                   >
                     <span className="relative block aspect-[4/3]">
-                      <Image src={src} alt="" fill sizes="132px" className="object-contain p-2 drop-shadow-[0_6px_10px_rgba(0,0,0,0.35)] transition-transform duration-300 group-hover:scale-105" />
+                      <MiniaturaLavamanos src={src} griferia={grifo} sizes="132px" className="object-contain p-2 drop-shadow-[0_6px_10px_rgba(0,0,0,0.35)] transition-transform duration-300 group-hover:scale-105" />
                       {elegido && (
                         <span className="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-white text-zinc-950">
                           <Check className="h-3 w-3" aria-hidden />
@@ -306,10 +389,15 @@ export default function EstudioF() {
         <div className="flex flex-wrap items-center gap-2 rounded-[22px] p-2 sm:gap-3" style={VIDRIO}>
           {(
             [
-              ['lavamanos', 'Lavamanos', n.lavamanos.nombre, capaLavamanosD(sel.lavamanos).src],
-              ['muebles', 'Muebles', n.mueble.nombre, capaMuebleD(sel.mueble, sel.acabado, 'cerrado')!.src],
+              ['lavamanos', 'Lavamanos', n.lavamanos.nombre,
+                <MiniaturaLavamanos key="l" src={capaLavamanosD(sel.lavamanos).src} griferia={capaGriferiaD(sel.lavamanos, griferia)} sizes="40px" className="object-contain" />],
+              // Grifería junto al lavamanos, con su propia microgalería (aprobado por el usuario 14/12/2026).
+              ...(griferias.length > 0 ? [['griferia', 'Grifería', n.lavamanos.griferia,
+                <MiniaturaGriferia key="g" lavamanos={sel.lavamanos} acabado={griferia} className="absolute inset-0 h-full w-full" />] as const] : []),
+              ['muebles', 'Muebles', n.mueble.nombre,
+                <Image key="m" src={capaMuebleD(sel.mueble, sel.acabado, 'cerrado')!.src} alt="" fill sizes="40px" className="object-contain" />],
             ] as const
-          ).map(([id, titulo, valor, src]) => {
+          ).map(([id, titulo, valor, miniatura]) => {
             const activa = galeria === id;
             return (
               <button
@@ -321,7 +409,7 @@ export default function EstudioF() {
                 className={`${botonBarra} pl-1.5 ${activa ? 'border-white/70 bg-white/15' : 'border-white/15 bg-white/5 hover:bg-white/10'}`}
               >
                 <span className="relative h-8 w-10 shrink-0">
-                  <Image src={src} alt="" fill sizes="40px" className="object-contain" />
+                  {miniatura}
                 </span>
                 <span className="flex flex-col items-start leading-tight">
                   <span className="text-[10px] font-medium uppercase tracking-wider text-white/55">{titulo}</span>

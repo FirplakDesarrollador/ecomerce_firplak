@@ -62,12 +62,37 @@
         "bump_fuerza": 0.22,
         "coat": 0.12
       }
+    },
+    "nola": {
+      "nombre": "Nola",
+      "textura": "public/images/muebles/vitelli-63/acabados/nola.webp",
+      "fuente": "Textura entregada por el usuario el 2026-12-14 (assets-fuente/generativo-63x48/acabados/nola-referencia-usuario-2026-12-14.jpg, sha256 65f62f9d); coincide con public/images/muebles/opcion-e/acabado-nola.webp (ΔE76 de la media 0,26). Girada 90° para dejar la veta horizontal, como las demás texturas del catálogo",
+      "escenas": ["v5"],
+      "veta": "hdr",
+      "veta_nota": "Regla de vetas según HDR (flujo 87890707, tarea Preparar y aprobar el acabado nuevo) y pedido del usuario 2026-12-14 para Nola: laterales vertical; frente, puerta, cajones, base y refuerzos horizontal. uv_veta_hdr() en render-capas-v4.py.",
+      "ajuste_color": {"roughness_veta": [0.34, 0.64], "bump_fuerza": 0.22, "coat": 0.12}
     }
   },
   "griferia": {
     "fuente": "public/models/muebles/vitelli-63.glb",
     "objetos": "Grifo_",
     "acabado": "Negro"
+  },
+  "griferia_acabados": {
+    "nota": "Grifería en capa propia (flujo 87890707, rama 'Grifería en capa propia', 2026-12-14): material PBR del grifo y del tapón por acabado y lavamanos que lo muestran. Va aparte de `griferia` y de `lavamanos[]` para no cambiar las huellas de las capas de lavamanos de la Opción D ni de la F.",
+    "negro": {
+      "nombre": "Negro",
+      "material": "GLB",
+      "muestra_srgb": [37, 30, 20],
+      "lavamanos": ["oslo", "genova", "bari", "oslo-48x38"],
+      "fuente": "Grifería publicada en la Opción F (capa IA aprobada, migrada sin IA el 2026-12-14)."
+    },
+    "cromo": {
+      "nombre": "Cromo",
+      "material": {"base": [0.9, 0.9, 0.9], "metalico": 1.0, "rugosidad": 0.05},
+      "lavamanos": ["oslo", "genova", "bari", "oslo-48x38"],
+      "fuente": "Oslo, Génova y Bari: grifería Cromo en el catálogo comercial de la vista (components/banos-muebles/opcion-f/catalogoOpcionD.ts). Oslo 48x38: prueba pedida por el usuario 2026-12-14, oferta comercial sin verificar. Material = `Cromo` de render-en-ambiente.py."
+    }
   },
   "grupos_corte": {
     "tapa-48": {
@@ -76,8 +101,15 @@
     },
     "tapa-48x38": {
       "mueble_corte": "basico-elevado-48x38",
+      "escenas": ["v4"],
       "poceta_limites_m": {"x_min": -0.237, "x_max": 0.237, "y_min": -0.374, "y_max": 0.0},
       "nota": "Muebles de 48 x 38 cm (tapa a 0,48 m, carcasa de 474 x 374 mm). Sus lavamanos declaran grupo_corte tapa-48x38 y se recortan contra el Básico elevado."
+    },
+    "tapa-38": {
+      "mueble_corte": "basico-elevado-48x38",
+      "escenas": ["v5"],
+      "poceta_limites_m": {"x_min": -0.234, "x_max": 0.234, "y_min": -0.371, "y_max": 0.0},
+      "nota": "Medida 48x38 (2026-12-11), solo escena v5. El mueble de corte se ancla al plano de contacto de tapa-48 (centro X, espalda contra la pared y tapa a la misma altura): escala real en el mismo sitio. Sus lavamanos se renderizan con este mueble como holdout."
     }
   },
   "muebles": [
@@ -91,7 +123,7 @@
         "archivo": "public/models/muebles/vitelli-63.glb"
       },
       "grupo_corte": "tapa-48",
-      "acabados": ["soder", "gracia", "tauari"],
+      "acabados": ["soder", "gracia", "tauari", "nola"],
       "estados": ["cerrado"]
     },
     {
@@ -108,7 +140,7 @@
         "z_extra_m": 0.48
       },
       "grupo_corte": "tapa-48",
-      "acabados": ["soder", "gracia", "tauari"],
+      "acabados": ["soder", "gracia", "tauari", "nola"],
       "estados": ["cerrado"]
     },
     {
@@ -116,6 +148,26 @@
       "nombre": "Básico elevado",
       "descripcion": "Elevado · una puerta",
       "medida": "48x38",
+      "escenas": ["v5"],
+      "fuente": {
+        "tipo": "stl",
+        "archivo": "assets-fuente/banos-ia/modelos-3d/muebles/basico-elevado-48x38/basico-elevado-48x38-completo.stl",
+        "arriba": "Z",
+        "unidades": "mm",
+        "escala": 0.001,
+        "ensamble": "assets-fuente/banos-ia/modelos-3d/muebles/basico-elevado-48x38/ensamble.json",
+        "fusion": "Ensamble Combinación Muebles 48x38 > MBL BASICO ELEVADO 48X38:1 (exportado 2026-12-11)"
+      },
+      "grupo_corte": "tapa-38",
+      "acabados": ["soder", "nola"],
+      "estados": ["cerrado"]
+    },
+    {
+      "id": "basico-elevado-48x38",
+      "nombre": "Básico elevado",
+      "descripcion": "Elevado · una puerta",
+      "medida": "48x38",
+      "escenas": ["v4"],
       "fuente": {
         "tipo": "stl",
         "carpeta": "assets-fuente/banos-ia/modelos-3d/muebles/basico-elevado-48x38",
@@ -144,7 +196,8 @@
     {"id": "siena", "nombre": "Siena", "forma": "Poceta de frente curvo", "fuente": {"tipo": "stl", "archivo": "assets-fuente/banos-ia/modelos-3d/lavamanos/siena-63x48.stl", "arriba": "Z"}},
     {"id": "trentino", "nombre": "Trentino", "forma": "Poceta con desagüe a la vista", "fuente": {"tipo": "stl", "archivo": "assets-fuente/banos-ia/modelos-3d/lavamanos/trentino-63x48.stl", "arriba": "Y"}},
     {"id": "quadratto", "nombre": "Quadratto", "forma": "Poceta ovalada · blanco", "fuente": {"tipo": "stl", "archivo": "assets-fuente/banos-ia/modelos-3d/lavamanos/quadratto-63x48.stl", "arriba": "Y"}},
-    {"id": "eco", "nombre": "Eco", "forma": "Poceta ovalada · blanco", "grupo_corte": "tapa-48x38", "fuente": {"tipo": "stl", "archivo": "assets-fuente/banos-ia/modelos-3d/lavamanos/eco-48x38.stl", "arriba": "Y", "tapon": "assets-fuente/banos-ia/modelos-3d/lavamanos-con-tapon/eco-48x38-tapon.stl"}}
+    {"id": "eco", "nombre": "Eco", "forma": "Poceta ovalada · blanco", "grupo_corte": "tapa-48x38", "escenas": ["v4"], "fuente": {"tipo": "stl", "archivo": "assets-fuente/banos-ia/modelos-3d/lavamanos/eco-48x38.stl", "arriba": "Y", "tapon": "assets-fuente/banos-ia/modelos-3d/lavamanos-con-tapon/eco-48x38-tapon.stl"}},
+    {"id": "oslo-48x38", "nombre": "Oslo", "forma": "Poceta rectangular", "medida": "48x38", "grupo_corte": "tapa-38", "escenas": ["v5"], "fuente": {"tipo": "stl", "archivo": "assets-fuente/banos-ia/modelos-3d/lavamanos/oslo-48x38.stl", "arriba": "Z", "fusion": "Oslo 48x38 REAL (Lavamanos/Oslo/Oslo 48x38); con tapón: Oslo 48x38 REAL ens"}}
   ],
   "cruces": [
     {"mueble": "vitelli", "lavamanos": "oslo", "acabado": "soder", "estado": "cerrado", "fuente": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3"},
@@ -177,15 +230,27 @@
     {"mueble": "tiziano", "lavamanos": "siena", "acabado": "tauari", "estado": "cerrado", "fuente": "firplak.com, LAVAMANOS SIENA + MUEBLE TIZIANO 63X48, consultado 2026-11-23; acabado Tauarí aprobado por el usuario 2026-12-04"},
     {"mueble": "tiziano", "lavamanos": "trentino", "acabado": "tauari", "estado": "cerrado", "fuente": "firplak.com, LAVAMANOS TRENTINO + MUEBLE TIZIANO 63X48, consultado 2026-11-23; acabado Tauarí aprobado por el usuario 2026-12-04"},
     {"mueble": "tiziano", "lavamanos": "quadratto", "acabado": "tauari", "estado": "cerrado", "fuente": "firplak.com, LAVAMANOS QUADRATTO + MUEBLE TIZIANO 63X48, consultado 2026-11-24; acabado Tauarí aprobado por el usuario 2026-12-04"},
-    {"mueble": "basico-elevado-48x38", "lavamanos": "eco", "acabado": "soder", "estado": "cerrado", "fuente": "Matriz de compatibilidad BAÑOS 2025, página 4 (LVM ECO 48x38 con Básicos elevados 48x38); posición del ECO del ensamble de Fusion; acabado Soder y veta aprobados por el usuario 2026-12-11"}
+    {"mueble": "basico-elevado-48x38", "lavamanos": "eco", "acabado": "soder", "estado": "cerrado", "escenas": ["v4"], "fuente": "Matriz de compatibilidad BAÑOS 2025, página 4 (LVM ECO 48x38 con Básicos elevados 48x38); posición del ECO del ensamble de Fusion; acabado Soder y veta aprobados por el usuario 2026-12-11"},
+    {"mueble": "basico-elevado-48x38", "lavamanos": "oslo-48x38", "acabado": "soder", "estado": "cerrado", "escenas": ["v5"], "fuente": "Confirmado por el usuario (Mercadeo) 2026-12-11; firplak.com no publica el combo (consultado 2026-12-11: la ficha del mueble sugiere Eco 48x38). Soder por decisión del usuario; la web vende Carbono, Bali, Nola y Tambo."},
+    {"mueble": "vitelli", "lavamanos": "oslo", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"},
+    {"mueble": "vitelli", "lavamanos": "genova", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"},
+    {"mueble": "tiziano", "lavamanos": "oslo", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"},
+    {"mueble": "tiziano", "lavamanos": "genova", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"},
+    {"mueble": "vitelli", "lavamanos": "bari", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, LAVAMANOS BARI + MUEBLE VITELLI 63X48, consultado 2026-11-23; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"},
+    {"mueble": "vitelli", "lavamanos": "siena", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, LAVAMANOS SIENA + MUEBLE VITELLI 63X48, consultado 2026-11-23; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"},
+    {"mueble": "vitelli", "lavamanos": "trentino", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, LAVAMANOS TRENTINO + MUEBLE VITELLI 63X48, consultado 2026-11-23; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"},
+    {"mueble": "tiziano", "lavamanos": "siena", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, LAVAMANOS SIENA + MUEBLE TIZIANO 63X48, consultado 2026-11-23; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"},
+    {"mueble": "tiziano", "lavamanos": "trentino", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, LAVAMANOS TRENTINO + MUEBLE TIZIANO 63X48, consultado 2026-11-23; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"},
+    {"mueble": "tiziano", "lavamanos": "quadratto", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, LAVAMANOS QUADRATTO + MUEBLE TIZIANO 63X48, consultado 2026-11-24; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"},
+    {"mueble": "basico-elevado-48x38", "lavamanos": "oslo-48x38", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "Confirmado por el usuario (Mercadeo) 2026-12-11; firplak.com vende el mueble en Nola; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"}
   ],
   "no_ofrecidos": [
     {"mueble": "vitelli", "lavamanos": "quadratto", "motivo": "Decisión del usuario 2026-11-24"},
-    {"mueble": "tiziano", "lavamanos": "bari", "motivo": "No publicado en firplak.com (consultado 2026-11-23)"}
+    {"mueble": "tiziano", "lavamanos": "bari", "motivo": "No publicado en firplak.com en 63x48; solo Bari + Tiziano Elevado 79x48 (consultado 2026-12-11)"}
   ],
   "compatibilidad_resumen": "Matriz de compatibilidad BAÑOS 2025, páginas 1, 3 y 4; Bari, Siena, Trentino y Quadratto: firplak.com (ver fuente por cruce)",
   "publicacion": {
     "sombra_k": 0.62,
-    "casos_contorno": [["vitelli", "oslo"], ["vitelli", "genova"], ["tiziano", "genova"], ["tiziano", "quadratto"], ["vitelli", "siena"], ["basico-elevado-48x38", "eco"]]
+    "casos_contorno": [["vitelli", "oslo"], ["vitelli", "genova"], ["tiziano", "genova"], ["tiziano", "quadratto"], ["vitelli", "siena"], ["basico-elevado-48x38", "eco"], ["basico-elevado-48x38", "oslo-48x38"]]
   }
 }

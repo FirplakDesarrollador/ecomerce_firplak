@@ -7,7 +7,8 @@
  * El archivo de renders anterior se conserva para futuras ampliaciones,
  * pero sus productos no se ofrecen sin validar compatibilidad y cámara.
  *
- * Nombres: los de los archivos de render. Todas las piezas son 63 x 48 cm.
+ * Nombres: los de los archivos de render. Las piezas son 63 x 48 cm salvo las que el manifiesto marque
+ * con otra medida (`cabinet_info.medida`, `basins.*.medida`; p. ej. Básico elevado + Oslo 48 x 38).
  * Las descripciones solo cuentan lo que se ve en el render.
  * DATO COMERCIAL PENDIENTE: sin precios; se cotiza con un asesor.
  */
@@ -37,7 +38,10 @@ export interface MuebleD {
   id: string;
   nombre: string;
   descripcion: string;
+  /** Texto para mostrar: "63 × 48 cm". */
   medida: string;
+  /** Id del selector de medida: "63x48". */
+  medidaId: string;
 }
 
 export interface LavamanosD {
@@ -46,6 +50,7 @@ export interface LavamanosD {
   medida: string;
   forma: string;
   griferia: 'Cromo' | 'Negro';
+  medidaId: string;
 }
 
 export interface AcabadoD {
@@ -54,17 +59,22 @@ export interface AcabadoD {
   muestra: string;
 }
 
-const MEDIDA = '63 × 48 cm';
+const MEDIDA_BASE = '63x48';
+/** "48x38" → "48 × 38 cm". */
+export function textoMedidaD(id: string): string {
+  return `${id.replace('x', ' × ')} cm`;
+}
+const MEDIDA = textoMedidaD(MEDIDA_BASE);
 
 const MUEBLES_ARCHIVO_D: MuebleD[] = [
-  { id: 'vitelli', nombre: 'Vitelli', descripcion: 'Elevado · puerta y dos cajones', medida: MEDIDA },
-  { id: 'tiziano', nombre: 'Tiziano', descripcion: 'Elevado · puerta y dos cajones', medida: MEDIDA },
-  { id: 'greco', nombre: 'Greco', descripcion: 'Elevado · un cajón de frente curvo', medida: MEDIDA },
-  { id: 'basico-elevado', nombre: 'Básico elevado', descripcion: 'Elevado · dos puertas', medida: MEDIDA },
-  { id: 'valdez-piso', nombre: 'Valdez', descripcion: 'De piso · puertas, cajón y repisa', medida: MEDIDA },
-  { id: 'macao', nombre: 'Macao', descripcion: 'Elevado · cajón y puerta', medida: MEDIDA },
-  { id: 'misus', nombre: 'Misus', descripcion: 'Elevado · dos cajones', medida: MEDIDA },
-  { id: 'godai', nombre: 'Godai', descripcion: 'Estructura de piso · cubo con cajón', medida: MEDIDA },
+  { id: 'vitelli', nombre: 'Vitelli', descripcion: 'Elevado · puerta y dos cajones', medida: MEDIDA, medidaId: MEDIDA_BASE },
+  { id: 'tiziano', nombre: 'Tiziano', descripcion: 'Elevado · puerta y dos cajones', medida: MEDIDA, medidaId: MEDIDA_BASE },
+  { id: 'greco', nombre: 'Greco', descripcion: 'Elevado · un cajón de frente curvo', medida: MEDIDA, medidaId: MEDIDA_BASE },
+  { id: 'basico-elevado', nombre: 'Básico elevado', descripcion: 'Elevado · dos puertas', medida: MEDIDA, medidaId: MEDIDA_BASE },
+  { id: 'valdez-piso', nombre: 'Valdez', descripcion: 'De piso · puertas, cajón y repisa', medida: MEDIDA, medidaId: MEDIDA_BASE },
+  { id: 'macao', nombre: 'Macao', descripcion: 'Elevado · cajón y puerta', medida: MEDIDA, medidaId: MEDIDA_BASE },
+  { id: 'misus', nombre: 'Misus', descripcion: 'Elevado · dos cajones', medida: MEDIDA, medidaId: MEDIDA_BASE },
+  { id: 'godai', nombre: 'Godai', descripcion: 'Estructura de piso · cubo con cajón', medida: MEDIDA, medidaId: MEDIDA_BASE },
 ];
 
 /**
@@ -74,26 +84,31 @@ const MUEBLES_ARCHIVO_D: MuebleD[] = [
 export const MUEBLES_D: MuebleD[] = Object.keys(MUEBLES_CAPAS_D).map((id) => {
   const info = INFO_MUEBLES_CAPAS_D[id];
   const archivo = MUEBLES_ARCHIVO_D.find((m) => m.id === id);
-  return info ? { id, nombre: info.nombre, descripcion: info.descripcion, medida: archivo?.medida ?? MEDIDA }
-    : archivo ?? { id, nombre: id, descripcion: '', medida: MEDIDA };
+  if (info) {
+    const medidaId = info.medida || MEDIDA_BASE;
+    return { id, nombre: info.nombre, descripcion: info.descripcion, medida: textoMedidaD(medidaId), medidaId };
+  }
+  return archivo ?? { id, nombre: id, descripcion: '', medida: MEDIDA, medidaId: MEDIDA_BASE };
 });
 
 const LAVAMANOS_ARCHIVO_D: LavamanosD[] = [
-  { id: 'oslo', nombre: 'Oslo', medida: MEDIDA, forma: 'Poceta rectangular', griferia: 'Cromo' },
-  { id: 'genova', nombre: 'Génova', medida: MEDIDA, forma: 'Poceta trapezoidal', griferia: 'Cromo' },
-  { id: 'bari', nombre: 'Bari', medida: MEDIDA, forma: 'Poceta de líneas suaves', griferia: 'Cromo' },
-  { id: 'siena', nombre: 'Siena', medida: MEDIDA, forma: 'Poceta de frente curvo', griferia: 'Negro' },
-  { id: 'parma', nombre: 'Parma', medida: MEDIDA, forma: 'Poceta ovalada a la izquierda', griferia: 'Cromo' },
-  { id: 'trentino', nombre: 'Trentino', medida: MEDIDA, forma: 'Poceta con desagüe a la vista', griferia: 'Cromo' },
-  { id: 'quadratto', nombre: 'Quadratto', medida: MEDIDA, forma: 'Poceta ovalada · blanco', griferia: 'Cromo' },
-  { id: 'quadratto-marfil', nombre: 'Quadratto marfil', medida: MEDIDA, forma: 'Poceta ovalada · marfil', griferia: 'Cromo' },
+  { id: 'oslo', nombre: 'Oslo', medida: MEDIDA, forma: 'Poceta rectangular', griferia: 'Cromo', medidaId: MEDIDA_BASE },
+  { id: 'genova', nombre: 'Génova', medida: MEDIDA, forma: 'Poceta trapezoidal', griferia: 'Cromo', medidaId: MEDIDA_BASE },
+  { id: 'bari', nombre: 'Bari', medida: MEDIDA, forma: 'Poceta de líneas suaves', griferia: 'Cromo', medidaId: MEDIDA_BASE },
+  { id: 'siena', nombre: 'Siena', medida: MEDIDA, forma: 'Poceta de frente curvo', griferia: 'Negro', medidaId: MEDIDA_BASE },
+  { id: 'parma', nombre: 'Parma', medida: MEDIDA, forma: 'Poceta ovalada a la izquierda', griferia: 'Cromo', medidaId: MEDIDA_BASE },
+  { id: 'trentino', nombre: 'Trentino', medida: MEDIDA, forma: 'Poceta con desagüe a la vista', griferia: 'Cromo', medidaId: MEDIDA_BASE },
+  { id: 'quadratto', nombre: 'Quadratto', medida: MEDIDA, forma: 'Poceta ovalada · blanco', griferia: 'Cromo', medidaId: MEDIDA_BASE },
+  { id: 'quadratto-marfil', nombre: 'Quadratto marfil', medida: MEDIDA, forma: 'Poceta ovalada · marfil', griferia: 'Cromo', medidaId: MEDIDA_BASE },
 ];
 export const LAVAMANOS_D: LavamanosD[] = Object.entries(LAVAMANOS_CAPAS_D).map(([id, capa]) => {
   const archivo = LAVAMANOS_ARCHIVO_D.find((l) => l.id === id);
+  const medidaId = capa.medida ?? MEDIDA_BASE;
   return {
     id,
     nombre: capa.nombre ?? archivo?.nombre ?? id,
-    medida: archivo?.medida ?? MEDIDA,
+    medida: textoMedidaD(medidaId),
+    medidaId,
     forma: capa.forma ?? archivo?.forma ?? '',
     griferia: capa.faucet === 'Cromo' ? 'Cromo' : 'Negro',
   };
@@ -107,6 +122,8 @@ export const ACABADOS_D: AcabadoD[] = [
   // Tauarí no está en el archivo de renders anterior: su muestra sale del frente de la capa v4
   // (vitelli-tauari-cerrado, centro de la puerta), con huella de contenido en el nombre.
   { id: 'tauari', nombre: 'Tauarí', muestra: `${RUTA_D}/acabados/tauari.01dacb77.webp` },
+  // Nola (2026-12-14, solo Opción F): muestra del centro de la puerta de la capa v5 vitelli-nola, mismo criterio.
+  { id: 'nola', nombre: 'Nola', muestra: `${RUTA_D}/acabados/nola.1f93752c.webp` },
   { id: 'tribeca', nombre: 'Tribeca', muestra: urlD('acabados/tribeca') },
   { id: 'mitte', nombre: 'Mitte', muestra: urlD('acabados/mitte') },
   { id: 'carbono', nombre: 'Carbono', muestra: urlD('acabados/carbono') },
@@ -121,17 +138,26 @@ export interface MedidaD {
   disponible: boolean;
 }
 
-/** Medidas del selector superior. Solo 63 x 48 tiene renders; las demas salen como "pronto". */
-export const MEDIDAS_D: MedidaD[] = [
-  { id: '40x30', nombre: '40 × 30', disponible: false },
-  { id: '48x38', nombre: '48 × 38', disponible: false },
-  { id: '48x43', nombre: '48 × 43', disponible: false },
-  { id: '63x48', nombre: '63 × 48', disponible: true },
-  { id: '79x48', nombre: '79 × 48', disponible: false },
-  { id: '94x48', nombre: '94 × 48', disponible: false },
-  { id: '124x48', nombre: '124 × 48', disponible: false },
-  { id: '151x48', nombre: '151 × 48', disponible: false },
-];
+/** Ids del selector superior, de menor a mayor. */
+const MEDIDAS_SELECTOR = ['40x30', '48x38', '48x43', '63x48', '79x48', '94x48', '124x48', '151x48'];
+
+/** Muebles publicados de una medida, en el orden del registro. */
+export function mueblesDeMedida(medidaId: string): MuebleD[] {
+  return MUEBLES_D.filter((m) => m.medidaId === medidaId);
+}
+
+/** Medida del selector a la que pertenece un mueble. */
+export function medidaDeMueble(mueble: string): string {
+  return MUEBLES_D.find((m) => m.id === mueble)?.medidaId ?? MEDIDA_BASE;
+}
+
+/** Medidas del selector superior: disponible cuando el manifiesto trae un mueble de esa medida con un
+ * cruce verificado; las demás salen como "pronto". */
+export const MEDIDAS_D: MedidaD[] = MEDIDAS_SELECTOR.map((id) => ({
+  id,
+  nombre: id.replace('x', ' × '),
+  disponible: mueblesDeMedida(id).some((m) => lavamanosDe(m.id).length > 0),
+}));
 export const MEDIDA_INICIAL_D = '63x48';
 
 /** Acabados con render para un mueble, en el orden de la paleta. */

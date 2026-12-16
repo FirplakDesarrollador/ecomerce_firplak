@@ -1,0 +1,284 @@
+{
+  "flujo": {
+    "id": "87890707-bd52-40a7-bda6-99f11af439a5",
+    "nombre": "Flujo de creación de renders para Mix & Match con IA",
+    "rama": "main",
+    "version_inicio": {
+      "seq": 28,
+      "version_id": "f11e6413-2ee6-4dab-8282-16e2ba1935f3",
+      "leida": "2026-12-11"
+    },
+    "version_cambio_durante_corrida": false
+  },
+  "entorno": {
+    "carpeta": "checkout principal (FIRPLAK e-commerce)",
+    "nota_sesion": "La sesión de Claude arrancó en un worktree que no se puede mover; por pedido del usuario se escribe y ejecuta en la carpeta principal (shell y scripts del proyecto), sin tocar el worktree.",
+    "rama_git": "Alejandro",
+    "commit_base": "e5c65cb",
+    "escritura": "APROBADO (esta bitácora es la prueba de escritura)",
+    "blender": "5.3 (C:/Program Files/Blender Foundation/Blender 5.3/blender.exe)",
+    "puerto": "localhost:3000 (servidor del checkout principal)",
+    "conectores": {
+      "vibeworkflow": "APROBADO",
+      "higgsfield": "NO APLICA (el usuario eligió ChatGPT Image en su Chrome; 0 créditos)",
+      "chatgpt": "Claude in Chrome en el Chrome del usuario; el usuario inicia sesión",
+      "fusion": "NO APLICA (el STL de Bari ya existe)"
+    }
+  },
+  "alta": {
+    "tipo": "Nuevo lavamanos en la Opción F (escena v5, ambiente Moderno)",
+    "lavamanos": "Bari 63x48 (id bari)",
+    "fuente_3d": {
+      "archivo": "assets-fuente/banos-ia/modelos-3d/lavamanos-con-tapon/bari-63x48-con-tapon.stl",
+      "sha256": "2a4fbf7dbeb114bd91184ab1714125f148c1ad69ae47234fdcf4a1ed4f1e9bd9",
+      "dims_mm": [
+        630.0,
+        480.0,
+        216.7
+      ]
+    },
+    "modelo_ia": "ChatGPT Image (Chrome del usuario), 1 edición; entrada + v2/maestra-B-1800.png + prompt.txt",
+    "presupuesto_creditos": 0,
+    "aprobador": "Mercadeo (aprobador)",
+    "cruces": {
+      "ofrecidos": [
+        {
+          "mueble": "vitelli",
+          "acabado": "soder",
+          "fuente_verificada": "firplak.com, COMBO LAVAMANOS BARI + MUEBLE VITELLI CLASS 63X48CM, https://www.firplak.com/producto/combo-lavamanos-bari-mueble-vitelli-class-63x48cm/, consultado 2026-12-11",
+          "fuente_en_manifiesto": "Se conserva la del catálogo (consultado 2026-11-23): pruebas-unitarias/opcionD.test.ts exige cruces del catálogo idénticos al manifiesto de la Opción D y el regex ^firplak.com, LAVAMANOS"
+        }
+      ],
+      "no_ofrecidos": [
+        {
+          "mueble": "tiziano",
+          "motivo": "En 63x48 no está publicado en firplak.com; solo Bari + Tiziano Elevado 79x48 (revisado 2026-12-11)"
+        }
+      ]
+    }
+  },
+  "pasos": [
+    {
+      "accion": "Reunir y validar archivos 3D de muebles y lavamanos",
+      "id": "9797cc74-7984-466a-ab9e-90e90ed3ab95",
+      "fin": "2026-12-11",
+      "nota": "Render 3D de Bari hecho en la sesión anterior: capas/lavamanos-bari.png, geometria/lavamanos-bari-{normal,posicion}.png, huellas.json y fuente-lavamanos-v5.json."
+    },
+    {
+      "accion": "Mejorar con IA cada pieza y recortarla con su silueta 3D",
+      "id": "684d4c74-2fae-4bcd-bf3c-e042efbfabdb",
+      "inicio": "2026-12-11",
+      "fin": "2026-12-11",
+      "receta": "Agregar un lavamanos nuevo",
+      "tarea_id": "37c40694-c6ef-4abb-b6a6-2f486647251a",
+      "tarea": [
+        {
+          "item": "Cotizar el lote",
+          "estado": "APROBADO",
+          "evidencia": "1 lavamanos; ChatGPT Image en el Chrome del usuario, 0 créditos"
+        },
+        {
+          "item": "Editar cada compuesto con la maestra como referencia",
+          "estado": "APROBADO",
+          "evidencia": "2 ediciones (entrada.png + referencia-maestra.png + prompt.txt); intento 2 agrega 'cada borde en el mismo píxel'"
+        },
+        {
+          "item": "Recortar cada pieza con el alfa de su render 3D",
+          "estado": "APROBADO",
+          "evidencia": "procesar: la capa conserva el alfa de capas/lavamanos-bari.png"
+        },
+        {
+          "item": "Aplicar protección de forma si cambian bordes internos",
+          "estado": "APROBADO",
+          "evidencia": "De la IA solo se toma la luz (cociente IA/entrada); bordes internos 3D en IA p90 7,19 px no se trasladan"
+        },
+        {
+          "item": "Ajustar el tono de cada capa a la maestra en su máscara",
+          "estado": "APROBADO",
+          "evidencia": "ΔE final vs IA 2,02 (entrada 8,50)"
+        }
+      ],
+      "intentos": [
+        {
+          "archivo": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/lavamanos/bari/ia-intento1.png",
+          "medicion": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/lavamanos/bari/medicion-intento1.json",
+          "IA1_silueta_p90_px": 6.02,
+          "decision": "descartado"
+        },
+        {
+          "archivo": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/lavamanos/bari/ia-intento2.png",
+          "medicion": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/lavamanos/bari/medicion-intento2.json",
+          "IA1_silueta_p90_px": 4.11,
+          "decision": "publicado (ia.png)"
+        }
+      ],
+      "excepcion_aprobada": "IA-1 silueta p90 4,11 px > 2 px. El usuario aprobó publicar el intento 2 el 2026-12-11: la capa usa la silueta y bordes del 3D; la deriva solo afecta de dónde se toma la luz junto al borde. Mayor deriva en el canto trasero (blanco contra pared soleada, bajo contraste) y junto al grifo.",
+      "publicado": "public/images/muebles/capas-63x48-v5/v5-lavamanos-bari.2bcdaa6c554b.webp + manifiesto v5 (basins.bari y cruce vitelli+bari+soder)"
+    },
+    {
+      "accion": "Controlar geometría, color y sombra de las capas",
+      "id": "1287db4b-1bf6-4005-a420-5defe590f895",
+      "fin": "2026-12-11",
+      "validador": "validar-sombras-brillos-v5.py --lavamanos bari: resultado OK (salida 0)",
+      "aprobacion": {
+        "tarea": "f58c7aff-fe57-4326-b554-854e1dede9f0",
+        "estado": "APROBADO",
+        "por": "usuario (Mercadeo)",
+        "fecha": "2026-12-11",
+        "evidencia": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/lavamanos/bari/final.png (Moderno · Vitelli Soder + Bari)"
+      }
+    },
+    {
+      "accion": "Validar intercambio y transiciones en navegador",
+      "id": "2a6bad8f-6ddc-4743-8174-9c6878176908",
+      "fin": "2026-12-11",
+      "vista": "http://localhost:3000/categoria-producto/banos/combos-lavamanos-con-mueble/mix-match-f",
+      "resultados": {
+        "combinaciones": "5 (Vitelli: Oslo, Génova, Bari; Tiziano: Oslo, Génova)",
+        "url_incompatible": "?lavamanos=bari&mueble=tiziano → Oslo + Tiziano; galería de Tiziano sin Bari",
+        "ciclo": "Lavamanos siguiente con Vitelli: Oslo → Génova → Bari → Oslo (circular), con animación de capas",
+        "cambio_mueble_desde_bari": "Mueble siguiente → Oslo + Tiziano; Mueble anterior → Oslo + Vitelli",
+        "sorprendeme_30": "solo las 5 parejas verificadas",
+        "tamanos": {
+          "375x812": "dentro, scrollW 375, 0 controles <44",
+          "768x1024": "dentro, 0 controles <44",
+          "1440x900": "dentro, 0 controles <44",
+          "1920x1080": "dentro, 0 controles <44"
+        },
+        "consola": "0 errores; capa Bari 200",
+        "vitest": "96/96",
+        "tsc": "0 errores",
+        "eslint": "0 errores, 13 avisos previos",
+        "playwright": "URL_BASE=http://localhost:3000 npx playwright test pruebas-e2e/opcionD.spec.ts: 6/6 pasan (3,3 min, 1 worker), 2026-12-11"
+      }
+    }
+  ],
+  "kpi": [
+    {
+      "kpi": "Holgura de la pieza dentro del recorte de producto",
+      "id": "f8ec7661-4d3c-4b85-9cce-69496634e2d0",
+      "observado": "mín. 6,19 % (arriba, grifo); izq. 10,06 %, der. 10,00 %",
+      "meta": "≥3 %",
+      "estado": "APROBADO",
+      "fuente_fecha": "caja alfa capas/lavamanos-bari.png (160,99-1441,851 en 1600x1600), 2026-12-11"
+    },
+    {
+      "kpi": "Anclaje",
+      "observado": "faldón 50 mm (STL y 30→80); apoyo 480 mm = tapa; cubierta 530 mm",
+      "meta": "faldón sobre la tapa (0,48 m)",
+      "estado": "APROBADO",
+      "fuente_fecha": "fuente-lavamanos-v5.json + STL, 2026-12-11"
+    },
+    {
+      "kpi": "Compatibilidad documentada",
+      "id": "0a7253b2-0348-4adc-87ac-ccad5a4cd1ec",
+      "observado": "2/2 (Vitelli ofrecido, Tiziano no ofrecido con motivo)",
+      "meta": "100 %",
+      "estado": "APROBADO",
+      "fuente_fecha": "firplak.com, 2026-12-11"
+    },
+    {
+      "kpi": "Deriva geométrica IA-1 (silueta p90 ≤2 px)",
+      "id": "cf8edd2d-5a39-4fec-829d-d3690c8a4900",
+      "observado": "silueta p90 4,11 px; zonas ≤4,68 px; registro (1,07; -0,55) px",
+      "meta": "silueta p90 ≤2 px",
+      "estado": "FALLÓ (excepción aprobada por el usuario)",
+      "fuente_fecha": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/lavamanos/bari/medicion-intento2.json, 2026-12-11"
+    },
+    {
+      "kpi": "Bordes internos IA-1 (p90 ≤3 px)",
+      "id": "cf8edd2d-5a39-4fec-829d-d3690c8a4900",
+      "observado": "7,19 px en la IA; la capa publicada conserva los bordes 3D (protección de forma)",
+      "meta": "≤3 px",
+      "estado": "NO APLICA",
+      "causa": "La capa solo toma la luz de la IA; mismo criterio que Génova (11,21 px)",
+      "fuente_fecha": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/lavamanos/bari/medicion-intento2.json, 2026-12-11"
+    },
+    {
+      "kpi": "Coherencia de luz IA-2 (ΔE76 medio ≤3)",
+      "id": "25eada4a-49ba-40bd-9ac8-8c306748a5c2",
+      "observado": "2,02 (entrada 8,50)",
+      "meta": "≤3",
+      "estado": "APROBADO",
+      "fuente_fecha": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/lavamanos/bari/medicion-intento2.json, 2026-12-11"
+    },
+    {
+      "kpi": "Costuras IA-4",
+      "observado": "fuera −3,1 %, dentro +3,2 %",
+      "meta": "como Génova (±3 %)",
+      "estado": "APROBADO",
+      "fuente_fecha": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/lavamanos/bari/medicion-intento2.json, 2026-12-11"
+    },
+    {
+      "kpi": "Saltos de sombra sin respaldo S2 (≤5 %)",
+      "id": "f2a78327-d92a-4ac8-9e82-484209f5cbe0",
+      "observado": "0 % (0/1426 px)",
+      "meta": "≤5 %",
+      "estado": "APROBADO",
+      "fuente_fecha": "ambientes-v5/revision/sombras-brillos-moderno.json, 2026-12-11"
+    },
+    {
+      "kpi": "Brillo del lavamanos B2",
+      "id": "1bd91467-283c-426c-8188-6b659d8c7088",
+      "observado": "1,92× la pared; p99,5 0,975; saturado 0,45 %; veta 0,85",
+      "meta": "1,8–3,0×, p99,5 ≥0,75, ≤1 %",
+      "estado": "APROBADO",
+      "fuente_fecha": "sombras-brillos-moderno.json, 2026-12-11"
+    },
+    {
+      "kpi": "Volumen de la poceta B3",
+      "id": "d824885f-df54-46c2-bef9-8d78443eed4d",
+      "observado": "0,086",
+      "meta": "≥0,08",
+      "estado": "APROBADO",
+      "fuente_fecha": "sombras-brillos-moderno.json, 2026-12-11"
+    },
+    {
+      "kpi": "Luz del ambiente B1",
+      "observado": "r 0,493 (AVISO: fondo y sombra IA)",
+      "meta": "r ≥0,5",
+      "estado": "NO APLICA",
+      "causa": "El validador no compara la luz IA contra el greybox (mismo aviso que Génova)",
+      "fuente_fecha": "sombras-brillos-moderno.json, 2026-12-11"
+    },
+    {
+      "kpi": "Vistas sin recorte ni desborde",
+      "id": "54aa4784-cdef-4b9e-930a-8526bce91cc7",
+      "observado": "4/4 tamaños",
+      "meta": "100 %",
+      "estado": "APROBADO",
+      "fuente_fecha": "localhost:3000, 2026-12-11"
+    },
+    {
+      "kpi": "Transiciones correctas",
+      "id": "2fd0d52b-fce7-449b-9562-dd0b0d91f8d4",
+      "observado": "ciclo circular con animación; inversión a mitad (siguiente → anterior a 140 ms) vuelve a Génova con 0 px de diferencia; movimiento reducido no medido (el navegador no lo emula)",
+      "meta": "100 %",
+      "estado": "NO MEDIDO (movimiento reducido); resto APROBADO",
+      "fuente_fecha": "localhost:3000, 2026-12-11"
+    },
+    {
+      "kpi": "Intercambios independientes",
+      "id": "d836cd80-ba9c-4561-a1f6-1c51ef21ac19",
+      "observado": "Bari solo con Vitelli; URL incompatible normalizada; aleatorio solo parejas verificadas",
+      "meta": "100 %",
+      "estado": "APROBADO",
+      "fuente_fecha": "localhost:3000, 2026-12-11"
+    },
+    {
+      "kpi": "Validaciones con evidencia",
+      "id": "d1f1790c-9c54-4a35-ac80-25056b71d8e6",
+      "observado": "vitest 96/96, tsc 0, eslint 0 errores, playwright 6/6; navegador con 4 tamaños y cruces",
+      "meta": "100 %",
+      "estado": "APROBADO",
+      "fuente_fecha": "localhost:3000, 2026-12-11"
+    }
+  ],
+  "commit": {
+    "sha": "eb83783",
+    "rama": "Alejandro",
+    "autorizado_por": "usuario",
+    "tarea": "fd85048e-9d60-4d41-9553-3a8abe3b9693",
+    "fecha": "2026-12-11"
+  }
+}

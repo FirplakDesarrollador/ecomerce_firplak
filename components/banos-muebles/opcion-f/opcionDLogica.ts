@@ -6,12 +6,14 @@ import {
   MUEBLES_D,
   acabadosDe,
   lavamanosDe,
+  medidaDeMueble,
+  mueblesDeMedida,
   capaLavamanosD,
   capaMuebleD,
   type CajaD,
   type SeleccionD,
 } from './catalogoOpcionD';
-import { LAVAMANOS_CAPAS_D } from './capasPilotoD';
+import { GRIFERIA_INICIAL_D, LAVAMANOS_CAPAS_D, nombreGriferiaD } from './capasPilotoD';
 
 export type { CajaD };
 
@@ -41,19 +43,22 @@ export function escribirSeleccionD(search: string, sel: SeleccionD): string {
   return `?${p.toString()}`;
 }
 
-export function nombresD(sel: SeleccionD) {
+/** La grifería mostrada es la de la capa publicada elegida (no la del catálogo comercial). */
+export function nombresD(sel: SeleccionD, griferia: string = GRIFERIA_INICIAL_D) {
   const lavamanos = LAVAMANOS_D.find((l) => l.id === sel.lavamanos) ?? LAVAMANOS_D[0];
+  const publicada = LAVAMANOS_CAPAS_D[sel.lavamanos] ? nombreGriferiaD(sel.lavamanos, griferia) : null;
   return {
-    lavamanos: LAVAMANOS_CAPAS_D[sel.lavamanos] ? { ...lavamanos, griferia: 'Negro' as const } : lavamanos,
+    lavamanos: publicada ? { ...lavamanos, griferia: publicada } : lavamanos,
     mueble: MUEBLES_D.find((m) => m.id === sel.mueble) ?? MUEBLES_D[0],
     acabado: ACABADOS_D.find((a) => a.id === sel.acabado) ?? ACABADOS_D[0],
   };
 }
 
-export function enlaceCotizacionD(sel: SeleccionD, urlCombinacion: string): string {
-  const n = nombresD(sel);
+export function enlaceCotizacionD(sel: SeleccionD, urlCombinacion: string, griferia: string = GRIFERIA_INICIAL_D): string {
+  const n = nombresD(sel, griferia);
   const texto =
     `Hola FIRPLAK, quiero cotizar el lavamanos ${n.lavamanos.nombre} ${n.lavamanos.medida} ` +
+    `con grifería en ${n.lavamanos.griferia.toLowerCase()}, ` +
     `con el mueble ${n.mueble.nombre} en acabado ${n.acabado.nombre}. ` +
     `Lo armé en el estudio Mix & Match: ${urlCombinacion}`;
   return `https://wa.me/${WHATSAPP_VENTAS}?text=${encodeURIComponent(texto)}`;
@@ -71,9 +76,9 @@ function otro<T extends { id: string }>(lista: T[], actual: string, azar: () => 
   return resto[Math.min(resto.length - 1, Math.floor(azar() * resto.length))].id;
 }
 
-/** "Sorpréndeme": otro lavamanos, otro mueble y uno de sus acabados. */
+/** "Sorpréndeme": otro lavamanos, otro mueble de la misma medida y uno de sus acabados. */
 export function sorprenderD(sel: SeleccionD, azar: () => number = Math.random): SeleccionD {
-  const mueble = otro(MUEBLES_D, sel.mueble, azar);
+  const mueble = otro(mueblesDeMedida(medidaDeMueble(sel.mueble)), sel.mueble, azar);
   return normalizarD({
     lavamanos: otro(lavamanosDe(mueble), sel.lavamanos, azar),
     mueble,

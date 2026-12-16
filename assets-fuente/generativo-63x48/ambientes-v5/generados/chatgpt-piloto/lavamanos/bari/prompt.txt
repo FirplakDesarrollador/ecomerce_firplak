@@ -1,0 +1,10 @@
+Imagen 1: la escena a mejorar. Imagen 2: referencia aprobada de la misma escena con otro lavamanos (solo como guía de luz y realismo).
+
+Haz que el lavamanos blanco de la imagen 1 se vea como una fotografía real, iluminado igual que en la imagen 2: la misma luz de sol filtrada por las hojas que entra en diagonal desde la ventana, con sus manchas de luz y sombra pasando también sobre la cubierta y dentro de la poceta, brillo suave de cerámica esmaltada y sombras de contacto naturales donde se apoya en el mueble.
+
+Condiciones:
+1. La forma del lavamanos no cambia: mismo contorno, cantos, la poceta asimétrica de líneas suaves que baja hacia el desagüe del lado izquierdo y la perforación del grifo. No agregues placa, desagüe redondo nuevo ni rebosadero.
+2. Mismo encuadre, cámara y posición de todo; no muevas, recortes ni amplíes nada.
+3. No cambies el mueble de madera, la pared, el piso, la toalla, la planta ni la decoración.
+4. El grifo negro mate se queda igual.
+Entrega la imagen completa en formato horizontal 3:2.

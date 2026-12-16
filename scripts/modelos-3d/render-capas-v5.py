@@ -12,6 +12,10 @@ exactamente una vez en el código v4; si v4 cambia, este script falla en vez de 
   5. Luz de producto (2026-12-09): luz clave desde el lado de la ventana y un reflector solo especular
      donde rebota la vista sobre la cubierta: da volumen, brillo de esmalte y veta al mueble.
      Calibrada con el indicador B2 de validar-sombras-brillos-v5.py.
+  6. Grifería en capa propia (2026-12-14): fases `lavamanos-sin-griferia` (grifo y tapón invisibles a
+     cámara, su sombra se conserva) y `griferia` (grifo + tapón por acabado de `griferia_acabados` del
+     catálogo, con lavamanos y mueble como holdout). Las encajan y publican
+     scripts/mix-match/separar-griferia-v5.py y agregar-griferia-v5.py.
 
 Mismos argumentos que v4, p. ej. el piloto Vitelli Soder + Oslo en Moderno:
   blender -b -P scripts/modelos-3d/render-capas-v5.py -- muebles --solo vitelli --acabado soder
@@ -19,6 +23,8 @@ Mismos argumentos que v4, p. ej. el piloto Vitelli Soder + Oslo en Moderno:
   blender -b -P scripts/modelos-3d/render-capas-v5.py -- sombras --solo moderno:vitelli
   blender -b -P scripts/modelos-3d/render-capas-v5.py -- sombras --solo moderno:vacio
   blender -b -P scripts/modelos-3d/render-capas-v5.py -- escena --solo vitelli-oslo
+  blender -b -P scripts/modelos-3d/render-capas-v5.py -- lavamanos-sin-griferia --solo oslo
+  blender -b -P scripts/modelos-3d/render-capas-v5.py -- griferia --solo oslo
 Salida: assets-fuente/generativo-63x48/ambientes-v5/capas/. No toca ambientes-v4.
 """
 import copy
@@ -36,14 +42,92 @@ CATALOGO_V5['escena'] = {'id': 'v5', 'carpeta': CARPETA_V5, 'encuadre': 'encuadr
                          'nota': 'Propuesta paralela ISO; no reemplaza a v4.'}
 CATALOGO_V5['ambientes'] = [a for a in _cat['ambientes'] if (ROOT / CARPETA_V5 / a['placa']).exists()]
 assert any(a['id'] == 'moderno' for a in CATALOGO_V5['ambientes']), 'falta la placa v5 de moderno'
-# Tapón (2026-12-10): en v5 cada lavamanos va con su tapón instalado (ensambles "<lavamanos> ens" de
-# Fusion). Si existe `lavamanos-con-tapon/<slug>-con-tapon.stl` (mismo marco que el STL del catálogo; en
-# Génova incluye la placa del desagüe) se usa ese. El catálogo de la Opción D no cambia.
+# Tapón (2026-12-10; material corregido 2026-12-11): en v5 cada lavamanos va con su tapón instalado
+# (ensambles "<lavamanos> ens" de Fusion). `lavamanos-con-tapon/<slug>-tapon.stl` (mismo marco que el STL
+# del catálogo) se importa APARTE con el material de la grifería (flujo 87890707: el tapón es parte de la
+# grifería); `<slug>-placa.stl` (Génova) con el esmalte del lavamanos. Antes se usaba `-con-tapon.stl`,
+# una sola malla, y el tapón salía blanco. El catálogo de la Opción D no cambia.
 for _l in CATALOGO_V5['lavamanos']:
     _a = Path(_l['fuente']['archivo'])
-    _ct = _a.parent.parent / 'lavamanos-con-tapon' / (_a.stem + '-con-tapon.stl')
-    if (ROOT / _ct).exists():
-        _l['fuente']['archivo'] = _ct.as_posix()
+    for _clave in ('tapon', 'placa'):
+        _p = _a.parent.parent / 'lavamanos-con-tapon' / f'{_a.stem}-{_clave}.stl'
+        if (ROOT / _p).exists():
+            _l['fuente'][_clave] = _p.as_posix()
+# Tapón a la vista (2026-12-14, pedido del usuario): desde la cámara v5 el desagüe real de algunos lavamanos
+# queda oculto tras el borde frontal (Oslo 48x38: su punto más alto, 2 cm bajo lo visible). El usuario pidió
+# que el tapón MODELADO se vea: se corre hacia atrás hasta el fondo visible y se asienta sobre él con
+# `desague_visible` (no se pinta). Desplazamiento elegido con rayos de cámara: tapa 100 % visible, 90 % de
+# lo que asoma, sin cruces con la poceta (Oslo 48x38: 68 mm; inclinación del fondo 11,3°). Ojo: deja el
+# tapón 68 mm detrás de su posición real en el producto.
+#
+# Oslo 63x48 (2026-12-14): su tapón no se había exportado de Fusion; `lavamanos-con-tapon/oslo-63x48-tapon.stl`
+# sale de scripts/modelos-3d/colocar-tapon-lavamanos.py (misma pieza y regla de asiento, validada con Bari a
+# 0,01 mm). En su sitio real la mitad del tapón queda tras el borde frontal del fondo: se corre 70 mm (60 mm
+# toca la pendiente frontal, residuo del plano 3,4 mm; 70 mm: 0,15 mm). A diferencia del 48x38, el agujero real
+# asoma desde la cámara: `<slug>-parche-desague.stl` (disco de cerámica que continúa el embudo del fondo) lo
+# tapa y entra como la placa de Génova, con el esmalte del lavamanos. No es una pieza del producto.
+# Revisión del usuario (2026-12-14, mismo día): "no importa que no se vea entero... ponlo donde debería ir".
+# El Oslo 63x48 vuelve a su posición real (fuera de este diccionario): sin corrimiento ni parche; el tapón
+# real tapa el desagüe. El parche y `DESAGUE_DY_PRUEBA` quedan para calibrar si se vuelve a pedir.
+# El usuario pidió lo mismo para el Oslo 48x38: en su sitio real el tapón queda oculto del todo tras el
+# borde frontal del fondo (no se ve desde la cámara v5) y así se deja. Ningún lavamanos se corre.
+DESAGUE_VISIBLE_DY_M = {}
+import os as _os
+if _os.environ.get('DESAGUE_DY_PRUEBA'):  # calibración, solo con --prueba: DESAGUE_DY_PRUEBA='{"oslo": 0.07}'
+    assert '--prueba' in __import__('sys').argv, 'DESAGUE_DY_PRUEBA solo con --prueba'
+    DESAGUE_VISIBLE_DY_M.update(json.loads(_os.environ['DESAGUE_DY_PRUEBA']))
+for _l in CATALOGO_V5['lavamanos']:
+    if _l['id'] in DESAGUE_VISIBLE_DY_M and _l['fuente'].get('tapon'):
+        _l['fuente']['tapon_visible_dy_m'] = DESAGUE_VISIBLE_DY_M[_l['id']]
+        _p = Path(_l['fuente']['tapon']).with_name(Path(_l['fuente']['archivo']).stem + '-parche-desague.stl')
+        if (ROOT / _p).exists():
+            assert not _l['fuente'].get('placa'), (_l['id'], 'placa y parche a la vez')
+            _l['fuente']['placa'] = _p.as_posix()
+
+
+def desague_visible(pieza, lavamanos, dy, radio=0.0314, holgura=0.0002):
+    """Corre el tapón `dy` m hacia atrás (+y) hasta la zona del fondo que ve la cámara y lo asienta sobre el
+    fondo de la poceta: plano ajustado con rayos verticales al centro y a un anillo de radio `radio`
+    (asiento de la pestaña), eje alineado con su normal y base de la pestaña `holgura` m sobre él."""
+    import bpy
+    from mathutils import Vector, Matrix
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    vs = [o.matrix_world @ v.co for o in pieza for v in o.data.vertices]
+    cx = (min(v.x for v in vs) + max(v.x for v in vs)) / 2
+    cy = (min(v.y for v in vs) + max(v.y for v in vs)) / 2
+    r = lambda v: ((v.x - cx) ** 2 + (v.y - cy) ** 2) ** .5
+    rmax = max(r(v) for v in vs)
+    base_z = min(v.z for v in vs if r(v) > rmax - 0.0008)          # cara inferior de la pestaña
+    origen = Vector((cx, cy, base_z))
+    c = Vector((cx, cy + dy))
+    def bajar(x, y):
+        mejor = None
+        for o in lavamanos:
+            inv = o.matrix_world.inverted()
+            a = inv @ Vector((x, y, 1.0)); b = inv @ Vector((x, y, 0.0))
+            ok, loc, n, _i = o.ray_cast(a, (b - a).normalized())
+            if ok:
+                p = o.matrix_world @ loc
+                mejor = p if mejor is None or p.z > mejor.z else mejor
+        assert mejor is not None, ('sin fondo bajo', x, y)
+        return mejor
+    import math
+    muestras = [bajar(c.x, c.y)] + [bajar(c.x + radio * math.cos(2 * math.pi * i / 16), c.y + radio * math.sin(2 * math.pi * i / 16)) for i in range(16)]
+    # plano z = a x + b y + d por mínimos cuadrados
+    import numpy as np
+    A = np.array([[p.x, p.y, 1.0] for p in muestras]); z = np.array([p.z for p in muestras])
+    (pa, pb, pd), *_ = np.linalg.lstsq(A, z, rcond=None)
+    resid = float(np.abs(A @ np.array([pa, pb, pd]) - z).max())
+    n = Vector((-pa, -pb, 1.0)).normalized()
+    destino = Vector((c.x, c.y, pa * c.x + pb * c.y + pd)) + n * holgura
+    T = Matrix.Translation(destino) @ Vector((0, 0, 1)).rotation_difference(n).to_matrix().to_4x4() @ Matrix.Translation(-origen)
+    for o in pieza:
+        o.matrix_world = T @ o.matrix_world
+    bpy.context.view_layer.update()
+    return {'dy_mm': round(dy * 1000, 1), 'centro_m': [round(c.x, 4), round(c.y, 4), round(destino.z, 4)],
+            'inclinacion_grados': round(math.degrees(n.angle(Vector((0, 0, 1)))), 2),
+            'residuo_plano_mm': round(resid * 1000, 2), 'base_pestana_original_m': round(base_z, 4)}
 
 # ---- 2. Escena v5 con la interfaz que espera el render v4 ------------------------------------------
 _src5 = ROOT / 'scripts/modelos-3d/escena-v5.py'
@@ -242,7 +326,23 @@ AUX_GEOMETRIA = os.environ.get('AUX_GEOMETRIA') == '1'
 _src4 = ROOT / 'scripts/modelos-3d/render-capas-v4.py'
 codigo = _src4.read_text(encoding='utf-8-sig')
 SUSTITUCIONES = [
-    ("RENDER_VERSION = 'v4.2-registro'", "RENDER_VERSION = 'v5.4-sombra-cociente-luz'"),
+    # 0. Altura del mueble (2026-12-11): el OBJ (Tiziano) trae su altura fija del registro (tapa en z 0,48);
+    #    en v5 se lleva al mismo tope que el GLB subido en escena-v5.py: PISO_Z + ALTURA_TAPA_PISO (80 cm).
+    ('''    if tipo == 'obj':
+        return importar_obj(m, textura, acabado)''', '''    if tipo == 'obj':
+        objs = importar_obj(m, textura, acabado)
+        dz = TAPA_Z_V5 - marco_contacto(objs)['tope']
+        for o in objs:
+            o.location.z += dz
+        bpy.context.view_layer.update()
+        return objs'''),
+    # 0b. Tapón a la vista (ver DESAGUE_VISIBLE_DY_M).
+    ('''            o.name = f'Desague_{clave}_{lid}'
+        stl += pieza''', '''            o.name = f'Desague_{clave}_{lid}'
+        if clave == 'tapon' and LAVAMANOS[lid]['fuente'].get('tapon_visible_dy_m'):
+            print('DESAGUE_VISIBLE', lid, desague_visible(pieza, stl, LAVAMANOS[lid]['fuente']['tapon_visible_dy_m']), flush=True)
+        stl += pieza'''),
+    ("RENDER_VERSION = 'v4.2-registro'", "RENDER_VERSION = 'v5.5-tapa-80cm'"),
     ("CATALOGO = json.loads((ROOT / 'scripts/mix-match/catalogo-mix-match.json').read_text(encoding='utf-8'))",
      "CATALOGO = CATALOGO_V5"),
     ("exec(compile(_src.read_text(encoding='utf-8-sig'), str(_src), 'exec'), esc)", "esc = ESC_V5"),
@@ -284,11 +384,85 @@ SUSTITUCIONES = [
     return s""", """    esc['camara_producto'](s, ENC)
     luz_producto_v5(s)
     return s"""),
+    # 8. Grifería en capa propia (flujo 87890707, rama "Grifería en capa propia", 2026-12-14). Dos fases nuevas
+    #    por lavamanos, con la misma escena, anclaje y asiento del grifo que la fase lavamanos:
+    #    lavamanos-sin-griferia  griferia/lavamanos-<id>-sin-griferia.png: grifo y tapón invisibles a cámara
+    #                            (siguen proyectando sombra y reflejándose), para la migración y altas nuevas.
+    #    griferia                griferia/griferia-<id>-<acabado>.png: solo grifo + tapón, con el lavamanos y el
+    #                            mueble de corte como holdout (alfa con la oclusión correcta). --acabado <id> de
+    #                            `griferia_acabados` del catálogo (por defecto, todos los que ofrece el lavamanos).
+    ("""FASES = {'muebles': fase_muebles, 'lavamanos': fase_lavamanos, 'sombras': fase_sombras, 'escena': fase_escena}""",
+     """def _escena_lavamanos_v5(lid):
+    s = preparar_producto()
+    objs = cargar_glb()
+    for o in objs:
+        if kind(o) == 'mueble':
+            o.is_holdout = True
+    corte = GRUPOS[grupo_de(lid)]['mueble_corte']
+    if MUEBLES[corte]['fuente']['tipo'] != 'glb_vitelli':
+        for o in importar_mueble(corte, MUEBLES[corte]['acabados'][0], objs):
+            o.is_holdout = True
+        for o in objs:
+            if kind(o) == 'mueble':
+                o.hide_render = True
+    stl, _ = lavamanos_stl(objs, lid)
+    grif = [o for o in bpy.data.objects if not o.hide_render and o.type == 'MESH'
+            and (o.name.startswith('Grifo_') or o.name.startswith('Desague_tapon'))]
+    assert any(o.name.startswith('Grifo_') for o in grif), lid
+    lav = [o for o in stl if o not in grif]
+    return s, lav, grif
+
+
+def fase_lavamanos_sin_griferia():
+    (OUT / 'griferia').mkdir(parents=True, exist_ok=True)
+    for lid in [l for l in LAVAMANOS if aplica(l)]:
+        nombre = f'griferia/lavamanos-{lid}-sin-griferia.png'
+        h = huella(capa='lavamanos-sin-griferia', producto=entradas_producto(), **entradas_lavamanos(lid))
+        if not pendiente(nombre, h):
+            continue
+        s, lav, grif = _escena_lavamanos_v5(lid)
+        for o in grif:
+            o.visible_camera = False
+        render(s, nombre, h)
+
+
+def _material_griferia(acabado):
+    m = GRIFERIA_ACABADOS[acabado]['material']
+    if m == 'GLB':
+        return None
+    return lib['principled'](f'Griferia-{acabado}', tuple(m['base']), m['rugosidad'], metal=m['metalico'])
+
+
+def fase_griferia():
+    (OUT / 'griferia').mkdir(parents=True, exist_ok=True)
+    for lid in [l for l in LAVAMANOS if aplica(l)]:
+        for acabado, ga in GRIFERIA_ACABADOS.items():
+            if lid not in ga['lavamanos'] or (solo_acabado and acabado != solo_acabado):
+                continue
+            nombre = f'griferia/griferia-{lid}-{acabado}.png'
+            h = huella(capa='griferia', acabado_griferia=ga['material'], producto=entradas_producto(),
+                       **entradas_lavamanos(lid))
+            if not pendiente(nombre, h):
+                continue
+            s, lav, grif = _escena_lavamanos_v5(lid)
+            for o in lav:
+                o.is_holdout = True
+            mat = _material_griferia(acabado)
+            if mat:
+                for o in grif:
+                    for ms in o.material_slots:
+                        ms.material = mat
+            render(s, nombre, h)
+
+
+FASES = {'muebles': fase_muebles, 'lavamanos': fase_lavamanos, 'sombras': fase_sombras, 'escena': fase_escena,
+         'lavamanos-sin-griferia': fase_lavamanos_sin_griferia, 'griferia': fase_griferia}"""),
 ]
 for viejo, nuevo in SUSTITUCIONES:
     assert codigo.count(viejo) == 1, f'render-capas-v4.py cambió; revisar la sustitución: {viejo[:60]}'
     codigo = codigo.replace(viejo, nuevo)
 
 g = {'__file__': str(_src4), '__name__': '__main__', 'CATALOGO_V5': CATALOGO_V5, 'ESC_V5': ESC_V5,
-     'luz_producto_v5': luz_producto_v5, 'geometria_aux': geometria_aux, 'sombra_luz_v5': sombra_luz_v5, 'AUX_GEOMETRIA': AUX_GEOMETRIA}
+     'TAPA_Z_V5': v5['v4']['PISO_Z'] + v5['ALTURA_TAPA_PISO'], 'luz_producto_v5': luz_producto_v5, 'geometria_aux': geometria_aux, 'sombra_luz_v5': sombra_luz_v5, 'desague_visible': desague_visible, 'AUX_GEOMETRIA': AUX_GEOMETRIA,
+     'GRIFERIA_ACABADOS': {k: v for k, v in CATALOGO_V5['griferia_acabados'].items() if k != 'nota'}}
 exec(compile(codigo, str(_src4), 'exec'), g)

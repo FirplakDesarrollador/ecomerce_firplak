@@ -1,0 +1,73 @@
+{
+  "S1_sombra_sobre_decoracion": {
+    "apliques": {
+      "px_con_sombra": 0,
+      "estado": "SIN SOMBRA"
+    },
+    "espejo": {
+      "px_con_sombra": 0,
+      "estado": "SIN SOMBRA"
+    },
+    "planta": {
+      "px_con_sombra": 0,
+      "estado": "SIN SOMBRA"
+    },
+    "repisa": {
+      "px_con_sombra": 0,
+      "estado": "SIN SOMBRA"
+    },
+    "toallero": {
+      "px_con_sombra": 0,
+      "estado": "SIN SOMBRA"
+    },
+    "ventana": {
+      "px_con_sombra": 0,
+      "estado": "SIN SOMBRA"
+    }
+  },
+  "S2_bordes_de_sombra": {
+    "px_salto": 485,
+    "px_sin_respaldo": 0,
+    "fraccion_sin_respaldo": 0.0,
+    "estado": "OK"
+  },
+  "B1_luz_del_ambiente": {
+    "r_luminancia": 0.489,
+    "estado": "AVISO",
+    "nota": "fondo y sombra IA: la luz no se compara contra el greybox"
+  },
+  "B2_brillo_del_producto": {
+    "lavamanos_vs_pared": 1.813,
+    "lavamanos_p995_lineal": 0.968,
+    "fraccion_saturada": 0.0097,
+    "veta_vs_muestra": 1.52,
+    "estado": "OK"
+  },
+  "B3_volumen_de_la_poceta": {
+    "caras_srgb": {
+      "fondo": 0.825,
+      "pared_lateral_-x": 0.891,
+      "pared_del_fondo": 0.801
+    },
+    "contraste": 0.101,
+    "estado": "OK"
+  },
+  "resultado": "OK",
+  "umbrales": {
+    "S1_p90_px": 3.0,
+    "S1_min_px_sombra": 150,
+    "S2_salto": 0.0784313725490196,
+    "S2_tolerancia_px": 3,
+    "S2_max_fraccion_sin_respaldo": 0.05,
+    "B1_r_min": 0.5,
+    "B2_ratio": [
+      1.8,
+      3.0
+    ],
+    "B2_p995_min": 0.75,
+    "B2_saturado_max": 0.01,
+    "B2_veta_min": 0.6,
+    "B3_contraste_caras_min": 0.08,
+    "B3_min_px_cara": 2000
+  }
+}

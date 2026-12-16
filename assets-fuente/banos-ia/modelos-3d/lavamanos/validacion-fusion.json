@@ -305,5 +305,26 @@
     "desague": "centro X 0, Z -40 mm, Ø50 mm (fondo Y -80)",
     "griferia": "5 perforaciones marcadas Ø31,75 mm en Z -152,4 (borde trasero = -Z)",
     "exportado": "2026-12-11 STL binario, refinamiento alto"
+  },
+  "oslo-48x38.stl": {
+    "sha256": "d94c42e52a1754cd2cb332888e3377cc441f7ae106ed3b186fa744d12f57bef5",
+    "triangulos": 10134,
+    "dim_mm_xyz": [
+      480.0,
+      380.3,
+      150.0
+    ],
+    "min_mm": [
+      -240.0,
+      -190.0,
+      -150.0
+    ],
+    "volumen_cm3": 2228.6,
+    "producto_web": "LAVAMANOS OSLO 48X38 cm",
+    "fuente_fusion": "Oslo 48x38 REAL (Lavamanos/Oslo/Oslo 48x38), solo Cuerpo1 (Cuerpo3 es una superficie duplicada, excluida)",
+    "arriba": "Z",
+    "unidades": "mm",
+    "exportado": "2026-12-11 STL binario, malla alta (MCP de Fusion)",
+    "nota": "Marco nativo: Z arriba (cubierta en Z=0), frente -Y, perforación de grifería en +Y (atrás), desagüe en x=0, y=-27,5"
   }
 }

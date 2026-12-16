@@ -329,5 +329,89 @@
     "unidades": "mm",
     "exportado": "2026-12-11 STL binario, refinamiento alto",
     "lavamanos": "lavamanos/eco-48x38.stl"
+  },
+  "oslo-48x38-tapon.stl": {
+    "sha256": "9bb35c25467b12244c908f9eeae03ca0bdb58f958a81ec753683daf82f47a628",
+    "triangulos": 10910,
+    "fuente_fusion": "Oslo 48x38 REAL ens v1 (Lavamanos/Oslo/Oslo 48x38), creado 2026-12-11; unión rígida 'Tapon'",
+    "base_pestana_mm": [
+      0.0,
+      -27.5,
+      -126.823
+    ],
+    "eje_arriba": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "unidades": "mm",
+    "exportado": "2026-12-11 STL binario, malla alta",
+    "nota": "Misma regla de asiento (avellanado a r=31,4 mm: -126,85 mm; ref. Oslo 63x48 +0,027). Cuerpo principal sin interferencia; la tuerca inferior cruza la base (2,7 cm3), no se ve desde arriba."
+  },
+  "oslo-48x38-con-tapon.stl": {
+    "sha256": "904a389843b957718e4e06bdd790e13d79893e4ecb016f4294c02c2c364ac66d",
+    "triangulos": 21044,
+    "fuente_fusion": "Oslo 48x38 REAL ens v1 (Lavamanos/Oslo/Oslo 48x38), creado 2026-12-11; unión rígida 'Tapon'",
+    "base_pestana_mm": [
+      0.0,
+      -27.5,
+      -126.823
+    ],
+    "eje_arriba": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "unidades": "mm",
+    "exportado": "2026-12-11 STL binario, malla alta",
+    "nota": "Misma regla de asiento (avellanado a r=31,4 mm: -126,85 mm; ref. Oslo 63x48 +0,027). Cuerpo principal sin interferencia; la tuerca inferior cruza la base (2,7 cm3), no se ve desde arriba."
+  },
+  "oslo-63x48-tapon.stl": {
+    "sha256": "07ccde0970ffa7c2d3cd636046d8a39127f961bbc339de56ea3906eff5a52d2d",
+    "triangulos": 13258,
+    "fuente_fusion": "Sin Fusion: bari-63x48-tapon.stl (Tapon lavamanos v2) trasladado con scripts/modelos-3d/colocar-tapon-lavamanos.py; referencia \"Lavamanos Oslo 63x48 ens\"",
+    "base_pestana_mm": [
+      0.002,
+      -11.703,
+      0.0
+    ],
+    "eje_arriba": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "unidades": "mm",
+    "exportado": "2026-12-14 STL binario (traslación de la plantilla)",
+    "desague_medido": {
+      "centro_xz_mm": [
+        0.002,
+        0.0
+      ],
+      "radio_hueco_mm": 21.32,
+      "asiento_y_mm": -11.703,
+      "asiento_rango_mm": 0.022
+    }
+  },
+  "oslo-63x48-parche-desague.stl": {
+    "sha256": "5bd0da77c2e8cb8197bbce2b4ac115b2ba551a31c7ac4c7090f942a5eb2e212d",
+    "triangulos": 6816,
+    "fuente": "Generado: tapa el agujero y el avellanado de lavamanos/oslo-63x48.stl cuando el tapón se corre a la vista en la Opción F (render-capas-v5.py, DESAGUE_VISIBLE_DY_M). No es una pieza del producto.",
+    "centro_xz_mm": [
+      0.002,
+      0.0
+    ],
+    "radio_mm": 36.0,
+    "sobre_fondo_mm": 0.1,
+    "pendiente_fondo_grados": [
+      -5.33,
+      -2.86
+    ],
+    "residuo_recta_mm_max": 0.005,
+    "eje_arriba": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "unidades": "mm"
   }
 }

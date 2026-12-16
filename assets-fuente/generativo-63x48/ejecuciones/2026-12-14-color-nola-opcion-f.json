@@ -1,0 +1,152 @@
+{
+  "flujo": {
+    "id": "87890707-bd52-40a7-bda6-99f11af439a5",
+    "nombre": "Flujo de creación de renders para Mix & Match con IA",
+    "rama": "main",
+    "version_inicio": {
+      "seq": 36,
+      "version_id": "025e8904-83a0-4133-b753-2d2bdba55606",
+      "leida": "2026-12-14"
+    },
+    "version_cambio_durante_corrida": false
+  },
+  "entorno": {
+    "carpeta": "worktree .claude/worktrees/opcion-f-color-nola-97f12e",
+    "rama_git": "claude/opcion-f-color-nola-97f12e (base 091a12e = tu rama Alejandro en la carpeta principal)",
+    "excepcion_worktree": {
+      "hecho": "La sesión arrancó en un worktree; se mostró el TL;DR y sus implicaciones.",
+      "decision_usuario": "Seguir en worktree",
+      "fecha": "2026-12-14",
+      "como": "Se trabaja y se revisa en el worktree, en un puerto distinto de 3000; antes de integrar en tu rama se revisa git status de la carpeta principal y las sesiones activas (sin stash ni merge si hay cambios ajenos)."
+    },
+    "carpeta_principal_al_iniciar": "rama Alejandro en 091a12e, sin cambios sin commit",
+    "escritura": "APROBADO (esta bitácora es la prueba de escritura)",
+    "blender": "5.3.0 (C:/Program Files/Blender Foundation/Blender 5.3/blender.exe)",
+    "puerto": "3005 (worktree; .claude/launch.json nola-worktree-3005)",
+    "conectores": {
+      "vibeworkflow": "APROBADO",
+      "higgsfield": "pendiente de confirmar créditos antes de la pasada IA de los muebles",
+      "fusion": "NO APLICA (sin piezas nuevas; además el MCP de Fusion no arrancó)"
+    },
+    "higgsfield": "NO USADO: la luz IA se heredó de las capas Soder aprobadas (0 créditos); el pase IA pagado queda como alternativa si el usuario lo pide"
+  },
+  "alta": {
+    "tipo": "Nuevo color de mueble",
+    "acabado_nuevo": "nola",
+    "opcion": "F (escena v5)",
+    "muebles": [
+      "vitelli",
+      "tiziano",
+      "basico-elevado-48x38"
+    ],
+    "alcance_usuario": "agregar un nuevo color: Nola a todos los muebles (de la Opción F)",
+    "fuente_textura": "assets-fuente/generativo-63x48/acabados/nola-referencia-usuario-2026-12-14.jpg (sha256 65f62f9d), 800 x 800; coincide con public/images/muebles/opcion-e/acabado-nola.webp (Lab medio 40,3/7,1/16,3 vs 40,1/7,0/16,4)",
+    "solo_escena": "El acabado lleva escenas [v5]: la Opción D (v4) no lo ve (solo_escena filtra acabados y cruces).",
+    "aprobador": "Mercadeo (aprobador) = usuario"
+  },
+  "acciones": [
+    {
+      "id": "e43776df-7f80-4c88-b8ef-4fbbba495d63",
+      "nombre": "Verificar el entorno de trabajo de la sesión",
+      "estado": "APROBADO (con excepción de worktree autorizada)"
+    },
+    {
+      "id": "f4d379c2-daba-47ee-b9ed-7ab05a920758",
+      "nombre": "Elegir qué se agrega al Mix & Match",
+      "estado": "APROBADO",
+      "nota": "Rama Nuevo color de mueble; no es perspectiva ni encuadre."
+    },
+    {
+      "id": "eaeee08f-e453-452b-9128-82ff0c372cd1",
+      "nombre": "Cargar la escena vigente",
+      "estado": "APROBADO",
+      "nota": "Escena v5 (Opción F) sin cambios de cámara ni luz; render-capas-v5.py usa encuadre-v5.json. Opción D (v4): Nola filtrado por solo_escena; vitest opcionD 15/15."
+    },
+    {
+      "id": "f0c6e0f3-9da9-4ae1-ad9f-cd7844fc52c0",
+      "nombre": "Definir el nuevo acabado de mueble",
+      "estado": "APROBADO",
+      "items": {
+        "textura": "APROBADO: referencia del usuario guardada con sha256; nola.webp 1024 px girada 90° (veta a lo largo de U como Soder/Gracia/Tauarí)",
+        "material": "APROBADO: material_acabado() igual que la web (UV en metros, 0,7 m, espejado); ajuste solo físico (roughness_veta, bump 0,22, coat 0,12), sin corrección de color",
+        "regla_veta_hdr": "APROBADO: pedida por el usuario a mitad de corrida (\"la veta es horizontal en el frente y vertical en el lateral\"); \"veta\": \"hdr\" en el acabado + uv_veta_hdr() en render-capas-v4.py; solo Nola (los acabados ya aprobados no cambian su huella). Ítem 7 de la tarea 58bafb8a marcado.",
+        "render_prueba": "3 muebles × Nola (escena v5, 160 muestras)",
+        "aprobacion_usuario": "APROBADO por el usuario 2026-12-14 (\"Aprobado, sigue\")"
+      },
+      "kpi": [
+        {
+          "kpi": "ΔE del acabado tras ajuste (meta ≤2)",
+          "observado": {
+            "vitelli": 1.51,
+            "tiziano": 1.02,
+            "basico-elevado-48x38": 1.32
+          },
+          "referencia": "textura Nola bajo la luz de la escena en el frente, medida con Soder en la misma máscara (lineal por canal); contra la textura plana sin luz da 11-12 (Soder 19), no comparable",
+          "estado": "APROBADO",
+          "evidencia": "ambientes-v5/revision/nola/de-nola-prueba3-hdr.json, prueba3-hdr-comparativo.png, prueba3-hdr-en-escena.png"
+        }
+      ]
+    },
+    {
+      "id": "63e2a9e9-32e8-449f-a7e4-6927eb54b86a",
+      "nombre": "Renderizar en lote",
+      "estado": "APROBADO",
+      "nota": "render-capas-v5.py -- muebles --acabado nola: vitelli, tiziano, basico-elevado-48x38 (160 muestras). Sombras sin cambio (son de la geometría)."
+    },
+    {
+      "id": "684d4c74-2fae-4bcd-bf3c-e042efbfabdb",
+      "nombre": "Mejorar con IA cada pieza y recortarla con su silueta 3D",
+      "estado": "APROBADO (variante sin pase IA nuevo)",
+      "nota": "scripts/mix-match/heredar-luz-acabado-v5.py: mapa de luz IA recuperado de la capa Soder publicada (capa / render 3D Soder, lineal por canal) y aplicado al render Nola. Tiziano y Básico: cociente por píxel σ1,5 (correlación de detalle 0,99/0,98). Vitelli: su capa Soder es la imagen IA del piloto re-anclada a 80 cm (correlación 0,50), así que la luz es el cociente de medias locales σ3. 0 créditos; las manchas de sol no cambian al cambiar de color. Sombra del mueble intacta.",
+      "kpi": [
+        {
+          "kpi": "Control de luz: render Soder × luz recuperada vs capa Soder publicada (ΔE76 medias σ3, meta ≤1)",
+          "observado": {
+            "vitelli": 0.48,
+            "tiziano": 0.09,
+            "basico-elevado-48x38": 0.12
+          },
+          "estado": "APROBADO",
+          "evidencia": "generados/chatgpt-piloto/muebles/<id>-nola/medicion.json, comparacion-base-nuevo.png; revision/nola/luz-heredada-soder-vs-nola.png"
+        }
+      ]
+    },
+    {
+      "id": "3bd09537-e6d3-44bc-9a61-f32cafbf63d8",
+      "nombre": "Validar deriva IA",
+      "estado": "NO APLICA",
+      "nota": "IA-1, IA-2 e IA-5 miden una imagen IA nueva; aquí no hay pase IA nuevo. La silueta es la del render 3D (alfa idéntico a Soder salvo antialiasing <0,1) y la sombra es la ya aprobada."
+    },
+    {
+      "id": "1287db4b-1bf6-4005-a420-5defe590f895",
+      "nombre": "Controlar sombras y brillos",
+      "estado": "APROBADO",
+      "nota": "validar-sombras-brillos-v5.py con Nola en vitelli+oslo, tiziano+oslo, basico+oslo-48x38: S2 OK, B2 OK (veta vs muestra 1,59 / 1,52 / 1,26), B3 OK; B1 AVISO igual que con Soder (aviso previo de la placa). Informes en revision/nola/validador-*.json"
+    },
+    {
+      "id": "a3119d22-b5b0-4d2a-926e-368b078ab947",
+      "nombre": "Integrar",
+      "estado": "APROBADO (en el worktree, sin commit)",
+      "nota": "Manifiesto v5: 3 capas Nola + cruces verificados (vitelli: oslo, genova, bari; tiziano: oslo, genova; basico: oslo-48x38). Catálogo: 11 cruces Nola con escenas [v5]. Paleta de la Opción F: Nola con muestra nola.1f93752c.webp (centro de la puerta de la capa Vitelli Nola). Opción D sin cambios."
+    },
+    {
+      "id": "2a6bad8f-6ddc-4743-8174-9c6878176908",
+      "nombre": "Validar en navegador",
+      "estado": "APROBADO",
+      "nota": "vitest 107/107; tsc y eslint limpios; Playwright pruebas-e2e 6/6 con URL_BASE=http://localhost:3005; revisión manual en 3005 de Vitelli+Oslo, Tiziano+Génova y Básico+Oslo 48x38 en Nola, sin errores de consola; currentSrc con huella de contenido (bug 021)."
+    }
+  ],
+  "bug_enforcer": {
+    "revisado": [
+      "021 huella en el nombre: currentSrc con huella en 3005",
+      "014 juntas con acabado oscuro: zoom en puerta/cajones del Vitelli Nola",
+      "040 tras tocar el catálogo, la fase muebles solo rehízo las 3 capas Nola (por la nota de veta); píxeles idénticos (ΔE 0), huellas al día",
+      "041 dirección de la veta revisada contra la textura y la regla HDR"
+    ],
+    "nuevo": "048 capa base re-anclada (Vitelli) no sirve para cociente por píxel; formato del catálogo al editar por script"
+  },
+  "pendiente": [
+    "Autorización del usuario para commit en la rama del worktree",
+    "Integrar en la carpeta principal (Alejandro) solo tras revisar su git status y sesiones activas"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+ "metodo": "luz IA heredada de la capa publicada soder (sin pase IA nuevo)",
+ "capa_base": "/images/muebles/capas-63x48-v5/v5-vitelli-soder-cerrado.7345699d6959.webp",
+ "desfase_capa_vs_render_px": [
+  0.14,
+  0.68
+ ],
+ "iou_capa_vs_render": 0.9872,
+ "correlacion_detalle_capa_vs_render": 0.498,
+ "luz_por": "cociente de medias locales σ3 (la capa base no es el render actual)",
+ "luz_pct_1_50_99": [
+  [
+   0.55,
+   0.55,
+   0.55
+  ],
+  [
+   0.994,
+   0.992,
+   0.989
+  ],
+  [
+   1.251,
+   1.323,
+   1.435
+  ]
+ ],
+ "control_dE_luz_sigma3": 0.48,
+ "control_dE_por_pixel": 1.73,
+ "control_estado": "OK",
+ "dE_nuevo_vs_render_3d": 3.45,
+ "dE_base_publicada_vs_render_3d": 5.37
+}

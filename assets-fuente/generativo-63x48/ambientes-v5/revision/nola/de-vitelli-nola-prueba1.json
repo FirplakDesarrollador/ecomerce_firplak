@@ -1,0 +1,42 @@
+{
+  "capa": "assets-fuente/generativo-63x48/ambientes-v5/capas/vitelli-nola-cerrado.png",
+  "mascara": "FRENTES_V5 vitelli (puerta + cajón inferior)",
+  "pixeles": 244132,
+  "lab_frente_nola": [
+    28.8,
+    8.3,
+    15.8
+  ],
+  "sd_L_frente": 4.27,
+  "lab_textura_plana": [
+    40.34,
+    6.97,
+    16.35
+  ],
+  "sd_L_textura": 6.55,
+  "dE76_vs_textura_plana": 11.63,
+  "luz_escena_frente_medida_con_soder_lineal": [
+    0.5398,
+    0.4641,
+    0.4122
+  ],
+  "lab_esperado_textura_bajo_luz_escena": [
+    28.3,
+    7.92,
+    15.55
+  ],
+  "dE76_vs_textura_bajo_luz_escena": 0.67,
+  "soder_control": {
+    "lab_frente": [
+      52.7,
+      4.36,
+      14.42
+    ],
+    "lab_textura": [
+      71.55,
+      1.74,
+      12.66
+    ]
+  },
+  "estado": "APROBADO"
+}

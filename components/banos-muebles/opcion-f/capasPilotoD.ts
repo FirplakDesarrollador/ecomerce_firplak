@@ -16,6 +16,9 @@ export interface AmbienteCapasD {
   width: number;
   height: number;
   shadows: Record<string, string>;
+  /** Luz propia del ambiente: matrices 3x3 (sRGB) que llevan el producto, renderizado con la luz cálida del
+   * Moderno, a la de esta placa. Las genera scripts/mix-match/luz-producto-ambiente-v5.py. */
+  luz?: { producto: number[][]; lavamanos: number[][] };
 }
 
 interface ManifestV3 {
@@ -91,6 +94,17 @@ export const ZONA_PRODUCTO_D = (() => {
   };
 })();
 
+/** Borde superior del lienzo (px, ≤ 0) dentro de un escenario de `altoEscenario`, con el lienzo a `alto`.
+ * Anclado abajo, se baja lo justo para dejar aire sobre el grifo; si con eso el mueble más alto se corta por
+ * abajo, cede parte de ese aire y solo lo necesario. Donde ya cabe entero, el encuadre no cambia. */
+export function encuadreLienzoD(altoEscenario: number, alto: number): number {
+  const { top, bottom } = ZONA_PRODUCTO_D;
+  const conAire = -(top - 0.03) * alto;
+  const muebleEntero = altoEscenario - (bottom + 0.004) * alto;
+  const aireMinimo = -(top - 0.006) * alto; // el grifo nunca se recorta
+  return Math.max(altoEscenario - alto, Math.min(conAire, Math.max(aireMinimo, muebleEntero)));
+}
+
 export interface AcabadoGriferiaD { id: string; nombre: string; muestra: number[] }
 
 const GRIFERIAS = manifest.faucets;
@@ -143,6 +157,11 @@ export function escribirGriferiaD(search: string, lavamanos: string, acabado: st
   const id = normalizarGriferiaD(lavamanos, acabado);
   if (id) p.set('griferia', id); else p.delete('griferia');
   return `?${p.toString()}`;
+}
+
+/** Matriz de feColorMatrix (4x5) a partir de una 3x3; el alfa no cambia. */
+export function matrizLuzD(m: number[][]): string {
+  return [...m.map((f) => [...f, 0, 0]), [0, 0, 0, 1, 0]].map((f) => f.join(' ')).join('  ');
 }
 
 /** Los parámetros de URL nunca se convierten en rutas: solo se aceptan ids publicados. */

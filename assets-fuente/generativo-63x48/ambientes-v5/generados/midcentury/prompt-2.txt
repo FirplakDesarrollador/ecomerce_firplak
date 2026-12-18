@@ -1,0 +1,9 @@
+Two images are attached. Edit the FIRST image only: it is the only authority for geometry. The SECOND image is the approved style for the same room: take from it the wall tiles, the clay panels with slim battens, the neutral white mirror glow, the paper lanterns, the walnut shelf and its ceramics.
+
+Apply that style to the FIRST image, with one correction: the herringbone parquet must be PALE natural oak / light maple (light cream-beige, clearly lighter and less orange than in the second image), matte, narrow planks.
+
+CRITICAL GEOMETRY: the second image has the wall-floor line wrong. Use the line of the FIRST image exactly: one perfectly straight line that leaves the picture through the BOTTOM edge at about 26% of the width from the left, passes at 45% of the width and 91% of the height, at 61% of the width and 84% of the height, and reaches the plant pot at about 87% of the width and 73% of the height. Everything to the left of 26% of the width is wall down to the bottom edge; no floor is visible there. The horizontal joints of the wall tiles near the floor run parallel to that line.
+
+KEEP EXACTLY as in the first image, pixel-aligned, nothing moves: framing, camera and perspective; the black-framed window with the green foliage and its sill; the mirror outline; the shelf position; the towel bar and cream towel; the plant, its leaves and its cream pot; and every dappled sunlight patch on wall, towel and floor, with the same place, shape, direction and strength.
+
+The wall and floor below the mirror stay EMPTY: no vanity, no washbasin, no faucet, no shadow of them, no other object. No people, text or watermark. No blur, vignetting, heavy grain, lens flare or HDR look. Professional architectural photograph, 3:2 landscape.

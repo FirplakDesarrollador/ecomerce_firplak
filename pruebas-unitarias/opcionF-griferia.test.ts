@@ -9,6 +9,7 @@ import {
   cajaGriferiaD,
   capaGriferiaD,
   capasSeleccionD,
+  encuadreLienzoD,
   escribirGriferiaD,
   leerGriferiaD,
   normalizarGriferiaD,
@@ -57,6 +58,16 @@ describe('Opción F · grifería en capa propia', () => {
       .toBe(capaGriferiaD('bari', 'cromo'));
     expect(ZONA_PRODUCTO_D.top).toBeGreaterThan(0);
     expect(ZONA_PRODUCTO_D.top).toBeLessThan(ZONA_PRODUCTO_D.bottom);
+  });
+
+  // [ancho y alto del escenario] medidos en 1280x800, 1366x768, 1512x860, 1600x900 y 1920x1080
+  it.each([[1214, 460], [1300, 493], [1446, 548], [1534, 582], [1554, 738]])('el escenario %i×%i muestra entero el producto, del grifo al mueble más alto', (w, h) => {
+    const alto = Math.max(w / 1.5, h);
+    const arriba = encuadreLienzoD(h, alto);
+    expect(arriba + ZONA_PRODUCTO_D.top * alto).toBeGreaterThan(0);
+    expect(arriba + ZONA_PRODUCTO_D.bottom * alto).toBeLessThan(h);
+    expect(arriba).toBeLessThanOrEqual(0);
+    expect(arriba + alto).toBeGreaterThanOrEqual(h);
   });
 
   it('la miniatura encuadra solo el grifo (sin el tapón) dentro del marco de producto', () => {

@@ -326,5 +326,81 @@
     "unidades": "mm",
     "exportado": "2026-12-11 STL binario, malla alta (MCP de Fusion)",
     "nota": "Marco nativo: Z arriba (cubierta en Z=0), frente -Y, perforación de grifería en +Y (atrás), desagüe en x=0, y=-27,5"
+  },
+  "oslo-48x43.stl": {
+    "sha256": "e45fc43884c2f7e66244b01628ea4217750b4ddd83781c951b701d09d6f065d4",
+    "triangulos": 6348,
+    "dim_mm_xyz": [
+      480.0,
+      145.0,
+      430.0
+    ],
+    "min_mm": [
+      -240.0,
+      -35.0,
+      -215.0
+    ],
+    "producto_web": "LAVAMANOS OSLO 48X43 cm",
+    "fuente_fusion": "Lavamanos Oslo 48x43 v5 (Lavamanos/Oslo 48x43), Body1",
+    "arriba": "Y",
+    "unidades": "mm",
+    "exportado": "2026-12-18 STL binario, malla alta"
+  },
+  "siena-48x43.stl": {
+    "sha256": "c7a8150fc1e60c6cab90563e9eea6de941074da762ff3a501c35c9255f685cee",
+    "triangulos": 10536,
+    "dim_mm_xyz": [
+      480.0,
+      125.0,
+      430.0
+    ],
+    "min_mm": [
+      -240.0,
+      -25.0,
+      -215.0
+    ],
+    "producto_web": "LAVAMANOS SIENA 48X43 cm",
+    "fuente_fusion": "Lavamanos siena 48x43 v3 (Lavamanos/Siena/Siena 48x43): 89 superficies cosidas en un documento temporal sin guardar (tolerancia 0,01 mm) -> 1 sólido de 79 caras",
+    "arriba": "Y",
+    "unidades": "mm",
+    "exportado": "2026-12-18 STL binario, malla alta"
+  },
+  "rio-48x43.stl": {
+    "sha256": "c6ce2d08521d1a593d0f4d3db90d23e511279f7f139b2928cb21b818ef641690",
+    "triangulos": 30592,
+    "dim_mm_xyz": [
+      480.0,
+      145.4,
+      430.0
+    ],
+    "min_mm": [
+      -240.0,
+      -65.9,
+      -216.4
+    ],
+    "producto_web": "LAVAMANOS RIO 48X43 cm",
+    "fuente_fusion": "Lavamanos combinados 48x43 v1 > Lavamanos Rio 48x43:1 (no hay archivo individual del Río)",
+    "arriba": "Y",
+    "unidades": "mm",
+    "exportado": "2026-12-18 STL binario, malla alta"
+  },
+  "quadratto-48x43.stl": {
+    "sha256": "ee418241260c25942666a28520ac5cc857c826914d16f80f3ece88dbb5d15412",
+    "triangulos": 37054,
+    "dim_mm_xyz": [
+      480.0,
+      175.9,
+      430.0
+    ],
+    "min_mm": [
+      -240.0,
+      -60.0,
+      -215.0
+    ],
+    "producto_web": "LAVAMANOS QUADRATTO 48X43 cm",
+    "fuente_fusion": "Lavamanos Quadratto 48x43 REAL v8 (Lavamanos/Quadratto/Quadratto 48x43), Body2 (Body4 es un duplicado, excluido)",
+    "arriba": "Y",
+    "unidades": "mm",
+    "exportado": "2026-12-18 STL binario, malla alta"
   }
 }

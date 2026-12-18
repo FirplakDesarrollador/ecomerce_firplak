@@ -30,7 +30,10 @@ CAT = json.loads((ROOT / 'scripts/mix-match/catalogo-mix-match.json').read_text(
 MID = sys.argv[1]
 def arg(n, d): return sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
 AC, BASE, LAV, AMB = arg('--acabado', None), arg('--base', 'soder'), arg('--lavamanos', 'oslo'), 'moderno'
-assert AC and AC != BASE, 'falta --acabado (distinto de --base)'
+# --base-luz <carpeta>: capa-*.png y render-*.png archivados del acabado base, cuando sus capas actuales cambiaron
+# de veta (48x43, 2026-12-18) y ya no sirven para recuperar la luz IA. Permite --acabado igual a --base.
+BASE_LUZ = arg('--base-luz', None)
+assert AC and (AC != BASE or BASE_LUZ), 'falta --acabado (distinto de --base)'
 D = A / 'generados/chatgpt-piloto/muebles' / f'{MID}-{AC}'; D.mkdir(parents=True, exist_ok=True)
 man = json.loads(MAN.read_text(encoding='utf-8'))
 W, H = 1800, 1200
@@ -51,9 +54,11 @@ def lab(x): return cv2.cvtColor((np.clip(x, 0, 1) * 255).astype(np.uint8), cv2.C
 
 capa_base = pub(man['cabinets'][MID][BASE]['cerrado']['src'])
 ren_base = leer(A / f'capas/{MID}-{BASE}-cerrado.png')
+if BASE_LUZ:
+    capa_base, ren_base = (leer(next((ROOT / BASE_LUZ).glob(f'{n}-*.png'))) for n in ('capa', 'render'))
 ren_nuevo = leer(A / f'capas/{MID}-{AC}-cerrado.png')
 inf = {'metodo': f'luz IA heredada de la capa publicada {BASE} (sin pase IA nuevo)',
-       'capa_base': man['cabinets'][MID][BASE]['cerrado']['src']}
+       'capa_base': BASE_LUZ or man['cabinets'][MID][BASE]['cerrado']['src']}
 assert (np.abs(ren_base[..., 3] - ren_nuevo[..., 3]) > .1).sum() == 0, 'el render del acabado nuevo no tiene la misma silueta que el base'
 
 # Alineación de la capa publicada con el render actual (el Vitelli se re-ancló a 80 cm trasladando la capa IA).
@@ -99,6 +104,17 @@ lp = lambda x: np.dstack([srgb(gb(lin(x[..., :3]) * vis[..., None], 3) / (gb(vis
 inf['control_dE_luz_sigma3'] = round(de(lp(control), lp(capa_base), vis), 2)
 inf['control_dE_por_pixel'] = round(de(control, capa_base, vis), 2)
 inf['control_estado'] = 'OK' if inf['control_dE_luz_sigma3'] <= 1 else 'FALLA'
+# --suavizar N (acabados lisos, p. ej. Blanco cálido): el cociente trae un rastro tenue de la veta de la base. Se
+# filtra con el render nuevo como guía (filtro guiado, radio N): borra la veta y respeta juntas, cantos y manijas.
+SUAV = int(arg('--suavizar', '0'))
+if SUAV:
+    caja = lambda x: cv2.blur(x * m, (2 * SUAV + 1,) * 2).reshape(x.shape) / (cv2.blur(m, (2 * SUAV + 1,) * 2)[..., None] + 1e-6)
+    gui = (lin(ren_nuevo[..., :3]) @ np.float32([.2126, .7152, .0722]))[..., None].astype(np.float32)
+    mg, mr = caja(gui), caja(r)
+    ka = (caja(gui * r) - mg * mr) / (caja(gui * gui) - mg * mg + 4e-4)
+    r2 = caja(ka) * gui + caja(mr - ka * mg)
+    r = np.clip(np.where(m > 0, r2, gb((r2 - 1) * m, 6) / (gb(m, 6) + 1e-6) + 1), .55, 1.8).astype(np.float32)
+    inf['suavizado_guiado_px'] = SUAV
 nuevo = aplicar(ren_nuevo)
 inf['dE_nuevo_vs_render_3d'] = round(de(nuevo, ren_nuevo, vis), 2)
 inf['dE_base_publicada_vs_render_3d'] = round(de(capa_base, ren_base, vis), 2)

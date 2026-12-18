@@ -1,0 +1,18 @@
+Two images are attached. Edit the FIRST image only. The SECOND image is only a style and material reference (a mid-century bathroom): never copy its camera, its vanity, its washbasin or its layout.
+
+Restyle the FIRST bathroom as a warm mid-century modern bathroom:
+- WALL: replace the plain plaster with wall cladding in light earth tones. The part of the back wall behind and below the mirror, from just right of the window to just right of the towel, becomes a field of matte ceramic tiles with a very soft, worn, small vintage geometric pattern in sand, light clay and pale ochre, low contrast. The rest of the back wall to the right and the side wall become tall flat panels in light warm taupe-clay with slim raised vertical battens, like the panels in the second image but clearly lighter. Cladding is flush with the existing wall plane and follows its perspective.
+- FLOOR: replace the floor tiles with light natural oak HERRINGBONE parquet, matte, in correct perspective, narrow planks, same floor plane.
+- MIRROR: same mirror, same position, size and outline, but its backlight glow becomes NEUTRAL WHITE (about 4000 K), soft, not yellow or orange.
+- LAMPS: replace the two wall sconces with two round ribbed white rice-paper lantern pendants hanging from thin cords at about the same places (left and right of the mirror, near the top of the picture), softly lit, warm white. They must not cover the mirror.
+- SHELF: same shelf in the same place, in walnut, with a few mid-century ceramics in terracotta, ochre and cream.
+- Overall ambience warm and natural, bright, photographic.
+
+KEEP EXACTLY as in the first image, pixel-aligned, nothing moves:
+- Framing, crop, camera and perspective, 3:2 landscape.
+- The black-framed window on the left with the green foliage outside, and its sill.
+- The line where the back wall meets the floor, at the same position and angle.
+- The dappled sunlight patches falling from the window on the wall, the towel and the floor: same places, shapes, direction and strength, now visible on the new tiles, panels and parquet.
+- The towel bar with the cream towel, and the plant with its leaves and its cream pot: same position, size and outline.
+
+The wall and floor below the mirror must stay EMPTY: no vanity cabinet, no washbasin, no faucet, no shadow of them, no other object. No people, text or watermark. No depth-of-field blur, vignetting, heavy grain, lens flare or HDR look. Professional architectural photograph.

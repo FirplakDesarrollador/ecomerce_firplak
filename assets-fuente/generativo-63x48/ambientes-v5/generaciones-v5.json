@@ -132,5 +132,126 @@
    },
    "resultado": "NO APTO: la silueta exterior coincide (~1 px), pero la IA redibuja el interior del Oslo (forma y borde de la poceta, posición del desagüe, canto frontal redondeado) y agrisa el blanco. Cambia el producto; las capas de producto siguen siendo render PBR."
   }
- ]
+ ],
+ "midcentury": {
+  "fecha": "2026-12-18",
+  "modelo": "gpt_image_2_6 (high, 2k, 3:2)",
+  "gasto_total": 6,
+  "referencias": [
+   "fondo Moderno publicado (v5-ambiente-moderno.5dfca9047914.webp): cámara, ventana y cáusticas",
+   "referente mid-century del usuario (solo estilo) en el intento 1; intento 1 como estilo en el intento 2"
+  ],
+  "trabajos": [
+   {
+    "intento": 1,
+    "job_id": "d16f281f-a6eb-43cb-b477-171eec59f70a",
+    "cargo": 2,
+    "archivo": "generados/midcentury/intento1-d16f281f.png",
+    "resultado": "Descartado: roble más oscuro que el referente y unión pared-piso desviada a la izquierda"
+   },
+   {
+    "intento": 2,
+    "job_id": "4273b20f-0601-4fae-8d6e-704470160a69",
+    "cargo": 2,
+    "archivo": "generados/midcentury/intento2-4273b20f.png",
+    "resultado": "Reemplazado por el intento 3: ventana, toalla, matera, planta y espejo a 0-1,4 px del Moderno; unión pared-piso hasta 43 px, corregida por deformación a 1,2 px (agregar-ambiente-ia-v5.py)"
+   },
+   {
+    "intento": 3,
+    "job_id": "9194820c-bd28-41b0-860e-b889b980ee0a",
+    "cargo": 2,
+    "archivo": "generados/midcentury/intento3-9194820c.png",
+    "motivo": "Ajustes del usuario 2026-12-18: ficus pandurata, olivo en la ventana, espejo orgánico con LED, sin repisa, luz más neutra, azulejo ordenado 20x20",
+    "resultado": "Usado. La IA no respetó la retícula guía: el azulejo se repuso a 20x20 real con azulejo-20x20-midcentury-v5.py (intento3-azulejo-20x20.png)"
+   }
+  ],
+  "aprobacion": "PENDIENTE de revisión del usuario"
+ },
+ "basico-elevado-48x43": {
+  "fecha": "2026-12-18",
+  "modelo": "gpt_image_2_6 (high, 2k, 3:2)",
+  "gasto_total": 10,
+  "uso": "La IA solo aporta la luz (cociente); forma, veta, manija y tapón salen del render 3D de Fusion",
+  "trabajos": [
+   {
+    "capa": "basico-elevado-48x43-tauari (base de luz de los otros 4 acabados)",
+    "job_id": "4efc4052-1502-46f3-8c70-f6f63c935f1b",
+    "cargo": 2,
+    "archivo": "generados/chatgpt-piloto/muebles/basico-elevado-48x43-tauari/ia.png",
+    "resultado": "Usado: silueta 2,87 px, halo 0,106"
+   },
+   {
+    "capa": "oslo-48x43",
+    "job_id": "f92a4f35-d84b-4af9-84d9-f4016cb8f068",
+    "cargo": 2,
+    "archivo": "generados/chatgpt-piloto/lavamanos/oslo-48x43/ia.png",
+    "resultado": "Usado: dE 2,22"
+   },
+   {
+    "capa": "siena-48x43",
+    "job_id": "fbba559d-5090-44bb-930a-dae69eb366c4",
+    "cargo": 2,
+    "archivo": "generados/chatgpt-piloto/lavamanos/siena-48x43/ia.png",
+    "resultado": "Usado: dE 1,96"
+   },
+   {
+    "capa": "rio-48x43",
+    "job_id": "f3ebb25f-ec85-4874-b9bf-2f66eba8ebdd",
+    "cargo": 2,
+    "archivo": "generados/chatgpt-piloto/lavamanos/rio-48x43/ia.png",
+    "resultado": "Usado: dE 2,64"
+   },
+   {
+    "capa": "quadratto-48x43",
+    "job_id": "999336a8-8fc5-4cd2-bbfe-2b2dffa0fc5c",
+    "cargo": 2,
+    "archivo": "generados/chatgpt-piloto/lavamanos/quadratto-48x43/ia.png",
+    "resultado": "Usado: dE 2,79"
+   }
+  ],
+  "aprobacion": "PENDIENTE de revisión del usuario"
+ },
+ "industrial": {
+  "fecha": "2026-12-18",
+  "modelo": "gpt_image_2_6 (high, 2k, 3:2)",
+  "gasto_total": 4,
+  "referencias": [
+   "fondo Moderno publicado (v5-ambiente-moderno.5dfca9047914.webp)",
+   "guías de geometría de la división y del enchape (generados/industrial/guia*.png)",
+   "referente industrial del usuario (solo estilo)"
+  ],
+  "trabajos": [
+   {
+    "intento": 1,
+    "job_id": "5a347e28-357f-4d9c-b9f1-6448ee37bc3d",
+    "cargo": 2,
+    "archivo": "generados/industrial/intento1-5a347e28.png",
+    "resultado": "Estilo correcto; hiladas y unión pared-piso con poca inclinación. Se usan su ventana y su toalla (a 0-1 px del Moderno)"
+   },
+   {
+    "intento": 2,
+    "job_id": "44c0c444-5e9b-4bda-bce0-81ee712b886a",
+    "cargo": 2,
+    "archivo": "generados/industrial/intento2-44c0c444.png",
+    "resultado": "Usado: pared, piso y división; enderezado con enderezar-industrial-v5.py (unión a 2 px)"
+   }
+  ],
+  "aprobacion": "PENDIENTE de revisión del usuario"
+ },
+ "macao-class-48x43": {
+  "fecha": "2026-12-18",
+  "modelo": "gpt_image_2_6 (high, 2k, 3:2)",
+  "gasto_total": 2,
+  "uso": "La IA solo aporta la luz (cociente); forma, veta y color salen del render 3D de Fusion. Lavamanos y grifería: los ya publicados del Básico elevado 48x43",
+  "trabajos": [
+   {
+    "capa": "macao-class-48x43-tauari (base de luz de los otros 4 acabados)",
+    "job_id": "15bc273f-1904-45c0-ba62-a92731983d0a",
+    "cargo": 2,
+    "archivo": "generados/chatgpt-piloto/muebles/macao-class-48x43-tauari/ia.png",
+    "resultado": "Usado: silueta 2,87 px, halo 0,131"
+   }
+  ],
+  "aprobacion": "PENDIENTE de revisión del usuario"
+ }
 }

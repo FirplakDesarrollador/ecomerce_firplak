@@ -71,6 +71,30 @@
       "veta": "hdr",
       "veta_nota": "Regla de vetas según HDR (flujo 87890707, tarea Preparar y aprobar el acabado nuevo) y pedido del usuario 2026-12-14 para Nola: laterales vertical; frente, puerta, cajones, base y refuerzos horizontal. uv_veta_hdr() en render-capas-v4.py.",
       "ajuste_color": {"roughness_veta": [0.34, 0.64], "bump_fuerza": 0.22, "coat": 0.12}
+    },
+    "bali": {
+      "nombre": "Bali",
+      "textura": "public/images/muebles/vitelli-63/acabados/bali.webp",
+      "fuente": "Textura entregada por el usuario el 2026-12-18 (Mali - bali.jpg; copia en assets-fuente/generativo-63x48/acabados/bali-referencia-usuario-2026-12-18.jpg, sha256 ca162f32). Recorte cuadrado central girado 90° para dejar la veta horizontal",
+      "escenas": ["v5"],
+      "veta": "hdr",
+      "ajuste_color": {"roughness_veta": [0.34, 0.64], "bump_fuerza": 0.22, "coat": 0.12}
+    },
+    "tambo": {
+      "nombre": "Tambo",
+      "textura": "public/images/muebles/vitelli-63/acabados/tambo.webp",
+      "fuente": "Textura entregada por el usuario el 2026-12-18 (tambo o mitte.jpg; copia en assets-fuente/generativo-63x48/acabados/tambo-referencia-usuario-2026-12-18.jpg, sha256 f4b60c96). Recorte cuadrado central girado 90° para dejar la veta horizontal",
+      "escenas": ["v5"],
+      "veta": "hdr",
+      "ajuste_color": {"roughness_veta": [0.34, 0.64], "bump_fuerza": 0.22, "coat": 0.12}
+    },
+    "blanco-calido": {
+      "nombre": "Blanco cálido",
+      "textura": "public/images/muebles/vitelli-63/acabados/blanco-calido.webp",
+      "fuente": "Textura entregada por el usuario el 2026-12-18 (candelaria blanco.jpg; copia en assets-fuente/generativo-63x48/acabados/blanco-calido-referencia-usuario-2026-12-18.jpg, sha256 8e3735c9). Recorte cuadrado central girado 90° para dejar la veta horizontal",
+      "escenas": ["v5"],
+      "veta": "hdr",
+      "ajuste_color": {"rgb_mult": [0.86, 0.86, 0.86], "roughness_veta": [0.34, 0.64], "bump_fuerza": 0.22, "coat": 0.12}
     }
   },
   "griferia": {
@@ -84,13 +108,13 @@
       "nombre": "Negro",
       "material": "GLB",
       "muestra_srgb": [37, 30, 20],
-      "lavamanos": ["oslo", "genova", "bari", "oslo-48x38"],
+      "lavamanos": ["oslo", "genova", "bari", "oslo-48x38", "oslo-48x43", "siena-48x43", "rio-48x43", "quadratto-48x43"],
       "fuente": "Grifería publicada en la Opción F (capa IA aprobada, migrada sin IA el 2026-12-14)."
     },
     "cromo": {
       "nombre": "Cromo",
       "material": {"base": [0.9, 0.9, 0.9], "metalico": 1.0, "rugosidad": 0.05},
-      "lavamanos": ["oslo", "genova", "bari", "oslo-48x38"],
+      "lavamanos": ["oslo", "genova", "bari", "oslo-48x38", "oslo-48x43", "siena-48x43", "rio-48x43", "quadratto-48x43"],
       "fuente": "Oslo, Génova y Bari: grifería Cromo en el catálogo comercial de la vista (components/banos-muebles/opcion-f/catalogoOpcionD.ts). Oslo 48x38: prueba pedida por el usuario 2026-12-14, oferta comercial sin verificar. Material = `Cromo` de render-en-ambiente.py."
     }
   },
@@ -110,6 +134,12 @@
       "escenas": ["v5"],
       "poceta_limites_m": {"x_min": -0.234, "x_max": 0.234, "y_min": -0.371, "y_max": 0.0},
       "nota": "Medida 48x38 (2026-12-11), solo escena v5. El mueble de corte se ancla al plano de contacto de tapa-48 (centro X, espalda contra la pared y tapa a la misma altura): escala real en el mismo sitio. Sus lavamanos se renderizan con este mueble como holdout."
+    },
+    "tapa-43": {
+      "mueble_corte": "basico-elevado-48x43",
+      "escenas": ["v5"],
+      "poceta_limites_m": {"x_min": -0.219, "x_max": 0.219, "y_min": -0.391, "y_max": -0.015},
+      "nota": "Medida 48x43 (2026-12-18), solo escena v5. Carcasa de 468 x 407 mm anclada al plano de contacto de tapa-48. Los límites son las caras interiores de laterales y refuerzos: la poceta no los cruza."
     }
   },
   "muebles": [
@@ -163,6 +193,48 @@
       "estados": ["cerrado"]
     },
     {
+      "id": "basico-elevado-48x43",
+      "nombre": "Básico elevado",
+      "descripcion": "Elevado · dos puertas",
+      "medida": "48x43",
+      "escenas": ["v5"],
+      "fuente": {
+        "tipo": "stl",
+        "archivo": "assets-fuente/banos-ia/modelos-3d/muebles/basico-elevado-48x43/basico-elevado-48x43-completo.stl",
+        "arriba": "Z",
+        "unidades": "mm",
+        "escala": 0.001,
+        "veta": "hdr",
+        "veta_puertas": "vertical",
+        "manija": {"nombre": "Grafito", "rgb": [0.3, 0.3, 0.31], "rugosidad": 0.36},
+        "ensamble": "assets-fuente/banos-ia/modelos-3d/muebles/basico-elevado-48x43/ensamble.json",
+        "fusion": "PRG HUAHUA MBL BASICO ELEVADO 48X43 v4 (2026-06-19), exportado 2026-12-18"
+      },
+      "grupo_corte": "tapa-43",
+      "acabados": ["tauari", "bali", "nola", "tambo", "blanco-calido"],
+      "estados": ["cerrado"]
+    },
+    {
+      "id": "macao-class-48x43",
+      "nombre": "Macao Class",
+      "descripcion": "Elevado · dos puertas y cajón",
+      "medida": "48x43",
+      "escenas": ["v5"],
+      "fuente": {
+        "tipo": "stl",
+        "archivo": "assets-fuente/banos-ia/modelos-3d/muebles/macao-class-48x43/macao-class-48x43-completo.stl",
+        "arriba": "Z",
+        "unidades": "mm",
+        "escala": 0.001,
+        "veta": "hdr",
+        "ensamble": "assets-fuente/banos-ia/modelos-3d/muebles/macao-class-48x43/ensamble.json",
+        "fusion": "Mueble Macao de 48x43 CLASS v6 (2026-10-14), exportado 2026-12-18"
+      },
+      "grupo_corte": "tapa-43",
+      "acabados": ["tauari", "bali", "nola", "tambo", "blanco-calido"],
+      "estados": ["cerrado"]
+    },
+    {
       "id": "basico-elevado-48x38",
       "nombre": "Básico elevado",
       "descripcion": "Elevado · una puerta",
@@ -197,7 +269,11 @@
     {"id": "trentino", "nombre": "Trentino", "forma": "Poceta con desagüe a la vista", "fuente": {"tipo": "stl", "archivo": "assets-fuente/banos-ia/modelos-3d/lavamanos/trentino-63x48.stl", "arriba": "Y"}},
     {"id": "quadratto", "nombre": "Quadratto", "forma": "Poceta ovalada · blanco", "fuente": {"tipo": "stl", "archivo": "assets-fuente/banos-ia/modelos-3d/lavamanos/quadratto-63x48.stl", "arriba": "Y"}},
     {"id": "eco", "nombre": "Eco", "forma": "Poceta ovalada · blanco", "grupo_corte": "tapa-48x38", "escenas": ["v4"], "fuente": {"tipo": "stl", "archivo": "assets-fuente/banos-ia/modelos-3d/lavamanos/eco-48x38.stl", "arriba": "Y", "tapon": "assets-fuente/banos-ia/modelos-3d/lavamanos-con-tapon/eco-48x38-tapon.stl"}},
-    {"id": "oslo-48x38", "nombre": "Oslo", "forma": "Poceta rectangular", "medida": "48x38", "grupo_corte": "tapa-38", "escenas": ["v5"], "fuente": {"tipo": "stl", "archivo": "assets-fuente/banos-ia/modelos-3d/lavamanos/oslo-48x38.stl", "arriba": "Z", "fusion": "Oslo 48x38 REAL (Lavamanos/Oslo/Oslo 48x38); con tapón: Oslo 48x38 REAL ens"}}
+    {"id": "oslo-48x38", "nombre": "Oslo", "forma": "Poceta rectangular", "medida": "48x38", "grupo_corte": "tapa-38", "escenas": ["v5"], "fuente": {"tipo": "stl", "archivo": "assets-fuente/banos-ia/modelos-3d/lavamanos/oslo-48x38.stl", "arriba": "Z", "fusion": "Oslo 48x38 REAL (Lavamanos/Oslo/Oslo 48x38); con tapón: Oslo 48x38 REAL ens"}},
+    {"id": "oslo-48x43", "nombre": "Oslo", "forma": "Poceta rectangular", "medida": "48x43", "grupo_corte": "tapa-43", "escenas": ["v5"], "fuente": {"tipo": "stl", "archivo": "assets-fuente/banos-ia/modelos-3d/lavamanos/oslo-48x43.stl", "arriba": "Y", "fusion": "Lavamanos Oslo 48x43 v5"}},
+    {"id": "siena-48x43", "nombre": "Siena", "forma": "Poceta de frente curvo", "medida": "48x43", "grupo_corte": "tapa-43", "escenas": ["v5"], "fuente": {"tipo": "stl", "archivo": "assets-fuente/banos-ia/modelos-3d/lavamanos/siena-48x43.stl", "arriba": "Y", "fusion": "Lavamanos siena 48x43 v3"}},
+    {"id": "rio-48x43", "nombre": "Río", "forma": "Poceta ovalada amplia", "medida": "48x43", "grupo_corte": "tapa-43", "escenas": ["v5"], "fuente": {"tipo": "stl", "archivo": "assets-fuente/banos-ia/modelos-3d/lavamanos/rio-48x43.stl", "arriba": "Y", "fusion": "Lavamanos combinados 48x43 v1 > Lavamanos Rio 48x43"}},
+    {"id": "quadratto-48x43", "nombre": "Quadratto", "forma": "Poceta ovalada · blanco", "medida": "48x43", "grupo_corte": "tapa-43", "escenas": ["v5"], "fuente": {"tipo": "stl", "archivo": "assets-fuente/banos-ia/modelos-3d/lavamanos/quadratto-48x43.stl", "arriba": "Y", "fusion": "Lavamanos Quadratto 48x43 REAL v8"}}
   ],
   "cruces": [
     {"mueble": "vitelli", "lavamanos": "oslo", "acabado": "soder", "estado": "cerrado", "fuente": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3"},
@@ -242,7 +318,47 @@
     {"mueble": "tiziano", "lavamanos": "siena", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, LAVAMANOS SIENA + MUEBLE TIZIANO 63X48, consultado 2026-11-23; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"},
     {"mueble": "tiziano", "lavamanos": "trentino", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, LAVAMANOS TRENTINO + MUEBLE TIZIANO 63X48, consultado 2026-11-23; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"},
     {"mueble": "tiziano", "lavamanos": "quadratto", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, LAVAMANOS QUADRATTO + MUEBLE TIZIANO 63X48, consultado 2026-11-24; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"},
-    {"mueble": "basico-elevado-48x38", "lavamanos": "oslo-48x38", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "Confirmado por el usuario (Mercadeo) 2026-12-11; firplak.com vende el mueble en Nola; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"}
+    {"mueble": "basico-elevado-48x38", "lavamanos": "oslo-48x38", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "Confirmado por el usuario (Mercadeo) 2026-12-11; firplak.com vende el mueble en Nola; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"},
+    {"mueble": "basico-elevado-48x43", "lavamanos": "oslo-48x43", "acabado": "tauari", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18; firplak.com vende Oslo 48x43 con el Básico elevado sin manijas 48x43"},
+    {"mueble": "basico-elevado-48x43", "lavamanos": "siena-48x43", "acabado": "tauari", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18; firplak.com, COMBO LAVAMANOS SIENA + MUEBLE BÁSICO ELEVADO 48X43cm"},
+    {"mueble": "basico-elevado-48x43", "lavamanos": "rio-48x43", "acabado": "tauari", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS RIO + MUEBLE BÁSICO ELEVADO 48X43cm"},
+    {"mueble": "basico-elevado-48x43", "lavamanos": "quadratto-48x43", "acabado": "tauari", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS QUADRATTO + MUEBLE BÁSICO ELEVADO 48X43cm"},
+    {"mueble": "basico-elevado-48x43", "lavamanos": "oslo-48x43", "acabado": "bali", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18; firplak.com vende Oslo 48x43 con el Básico elevado sin manijas 48x43"},
+    {"mueble": "basico-elevado-48x43", "lavamanos": "siena-48x43", "acabado": "bali", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18; firplak.com, COMBO LAVAMANOS SIENA + MUEBLE BÁSICO ELEVADO 48X43cm"},
+    {"mueble": "basico-elevado-48x43", "lavamanos": "rio-48x43", "acabado": "bali", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS RIO + MUEBLE BÁSICO ELEVADO 48X43cm"},
+    {"mueble": "basico-elevado-48x43", "lavamanos": "quadratto-48x43", "acabado": "bali", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS QUADRATTO + MUEBLE BÁSICO ELEVADO 48X43cm"},
+    {"mueble": "basico-elevado-48x43", "lavamanos": "oslo-48x43", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18; firplak.com vende Oslo 48x43 con el Básico elevado sin manijas 48x43"},
+    {"mueble": "basico-elevado-48x43", "lavamanos": "siena-48x43", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18; firplak.com, COMBO LAVAMANOS SIENA + MUEBLE BÁSICO ELEVADO 48X43cm"},
+    {"mueble": "basico-elevado-48x43", "lavamanos": "rio-48x43", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS RIO + MUEBLE BÁSICO ELEVADO 48X43cm"},
+    {"mueble": "basico-elevado-48x43", "lavamanos": "quadratto-48x43", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS QUADRATTO + MUEBLE BÁSICO ELEVADO 48X43cm"},
+    {"mueble": "basico-elevado-48x43", "lavamanos": "oslo-48x43", "acabado": "tambo", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18; firplak.com vende Oslo 48x43 con el Básico elevado sin manijas 48x43"},
+    {"mueble": "basico-elevado-48x43", "lavamanos": "siena-48x43", "acabado": "tambo", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18; firplak.com, COMBO LAVAMANOS SIENA + MUEBLE BÁSICO ELEVADO 48X43cm"},
+    {"mueble": "basico-elevado-48x43", "lavamanos": "rio-48x43", "acabado": "tambo", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS RIO + MUEBLE BÁSICO ELEVADO 48X43cm"},
+    {"mueble": "basico-elevado-48x43", "lavamanos": "quadratto-48x43", "acabado": "tambo", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS QUADRATTO + MUEBLE BÁSICO ELEVADO 48X43cm"},
+    {"mueble": "basico-elevado-48x43", "lavamanos": "oslo-48x43", "acabado": "blanco-calido", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18; firplak.com vende Oslo 48x43 con el Básico elevado sin manijas 48x43"},
+    {"mueble": "basico-elevado-48x43", "lavamanos": "siena-48x43", "acabado": "blanco-calido", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18; firplak.com, COMBO LAVAMANOS SIENA + MUEBLE BÁSICO ELEVADO 48X43cm"},
+    {"mueble": "basico-elevado-48x43", "lavamanos": "rio-48x43", "acabado": "blanco-calido", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS RIO + MUEBLE BÁSICO ELEVADO 48X43cm"},
+    {"mueble": "basico-elevado-48x43", "lavamanos": "quadratto-48x43", "acabado": "blanco-calido", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS QUADRATTO + MUEBLE BÁSICO ELEVADO 48X43cm"},
+    {"mueble": "macao-class-48x43", "lavamanos": "oslo-48x43", "acabado": "tauari", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43); firplak.com, COMBO LAVAMANOS OSLO + MUEBLE MACAO CLASS 48X43cm, vendido en este acabado"},
+    {"mueble": "macao-class-48x43", "lavamanos": "siena-48x43", "acabado": "tauari", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43)"},
+    {"mueble": "macao-class-48x43", "lavamanos": "rio-48x43", "acabado": "tauari", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43)"},
+    {"mueble": "macao-class-48x43", "lavamanos": "quadratto-48x43", "acabado": "tauari", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43)"},
+    {"mueble": "macao-class-48x43", "lavamanos": "oslo-48x43", "acabado": "bali", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43); firplak.com, COMBO LAVAMANOS OSLO + MUEBLE MACAO CLASS 48X43cm, vendido en este acabado"},
+    {"mueble": "macao-class-48x43", "lavamanos": "siena-48x43", "acabado": "bali", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43)"},
+    {"mueble": "macao-class-48x43", "lavamanos": "rio-48x43", "acabado": "bali", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43)"},
+    {"mueble": "macao-class-48x43", "lavamanos": "quadratto-48x43", "acabado": "bali", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43)"},
+    {"mueble": "macao-class-48x43", "lavamanos": "oslo-48x43", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43); firplak.com, COMBO LAVAMANOS OSLO + MUEBLE MACAO CLASS 48X43cm, vendido en este acabado"},
+    {"mueble": "macao-class-48x43", "lavamanos": "siena-48x43", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43)"},
+    {"mueble": "macao-class-48x43", "lavamanos": "rio-48x43", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43)"},
+    {"mueble": "macao-class-48x43", "lavamanos": "quadratto-48x43", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43)"},
+    {"mueble": "macao-class-48x43", "lavamanos": "oslo-48x43", "acabado": "tambo", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43); firplak.com, COMBO LAVAMANOS OSLO + MUEBLE MACAO CLASS 48X43cm, vendido en este acabado"},
+    {"mueble": "macao-class-48x43", "lavamanos": "siena-48x43", "acabado": "tambo", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43)"},
+    {"mueble": "macao-class-48x43", "lavamanos": "rio-48x43", "acabado": "tambo", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43)"},
+    {"mueble": "macao-class-48x43", "lavamanos": "quadratto-48x43", "acabado": "tambo", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43)"},
+    {"mueble": "macao-class-48x43", "lavamanos": "oslo-48x43", "acabado": "blanco-calido", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43); firplak.com, COMBO LAVAMANOS OSLO + MUEBLE MACAO CLASS 48X43cm, vendido en este acabado"},
+    {"mueble": "macao-class-48x43", "lavamanos": "siena-48x43", "acabado": "blanco-calido", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43)"},
+    {"mueble": "macao-class-48x43", "lavamanos": "rio-48x43", "acabado": "blanco-calido", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43)"},
+    {"mueble": "macao-class-48x43", "lavamanos": "quadratto-48x43", "acabado": "blanco-calido", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43)"}
   ],
   "no_ofrecidos": [
     {"mueble": "vitelli", "lavamanos": "quadratto", "motivo": "Decisión del usuario 2026-11-24"},
@@ -251,6 +367,6 @@
   "compatibilidad_resumen": "Matriz de compatibilidad BAÑOS 2025, páginas 1, 3 y 4; Bari, Siena, Trentino y Quadratto: firplak.com (ver fuente por cruce)",
   "publicacion": {
     "sombra_k": 0.62,
-    "casos_contorno": [["vitelli", "oslo"], ["vitelli", "genova"], ["tiziano", "genova"], ["tiziano", "quadratto"], ["vitelli", "siena"], ["basico-elevado-48x38", "eco"], ["basico-elevado-48x38", "oslo-48x38"]]
+    "casos_contorno": [["vitelli", "oslo"], ["vitelli", "genova"], ["tiziano", "genova"], ["tiziano", "quadratto"], ["vitelli", "siena"], ["basico-elevado-48x38", "eco"], ["basico-elevado-48x38", "oslo-48x38"], ["basico-elevado-48x43", "oslo-48x43"], ["macao-class-48x43", "oslo-48x43"]]
   }
 }

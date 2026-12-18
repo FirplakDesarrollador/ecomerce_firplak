@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { MEDIDAS_D, MUEBLES_D, LAVAMANOS_D, lavamanosDe, medidaDeMueble, mueblesDeMedida } from '../components/banos-muebles/opcion-f/catalogoOpcionD';
+import { ACABADOS_D, MEDIDAS_D, MUEBLES_D, LAVAMANOS_D, lavamanosDe, medidaDeMueble, mueblesDeMedida } from '../components/banos-muebles/opcion-f/catalogoOpcionD';
 import { leerSeleccionD, nombresD, sorprenderD } from '../components/banos-muebles/opcion-f/opcionDLogica';
 
 // Opción F: el selector de medida sale del manifiesto v5 (cabinet_info.medida y basins.*.medida).
@@ -26,6 +26,17 @@ describe('Opción F · selector de medida', () => {
     expect(n.lavamanos.medida).toBe('48 × 38 cm');
     expect(n.mueble.medida).toBe('48 × 38 cm');
     expect(LAVAMANOS_D.find((l) => l.id === 'oslo')?.medida).toBe('63 × 48 cm');
+  });
+
+  it.each(['basico-elevado-48x43', 'macao-class-48x43'])('48 × 43: %s con 4 lavamanos y 5 acabados, todos con muestra', (mueble) => {
+    expect(mueblesDeMedida('48x43').map((m) => m.id)).toEqual(['basico-elevado-48x43', 'macao-class-48x43']);
+    expect(lavamanosDe(mueble).map((l) => l.id).sort()).toEqual(['oslo-48x43', 'quadratto-48x43', 'rio-48x43', 'siena-48x43']);
+    for (const acabado of ['tauari', 'bali', 'nola', 'tambo', 'blanco-calido']) {
+      expect(ACABADOS_D.some((a) => a.id === acabado)).toBe(true);
+      const sel = leerSeleccionD(`?mueble=${mueble}&lavamanos=siena-48x43&acabado=${acabado}`);
+      expect(sel).toEqual({ mueble, lavamanos: 'siena-48x43', acabado });
+      expect(nombresD(sel).mueble.medida).toBe('48 × 43 cm');
+    }
   });
 
   it('Sorpréndeme no cambia de medida', () => {

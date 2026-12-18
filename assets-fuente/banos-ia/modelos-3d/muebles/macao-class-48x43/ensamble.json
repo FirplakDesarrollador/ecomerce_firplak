@@ -1,0 +1,105 @@
+{
+ "producto_web": "MUEBLE MACAO CLASS 48x43cm",
+ "fuente_fusion": "Mueble Macao de 48x43 CLASS v6 (2026-10-14, carpeta Muebles/MBL MACAO CLASS 48X43), urn:adsk.wipprod:dm.lineage:IOrVtcaoQvKMHLeoo77dhA. Es la versión más reciente; el otro documento de la carpeta (… CLASS PRG HUAHUA v8, 2026-03-05) tiene las mismas piezas en las mismas medidas",
+ "exportado": "2026-12-18 vía MCP de Fusion, STL binario por pieza (malla alta), mm, Z arriba, frente hacia -Y; X centrado en la carcasa, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición",
+ "traslacion_desde_fusion_mm": [
+  0.0,
+  -465.0,
+  -78.5
+ ],
+ "dimensiones_mm": {
+  "ancho_x": 474.0,
+  "fondo_y": 424.0,
+  "alto_z": 570.0
+ },
+ "tapa_z_mm": 570.0,
+ "completo": "macao-class-48x43-completo.stl",
+ "completo_sha256": "e05938fc118d2e509a25854a264d6712267e3e614f129cc47265dee2c85b4084",
+ "piezas": {
+  "base-macao-class-48x43.stl": {
+   "pieza_fusion": "A- BASE:1",
+   "grupo": "acabado",
+   "triangulos": 492,
+   "sha256": "79095ec592c80d49eade4932070f9646dad56e3ee5351042e4023c8719bc8c15"
+  },
+  "lat-der-macao-class-48x43.stl": {
+   "pieza_fusion": "B- LAT DER:1",
+   "grupo": "acabado",
+   "triangulos": 1242,
+   "sha256": "f357e1f7defdd2bccec79f8d3d6796f7d8bff033e0abf2e8fa1c081765734511"
+  },
+  "lat-izq-macao-class-48x43.stl": {
+   "pieza_fusion": "C- LAT IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 1196,
+   "sha256": "4fcdcaa851e94c0164e409ccf103fd68f2124ce99f2767cb59755baee7ee185b"
+  },
+  "ref-del-macao-class-48x43.stl": {
+   "pieza_fusion": "D- REF DEL:1",
+   "grupo": "acabado",
+   "triangulos": 284,
+   "sha256": "22f39a52083c25792dab2257410add74c6d156ec07a344ac4fba85652bd07e3f"
+  },
+  "ref-trasero-macao-class-48x43.stl": {
+   "pieza_fusion": "E- REF TRAS:1",
+   "grupo": "acabado",
+   "triangulos": 704,
+   "sha256": "565ece105342401ef7624e4c8a15d87cc26e0efeb63a6fb57809dfc2af4edc57"
+  },
+  "entrepano-macao-class-48x43.stl": {
+   "pieza_fusion": "F- ENTR:1",
+   "grupo": "acabado",
+   "triangulos": 1060,
+   "sha256": "d97e1c14f5b4806911e08a80b85e78b3fcc521bb58e6a19139ca9aaa23cf8991"
+  },
+  "lat-caj-der-macao-class-48x43.stl": {
+   "pieza_fusion": "G- LAT CAJ DER:1",
+   "grupo": "acabado",
+   "triangulos": 664,
+   "sha256": "08d5b4d577fe9bd19d0ad129e9bfc0f2d26aea66becdc7d4b0395c71cd350eb0"
+  },
+  "lat-caj-izq-macao-class-48x43.stl": {
+   "pieza_fusion": "H- LAT CAJ IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 664,
+   "sha256": "db1bc1c40b8715d4ecbed2dbf52174ae06188717697883bf236b87192479d6f3"
+  },
+  "trasero-caj-macao-class-48x43.stl": {
+   "pieza_fusion": "I- TRAS CAJ:1",
+   "grupo": "acabado",
+   "triangulos": 12,
+   "sha256": "45339c8bf2648b7bad3dfa3884ed85c908ce8b7db49bc0be43a462779a9ff8be"
+  },
+  "gola-caj-macao-class-48x43.stl": {
+   "pieza_fusion": "J- GOLA CAJ:1",
+   "grupo": "acabado",
+   "triangulos": 592,
+   "sha256": "c388e52ac72f68170fe784844d5f81cea403e5d95daff907755ebdfdf3e7a2e6"
+  },
+  "puerta-izq-macao-class-48x43.stl": {
+   "pieza_fusion": "K- PUERTA IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 596,
+   "sha256": "35292018ac870d46d88b1d1b3a1fd9b62f84742a59d3fee36100b82e1a04a723"
+  },
+  "puerta-der-macao-class-48x43.stl": {
+   "pieza_fusion": "L- PUERTA DER:1",
+   "grupo": "acabado",
+   "triangulos": 596,
+   "sha256": "5ab0283ec7564060b9459b15930a48257464c4284ea7a3a507d07c2be1243400"
+  },
+  "parche-cajon-macao-class-48x43.stl": {
+   "pieza_fusion": "M- PARCHE CAJON:1",
+   "grupo": "acabado",
+   "triangulos": 268,
+   "sha256": "5d12ca6305b5b05af70d9c3f44525755d1c84dce711e0bf0eb6ceeed1332ad8d"
+  },
+  "fondo-caj-macao-class-48x43.stl": {
+   "pieza_fusion": "N- FONDO:1",
+   "grupo": "acabado",
+   "triangulos": 12,
+   "sha256": "aa6b3deda49a9d4c8f2060dff2c19d1b0b234e35d430e5f5e723e4507655b97a"
+  }
+ },
+ "manija": "Sin manijas: las puertas se abren por el borde inferior y el cajón por la gola (25 mm libres entre puertas y cajón), como en Fusion y en firplak.com"
+}

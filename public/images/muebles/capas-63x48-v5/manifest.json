@@ -47,7 +47,77 @@
       "shadows": {
         "vitelli": "/images/muebles/capas-63x48-v5/v5-sombra-moderno-vitelli.73808603ea44.webp",
         "tiziano": "/images/muebles/capas-63x48-v5/v5-sombra-moderno-tiziano.339d72991242.webp",
-        "basico-elevado-48x38": "/images/muebles/capas-63x48-v5/v5-sombra-moderno-basico-elevado-48x38.2e55c4cc6a57.webp"
+        "basico-elevado-48x38": "/images/muebles/capas-63x48-v5/v5-sombra-moderno-basico-elevado-48x38.2e55c4cc6a57.webp",
+        "basico-elevado-48x43": "/images/muebles/capas-63x48-v5/v5-sombra-moderno-basico-elevado-48x43.17511db01c2f.webp",
+        "macao-class-48x43": "/images/muebles/capas-63x48-v5/v5-sombra-moderno-macao-class-48x43.aea165c8f4ad.webp"
+      }
+    },
+    {
+      "id": "midcentury",
+      "nombre": "Mid-century",
+      "descripcion": "Azulejo 20x20 en tonos tierra, roble claro en espiga y espejo orgánico con luz neutra",
+      "src": "/images/muebles/capas-63x48-v5/v5-ambiente-midcentury.c1962970e8f1.webp",
+      "width": 1800,
+      "height": 1200,
+      "thumb": "/images/muebles/capas-63x48-v5/v5-ambiente-midcentury-mini.6da73c8f5e85.webp",
+      "shadows": {
+        "vitelli": "/images/muebles/capas-63x48-v5/v5-sombra-midcentury-vitelli.c1f72940c6ab.webp",
+        "tiziano": "/images/muebles/capas-63x48-v5/v5-sombra-midcentury-tiziano.b05f4065087b.webp",
+        "basico-elevado-48x38": "/images/muebles/capas-63x48-v5/v5-sombra-midcentury-basico-elevado-48x38.5b6b81726a4c.webp",
+        "basico-elevado-48x43": "/images/muebles/capas-63x48-v5/v5-sombra-midcentury-basico-elevado-48x43.10d840298d1d.webp",
+        "macao-class-48x43": "/images/muebles/capas-63x48-v5/v5-sombra-midcentury-macao-class-48x43.00c26862d97f.webp"
+      }
+    },
+    {
+      "id": "industrial",
+      "nombre": "Industrial",
+      "descripcion": "Azulejo blanco vertical, división de ducha en perfilería negra y roble grisáceo",
+      "src": "/images/muebles/capas-63x48-v5/v5-ambiente-industrial.361123b5af7e.webp",
+      "width": 1800,
+      "height": 1200,
+      "thumb": "/images/muebles/capas-63x48-v5/v5-ambiente-industrial-mini.e901a3564c48.webp",
+      "shadows": {
+        "vitelli": "/images/muebles/capas-63x48-v5/v5-sombra-industrial-vitelli.8c897010adfa.webp",
+        "tiziano": "/images/muebles/capas-63x48-v5/v5-sombra-industrial-tiziano.ae0f73f48637.webp",
+        "basico-elevado-48x38": "/images/muebles/capas-63x48-v5/v5-sombra-industrial-basico-elevado-48x38.3c9a261a5179.webp",
+        "basico-elevado-48x43": "/images/muebles/capas-63x48-v5/v5-sombra-industrial-basico-elevado-48x43.c3b4a11dc16d.webp",
+        "macao-class-48x43": "/images/muebles/capas-63x48-v5/v5-sombra-industrial-macao-class-48x43.ec2dd44c35de.webp"
+      },
+      "luz": {
+        "producto": [
+          [
+            0.9786,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0034,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0395
+          ]
+        ],
+        "lavamanos": [
+          [
+            0.4457,
+            0.5118,
+            0.0517
+          ],
+          [
+            0.148,
+            0.799,
+            0.0503
+          ],
+          [
+            0.1468,
+            0.4938,
+            0.3617
+          ]
+        ]
       }
     }
   ],
@@ -250,6 +320,186 @@
         "entrada": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/lavamanos/oslo-48x38/entrada.png"
       },
       "src_con_griferia": "/images/muebles/capas-63x48-v5/v5-lavamanos-oslo-48x38.b5c7b0494e4d.webp"
+    },
+    "oslo-48x43": {
+      "src": "/images/muebles/capas-63x48-v5/v5-lavamanos-oslo-48x43.018b1f99de5f.webp",
+      "nombre": "Oslo",
+      "forma": "Poceta rectangular",
+      "faucet": "Negro",
+      "bounds": [
+        267,
+        196,
+        1292,
+        736
+      ],
+      "medida": "48x43",
+      "piloto_ia": {
+        "medicion": {
+          "registro_px": [
+            -0.24,
+            -0.32
+          ],
+          "IA1_zonas_px": [
+            0.27,
+            0.19,
+            0.24,
+            0.24,
+            0.2,
+            0.39,
+            0.12,
+            0.52,
+            0.78
+          ],
+          "IA1_silueta_p90_px": 2.32,
+          "bordes_internos_3D_en_IA_p90_px": 2.74,
+          "bordes_internos_nuevos_frac": 0.413,
+          "IA2_dE_lavamanos": {
+            "final_vs_ia": 2.18,
+            "entrada_vs_ia": 11.07
+          },
+          "IA4_costura": {
+            "fuera": -0.064,
+            "dentro": 0.011
+          }
+        },
+        "entrada": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/lavamanos/oslo-48x43/entrada.png"
+      },
+      "src_con_griferia": "/images/muebles/capas-63x48-v5/v5-lavamanos-oslo-48x43.5fe54df235ba.webp"
+    },
+    "siena-48x43": {
+      "src": "/images/muebles/capas-63x48-v5/v5-lavamanos-siena-48x43.c20652476e0d.webp",
+      "nombre": "Siena",
+      "forma": "Poceta de frente curvo",
+      "faucet": "Negro",
+      "bounds": [
+        267,
+        203,
+        1293,
+        736
+      ],
+      "medida": "48x43",
+      "piloto_ia": {
+        "medicion": {
+          "registro_px": [
+            -0.46,
+            -0.35
+          ],
+          "IA1_zonas_px": [
+            0.77,
+            0.33,
+            0.51,
+            0.73,
+            0.21,
+            0.38,
+            0.44,
+            0.16,
+            0.3
+          ],
+          "IA1_silueta_p90_px": 2.32,
+          "bordes_internos_3D_en_IA_p90_px": 7.1,
+          "bordes_internos_nuevos_frac": 0.592,
+          "IA2_dE_lavamanos": {
+            "final_vs_ia": 1.95,
+            "entrada_vs_ia": 10.61
+          },
+          "IA4_costura": {
+            "fuera": -0.053,
+            "dentro": 0.038
+          }
+        },
+        "entrada": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/lavamanos/siena-48x43/entrada.png"
+      },
+      "src_con_griferia": "/images/muebles/capas-63x48-v5/v5-lavamanos-siena-48x43.4ab22b142ebd.webp"
+    },
+    "rio-48x43": {
+      "src": "/images/muebles/capas-63x48-v5/v5-lavamanos-rio-48x43.fab86b04917b.webp",
+      "nombre": "Río",
+      "forma": "Poceta ovalada amplia",
+      "faucet": "Negro",
+      "bounds": [
+        268,
+        223,
+        1292,
+        735
+      ],
+      "medida": "48x43",
+      "piloto_ia": {
+        "medicion": {
+          "registro_px": [
+            -0.22,
+            -0.46
+          ],
+          "IA1_zonas_px": [
+            0.78,
+            0.35,
+            0.42,
+            0.32,
+            0.47,
+            0.37,
+            0.13,
+            0.32,
+            0.15
+          ],
+          "IA1_silueta_p90_px": 2.87,
+          "bordes_internos_3D_en_IA_p90_px": 3.82,
+          "bordes_internos_nuevos_frac": 0.405,
+          "IA2_dE_lavamanos": {
+            "final_vs_ia": 2.48,
+            "entrada_vs_ia": 12.06
+          },
+          "IA4_costura": {
+            "fuera": -0.025,
+            "dentro": 0.047
+          }
+        },
+        "entrada": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/lavamanos/rio-48x43/entrada.png"
+      },
+      "src_con_griferia": "/images/muebles/capas-63x48-v5/v5-lavamanos-rio-48x43.8e5992ccda1b.webp"
+    },
+    "quadratto-48x43": {
+      "src": "/images/muebles/capas-63x48-v5/v5-lavamanos-quadratto-48x43.bbc19bb2f5a0.webp",
+      "nombre": "Quadratto",
+      "forma": "Poceta ovalada · blanco",
+      "faucet": "Negro",
+      "bounds": [
+        266,
+        209,
+        1293,
+        736
+      ],
+      "medida": "48x43",
+      "piloto_ia": {
+        "medicion": {
+          "registro_px": [
+            -0.36,
+            -0.38
+          ],
+          "IA1_zonas_px": [
+            0.79,
+            0.3,
+            0.47,
+            0.67,
+            0.19,
+            0.33,
+            0.29,
+            0.2,
+            1.08
+          ],
+          "IA1_silueta_p90_px": 1.91,
+          "bordes_internos_3D_en_IA_p90_px": 2.74,
+          "bordes_internos_nuevos_frac": 0.566,
+          "IA2_dE_lavamanos": {
+            "final_vs_ia": 2.77,
+            "entrada_vs_ia": 11.2
+          },
+          "IA4_costura": {
+            "fuera": -0.02,
+            "dentro": -0.013
+          }
+        },
+        "entrada": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/lavamanos/quadratto-48x43/entrada.png"
+      },
+      "src_con_griferia": "/images/muebles/capas-63x48-v5/v5-lavamanos-quadratto-48x43.cd7042329c78.webp"
     }
   },
   "cabinets": {
@@ -335,6 +585,129 @@
           "luz_heredada_de": "soder"
         }
       }
+    },
+    "basico-elevado-48x43": {
+      "tauari": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-tauari-cerrado.5247ea75b8c9.webp",
+          "bounds": [
+            275,
+            258,
+            1275,
+            1402
+          ],
+          "luz_heredada_de": "tauari"
+        }
+      },
+      "bali": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-bali-cerrado.6a20df7d0147.webp",
+          "bounds": [
+            275,
+            258,
+            1275,
+            1402
+          ],
+          "luz_heredada_de": "tauari"
+        }
+      },
+      "nola": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-nola-cerrado.10c2fce6ffb9.webp",
+          "bounds": [
+            275,
+            258,
+            1275,
+            1402
+          ],
+          "luz_heredada_de": "tauari"
+        }
+      },
+      "tambo": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-tambo-cerrado.da8c68643241.webp",
+          "bounds": [
+            275,
+            258,
+            1275,
+            1402
+          ],
+          "luz_heredada_de": "tauari"
+        }
+      },
+      "blanco-calido": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-blanco-calido-cerrado.897f536949da.webp",
+          "bounds": [
+            275,
+            258,
+            1275,
+            1402
+          ],
+          "luz_heredada_de": "tauari"
+        }
+      }
+    },
+    "macao-class-48x43": {
+      "tauari": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-macao-class-48x43-tauari-cerrado.d7377195932e.webp",
+          "bounds": [
+            270,
+            257,
+            1283,
+            1528
+          ]
+        }
+      },
+      "bali": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-macao-class-48x43-bali-cerrado.875577cb2737.webp",
+          "bounds": [
+            270,
+            257,
+            1283,
+            1528
+          ],
+          "luz_heredada_de": "tauari"
+        }
+      },
+      "nola": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-macao-class-48x43-nola-cerrado.a49c110cd3de.webp",
+          "bounds": [
+            270,
+            257,
+            1283,
+            1528
+          ],
+          "luz_heredada_de": "tauari"
+        }
+      },
+      "tambo": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-macao-class-48x43-tambo-cerrado.5d6ae82bfbbd.webp",
+          "bounds": [
+            270,
+            257,
+            1283,
+            1528
+          ],
+          "luz_heredada_de": "tauari"
+        }
+      },
+      "blanco-calido": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-macao-class-48x43-blanco-calido-cerrado.c4c07bc43d1e.webp",
+          "bounds": [
+            270,
+            257,
+            1283,
+            1528
+          ],
+          "luz_heredada_de": "tauari"
+        }
+      }
     }
   },
   "cabinet_info": {
@@ -352,6 +725,16 @@
       "nombre": "Básico elevado",
       "descripcion": "Elevado · una puerta",
       "medida": "48x38"
+    },
+    "basico-elevado-48x43": {
+      "nombre": "Básico elevado",
+      "descripcion": "Elevado · dos puertas",
+      "medida": "48x43"
+    },
+    "macao-class-48x43": {
+      "nombre": "Macao Class",
+      "descripcion": "Elevado · dos puertas y cajón",
+      "medida": "48x43"
     }
   },
   "finishes": {
@@ -449,6 +832,286 @@
       "acabado": "nola",
       "estado": "cerrado",
       "fuente": "Confirmado por el usuario (Mercadeo) 2026-12-11; firplak.com vende el mueble en Nola; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"
+    },
+    {
+      "mueble": "basico-elevado-48x43",
+      "lavamanos": "oslo-48x43",
+      "acabado": "tauari",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18; firplak.com vende Oslo 48x43 con el Básico elevado sin manijas 48x43"
+    },
+    {
+      "mueble": "basico-elevado-48x43",
+      "lavamanos": "siena-48x43",
+      "acabado": "tauari",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18; firplak.com, COMBO LAVAMANOS SIENA + MUEBLE BÁSICO ELEVADO 48X43cm"
+    },
+    {
+      "mueble": "basico-elevado-48x43",
+      "lavamanos": "rio-48x43",
+      "acabado": "tauari",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS RIO + MUEBLE BÁSICO ELEVADO 48X43cm"
+    },
+    {
+      "mueble": "basico-elevado-48x43",
+      "lavamanos": "quadratto-48x43",
+      "acabado": "tauari",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS QUADRATTO + MUEBLE BÁSICO ELEVADO 48X43cm"
+    },
+    {
+      "mueble": "basico-elevado-48x43",
+      "lavamanos": "oslo-48x43",
+      "acabado": "blanco-calido",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18; firplak.com vende Oslo 48x43 con el Básico elevado sin manijas 48x43"
+    },
+    {
+      "mueble": "basico-elevado-48x43",
+      "lavamanos": "siena-48x43",
+      "acabado": "blanco-calido",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18; firplak.com, COMBO LAVAMANOS SIENA + MUEBLE BÁSICO ELEVADO 48X43cm"
+    },
+    {
+      "mueble": "basico-elevado-48x43",
+      "lavamanos": "rio-48x43",
+      "acabado": "blanco-calido",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS RIO + MUEBLE BÁSICO ELEVADO 48X43cm"
+    },
+    {
+      "mueble": "basico-elevado-48x43",
+      "lavamanos": "quadratto-48x43",
+      "acabado": "blanco-calido",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS QUADRATTO + MUEBLE BÁSICO ELEVADO 48X43cm"
+    },
+    {
+      "mueble": "basico-elevado-48x43",
+      "lavamanos": "oslo-48x43",
+      "acabado": "bali",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18; firplak.com vende Oslo 48x43 con el Básico elevado sin manijas 48x43"
+    },
+    {
+      "mueble": "basico-elevado-48x43",
+      "lavamanos": "siena-48x43",
+      "acabado": "bali",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18; firplak.com, COMBO LAVAMANOS SIENA + MUEBLE BÁSICO ELEVADO 48X43cm"
+    },
+    {
+      "mueble": "basico-elevado-48x43",
+      "lavamanos": "rio-48x43",
+      "acabado": "bali",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS RIO + MUEBLE BÁSICO ELEVADO 48X43cm"
+    },
+    {
+      "mueble": "basico-elevado-48x43",
+      "lavamanos": "quadratto-48x43",
+      "acabado": "bali",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS QUADRATTO + MUEBLE BÁSICO ELEVADO 48X43cm"
+    },
+    {
+      "mueble": "basico-elevado-48x43",
+      "lavamanos": "oslo-48x43",
+      "acabado": "nola",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18; firplak.com vende Oslo 48x43 con el Básico elevado sin manijas 48x43"
+    },
+    {
+      "mueble": "basico-elevado-48x43",
+      "lavamanos": "siena-48x43",
+      "acabado": "nola",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18; firplak.com, COMBO LAVAMANOS SIENA + MUEBLE BÁSICO ELEVADO 48X43cm"
+    },
+    {
+      "mueble": "basico-elevado-48x43",
+      "lavamanos": "rio-48x43",
+      "acabado": "nola",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS RIO + MUEBLE BÁSICO ELEVADO 48X43cm"
+    },
+    {
+      "mueble": "basico-elevado-48x43",
+      "lavamanos": "quadratto-48x43",
+      "acabado": "nola",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS QUADRATTO + MUEBLE BÁSICO ELEVADO 48X43cm"
+    },
+    {
+      "mueble": "basico-elevado-48x43",
+      "lavamanos": "oslo-48x43",
+      "acabado": "tambo",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18; firplak.com vende Oslo 48x43 con el Básico elevado sin manijas 48x43"
+    },
+    {
+      "mueble": "basico-elevado-48x43",
+      "lavamanos": "siena-48x43",
+      "acabado": "tambo",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18; firplak.com, COMBO LAVAMANOS SIENA + MUEBLE BÁSICO ELEVADO 48X43cm"
+    },
+    {
+      "mueble": "basico-elevado-48x43",
+      "lavamanos": "rio-48x43",
+      "acabado": "tambo",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS RIO + MUEBLE BÁSICO ELEVADO 48X43cm"
+    },
+    {
+      "mueble": "basico-elevado-48x43",
+      "lavamanos": "quadratto-48x43",
+      "acabado": "tambo",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS QUADRATTO + MUEBLE BÁSICO ELEVADO 48X43cm"
+    },
+    {
+      "mueble": "macao-class-48x43",
+      "lavamanos": "oslo-48x43",
+      "acabado": "tauari",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43); firplak.com, COMBO LAVAMANOS OSLO + MUEBLE MACAO CLASS 48X43cm, vendido en este acabado"
+    },
+    {
+      "mueble": "macao-class-48x43",
+      "lavamanos": "siena-48x43",
+      "acabado": "tauari",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43)"
+    },
+    {
+      "mueble": "macao-class-48x43",
+      "lavamanos": "rio-48x43",
+      "acabado": "tauari",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43)"
+    },
+    {
+      "mueble": "macao-class-48x43",
+      "lavamanos": "quadratto-48x43",
+      "acabado": "tauari",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43)"
+    },
+    {
+      "mueble": "macao-class-48x43",
+      "lavamanos": "oslo-48x43",
+      "acabado": "bali",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43); firplak.com, COMBO LAVAMANOS OSLO + MUEBLE MACAO CLASS 48X43cm, vendido en este acabado"
+    },
+    {
+      "mueble": "macao-class-48x43",
+      "lavamanos": "siena-48x43",
+      "acabado": "bali",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43)"
+    },
+    {
+      "mueble": "macao-class-48x43",
+      "lavamanos": "rio-48x43",
+      "acabado": "bali",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43)"
+    },
+    {
+      "mueble": "macao-class-48x43",
+      "lavamanos": "quadratto-48x43",
+      "acabado": "bali",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43)"
+    },
+    {
+      "mueble": "macao-class-48x43",
+      "lavamanos": "oslo-48x43",
+      "acabado": "nola",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43); firplak.com, COMBO LAVAMANOS OSLO + MUEBLE MACAO CLASS 48X43cm, vendido en este acabado"
+    },
+    {
+      "mueble": "macao-class-48x43",
+      "lavamanos": "siena-48x43",
+      "acabado": "nola",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43)"
+    },
+    {
+      "mueble": "macao-class-48x43",
+      "lavamanos": "rio-48x43",
+      "acabado": "nola",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43)"
+    },
+    {
+      "mueble": "macao-class-48x43",
+      "lavamanos": "quadratto-48x43",
+      "acabado": "nola",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43)"
+    },
+    {
+      "mueble": "macao-class-48x43",
+      "lavamanos": "oslo-48x43",
+      "acabado": "tambo",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43); firplak.com, COMBO LAVAMANOS OSLO + MUEBLE MACAO CLASS 48X43cm, vendido en este acabado"
+    },
+    {
+      "mueble": "macao-class-48x43",
+      "lavamanos": "siena-48x43",
+      "acabado": "tambo",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43)"
+    },
+    {
+      "mueble": "macao-class-48x43",
+      "lavamanos": "rio-48x43",
+      "acabado": "tambo",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43)"
+    },
+    {
+      "mueble": "macao-class-48x43",
+      "lavamanos": "quadratto-48x43",
+      "acabado": "tambo",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43)"
+    },
+    {
+      "mueble": "macao-class-48x43",
+      "lavamanos": "oslo-48x43",
+      "acabado": "blanco-calido",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43); firplak.com, COMBO LAVAMANOS OSLO + MUEBLE MACAO CLASS 48X43cm, vendido en este acabado"
+    },
+    {
+      "mueble": "macao-class-48x43",
+      "lavamanos": "siena-48x43",
+      "acabado": "blanco-calido",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43)"
+    },
+    {
+      "mueble": "macao-class-48x43",
+      "lavamanos": "rio-48x43",
+      "acabado": "blanco-calido",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43)"
+    },
+    {
+      "mueble": "macao-class-48x43",
+      "lavamanos": "quadratto-48x43",
+      "acabado": "blanco-calido",
+      "estado": "cerrado",
+      "fuente": "Pedido del usuario 2026-12-18 (mismos lavamanos del Básico elevado 48x43)"
     }
   ],
   "not_offered": [
@@ -736,6 +1399,379 @@
         "dE_base_publicada_vs_render_3d": 6.01
       },
       "metodo": "luz IA heredada de la capa publicada soder (sin pase IA nuevo)"
+    },
+    "basico-elevado-48x43-tauari": {
+      "medicion": {
+        "metodo": "luz IA heredada de la capa publicada tauari (sin pase IA nuevo)",
+        "capa_base": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/muebles/basico-elevado-48x43-tauari/base-luz",
+        "desfase_capa_vs_render_px": [
+          0.0,
+          -0.0
+        ],
+        "iou_capa_vs_render": 0.9946,
+        "correlacion_detalle_capa_vs_render": 0.982,
+        "luz_por": "cociente por píxel σ1,5",
+        "luz_pct_1_50_99": [
+          [
+            0.551,
+            0.551,
+            0.551
+          ],
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.681,
+            1.78,
+            1.796
+          ]
+        ],
+        "control_dE_luz_sigma3": 0.09,
+        "control_dE_por_pixel": 0.56,
+        "control_estado": "OK",
+        "suavizado_guiado_px": 14,
+        "dE_nuevo_vs_render_3d": 4.81,
+        "dE_base_publicada_vs_render_3d": 4.99
+      },
+      "metodo": "luz IA heredada de la capa publicada tauari (sin pase IA nuevo)"
+    },
+    "basico-elevado-48x43-bali": {
+      "medicion": {
+        "metodo": "luz IA heredada de la capa publicada tauari (sin pase IA nuevo)",
+        "capa_base": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/muebles/basico-elevado-48x43-tauari/base-luz",
+        "desfase_capa_vs_render_px": [
+          0.0,
+          -0.0
+        ],
+        "iou_capa_vs_render": 0.9946,
+        "correlacion_detalle_capa_vs_render": 0.982,
+        "luz_por": "cociente por píxel σ1,5",
+        "luz_pct_1_50_99": [
+          [
+            0.551,
+            0.551,
+            0.551
+          ],
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.681,
+            1.78,
+            1.796
+          ]
+        ],
+        "control_dE_luz_sigma3": 0.09,
+        "control_dE_por_pixel": 0.56,
+        "control_estado": "OK",
+        "suavizado_guiado_px": 14,
+        "dE_nuevo_vs_render_3d": 4.83,
+        "dE_base_publicada_vs_render_3d": 4.99
+      },
+      "metodo": "luz IA heredada de la capa publicada tauari (sin pase IA nuevo)"
+    },
+    "basico-elevado-48x43-nola": {
+      "medicion": {
+        "metodo": "luz IA heredada de la capa publicada tauari (sin pase IA nuevo)",
+        "capa_base": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/muebles/basico-elevado-48x43-tauari/base-luz",
+        "desfase_capa_vs_render_px": [
+          0.0,
+          -0.0
+        ],
+        "iou_capa_vs_render": 0.9946,
+        "correlacion_detalle_capa_vs_render": 0.982,
+        "luz_por": "cociente por píxel σ1,5",
+        "luz_pct_1_50_99": [
+          [
+            0.551,
+            0.551,
+            0.551
+          ],
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.681,
+            1.78,
+            1.796
+          ]
+        ],
+        "control_dE_luz_sigma3": 0.09,
+        "control_dE_por_pixel": 0.56,
+        "control_estado": "OK",
+        "suavizado_guiado_px": 14,
+        "dE_nuevo_vs_render_3d": 3.52,
+        "dE_base_publicada_vs_render_3d": 4.99
+      },
+      "metodo": "luz IA heredada de la capa publicada tauari (sin pase IA nuevo)"
+    },
+    "basico-elevado-48x43-tambo": {
+      "medicion": {
+        "metodo": "luz IA heredada de la capa publicada tauari (sin pase IA nuevo)",
+        "capa_base": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/muebles/basico-elevado-48x43-tauari/base-luz",
+        "desfase_capa_vs_render_px": [
+          0.0,
+          -0.0
+        ],
+        "iou_capa_vs_render": 0.9946,
+        "correlacion_detalle_capa_vs_render": 0.982,
+        "luz_por": "cociente por píxel σ1,5",
+        "luz_pct_1_50_99": [
+          [
+            0.551,
+            0.551,
+            0.551
+          ],
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.681,
+            1.78,
+            1.796
+          ]
+        ],
+        "control_dE_luz_sigma3": 0.09,
+        "control_dE_por_pixel": 0.56,
+        "control_estado": "OK",
+        "suavizado_guiado_px": 14,
+        "dE_nuevo_vs_render_3d": 3.86,
+        "dE_base_publicada_vs_render_3d": 4.99
+      },
+      "metodo": "luz IA heredada de la capa publicada tauari (sin pase IA nuevo)"
+    },
+    "basico-elevado-48x43-blanco-calido": {
+      "medicion": {
+        "metodo": "luz IA heredada de la capa publicada tauari (sin pase IA nuevo)",
+        "capa_base": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/muebles/basico-elevado-48x43-tauari/base-luz",
+        "desfase_capa_vs_render_px": [
+          0.0,
+          -0.0
+        ],
+        "iou_capa_vs_render": 0.9946,
+        "correlacion_detalle_capa_vs_render": 0.982,
+        "luz_por": "cociente por píxel σ1,5",
+        "luz_pct_1_50_99": [
+          [
+            0.551,
+            0.551,
+            0.551
+          ],
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.681,
+            1.78,
+            1.796
+          ]
+        ],
+        "control_dE_luz_sigma3": 0.09,
+        "control_dE_por_pixel": 0.56,
+        "control_estado": "OK",
+        "suavizado_guiado_px": 14,
+        "dE_nuevo_vs_render_3d": 5.31,
+        "dE_base_publicada_vs_render_3d": 4.99
+      },
+      "metodo": "luz IA heredada de la capa publicada tauari (sin pase IA nuevo)"
+    },
+    "macao-class-48x43-tauari": {
+      "medicion": {
+        "registro_px": [
+          -0.25,
+          -0.13
+        ],
+        "IA1_zonas_px": [
+          0.29,
+          0.06,
+          0.11,
+          0.28,
+          0.17,
+          0.23,
+          0.33,
+          0.75,
+          0.71
+        ],
+        "IA1_silueta_mueble_p90_px": 2.87,
+        "tono_ia_vs_fondo": 0.939,
+        "IA2_dE_mueble": {
+          "final_vs_ia": 10.74,
+          "entrada_vs_ia": 13.5
+        },
+        "IA2_dE_zona_sombra": {
+          "final_vs_ia": 4.11,
+          "entrada_vs_ia": 6.24
+        },
+        "S3_contacto": {
+          "izq": 0.149,
+          "der": 0.07
+        },
+        "IA5_halo_borde": 0.131,
+        "IA5_halo_donde_px": [
+          858,
+          1181
+        ],
+        "IA5_estado": "OK"
+      },
+      "entrada": "assets-fuente/generativo-63x48/ambientes-v5/generados/chatgpt-piloto/muebles/macao-class-48x43-tauari/entrada.png"
+    },
+    "macao-class-48x43-bali": {
+      "medicion": {
+        "metodo": "luz IA heredada de la capa publicada tauari (sin pase IA nuevo)",
+        "capa_base": "/images/muebles/capas-63x48-v5/v5-macao-class-48x43-tauari-cerrado.d7377195932e.webp",
+        "desfase_capa_vs_render_px": [
+          0.0,
+          -0.0
+        ],
+        "iou_capa_vs_render": 0.9949,
+        "correlacion_detalle_capa_vs_render": 0.986,
+        "luz_por": "cociente por píxel σ1,5",
+        "luz_pct_1_50_99": [
+          [
+            0.551,
+            0.55,
+            0.551
+          ],
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.735,
+            1.797,
+            1.797
+          ]
+        ],
+        "control_dE_luz_sigma3": 0.09,
+        "control_dE_por_pixel": 0.57,
+        "control_estado": "OK",
+        "suavizado_guiado_px": 14,
+        "dE_nuevo_vs_render_3d": 5.1,
+        "dE_base_publicada_vs_render_3d": 5.22
+      },
+      "metodo": "luz IA heredada de la capa publicada tauari (sin pase IA nuevo)"
+    },
+    "macao-class-48x43-nola": {
+      "medicion": {
+        "metodo": "luz IA heredada de la capa publicada tauari (sin pase IA nuevo)",
+        "capa_base": "/images/muebles/capas-63x48-v5/v5-macao-class-48x43-tauari-cerrado.d7377195932e.webp",
+        "desfase_capa_vs_render_px": [
+          0.0,
+          -0.0
+        ],
+        "iou_capa_vs_render": 0.9949,
+        "correlacion_detalle_capa_vs_render": 0.986,
+        "luz_por": "cociente por píxel σ1,5",
+        "luz_pct_1_50_99": [
+          [
+            0.551,
+            0.55,
+            0.551
+          ],
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.735,
+            1.797,
+            1.797
+          ]
+        ],
+        "control_dE_luz_sigma3": 0.09,
+        "control_dE_por_pixel": 0.57,
+        "control_estado": "OK",
+        "suavizado_guiado_px": 14,
+        "dE_nuevo_vs_render_3d": 3.69,
+        "dE_base_publicada_vs_render_3d": 5.22
+      },
+      "metodo": "luz IA heredada de la capa publicada tauari (sin pase IA nuevo)"
+    },
+    "macao-class-48x43-tambo": {
+      "medicion": {
+        "metodo": "luz IA heredada de la capa publicada tauari (sin pase IA nuevo)",
+        "capa_base": "/images/muebles/capas-63x48-v5/v5-macao-class-48x43-tauari-cerrado.d7377195932e.webp",
+        "desfase_capa_vs_render_px": [
+          0.0,
+          -0.0
+        ],
+        "iou_capa_vs_render": 0.9949,
+        "correlacion_detalle_capa_vs_render": 0.986,
+        "luz_por": "cociente por píxel σ1,5",
+        "luz_pct_1_50_99": [
+          [
+            0.551,
+            0.55,
+            0.551
+          ],
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.735,
+            1.797,
+            1.797
+          ]
+        ],
+        "control_dE_luz_sigma3": 0.09,
+        "control_dE_por_pixel": 0.57,
+        "control_estado": "OK",
+        "suavizado_guiado_px": 14,
+        "dE_nuevo_vs_render_3d": 4.09,
+        "dE_base_publicada_vs_render_3d": 5.22
+      },
+      "metodo": "luz IA heredada de la capa publicada tauari (sin pase IA nuevo)"
+    },
+    "macao-class-48x43-blanco-calido": {
+      "medicion": {
+        "metodo": "luz IA heredada de la capa publicada tauari (sin pase IA nuevo)",
+        "capa_base": "/images/muebles/capas-63x48-v5/v5-macao-class-48x43-tauari-cerrado.d7377195932e.webp",
+        "desfase_capa_vs_render_px": [
+          0.0,
+          -0.0
+        ],
+        "iou_capa_vs_render": 0.9949,
+        "correlacion_detalle_capa_vs_render": 0.986,
+        "luz_por": "cociente por píxel σ1,5",
+        "luz_pct_1_50_99": [
+          [
+            0.551,
+            0.55,
+            0.551
+          ],
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.735,
+            1.797,
+            1.797
+          ]
+        ],
+        "control_dE_luz_sigma3": 0.09,
+        "control_dE_por_pixel": 0.57,
+        "control_estado": "OK",
+        "suavizado_guiado_px": 14,
+        "dE_nuevo_vs_render_3d": 5.59,
+        "dE_base_publicada_vs_render_3d": 5.22
+      },
+      "metodo": "luz IA heredada de la capa publicada tauari (sin pase IA nuevo)"
     }
   },
   "faucets": {
@@ -1006,6 +2042,258 @@
             "iou_contorno_vs_negro_3d": 0.9998,
             "luminancia_grifo": 0.3083,
             "luminancia_tapon": 0.5414,
+            "estado_saturacion": "APROBADO"
+          }
+        }
+      },
+      "oslo-48x43": {
+        "negro": {
+          "src": "/images/muebles/capas-63x48-v5/v5-griferia-oslo-48x43-negro.bc12fd7d3a78.webp",
+          "bounds": [
+            611,
+            73,
+            803,
+            339
+          ],
+          "grifo": [
+            611,
+            74,
+            803,
+            339
+          ],
+          "migracion": {
+            "registro_px": [
+              0.0,
+              -0.0
+            ],
+            "registro_resp": 1.0,
+            "iou_publicada_vs_3d": 1.0,
+            "huella_px": 31073,
+            "alfa_griferia_extra_px": 636,
+            "residuo_oscuro_en_lavamanos_px": 1840,
+            "kpi_producto": {
+              "cruce": "oslo-48x43 (marco de producto)",
+              "fuera_dif_max_255": 0,
+              "fuera_px_distintos": 0,
+              "dentro_dE76_medio": 0.006,
+              "dentro_dE76_p99": 0.223,
+              "dentro_fuera_borde_dE76_max": 0.376,
+              "dentro_fuera_borde_px_dE_gt3": 0
+            }
+          }
+        },
+        "cromo": {
+          "src": "/images/muebles/capas-63x48-v5/v5-griferia-oslo-48x43-cromo.dd2413b5be2e.webp",
+          "bounds": [
+            611,
+            73,
+            801,
+            337
+          ],
+          "grifo": [
+            612,
+            74,
+            801,
+            336
+          ],
+          "kpi": {
+            "registro_px": [
+              0.0,
+              -0.0
+            ],
+            "saturados_pct": 0.029,
+            "iou_contorno_vs_negro_3d": 0.9999,
+            "luminancia_grifo": 0.325,
+            "luminancia_tapon": 0.5218,
+            "estado_saturacion": "APROBADO"
+          }
+        }
+      },
+      "siena-48x43": {
+        "negro": {
+          "src": "/images/muebles/capas-63x48-v5/v5-griferia-siena-48x43-negro.7991405bbf93.webp",
+          "bounds": [
+            596,
+            69,
+            826,
+            595
+          ],
+          "grifo": [
+            596,
+            69,
+            786,
+            333
+          ],
+          "migracion": {
+            "registro_px": [
+              0.0,
+              0.0
+            ],
+            "registro_resp": 1.0,
+            "iou_publicada_vs_3d": 1.0,
+            "huella_px": 33499,
+            "alfa_griferia_extra_px": 967,
+            "residuo_oscuro_en_lavamanos_px": 3119,
+            "kpi_producto": {
+              "cruce": "siena-48x43 (marco de producto)",
+              "fuera_dif_max_255": 0,
+              "fuera_px_distintos": 0,
+              "dentro_dE76_medio": 0.006,
+              "dentro_dE76_p99": 0.277,
+              "dentro_fuera_borde_dE76_max": 0.613,
+              "dentro_fuera_borde_px_dE_gt3": 0
+            }
+          }
+        },
+        "cromo": {
+          "src": "/images/muebles/capas-63x48-v5/v5-griferia-siena-48x43-cromo.2b6eb1a878ac.webp",
+          "bounds": [
+            596,
+            69,
+            824,
+            593
+          ],
+          "grifo": [
+            597,
+            69,
+            785,
+            331
+          ],
+          "kpi": {
+            "registro_px": [
+              0.0,
+              0.0
+            ],
+            "saturados_pct": 0.037,
+            "iou_contorno_vs_negro_3d": 0.9998,
+            "luminancia_grifo": 0.3094,
+            "luminancia_tapon": 0.3711,
+            "estado_saturacion": "APROBADO"
+          }
+        }
+      },
+      "rio-48x43": {
+        "negro": {
+          "src": "/images/muebles/capas-63x48-v5/v5-griferia-rio-48x43-negro.dc4cb9cd46b7.webp",
+          "bounds": [
+            597,
+            96,
+            792,
+            589
+          ],
+          "grifo": [
+            598,
+            96,
+            788,
+            360
+          ],
+          "migracion": {
+            "registro_px": [
+              0.0,
+              0.0
+            ],
+            "registro_resp": 1.0,
+            "iou_publicada_vs_3d": 1.0,
+            "huella_px": 35444,
+            "alfa_griferia_extra_px": 1173,
+            "residuo_oscuro_en_lavamanos_px": 4587,
+            "kpi_producto": {
+              "cruce": "rio-48x43 (marco de producto)",
+              "fuera_dif_max_255": 0,
+              "fuera_px_distintos": 0,
+              "dentro_dE76_medio": 0.006,
+              "dentro_dE76_p99": 0.277,
+              "dentro_fuera_borde_dE76_max": 0.366,
+              "dentro_fuera_borde_px_dE_gt3": 0
+            }
+          }
+        },
+        "cromo": {
+          "src": "/images/muebles/capas-63x48-v5/v5-griferia-rio-48x43-cromo.ed14fc0cc1d8.webp",
+          "bounds": [
+            598,
+            96,
+            790,
+            587
+          ],
+          "grifo": [
+            598,
+            96,
+            786,
+            357
+          ],
+          "kpi": {
+            "registro_px": [
+              0.0,
+              0.0
+            ],
+            "saturados_pct": 0.026,
+            "iou_contorno_vs_negro_3d": 0.9999,
+            "luminancia_grifo": 0.3115,
+            "luminancia_tapon": 0.2788,
+            "estado_saturacion": "APROBADO"
+          }
+        }
+      },
+      "quadratto-48x43": {
+        "negro": {
+          "src": "/images/muebles/capas-63x48-v5/v5-griferia-quadratto-48x43-negro.36311148ebc3.webp",
+          "bounds": [
+            618,
+            123,
+            810,
+            610
+          ],
+          "grifo": [
+            619,
+            123,
+            810,
+            388
+          ],
+          "migracion": {
+            "registro_px": [
+              -0.0,
+              0.0
+            ],
+            "registro_resp": 1.0,
+            "iou_publicada_vs_3d": 1.0,
+            "huella_px": 31856,
+            "alfa_griferia_extra_px": 1117,
+            "residuo_oscuro_en_lavamanos_px": 1617,
+            "kpi_producto": {
+              "cruce": "quadratto-48x43 (marco de producto)",
+              "fuera_dif_max_255": 0,
+              "fuera_px_distintos": 0,
+              "dentro_dE76_medio": 0.008,
+              "dentro_dE76_p99": 0.297,
+              "dentro_fuera_borde_dE76_max": 0.376,
+              "dentro_fuera_borde_px_dE_gt3": 0
+            }
+          }
+        },
+        "cromo": {
+          "src": "/images/muebles/capas-63x48-v5/v5-griferia-quadratto-48x43-cromo.7d6bad4f4cc5.webp",
+          "bounds": [
+            619,
+            123,
+            808,
+            608
+          ],
+          "grifo": [
+            619,
+            123,
+            808,
+            385
+          ],
+          "kpi": {
+            "registro_px": [
+              -0.0,
+              0.0
+            ],
+            "saturados_pct": 0.035,
+            "iou_contorno_vs_negro_3d": 1.0,
+            "luminancia_grifo": 0.3393,
+            "luminancia_tapon": 0.5481,
             "estado_saturacion": "APROBADO"
           }
         }

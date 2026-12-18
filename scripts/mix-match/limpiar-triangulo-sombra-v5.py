@@ -10,6 +10,7 @@ manifiesto con respaldo.
 
     python scripts/mix-match/limpiar-triangulo-sombra-v5.py            # revisión (hojas antes/después)
     python scripts/mix-match/limpiar-triangulo-sombra-v5.py --publicar
+    ... --solo <mueble>   # solo ese mueble (altas nuevas); los demás no se tocan
 """
 import hashlib, io, json, shutil, sys
 from pathlib import Path
@@ -24,11 +25,14 @@ ZONA = (slice(500, 760), slice(780, 1000))  # alrededor del grifo, en el lienzo 
 
 man = json.loads((PUB / 'manifest.json').read_text(encoding='utf-8'))
 publicar = '--publicar' in sys.argv
+solo = sys.argv[sys.argv.index('--solo') + 1] if '--solo' in sys.argv else None
 (REV / 'sombra-triangulo').mkdir(parents=True, exist_ok=True)
 reporte = {}
 fondo = np.asarray(Image.open(PUB / man['environments'][0]['src'].split('/')[-1]).convert('RGB')).astype(float)
 for amb in man['environments']:
     for mid, src in amb['shadows'].items():
+        if solo and mid != solo:
+            continue
         s = np.asarray(Image.open(PUB / src.split('/')[-1]).convert('RGBA')).copy()
         a = s[..., 3]
         z = a[ZONA]

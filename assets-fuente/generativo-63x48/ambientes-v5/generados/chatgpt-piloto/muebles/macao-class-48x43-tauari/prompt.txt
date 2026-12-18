@@ -1,0 +1,10 @@
+Imagen 1: la escena a mejorar. Imagen 2: referencia aprobada de la misma escena con otro mueble (solo como guía de luz y realismo).
+
+Haz que el mueble de madera de la imagen 1 se vea como una fotografía real, iluminado igual que en la imagen 2: la misma luz de sol filtrada por las hojas que entra en diagonal desde la ventana, con sus manchas de luz y sombra pasando también sobre el costado y el frente del mueble, luz cálida, veta de madera con relieve suave, y una sombra suave y natural del mueble flotante sobre la pared y el piso, con contacto más oscuro donde el mueble se apoya en la pared.
+
+Condiciones:
+1. La forma del mueble no cambia: mismo contorno y tamaño, una franja fija arriba, dos puertas iguales sin manijas y un cajón abajo, separados por la misma ranura oscura, y las mismas uniones. No agregues manijas, tiradores, cajones ni puertas.
+2. Mismo color y veta horizontal de la madera en el frente (acabado Tauarí, madera clara); no la oscurezcas ni le cambies el tono.
+3. Mismo encuadre, cámara y posición de todo; no muevas, recortes ni amplíes nada. El mueble es más angosto que el de la imagen 2: no lo ensanches.
+4. No cambies el lavamanos, la pared, el piso, la toalla, la planta ni la decoración.
+Entrega la imagen completa en formato horizontal 3:2.

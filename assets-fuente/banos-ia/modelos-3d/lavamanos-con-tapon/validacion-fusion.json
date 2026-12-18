@@ -413,5 +413,109 @@
       0.0
     ],
     "unidades": "mm"
+  },
+  "rio-48x43-tapon.stl": {
+    "sha256": "b4b767b8196e304f5df369afb7c951ba96d95b5d237f2f0ac38ac694cc32d2e2",
+    "triangulos": 13258,
+    "fuente_fusion": "Sin Fusion: bari-63x48-tapon.stl (Tapon lavamanos v2) trasladado con scripts/modelos-3d/colocar-tapon-lavamanos.py; referencia \"Lavamanos Oslo 63x48 ens\"",
+    "base_pestana_mm": [
+      -0.004,
+      -41.63,
+      -46.418
+    ],
+    "eje_arriba": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "unidades": "mm",
+    "exportado": "2026-12-18 STL binario (traslación de la plantilla)",
+    "desague_medido": {
+      "centro_xz_mm": [
+        -0.004,
+        -46.418
+      ],
+      "radio_hueco_mm": 21.3,
+      "asiento_y_mm": -41.63,
+      "asiento_rango_mm": 0.094
+    }
+  },
+  "oslo-48x43-tapon.stl": {
+    "sha256": "50d49317663c120e508a4c66177613a1435921d6087bb14b62ae49d3360f1e40",
+    "triangulos": 13258,
+    "fuente_fusion": "Sin Fusion: bari-63x48-tapon.stl (Tapon lavamanos v2) trasladado con scripts/modelos-3d/colocar-tapon-lavamanos.py; referencia \"Lavamanos Oslo 63x48 ens\"",
+    "base_pestana_mm": [
+      0.0,
+      -16.684,
+      39.996
+    ],
+    "eje_arriba": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "unidades": "mm",
+    "exportado": "2026-12-18 STL binario (traslación de la plantilla)",
+    "desague_medido": {
+      "centro_xz_mm": [
+        0.0,
+        39.996
+      ],
+      "radio_hueco_mm": 26.66,
+      "asiento_y_mm": -16.684,
+      "asiento_rango_mm": 0.044
+    }
+  },
+  "siena-48x43-tapon.stl": {
+    "sha256": "33f8aefea1e84935351d829d2692f0f8b9bd83182c3a5c7e38f446197e99a16f",
+    "triangulos": 13258,
+    "fuente_fusion": "Sin Fusion: bari-63x48-tapon.stl (Tapon lavamanos v2) trasladado con scripts/modelos-3d/colocar-tapon-lavamanos.py; referencia \"Lavamanos Oslo 63x48 ens\"",
+    "base_pestana_mm": [
+      0.0,
+      -5.052,
+      9.998
+    ],
+    "eje_arriba": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "unidades": "mm",
+    "exportado": "2026-12-18 STL binario (traslación de la plantilla)",
+    "desague_medido": {
+      "centro_xz_mm": [
+        0.0,
+        9.998
+      ],
+      "radio_hueco_mm": 22.18,
+      "asiento_y_mm": -5.052,
+      "asiento_rango_mm": 0.091
+    }
+  },
+  "quadratto-48x43-tapon.stl": {
+    "sha256": "25ec0865f8262fd3144800d56d7571183b4ff9eedef0c84ba82ba2dea867eb70",
+    "triangulos": 13258,
+    "fuente_fusion": "Sin Fusion: bari-63x48-tapon.stl (Tapon lavamanos v2) trasladado con scripts/modelos-3d/colocar-tapon-lavamanos.py; referencia \"Lavamanos Oslo 63x48 ens\"",
+    "base_pestana_mm": [
+      -0.004,
+      -43.377,
+      -49.396
+    ],
+    "eje_arriba": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "unidades": "mm",
+    "exportado": "2026-12-18 STL binario (traslación de la plantilla)",
+    "desague_medido": {
+      "centro_xz_mm": [
+        -0.004,
+        -49.396
+      ],
+      "radio_hueco_mm": 22.16,
+      "asiento_y_mm": -43.377,
+      "asiento_rango_mm": 0.006
+    }
   }
 }

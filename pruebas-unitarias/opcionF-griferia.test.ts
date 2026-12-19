@@ -4,15 +4,18 @@ import {
   CAPAS_GRIFERIA_D,
   GRIFERIA_INICIAL_D,
   LAVAMANOS_CAPAS_D,
+  AMBIENTES_D,
   ZONA_PRODUCTO_D,
   acabadosGriferiaD,
   cajaGriferiaD,
   capaGriferiaD,
   capasSeleccionD,
+  elevacionMuebleD,
   encuadreLienzoD,
   escribirGriferiaD,
   leerGriferiaD,
   normalizarGriferiaD,
+  zonaMuebleD,
 } from '../components/banos-muebles/opcion-f/capasPilotoD';
 import { enlaceCotizacionD, nombresD } from '../components/banos-muebles/opcion-f/opcionDLogica';
 
@@ -68,6 +71,20 @@ describe('Opción F · grifería en capa propia', () => {
     expect(arriba + ZONA_PRODUCTO_D.bottom * alto).toBeLessThan(h);
     expect(arriba).toBeLessThanOrEqual(0);
     expect(arriba + alto).toBeGreaterThanOrEqual(h);
+  });
+
+  const CASOS_PISO = ['da-vinci-piso-48x43', 'godai-piso-48x43'].flatMap((m) =>
+    [[1214, 590], [1300, 631], [1446, 702], [1534, 745], [1554, 754], [343, 470], [736, 594]].map(([w, h]) => [m, w, h] as const));
+  it.each(CASOS_PISO)('%s a piso en %i×%i: grifo y patas dentro, sin hueco bajo la franja de piso, y los elevados no se mueven', (mueble, w, h) => {
+    const alto = Math.max(w / 1.5, h);
+    const arriba = encuadreLienzoD(h, alto, mueble);
+    const zona = zonaMuebleD(mueble);
+    expect(elevacionMuebleD(mueble)).toBeGreaterThan(0);
+    expect(zona.bottom).toBeGreaterThan(1);
+    expect(arriba + zona.top * alto).toBeGreaterThan(0);
+    expect(arriba + zona.bottom * alto).toBeLessThanOrEqual(h);
+    for (const a of AMBIENTES_D) expect(arriba + alto * (1 + (a.extension?.height ?? 0) / a.height)).toBeGreaterThanOrEqual(h);
+    expect(encuadreLienzoD(h, alto, 'vitelli')).toBe(encuadreLienzoD(h, alto));
   });
 
   it('la miniatura encuadra solo el grifo (sin el tapón) dentro del marco de producto', () => {

@@ -19,6 +19,7 @@ import {
   capaGriferiaD,
   escribirAmbienteD,
   escribirGriferiaD,
+  elevacionMuebleD,
   leerAmbienteD,
   leerGriferiaD,
   normalizarGriferiaD,
@@ -257,7 +258,10 @@ export default function EstudioF() {
         {/* Ambiente persistente y una única combinación de capas intercambiables. */}
         <section
           aria-label={`Tu combinación: lavamanos ${n.lavamanos.nombre} con grifería en ${n.lavamanos.griferia.toLowerCase()} sobre el mueble ${n.mueble.nombre} en acabado ${n.acabado.nombre}, ${abrir ? 'abierto' : 'cerrado'}, ambiente ${ambienteD(ambiente).nombre.toLowerCase()}`}
-          className="relative mt-4 h-[58svh] min-h-[340px] overflow-hidden rounded-[28px] lg:h-[calc(100svh-var(--cab)-232px)] lg:min-h-[max(440px,min(calc((100vw_-_4rem)*0.38),620px))]"
+          // Un mueble a piso, del grifo a las patas, no cabe en el escenario apaisado: solo con ellos crece en escritorio.
+          className={`relative mt-4 h-[58svh] min-h-[340px] overflow-hidden rounded-[28px] lg:h-[calc(100svh-var(--cab)-232px)] ${
+            elevacionMuebleD(sel.mueble) > 0 ? 'lg:min-h-[min(calc((100vw_-_4rem)*0.485),754px)]' : 'lg:min-h-[max(440px,min(calc((100vw_-_4rem)*0.38),620px))]'
+          }`}
           style={VIDRIO}
         >
           <CarruselesD sel={sel} ambiente={ambiente} griferia={griferia} direcciones={direcciones} animar={listo} onPaso={pasar} onCargado={() => setListo(true)} />

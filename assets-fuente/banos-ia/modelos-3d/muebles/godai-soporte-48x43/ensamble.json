@@ -1,0 +1,45 @@
+{
+ "producto_web": "MUEBLE GODAI SOPORTE ELEVADO 48X43cm",
+ "fuente_fusion": "MBLE SOPORTE GODAI 48X43 PRG HUAHUA v4 (2026-02-17), urn:adsk.wipprod:dm.lineage:AvJyIkwTTgex6ozm7mwtLg. Única versión del soporte 48x43",
+ "exportado": "2026-12-18 vía MCP de Fusion, STL binario por pieza (malla alta), mm, Z arriba, frente hacia -Y; X centrado, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición",
+ "traslacion_desde_fusion_mm": [
+  -0.0,
+  -426.0,
+  75.0
+ ],
+ "dimensiones_mm": {
+  "ancho_x": 474.0,
+  "fondo_y": 426.0,
+  "alto_z": 150.0
+ },
+ "tapa_z_mm": 150.0,
+ "completo": "godai-soporte-48x43-completo.stl",
+ "completo_sha256": "e7da012bf38a70ba278bc475d46e2f9c36b5563cb611ed3c7c358f22f7f7eb03",
+ "piezas": {
+  "parche-sup-godai-soporte-48x43.stl": {
+   "pieza_fusion": "A- PARCHE SUP:1",
+   "grupo": "acabado",
+   "triangulos": 252,
+   "sha256": "f3594c21d58dca4a63365b3197b6d5c5e672966e116c3ca21330cc9df725e883"
+  },
+  "lat-der-godai-soporte-48x43.stl": {
+   "pieza_fusion": "B- LAT DER:1",
+   "grupo": "acabado",
+   "triangulos": 704,
+   "sha256": "ece54bf228025d239f7a68658268a212a300d7b10166e22f7fd6d90814ccff78"
+  },
+  "ref-tras-godai-soporte-48x43.stl": {
+   "pieza_fusion": "D- REF TRAS:1",
+   "grupo": "acabado",
+   "triangulos": 948,
+   "sha256": "9170a108b779424adbeb368dc79f302b08142c23b65592b4e0baacf24269221d"
+  },
+  "lat-izq-godai-soporte-48x43.stl": {
+   "pieza_fusion": "C- LAT IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 704,
+   "sha256": "2c958b94312589b2b92feb6c81cf10d1ff02da4ad30c0eba886b11c0e563f86e"
+  }
+ },
+ "manija": "Sin manija ni frentes: marco de 15 cm"
+}

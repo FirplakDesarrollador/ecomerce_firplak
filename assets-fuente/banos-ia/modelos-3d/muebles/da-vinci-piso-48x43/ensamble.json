@@ -1,0 +1,93 @@
+{
+ "producto_web": "MUEBLE DE BAÑO DA VINCI A PISO 48x43cm",
+ "fuente_fusion": "PRG SCM  MBL LVM DA VINCI PISO 48X43 PRG HUAHUA v4 (2026-06-30), urn:adsk.wipprod:dm.lineage:NnwyIF8RQjmPn7j5EGpsEw. La más reciente; existe MBL LVM DA VINCI PISO 48X43 v38 (2026-04-16) con las mismas medidas",
+ "exportado": "2026-12-18 vía MCP de Fusion, STL binario por pieza (malla alta), mm, Z arriba, frente hacia -Y; X centrado, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición",
+ "traslacion_desde_fusion_mm": [
+  0.5,
+  -205.5,
+  100.0
+ ],
+ "dimensiones_mm": {
+  "ancho_x": 468.0,
+  "fondo_y": 426.0,
+  "alto_z": 860.0
+ },
+ "tapa_z_mm": 860.0,
+ "completo": "da-vinci-piso-48x43-completo.stl",
+ "completo_sha256": "0cea4b1c1b0328ef66eaca17d56aaf733d96ac5c5feea0f7614067a2ce8c65cd",
+ "piezas": {
+  "pata-niveladora-1-da-vinci-piso-48x43.stl": {
+   "pieza_fusion": "Pata niveladora plastica 100 mm gris:1",
+   "grupo": "manija",
+   "triangulos": 10978,
+   "sha256": "7b17597b223c288c8cc51da9e8efa7c7d966b1cfe0efbc9bc3f0a3f39b4bddb1"
+  },
+  "pata-niveladora-2-da-vinci-piso-48x43.stl": {
+   "pieza_fusion": "Pata niveladora plastica 100 mm gris:2",
+   "grupo": "manija",
+   "triangulos": 10978,
+   "sha256": "f32f4f7b38c7286e029ad653bd0d553326e62752bfd4208d0b701a10368e25b8"
+  },
+  "pata-niveladora-3-da-vinci-piso-48x43.stl": {
+   "pieza_fusion": "Pata niveladora plastica 100 mm gris:3",
+   "grupo": "manija",
+   "triangulos": 10978,
+   "sha256": "19ec3bfb70ad52191ba1396185a914378d13d1572d57d0072d7d98f7408149fe"
+  },
+  "pata-niveladora-4-da-vinci-piso-48x43.stl": {
+   "pieza_fusion": "Pata niveladora plastica 100 mm gris:4",
+   "grupo": "manija",
+   "triangulos": 10978,
+   "sha256": "77c4c131f17b8eca6e2d216329847475207ac3c5e152d8335f3a3a7d463071be"
+  },
+  "base-da-vinci-piso-48x43.stl": {
+   "pieza_fusion": "A- BASE:1",
+   "grupo": "acabado",
+   "triangulos": 1580,
+   "sha256": "239c3be81b4ac44e806dc54d1e4f1e1fdef6eb9c026eceaf4784e95e37635821"
+  },
+  "lat-der-da-vinci-piso-48x43.stl": {
+   "pieza_fusion": "B- LAT DER:1",
+   "grupo": "acabado",
+   "triangulos": 716,
+   "sha256": "5b057e036e2e910f06eb294ecc88e732fc750ec83e947af500f72fc56f47ffc2"
+  },
+  "lat-izq-da-vinci-piso-48x43.stl": {
+   "pieza_fusion": "C- LAT IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 716,
+   "sha256": "b9072e90719e038edb47ccbeae52c8e4c41a0ac402ee47b27d621bad331fa958"
+  },
+  "ref-tras-da-vinci-piso-48x43.stl": {
+   "pieza_fusion": "D- REF TRAS:1",
+   "grupo": "acabado",
+   "triangulos": 712,
+   "sha256": "cf8f5b9a2936b25e7375c7c5ced5e95d0b81fa358daafec487d84de9eeeccb13"
+  },
+  "puerta-der-da-vinci-piso-48x43.stl": {
+   "pieza_fusion": "Y- PUERTA DER:1",
+   "grupo": "acabado",
+   "triangulos": 292,
+   "sha256": "23457ac96d2872a58255e3be4f63bb55daaf13712c89d38f1b9b176b8a57d96e"
+  },
+  "puerta-izq-da-vinci-piso-48x43.stl": {
+   "pieza_fusion": "Z- PUERTA IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 292,
+   "sha256": "c5eaf2ebfaf1531b6cba08f611ba69c8524813a80ff54e171b646a495edc1ce1"
+  },
+  "entrepano-da-vinci-piso-48x43.stl": {
+   "pieza_fusion": "F- ENTREPAÑO:1",
+   "grupo": "acabado",
+   "triangulos": 12,
+   "sha256": "32a55823e4d8beb1cc30f1184c508d89597ef90fbe494dc88c32dd7d3bcc10dc"
+  },
+  "ref-del-da-vinci-piso-48x43.stl": {
+   "pieza_fusion": "E- REF DEL:1",
+   "grupo": "acabado",
+   "triangulos": 604,
+   "sha256": "f6fcd35a7a06a0577fb8af12ed32b734b599eee2d8a4d07f88576df11e17ffb9"
+  }
+ },
+ "manija": "Sin manijas (diseño frontal curvo); el grupo manija son las patas niveladoras grises"
+}

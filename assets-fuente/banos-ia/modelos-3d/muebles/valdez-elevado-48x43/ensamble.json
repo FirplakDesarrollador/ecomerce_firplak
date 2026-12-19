@@ -1,0 +1,93 @@
+{
+ "producto_web": "MUEBLE VALDEZ ELEVADO 48X43 cm",
+ "fuente_fusion": "PRG HUAHUA MBL LVM VALDEZ ELEV 48X43 v8 (2026-12-02), urn:adsk.wipprod:dm.lineage:cT68iPcES3m48JKNpcHa_A. La más reciente de la carpeta; la variante RFE (riel full extension, v3 2026-12-01) solo cambia el riel",
+ "exportado": "2026-12-18 vía MCP de Fusion, STL binario por pieza (malla alta), mm, Z arriba, frente hacia -Y; X centrado, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición",
+ "traslacion_desde_fusion_mm": [
+  -3.75,
+  -219.5,
+  15.0
+ ],
+ "dimensiones_mm": {
+  "ancho_x": 475.5,
+  "fondo_y": 424.0,
+  "alto_z": 480.0
+ },
+ "tapa_z_mm": 480.0,
+ "completo": "valdez-elevado-48x43-completo.stl",
+ "completo_sha256": "2eec14b82ef558d0f0a80e3f16c86dff98343a59b267107aa1c31834b8c9bca6",
+ "piezas": {
+  "lat-izq-valdez-elevado-48x43.stl": {
+   "pieza_fusion": "C- LAT IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 918,
+   "sha256": "b3260e5cbca16ed910c0bdf3a85f5bbb6dbcfb89f9c62db385e04b6ab4558a5b"
+  },
+  "ref-del-valdez-elevado-48x43.stl": {
+   "pieza_fusion": "E- REF DEL:1",
+   "grupo": "acabado",
+   "triangulos": 584,
+   "sha256": "7917eb15d60348ad6175b636026a6664384b57ab69897e8dbdc63ae56b695aa8"
+  },
+  "lat-caj-izq-valdez-elevado-48x43.stl": {
+   "pieza_fusion": "I- LAT CAJ IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 668,
+   "sha256": "d9ca64b636659e9f7ed254ee4d4c5ea0d0e742a3c09a55304aeafb064305483d"
+  },
+  "fondo-caj-valdez-elevado-48x43.stl": {
+   "pieza_fusion": "L- FONDO CAJ:1",
+   "grupo": "acabado",
+   "triangulos": 12,
+   "sha256": "5ae91c0d8dd0fd6de5ab07953a63d595c2314917c4475969f68c59d37935d57d"
+  },
+  "base-valdez-elevado-48x43.stl": {
+   "pieza_fusion": "A- BASE:1",
+   "grupo": "acabado",
+   "triangulos": 492,
+   "sha256": "c1d2bf19a48bdbb388bbdd4ba90edb8855c3fc534faf36f706a28de823d3f169"
+  },
+  "ref-tras-valdez-elevado-48x43.stl": {
+   "pieza_fusion": "F- REF TRAS:1",
+   "grupo": "acabado",
+   "triangulos": 712,
+   "sha256": "13bbb61dcf8d297765cd0ecc603ccc206228b92588b205dfe87384522a273bd5"
+  },
+  "lat-der-valdez-elevado-48x43.stl": {
+   "pieza_fusion": "B- LAT DER:1",
+   "grupo": "acabado",
+   "triangulos": 726,
+   "sha256": "b36c1b4c04df82838cfddecd923a0b4bff3cd3a0055cddd4e154c2b61541fe8c"
+  },
+  "puerta-valdez-elevado-48x43.stl": {
+   "pieza_fusion": "G- PUERTA:1",
+   "grupo": "acabado",
+   "triangulos": 516,
+   "sha256": "c8cd4f913dc6eedb43bfbdbfd187c2b0cdc331d7f6e4547d7605fd18f8a2918b"
+  },
+  "parche-caj-valdez-elevado-48x43.stl": {
+   "pieza_fusion": "K- PARCHE CAJ:1",
+   "grupo": "acabado",
+   "triangulos": 308,
+   "sha256": "3443370cf81165cb3b95892bc5bfb4e9c7a533e0d4327d7b552ca5cfd806d660"
+  },
+  "tras-caj-valdez-elevado-48x43.stl": {
+   "pieza_fusion": "J- TRAS CAJ:1",
+   "grupo": "acabado",
+   "triangulos": 12,
+   "sha256": "44868db835b7bba52b7113fb52e7f1a4e1ae33fe85e530d6687065c6f0253439"
+  },
+  "entrepano-valdez-elevado-48x43.stl": {
+   "pieza_fusion": "D- ENTREPANO:1",
+   "grupo": "acabado",
+   "triangulos": 1060,
+   "sha256": "0ec3b6d2146856c1cbdd2191e53a75ab8bb04ff0c9c174bd6285143d8b040397"
+  },
+  "lat-caj-der-valdez-elevado-48x43.stl": {
+   "pieza_fusion": "H- LAT CAJ DER:1",
+   "grupo": "acabado",
+   "triangulos": 672,
+   "sha256": "67813a542284af2770464002c8c359042c3ff4066d371482cc4d99aec0c82cfc"
+  }
+ },
+ "manija": "Sin manija: agarre en la ranura en S entre puerta y cajón"
+}

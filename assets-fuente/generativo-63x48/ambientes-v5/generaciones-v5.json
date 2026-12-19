@@ -253,5 +253,113 @@
    }
   ],
   "aprobacion": "PENDIENTE de revisión del usuario"
+ },
+ "valdez-elevado-48x43": {
+  "fecha": "2026-12-18",
+  "modelo": "gpt_image_2_6 (high, 2k)",
+  "gasto_total": 2,
+  "uso": "Solo luz; forma, veta y color del render 3D",
+  "trabajos": [
+   {
+    "capa": "valdez-elevado-48x43-tauari",
+    "job_id": "de503d47",
+    "cargo": 2
+   }
+  ],
+  "aprobacion": "PENDIENTE de revisión del usuario"
+ },
+ "godai-soporte-48x43": {
+  "fecha": "2026-12-18",
+  "modelo": "gpt_image_2_6 (high, 2k)",
+  "gasto_total": 2,
+  "uso": "Solo luz; forma, veta y color del render 3D",
+  "trabajos": [
+   {
+    "capa": "godai-soporte-48x43-tauari",
+    "job_id": "0aaf78ad-e130-4789-905b-a6f9d9c047b5",
+    "cargo": 2
+   }
+  ],
+  "aprobacion": "PENDIENTE de revisión del usuario"
+ },
+ "macao-life-48x43": {
+  "fecha": "2026-12-18",
+  "modelo": "gpt_image_2_6 (high, 2k)",
+  "gasto_total": 2,
+  "uso": "Solo luz; forma, veta y color del render 3D",
+  "trabajos": [
+   {
+    "capa": "macao-life-48x43-tauari",
+    "job_id": "83b8037e-8614-46b6-884a-a1516d49dcdc",
+    "cargo": 2
+   }
+  ],
+  "aprobacion": "PENDIENTE de revisión del usuario"
+ },
+ "polock-48x43": {
+  "fecha": "2026-12-18",
+  "modelo": "gpt_image_2_6 (high, 2k)",
+  "gasto_total": 2,
+  "uso": "Solo luz; forma, veta y color del render 3D",
+  "trabajos": [
+   {
+    "capa": "polock-48x43-tauari",
+    "job_id": "43c9bc5c-caca-43a8-9cdf-1fbeb60560dc",
+    "cargo": 2
+   }
+  ],
+  "aprobacion": "PENDIENTE de revisión del usuario"
+ },
+ "da-vinci-piso-48x43": {
+  "fecha": "2026-12-18",
+  "modelo": "gpt_image_2_6 (high, 2k)",
+  "gasto_total": 2,
+  "uso": "Solo luz; forma, veta y color del render 3D",
+  "trabajos": [
+   {
+    "capa": "da-vinci-piso-48x43-tauari",
+    "job_id": "a3d8921e-1229-43ff-953a-b40d571228a1",
+    "cargo": 2
+   }
+  ],
+  "aprobacion": "PENDIENTE de revisión del usuario"
+ },
+ "godai-piso-48x43": {
+  "fecha": "2026-12-18",
+  "modelo": "gpt_image_2_6 (high, 2k)",
+  "gasto_total": 2,
+  "uso": "Solo luz; forma, veta y color del render 3D",
+  "trabajos": [
+   {
+    "capa": "godai-piso-48x43-tauari",
+    "job_id": "bc4f85b2-3b0a-4a3e-9e95-701a4202c682",
+    "cargo": 2
+   }
+  ],
+  "aprobacion": "PENDIENTE de revisión del usuario"
+ },
+ "piso-extendido": {
+  "fecha": "2026-12-18",
+  "modelo": "gpt_image_2_6 (high, 2k)",
+  "gasto_total": 6,
+  "uso": "Franja de piso de los 3 ambientes para los muebles a piso",
+  "trabajos": [
+   {
+    "capa": "moderno",
+    "job_id": "3107cd1e",
+    "cargo": 2
+   },
+   {
+    "capa": "midcentury",
+    "job_id": "f781d62f",
+    "cargo": 2
+   },
+   {
+    "capa": "industrial",
+    "job_id": "82668951",
+    "cargo": 2
+   }
+  ],
+  "aprobacion": "PENDIENTE de revisión del usuario"
  }
 }

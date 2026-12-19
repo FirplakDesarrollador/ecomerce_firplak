@@ -53,7 +53,7 @@ for amb in man['environments']:
         # hoja: fondo + sombra antes | después, recorte ampliado
         filas = []
         for capa in (s, s2):
-            al = capa[..., 3:4] / 255.0
+            al = capa[:1200, :, 3:4] / 255.0  # los muebles a piso traen 150 px más abajo
             comp = fondo * (1 - al)
             filas.append(Image.fromarray(comp[540:660, 800:920].astype(np.uint8)).resize((360, 360), Image.NEAREST))
         h = Image.new('RGB', (730, 360), 'white'); h.paste(filas[0], (0, 0)); h.paste(filas[1], (370, 0))

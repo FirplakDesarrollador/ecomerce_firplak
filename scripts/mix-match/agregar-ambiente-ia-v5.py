@@ -12,6 +12,10 @@ pintadas) y las sombras publicadas siguen valiendo. Este script corrige lo que l
 --mampara: ambiente sin planta ni repisa y con división de ducha a la derecha (Industrial). La imagen debe venir ya
 enderezada (enderezar-industrial-v5.py); la sombra no pisa los perfiles y tras el vidrio queda atenuada.
 
+--solo-sombras a,b: el ambiente YA está publicado; calcula y agrega solo las sombras de esos muebles (altas nuevas).
+Placa, descripción y sombras anteriores no se tocan. <imagen-ia.png> no se usa (poner -). Los muebles a piso usan
+la placa con la franja de extender-piso-v5.py; si se piden, van en una corrida aparte de los elevados.
+
 Sin --publicar solo deja placa-<id>.png y revision/compuesto-<id>-*.png en ambientes-v5.
 No pasa por catalogo-mix-match.json (compartido con la Opción D, que no tiene este ambiente en v4).
 """
@@ -80,7 +84,15 @@ def suave(x, a, b):
     return t * t * (3 - 2 * t)
 
 
+SOLO = sys.argv[sys.argv.index('--solo-sombras') + 1].split(',') if '--solo-sombras' in sys.argv else None
+EX = 0
+if SOLO:
+    este = next(e for e in man['environments'] if e['id'] == amb)
+    alturas = {leer(base['shadows'][k]).size[1] for k in SOLO}
+    assert len(alturas) == 1, 'muebles a piso y elevados van en corridas separadas'
+    EX = alturas.pop() - H
 ref = np.asarray(leer(base['src'], 'RGB'))
+entrada = PUB / Path(este['src']).name if SOLO else entrada
 ia = np.asarray(Image.open(entrada).convert('RGB').resize((W, H), Image.LANCZOS))
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 mr, br = recta_union(ref)
@@ -93,7 +105,7 @@ dy *= 1 - suave(xx, 1490, 1555)                  # matera y planta no se mueven
 y_ini = cv2.GaussianBlur(np.interp(xx, [0, 340, 660], [960, 870, 620]).astype(np.float32), (0, 0), 40)  # bajo el alféizar y el espejo
 dy *= np.clip((yy - y_ini) / np.maximum(linea - y_ini, 1), 0, 1)
 MAMPARA = '--mampara' in sys.argv
-placa = ia if MAMPARA else cv2.remap(ia, xx, (yy - dy).astype(np.float32), cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE)
+placa = ia if MAMPARA or SOLO else cv2.remap(ia, xx, (yy - dy).astype(np.float32), cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE)
 final, tramos = curva_desvio(placa, mr, br)
 if MAMPARA:  # la unión solo se ve hasta el perfil de la división (x ~ 1409)
     d0 = dict(curva_desvio(ref, mr, br)[1])
@@ -103,7 +115,14 @@ else:
     desvio = float(np.abs(np.polyval(final - cero, np.arange(520, 1490))).max())
 print('DESVIO_FINAL_PX', round(desvio, 2))
 assert desvio <= 3, 'la unión pared-piso sigue fuera de meta (3 px)'
-Image.fromarray(placa).save(A / f'placa-{amb}.png')
+if not SOLO:
+    Image.fromarray(placa).save(A / f'placa-{amb}.png')
+if EX:
+    placa = np.vstack([placa, np.asarray(leer(este['extension']['src'], 'RGB'))])
+    H += EX
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    linea = mr * xx + br
+abajo = lambda m: np.pad(m, ((0, EX), (0, 0)))
 
 
 # Decoración nueva (--decoracion-nueva): la sombra del Moderno trae en blanco la silueta de SU planta y SU
@@ -112,11 +131,16 @@ viejo = nuevo = None
 vidrio = None
 if MAMPARA:
     mp, mr_ = (np.asarray(Image.open(A / f'mascaras/moderno-{n}.png').convert('RGBA'))[..., 3] > 20 for n in ('planta', 'repisa'))
-    viejo = cv2.dilate((mp | mr_).astype(np.uint8), np.ones((45, 45), np.uint8))
+    viejo = abajo(cv2.dilate((mp | mr_).astype(np.uint8), np.ones((45, 45), np.uint8)))
     vidrio = np.zeros((H, W), np.uint8)
-    cv2.fillPoly(vidrio, [np.int32([[1438, 0], [1407, 908], [1407, 920], [1760, 1200], [W, H], [W, 0]])], 1)
+    cv2.fillPoly(vidrio, [np.int32([[1438, 0], [1407, 908], [1407, 920], [1760, 1200], [1980, 1350], [W, H], [W, 0]])], 1)
     nuevo = (vidrio & (placa.max(2) < 95)).astype(np.uint8)            # perfiles negros
-    Image.fromarray(nuevo * 255).save(A / f'mascaras/{amb}-mampara.png')
+    if not SOLO:
+        Image.fromarray(nuevo * 255).save(A / f'mascaras/{amb}-mampara.png')
+elif SOLO and '--decoracion-nueva' in sys.argv:
+    mp, mr_ = (np.asarray(Image.open(A / f'mascaras/moderno-{n}.png').convert('RGBA'))[..., 3] > 20 for n in ('planta', 'repisa'))
+    viejo = abajo(cv2.dilate((mp | mr_).astype(np.uint8), np.ones((45, 45), np.uint8)))
+    nuevo = abajo((np.asarray(Image.open(A / f'mascaras/{amb}-planta.png').convert('L')) > 127).astype(np.uint8))
 elif '--decoracion-nueva' in sys.argv:
     mp, mr_ = (np.asarray(Image.open(A / f'mascaras/moderno-{n}.png').convert('RGBA'))[..., 3] > 20 for n in ('planta', 'repisa'))
     viejo = cv2.dilate((mp | mr_).astype(np.uint8), np.ones((45, 45), np.uint8))
@@ -187,7 +211,7 @@ def sombra_ambiente(alfa):
     return Image.fromarray(np.dstack([np.rint(c.clip(0, 1) * 255), a8]).astype(np.uint8), 'RGBA')
 
 
-sombras = {k: sombra_ambiente(alfa_base(u)) for k, u in base['shadows'].items()}
+sombras = {k: sombra_ambiente(alfa_base(u)) for k, u in base['shadows'].items() if not SOLO or k in SOLO}
 
 
 def componer(mueble, acabado, lavamanos, griferia):
@@ -202,7 +226,7 @@ def componer(mueble, acabado, lavamanos, griferia):
     return out.convert('RGB')
 
 
-for caso in [('vitelli', 'soder', 'genova', 'negro'), ('tiziano', 'nola', 'oslo', 'cromo'),
+for caso in [] if SOLO else [('vitelli', 'soder', 'genova', 'negro'), ('tiziano', 'nola', 'oslo', 'cromo'),
              ('basico-elevado-48x38', 'soder', 'oslo-48x38', 'negro')]:
     componer(*caso).save(A / f'revision/compuesto-{amb}-{"-".join(caso)}.png')
 
@@ -214,6 +238,11 @@ if '--publicar' in sys.argv:
         (PUB / destino).write_bytes(b.getvalue())
         return URL + destino
 
+    if SOLO:
+        este['shadows'] |= {k: publicar(s, f'v5-sombra-{amb}-{k}', lossless=True) for k, s in sombras.items()}
+        MAN.write_text(json.dumps(man, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        print('PUBLICADO', amb, SOLO)
+        sys.exit(0)
     im = Image.fromarray(placa)
     mini = leer(base['thumb'], 'RGB').size
     lado = 900

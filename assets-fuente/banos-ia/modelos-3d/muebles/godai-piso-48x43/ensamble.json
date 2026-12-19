@@ -1,0 +1,92 @@
+{
+ "producto_web": "COMBO LAVAMANOS + MUEBLE GODAI PISO 48X43cm + ENTREPAÑO",
+ "fuente_fusion": "MBLE SOPORTE GODAI 48X43 PRG HUAHUA v4 (2026-02-17), urn:adsk.wipprod:dm.lineage:AvJyIkwTTgex6ozm7mwtLg (soporte). La estructura metálica y el entrepaño NO están en Fusion para 48x43 (MBLE SOPORTE+ESTRUCTURA GODAI 48X43 v3 solo trae el soporte): se modelaron con el plano y las fotos de firplak.com. PENDIENTE de confirmar por el usuario",
+ "medidas_estructura_mm": {
+  "tubo": 25.4,
+  "tubo_fuente": "tapones patas Godai v1 (Fusion), 25,4 x 25,4",
+  "platina_superior": 3.2,
+  "platina_fuente": "Ensamble_Estructura_Godai_79x48 v1 (Fusion)",
+  "alto_total": 835,
+  "alto_fuente": "plano web Estructura Godai 48x43 (la ficha de texto dice 853)",
+  "toallero_z": [
+   572,
+   597.4
+  ],
+  "travesanos_z": [
+   88,
+   113.4
+  ],
+  "entrepano_mm": [
+   474,
+   375.2,
+   15
+  ],
+  "posiciones_fuente": "medidas sobre el plano web, ±3 mm"
+ },
+ "exportado": "2026-12-18; mm, Z arriba, frente hacia -Y; X centrado, Z=0 en el piso, Y=0 en la cara trasera",
+ "dimensiones_mm": {
+  "ancho_x": 474.0,
+  "fondo_y": 426.0,
+  "alto_z": 835.0
+ },
+ "tapa_z_mm": 835.0,
+ "completo": "godai-piso-48x43-completo.stl",
+ "completo_sha256": "bee62b1b5cd14060e54c3694aee9eabd69e3f4404d083e58a54f939ae91b00f9",
+ "piezas": {
+  "parche-sup-godai-piso-48x43.stl": {
+   "pieza_fusion": "A- PARCHE SUP:1",
+   "grupo": "acabado",
+   "triangulos": 252,
+   "sha256": "e21da19031590f76732f48727d9aa0fafad79aa8ea943fc6788213c366d31849"
+  },
+  "lat-der-godai-piso-48x43.stl": {
+   "pieza_fusion": "B- LAT DER:1",
+   "grupo": "acabado",
+   "triangulos": 704,
+   "sha256": "cbb6aa4594185abadb809f45c74081c7dc768fee181571e65c896871c4900b2e"
+  },
+  "ref-tras-godai-piso-48x43.stl": {
+   "pieza_fusion": "D- REF TRAS:1",
+   "grupo": "acabado",
+   "triangulos": 948,
+   "sha256": "f745e5c0cdd76f0bb3efdcaa7c0d4664db8dff095ef586163d980f2680600fef"
+  },
+  "lat-izq-godai-piso-48x43.stl": {
+   "pieza_fusion": "C- LAT IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 704,
+   "sha256": "c3c18e73e8479812deae587351effc2e6a1c9acef4881d9b114e0758ca6573fb"
+  },
+  "marco-superior-godai-piso-48x43.stl": {
+   "pieza_fusion": "modelada desde el plano de firplak.com",
+   "grupo": "manija",
+   "triangulos": 48,
+   "sha256": "58b3b37ddc9a4f8838a977cdef7bacd55c3982433b0186050fa9380ca1fda780"
+  },
+  "patas-godai-piso-48x43.stl": {
+   "pieza_fusion": "modelada desde el plano de firplak.com",
+   "grupo": "manija",
+   "triangulos": 48,
+   "sha256": "6d8de5905c49273d7572391414613d7cc4b66fca8dacf260c92b8a97bdabdf88"
+  },
+  "toallero-godai-piso-48x43.stl": {
+   "pieza_fusion": "modelada desde el plano de firplak.com",
+   "grupo": "manija",
+   "triangulos": 12,
+   "sha256": "bcdba056a78780a86fd12c1da43f7e40c81ec236d2b31901aba6513efaf863b1"
+  },
+  "travesanos-godai-piso-48x43.stl": {
+   "pieza_fusion": "modelada desde el plano de firplak.com",
+   "grupo": "manija",
+   "triangulos": 24,
+   "sha256": "bc5936c4ba467040b5c2fa3361135545c4f9468cb85f79c8dd01709ee82409fd"
+  },
+  "entrepano-godai-piso-48x43.stl": {
+   "pieza_fusion": "modelado desde fotos y plano de firplak.com",
+   "grupo": "acabado",
+   "triangulos": 12,
+   "sha256": "0ec789dd9c5747d9444d92d8d1ccb2fdd564e95ed7db1365288651fbc9ec8041"
+  }
+ },
+ "manija": "Sin manijas; el grupo manija es la estructura de acero en negro mate (web: estructura color negro)"
+}

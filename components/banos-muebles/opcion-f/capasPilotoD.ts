@@ -3,7 +3,8 @@
 // (RUTA_ESTUDIO_F en EstudioF) y la letra de la píldora. Opción D (opcion-d + capas-63x48) no se toca.
 import manifestJson from '../../../public/images/muebles/capas-63x48-v5/manifest.json';
 
-interface PiezaPublicada { src: string; bounds?: number[]; shadow?: string }
+/** `resolution_y`: alto del recorte de los muebles a piso, más largo hacia abajo que `product_frame`. */
+interface PiezaPublicada { src: string; bounds?: number[]; shadow?: string; resolution_y?: number }
 type MueblesPublicados = Record<string, Record<string, Partial<Record<'cerrado' | 'abierto', PiezaPublicada>>>>;
 
 /** Ambiente persistente: una placa vacía y una sombra auxiliar por mueble, en el lienzo completo. */
@@ -15,6 +16,8 @@ export interface AmbienteCapasD {
   thumb: string;
   width: number;
   height: number;
+  /** Franja de piso que continúa la placa por debajo del lienzo; solo se ve con un mueble a piso. */
+  extension?: { src: string; height: number };
   shadows: Record<string, string>;
   /** Luz propia del ambiente: matrices 3x3 (sRGB) que llevan el producto, renderizado con la luz cálida del
    * Moderno, a la de esta placa. Las genera scripts/mix-match/luz-producto-ambiente-v5.py. */
@@ -32,7 +35,7 @@ interface ManifestV3 {
   basins: Record<string, { src: string; faucet: string; nombre?: string; forma?: string; medida?: string; bounds?: number[] }>;
   cabinets: MueblesPublicados;
   /** Nombres desde el registro del catálogo (scripts/mix-match/catalogo-mix-match.json). */
-  cabinet_info?: Record<string, { nombre: string; descripcion: string; medida: string }>;
+  cabinet_info?: Record<string, { nombre: string; descripcion: string; medida: string; elevacion_px?: number }>;
   verified_combinations: Array<{ mueble: string; lavamanos: string; acabado: string; estado: string; fuente: string }>;
   compatibility_source: string;
   /** Grifería en capa propia (encima del lavamanos). `basins[*].src` es el lavamanos SIN grifería. */
@@ -75,8 +78,14 @@ export const MUEBLES_CAPAS_D: MueblesPublicados = manifest.cabinets;
 export const LAVAMANOS_CAPAS_D: Record<string, { src: string; faucet: string; nombre?: string; forma?: string; medida?: string }> = manifest.basins;
 export const INFO_MUEBLES_CAPAS_D = manifest.cabinet_info ?? {};
 
+/** Muebles a piso: su tapa queda más alta que la de los elevados (80 cm). Fracción del alto del lienzo que suben
+ * el lavamanos y la grifería; 0 en los elevados. */
+export function elevacionMuebleD(mueble: string): number {
+  return (INFO_MUEBLES_CAPAS_D[mueble]?.elevacion_px ?? 0) / (AMBIENTES_D[0]?.height || 1);
+}
+
 /** Zona ocupada por el producto (unión de los bounds publicados de lavamanos y muebles, grifo incluido)
- * en fracción del lienzo. El escenario la usa para no recortar el producto en pantallas anchas y bajas. */
+ * en fracción del lienzo, sin los muebles a piso (ver zonaMuebleD). El escenario la usa para no recortar el producto en pantallas anchas y bajas. */
 export const ZONA_PRODUCTO_D = (() => {
   const f = manifest.product_frame;
   const lienzo = AMBIENTES_D[0];
@@ -84,7 +93,7 @@ export const ZONA_PRODUCTO_D = (() => {
     ...Object.values(manifest.basins).map((b) => b.bounds),
     // El grifo ya no va en la capa del lavamanos: sin sus bounds el escenario lo recortaría.
     ...Object.values(manifest.faucets?.layers ?? {}).flatMap((acabados) => Object.values(acabados).map((g) => g.bounds)),
-    ...Object.values(manifest.cabinets).flatMap((acabados) => Object.values(acabados).map((e) => e.cerrado?.bounds)),
+    ...Object.entries(manifest.cabinets).filter(([id]) => elevacionMuebleD(id) === 0).flatMap(([, acabados]) => Object.values(acabados).map((e) => e.cerrado?.bounds)),
   ].filter((b): b is number[] => Array.isArray(b) && b.length === 4);
   const esc = f.width / f.resolution;
   if (!lienzo || bounds.length === 0) return { top: f.y / (lienzo?.height || 1), bottom: (f.y + f.height) / (lienzo?.height || 1) };
@@ -94,15 +103,31 @@ export const ZONA_PRODUCTO_D = (() => {
   };
 })();
 
+/** Zona del producto para el mueble elegido. Los elevados comparten una sola (el encuadre no salta entre ellos);
+ * un mueble a piso usa la suya: más arriba por su tapa y hasta el piso. */
+export function zonaMuebleD(mueble: string): { top: number; bottom: number } {
+  const elevacion = elevacionMuebleD(mueble);
+  if (elevacion === 0) return ZONA_PRODUCTO_D;
+  const f = manifest.product_frame;
+  const fondo = Math.max(...Object.values(manifest.cabinets[mueble] ?? {}).map((e) => e.cerrado?.bounds?.[3] ?? f.resolution));
+  return { top: ZONA_PRODUCTO_D.top - elevacion, bottom: (f.y + fondo * f.width / f.resolution) / AMBIENTES_D[0].height };
+}
+
 /** Borde superior del lienzo (px, ≤ 0) dentro de un escenario de `altoEscenario`, con el lienzo a `alto`.
  * Anclado abajo, se baja lo justo para dejar aire sobre el grifo; si con eso el mueble más alto se corta por
- * abajo, cede parte de ese aire y solo lo necesario. Donde ya cabe entero, el encuadre no cambia. */
-export function encuadreLienzoD(altoEscenario: number, alto: number): number {
+ * abajo, cede parte de ese aire y solo lo necesario. Donde ya cabe entero, el encuadre no cambia.
+ * Con un mueble a piso, el lienzo sube desde ahí lo justo para mostrar sus patas (la franja de piso cubre lo
+ * que aparece abajo). */
+export function encuadreLienzoD(altoEscenario: number, alto: number, mueble = ''): number {
   const { top, bottom } = ZONA_PRODUCTO_D;
   const conAire = -(top - 0.03) * alto;
   const muebleEntero = altoEscenario - (bottom + 0.004) * alto;
   const aireMinimo = -(top - 0.006) * alto; // el grifo nunca se recorta
-  return Math.max(altoEscenario - alto, Math.min(conAire, Math.max(aireMinimo, muebleEntero)));
+  const elevado = Math.max(altoEscenario - alto, Math.min(conAire, Math.max(aireMinimo, muebleEntero)));
+  if (elevacionMuebleD(mueble) === 0) return elevado;
+  const piso = zonaMuebleD(mueble);
+  const lienzoTotal = alto * (1 + (AMBIENTES_D[0].extension?.height ?? 0) / AMBIENTES_D[0].height);
+  return Math.max(altoEscenario - lienzoTotal, -(piso.top - 0.006) * alto, Math.min(elevado, altoEscenario - (piso.bottom + 0.035) * alto));
 }
 
 export interface AcabadoGriferiaD { id: string; nombre: string; muestra: number[] }

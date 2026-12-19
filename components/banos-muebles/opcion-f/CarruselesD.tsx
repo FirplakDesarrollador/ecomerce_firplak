@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { lavamanosDe, medidaDeMueble, mueblesDeMedida, type SeleccionD } from './catalogoOpcionD';
-import { AMBIENTES_D, CAPAS_GRIFERIA_D, CAPAS_PILOTO_D, LAVAMANOS_CAPAS_D, MUEBLES_CAPAS_D, ambienteD, encuadreLienzoD, matrizLuzD, normalizarGriferiaD } from './capasPilotoD';
+import { AMBIENTES_D, CAPAS_GRIFERIA_D, CAPAS_PILOTO_D, LAVAMANOS_CAPAS_D, MUEBLES_CAPAS_D, ambienteD, elevacionMuebleD, encuadreLienzoD, matrizLuzD, normalizarGriferiaD } from './capasPilotoD';
 import { useDeslizamientoD } from './useDeslizamientoD';
 
 type Fila = 'lavamanos' | 'mueble';
@@ -13,11 +13,11 @@ const LIENZO = AMBIENTES_D[0];
 const MARCO = CAPAS_PILOTO_D.product_frame;
 const MUEBLES = Object.entries(MUEBLES_CAPAS_D).flatMap(([mueble, acabados]) =>
   Object.entries(acabados).flatMap(([acabado, estados]) => estados.cerrado ? [{
-    mueble, acabado, src: estados.cerrado.src,
+    mueble, acabado, src: estados.cerrado.src, altoRel: (estados.cerrado.resolution_y ?? MARCO.resolution) / MARCO.resolution,
   }] : []));
 const LAVAMANOS = Object.entries(LAVAMANOS_CAPAS_D);
 const TOTAL_CAPAS = new Set([
-  ...AMBIENTES_D.flatMap((a) => [a.src, ...MUEBLES.map((m) => a.shadows[m.mueble]).filter(Boolean)]),
+  ...AMBIENTES_D.flatMap((a) => [a.src, ...(a.extension ? [a.extension.src] : []), ...MUEBLES.map((m) => a.shadows[m.mueble]).filter(Boolean)]),
   ...MUEBLES.map((m) => m.src), ...LAVAMANOS.map(([, l]) => l.src), ...CAPAS_GRIFERIA_D.map((g) => g.src),
 ]).size;
 const VIDRIO_CONTROLES = {
@@ -87,7 +87,11 @@ export default function CarruselesD({ sel, ambiente, griferia, direcciones, anim
   const AR = LIENZO.width / LIENZO.height;
   const ancho = Math.max(tam.w, tam.h * AR) * (tam.w < 640 ? 1.35 : 1);
   const alto = ancho / AR;
-  const arriba = encuadreLienzoD(tam.h, alto);
+  const arriba = encuadreLienzoD(tam.h, alto, sel.mueble);
+  // Muebles a piso: la tapa es más alta, así que lavamanos y grifería suben juntos. El lienzo y ellos se mueven suave.
+  const elevacion = elevacionMuebleD(sel.mueble);
+  const suave = animar ? 'transition-[top,transform] duration-500 ease-out motion-reduce:transition-none' : '';
+  const subido = { transform: `translateY(${-elevacion * 100}%)` };
   const marco = {
     left: `${MARCO.x / LIENZO.width * 100}%`, top: `${MARCO.y / LIENZO.height * 100}%`,
     width: `${MARCO.width / LIENZO.width * 100}%`, height: `${MARCO.height / LIENZO.height * 100}%`,
@@ -95,10 +99,10 @@ export default function CarruselesD({ sel, ambiente, griferia, direcciones, anim
   // Luz del ambiente sobre el producto: filtro de color, sin duplicar capas. Moderno y Mid-century no lo llevan.
   const luz = ambienteD(ambiente).luz;
   const filtro = (tipo: 'producto' | 'lavamanos') => (luz ? `url(#luz-${ambienteD(ambiente).id}-${tipo})` : undefined);
-  const capa = (src: string, tipo: string, id: string, activa: boolean, seleccion = id) => (
+  const capa = (src: string, tipo: string, id: string, activa: boolean, seleccion = id, altoRel = 1) => (
     <div key={seleccion} aria-hidden data-capa={tipo} data-pieza={id} data-seleccion={seleccion} data-activa={activa}
       className="pointer-events-none absolute"
-      style={{ ...(tipo === 'sombra' ? { left: 0, top: 0, width: '100%', height: '100%' } : marco), opacity: activa ? 1 : 0, transform: 'translate3d(0, 0, 0)' }}>
+      style={{ ...(tipo === 'sombra' ? { left: 0, top: 0, width: '100%', height: `${altoRel * 100}%` } : { ...marco, height: `${MARCO.height / LIENZO.height * 100 * altoRel}%` }), opacity: activa ? 1 : 0, transform: 'translate3d(0, 0, 0)' }}>
       <Image src={src} alt="" fill unoptimized priority sizes="630px" onLoad={() => cargada(src)} onError={fallo} />
     </div>
   );
@@ -118,7 +122,7 @@ export default function CarruselesD({ sel, ambiente, griferia, direcciones, anim
         if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) onPaso(t.fila, dx < 0 ? 1 : -1);
       }}
       onPointerCancel={() => { toque.current = null; }}>
-      <div data-marco-ambiente className="pointer-events-none absolute left-1/2 -translate-x-1/2"
+      <div data-marco-ambiente className={`pointer-events-none absolute left-1/2 -translate-x-1/2 ${suave}`}
         style={{ width: ancho, height: alto, top: tam.h ? arriba : undefined, bottom: tam.h ? undefined : 0 }}>
         <svg aria-hidden width="0" height="0" className="absolute">
           {AMBIENTES_D.flatMap((a) => a.luz ? (['producto', 'lavamanos'] as const).map((tipo) => (
@@ -136,7 +140,13 @@ export default function CarruselesD({ sel, ambiente, griferia, direcciones, anim
               className={`absolute inset-0 transition-opacity motion-reduce:transition-none ${activo ? 'z-[1] opacity-100 duration-500' : 'z-0 opacity-0 delay-500 duration-0'}`}>
               <Image data-capa="ambiente" data-activa={activo} src={a.src} alt="" fill unoptimized priority sizes="100vw"
                 onLoad={() => cargada(a.src)} onError={fallo} />
-              {MUEBLES.map((m) => a.shadows[m.mueble] && capa(a.shadows[m.mueble], 'sombra', m.mueble, sel.mueble === m.mueble && sel.acabado === m.acabado, `${m.mueble}__${m.acabado}`))}
+              {a.extension && (
+                <div data-capa="piso" className="absolute inset-x-0 top-full" style={{ height: `${a.extension.height / a.height * 100}%` }}>
+                  <Image src={a.extension.src} alt="" fill unoptimized priority sizes="100vw" onLoad={() => cargada(a.extension!.src)} onError={fallo} />
+                </div>
+              )}
+              {MUEBLES.map((m) => a.shadows[m.mueble] && capa(a.shadows[m.mueble], 'sombra', m.mueble, sel.mueble === m.mueble && sel.acabado === m.acabado, `${m.mueble}__${m.acabado}`,
+                m.altoRel > 1 ? 1 + (a.extension?.height ?? 0) / a.height : 1))}
             </div>
           );
         })}
@@ -145,15 +155,15 @@ export default function CarruselesD({ sel, ambiente, griferia, direcciones, anim
             que cada uno permanezca por encima del anterior incluso durante los fundidos de acabado. */}
         <div className="absolute inset-0 z-[2]">
           <div className="absolute inset-0 z-[1]" style={{ filter: filtro('producto') }}>
-            {MUEBLES.map((m) => capa(m.src, 'mueble', m.mueble, sel.mueble === m.mueble && sel.acabado === m.acabado, `${m.mueble}__${m.acabado}`))}
+            {MUEBLES.map((m) => capa(m.src, 'mueble', m.mueble, sel.mueble === m.mueble && sel.acabado === m.acabado, `${m.mueble}__${m.acabado}`, m.altoRel))}
           </div>
-          <div className="absolute inset-0 z-[2]" style={{ filter: filtro('lavamanos') }}>
+          <div className={`absolute inset-0 z-[2] ${suave}`} style={{ filter: filtro('lavamanos'), ...subido }}>
             {LAVAMANOS.map(([id, l]) => capa(l.src, 'lavamanos', id, sel.lavamanos === id))}
           </div>
           {/* Grifería (grifo + tapón) en su propio contexto, siempre encima del lavamanos.
               z-index en línea: con el servidor corriendo Tailwind no generó `z-[3]` (bug 008) y la grifería
               quedaba con z-index auto, pintada DEBAJO del mueble y del lavamanos. */}
-          <div className="absolute inset-0" style={{ zIndex: 3, filter: filtro('producto') }} data-contexto="griferia">
+          <div className={`absolute inset-0 ${suave}`} style={{ zIndex: 3, filter: filtro('producto'), ...subido }} data-contexto="griferia">
             {CAPAS_GRIFERIA_D.map((g) => capa(g.src, 'griferia', g.lavamanos, sel.lavamanos === g.lavamanos && grifo === g.acabado, `${g.lavamanos}__${g.acabado}`))}
           </div>
         </div>

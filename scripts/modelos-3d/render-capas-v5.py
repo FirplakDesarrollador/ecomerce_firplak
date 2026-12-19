@@ -318,6 +318,28 @@ def sombra_luz_v5(s, nombre, producto):
     print('CAPA', nombre.replace('.png', '-luz.png'), flush=True)
 
 
+# ---- Muebles a piso (`a_piso_mm` en el catálogo, 2026-12-18) ------------------------------------------
+# Se apoyan en el piso con su altura real (la tapa queda por encima de los 80 cm de los elevados), así que no
+# caben en el lienzo de 1200 px. El lienzo y el recorte de producto crecen SOLO hacia abajo: misma cámara y
+# mismo origen, y las capas de los demás muebles no cambian. La web sube el lavamanos y la grifería
+# `elevacion_px` (agregar-mueble-ia-v5.py).
+PISO_EXTRA_AMBIENTE, PISO_EXTRA_PRODUCTO = 150, 340  # px: 1800x1350 y 1600x1940
+
+
+def alargar_abajo(s, extra):
+    c, ancho = s.camera.data, s.render.resolution_x
+    c.sensor_fit = 'HORIZONTAL'
+    s.render.resolution_y += extra
+    c.shift_y -= extra / 2 / ancho
+
+
+def apoyar_en_piso(mueble, objs):
+    import bpy
+    for o in objs:
+        o.location.z += mueble['a_piso_mm'] / 1000 - v5['ALTURA_TAPA_PISO']
+    bpy.context.view_layer.update()
+
+
 V4_CARPETA = str(ROOT / CARPETA_V5)
 AUX_GEOMETRIA = os.environ.get('AUX_GEOMETRIA') == '1'
 
@@ -462,7 +484,31 @@ for viejo, nuevo in SUSTITUCIONES:
     assert codigo.count(viejo) == 1, f'render-capas-v4.py cambió; revisar la sustitución: {viejo[:60]}'
     codigo = codigo.replace(viejo, nuevo)
 
-g = {'__file__': str(_src4), '__name__': '__main__', 'CATALOGO_V5': CATALOGO_V5, 'ESC_V5': ESC_V5,
+# Muebles a piso: después de las demás sustituciones porque tocan el mismo texto.
+for viejo, nuevo in [
+    ("""                        o.hide_render = True
+                render(s, nombre, h)""", """                        o.hide_render = True
+                if m.get('a_piso_mm'):
+                    apoyar_en_piso(m, visibles)
+                    alargar_abajo(s, PISO_EXTRA_PRODUCTO)
+                render(s, nombre, h)"""),
+    ("for mid in list(MUEBLES) + ['vacio']:", "for mid in list(MUEBLES) + ['vacio', 'vacio-piso']:"),
+    ("partes = {} if mid == 'vacio' else entradas_mueble(mid)", "partes = {} if mid == 'vacio' else {'lienzo': 'piso'} if mid == 'vacio-piso' else entradas_mueble(mid)"),
+    ("            _antes_v5 = set(bpy.data.objects)\n            if mid != 'vacio':", """            if mid == 'vacio-piso' or MUEBLES.get(mid, {}).get('a_piso_mm'):
+                alargar_abajo(s, PISO_EXTRA_AMBIENTE)
+            _antes_v5 = set(bpy.data.objects)
+            if not mid.startswith('vacio'):"""),
+    ("""                visibles = importar_mueble(mid, MUEBLES[mid]['acabados'][0], glb)
+                for o in glb or []:""", """                visibles = importar_mueble(mid, MUEBLES[mid]['acabados'][0], glb)
+                if MUEBLES[mid].get('a_piso_mm'):
+                    apoyar_en_piso(MUEBLES[mid], visibles)
+                for o in glb or []:"""),
+]:
+    assert codigo.count(viejo) == 1, f'render-capas-v4.py cambió; revisar la sustitución de muebles a piso: {viejo[:60]}'
+    codigo = codigo.replace(viejo, nuevo)
+
+g = {'__file__': str(_src4), '__name__': '__main__', 'alargar_abajo': alargar_abajo, 'apoyar_en_piso': apoyar_en_piso,
+     'PISO_EXTRA_AMBIENTE': PISO_EXTRA_AMBIENTE, 'PISO_EXTRA_PRODUCTO': PISO_EXTRA_PRODUCTO, 'CATALOGO_V5': CATALOGO_V5, 'ESC_V5': ESC_V5,
      'TAPA_Z_V5': v5['v4']['PISO_Z'] + v5['ALTURA_TAPA_PISO'], 'luz_producto_v5': luz_producto_v5, 'geometria_aux': geometria_aux, 'sombra_luz_v5': sombra_luz_v5, 'desague_visible': desague_visible, 'AUX_GEOMETRIA': AUX_GEOMETRIA,
      'GRIFERIA_ACABADOS': {k: v for k, v in CATALOGO_V5['griferia_acabados'].items() if k != 'nota'}}
 exec(compile(codigo, str(_src4), 'exec'), g)

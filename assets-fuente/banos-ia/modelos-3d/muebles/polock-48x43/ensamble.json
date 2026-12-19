@@ -1,0 +1,69 @@
+{
+ "producto_web": "MUEBLE POLOCK ELEVADO 48x43CM",
+ "fuente_fusion": "MBL LVM POLOCK 48X43 v32 (2026-07-21), urn:adsk.wipprod:dm.lineage:aBjR4k1KT7WqneA4K6qkzQ. Versión de 15 mm; la de 18 mm es otro producto",
+ "exportado": "2026-12-18 vía MCP de Fusion, STL binario por pieza (malla alta), mm, Z arriba, frente hacia -Y; X centrado, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición",
+ "traslacion_desde_fusion_mm": [
+  -0.0,
+  -204.5,
+  -0.0
+ ],
+ "dimensiones_mm": {
+  "ancho_x": 468.0,
+  "fondo_y": 424.0,
+  "alto_z": 480.0
+ },
+ "tapa_z_mm": 480.0,
+ "completo": "polock-48x43-completo.stl",
+ "completo_sha256": "7374b10074749ecc4dc2e5cfb1b56a3d94eab6e0faef61f1dd38b47deb595c86",
+ "piezas": {
+  "entrepano-polock-48x43.stl": {
+   "pieza_fusion": "ENTREPAÑO:1",
+   "grupo": "acabado",
+   "triangulos": 924,
+   "sha256": "6f137343e7589c53edb544c32bc12281ea47899ee0505a5dccdbb0d28b80d1e4"
+  },
+  "base-polock-48x43.stl": {
+   "pieza_fusion": "BASE:1",
+   "grupo": "acabado",
+   "triangulos": 492,
+   "sha256": "79ed98a458b9e319ef932fe8e95ead15992cea2d71aa517881f54398786785c9"
+  },
+  "lat-izq-polock-48x43.stl": {
+   "pieza_fusion": "LAT IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 760,
+   "sha256": "0231398c51b6440410caca61351e631042c0721218cee4c66d7245479f749fd0"
+  },
+  "lat-der-polock-48x43.stl": {
+   "pieza_fusion": "LAT DER:1",
+   "grupo": "acabado",
+   "triangulos": 560,
+   "sha256": "4287d94061511323c5875c15bcdba2ff7fb3c34c881e45bf75a965af03aab68c"
+  },
+  "puerta-polock-48x43.stl": {
+   "pieza_fusion": "PUERTA:1",
+   "grupo": "acabado",
+   "triangulos": 420,
+   "sha256": "f227f43a93a4668b632e7a4d2753ae41bef2c6e1aefaf112a58047bd79d55620"
+  },
+  "ref-del-polock-48x43.stl": {
+   "pieza_fusion": "REF DEL:1",
+   "grupo": "acabado",
+   "triangulos": 604,
+   "sha256": "cebb9b412d5e5400fbe975923b40393c598cf7726a9ca7956c7f0cad5796a9d9"
+  },
+  "ref-tras-polock-48x43.stl": {
+   "pieza_fusion": "REF TRAS:1",
+   "grupo": "acabado",
+   "triangulos": 712,
+   "sha256": "d84f334bed8fe970ae4c0f27232f3297d9fbd0cfd23c5cea48af28b4ba0a151f"
+  },
+  "manija-made-negra-96-polock-48x43.stl": {
+   "pieza_fusion": "Manija made negra 96:1",
+   "grupo": "manija",
+   "triangulos": 236,
+   "sha256": "fc859404f9d9d7703243830f2b6d5e7197a3234f31b65243b23ba101fc88ee71"
+  }
+ },
+ "manija": "Manija recta Made negra 96, la visible en Fusion; firplak.com: manija metálica negro mate"
+}

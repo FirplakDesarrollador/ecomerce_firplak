@@ -1,0 +1,14 @@
+Two images are attached. The FIRST is a photo of a bathroom: edit THIS photo. The SECOND is a style reference only (materials and colours); do not copy its camera, layout or furniture.
+
+Edit the FIRST photo with these changes and nothing else:
+
+1. UPPER WALL (the wall with the mirror and the towel): matte white rectangular ceramic tiles laid VERTICALLY in a straight stack bond, each about 7.5 x 30 cm, thin dark charcoal grout lines, like the upper wall of the SECOND image. All vertical joints perfectly vertical, all horizontal joints parallel to the wall-floor line, same perspective as the wall.
+2. WAINSCOT: the lower part of that same wall, from the floor up to a straight horizontal line at about one third of the wall height visible here (a little below the bottom of the towel), is clad in large TERRAZZO slabs like the SECOND image: off-white base with scattered irregular chips in brown, terracotta, ochre, olive grey and charcoal. The top edge of the terrazzo is a clean straight line, parallel to the wall-floor line.
+3. FLOOR: replace the oak herringbone with the same TERRAZZO in large square slabs with fine, barely visible joints, in the same perspective as the floor.
+4. MIRROR: replace the pebble mirror with a perfectly ROUND mirror with a very thin matte black metal frame, in the same place, similar size, its top cropped by the picture's top edge, with a soft neutral white LED halo behind it on the tiles. Calm dark reflection.
+5. RIGHT PANELS: keep the panels with slim vertical battens, same shape and place, but in a warm matte TERRACOTTA / rust colour like the tall cabinet of the SECOND image.
+6. LIGHT: neutral white balance, about 5000 K, whites look clean white, no yellow or orange cast. Same brightness.
+
+KEEP EXACTLY, pixel-aligned: framing, camera, perspective, the window frame, sill and the olive tree outside, the two paper lanterns, the towel bar and towel, the fiddle-leaf fig and its white pot, the straight wall-floor line, the corner between the tiled wall and the panels, and EVERY dappled sunlight patch on wall, towel, panels and floor: same places, shapes, direction and strength.
+
+The wall and floor under the mirror stay EMPTY: no vanity, basin, faucet, shower, bathtub, shelves, baskets or other object. No people, text, watermark, blur, vignetting, heavy grain or HDR look. Professional architectural photograph, 3:2.

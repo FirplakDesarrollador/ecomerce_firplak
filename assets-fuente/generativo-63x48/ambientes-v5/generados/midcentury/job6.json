@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-12-22T16:02:35.001057Z",
+    "display_name": "GPT Image 2.6",
+    "id": "8be38e87-61c5-449f-8c56-debbf153d210",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_365XTJaF9EXWRWiAdcYDVL2nGgk/hf_20261222_160235_8be38e87-61c5-449f-8c56-debbf153d210_min.webp",
+    "params": {
+      "aspect_ratio": "3:2",
+      "height": 1360,
+      "medias": [
+        {
+          "data": {
+            "id": "47a009a3-853c-4093-b267-8729d51cb307",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_365XTJaF9EXWRWiAdcYDVL2nGgk/47a009a3-853c-4093-b267-8729d51cb307.png"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "Edit this bathroom photo. Change ONLY the view outside the window on the left, nothing else.\n\nWINDOW VIEW: outside the window, in the garden, a large FICUS LYRATA (fiddle-leaf fig) tree standing further back in the background: only its big leathery violin-shaped green leaves are visible, filling the whole view, softly out of focus, with bright sunny daylight shining through; no trunk and no branches visible at all.\n\nKEEP EXACTLY, pixel-aligned and unchanged: everything inside the room, the window frame, mullion and sill, framing, camera, colours, white balance and brightness. No people, text or watermark. Professional architectural photograph, 3:2.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2048
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_365XTJaF9EXWRWiAdcYDVL2nGgk/hf_20261222_160235_8be38e87-61c5-449f-8c56-debbf153d210.png",
+    "status": "completed"
+  }
+]

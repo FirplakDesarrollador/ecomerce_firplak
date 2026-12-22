@@ -1,0 +1,13 @@
+Edit image 1 (a bathroom photo) into a new interior style taken from image 2 (moodboard). Image 2 is ONLY a style and material reference: do not copy its framing, its furniture or its sink.
+
+KEEP EXACTLY, pixel-aligned with image 1: the camera, perspective and framing; the room geometry (back wall, right wall corner, floor line); the black window on the left with the bright green fiddle-leaf fig leaves outside and the stone sill; the white bathtub on the right with its rounded white acrylic rim and the black thermostatic shower column; the black towel bar with the white towel; the sunlight coming through the window and the dappled leaf shadows on walls and floor. The middle of the back wall (where a vanity will be placed later, between the window and the towel) must stay EMPTY: no furniture, no sink, no vanity.
+
+NEW MATERIALS (from image 2):
+- Upper wall: smooth matte lime plaster in a soft powder blue / sky blue grey (like image 2), on the back wall and the right wall.
+- Lower wall, from the floor up to about 1 metre: white glossy vertical finger tiles with fully rounded ends (capsule shape, about 6 x 25 cm), stacked in straight rows, with red-orange grout, exactly like image 2. The top row ends in a scalloped edge of rounded tile tops against the blue plaster. The same tiles also cover the front panel (apron) of the bathtub. No terrazzo anywhere.
+- Floor: large polished Calacatta marble slabs, white with dramatic black and grey veins, like the floor of image 2.
+- Replace the round mirror with a tall pill-shaped (capsule) frameless mirror, and the two paper lanterns with one small red-orange enamel pendant lamp, as in image 2.
+
+DECORATION: on the back wall between the window and the empty middle, a small floating red-orange shelf at about 1.1 m high holding a matte cream ceramic bottle vase with thin branches of orange and white physalis (Chinese lantern) flowers, like image 2. Nothing else.
+
+LIGHT: same sun direction as image 1, crisp warm daylight with clear contrast between light and shadow; neutral white balance around 5500 K. No people, no text, no watermark. Professional architectural interior photograph, 3:2.

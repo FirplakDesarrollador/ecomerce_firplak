@@ -22,6 +22,9 @@ export interface AmbienteCapasD {
   /** Luz propia del ambiente: matrices 3x3 (sRGB) que llevan el producto, renderizado con la luz cálida del
    * Moderno, a la de esta placa. Las genera scripts/mix-match/luz-producto-ambiente-v5.py. */
   luz?: { producto: number[][]; lavamanos: number[][] };
+  /** Capas de lavamanos y muebles con las cáusticas suavizadas solo para este ambiente ({original: suave}).
+   * Las genera scripts/mix-match/suavizar-causticas-ambiente-v5.py; los demás ambientes usan las originales. */
+  capas_suaves?: Record<string, string>;
 }
 
 interface ManifestV3 {

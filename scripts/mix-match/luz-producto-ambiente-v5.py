@@ -44,8 +44,16 @@ def blanco(p):
 
 
 pared = lin(leer(entorno['src'])[600:1000, 420:600, :3]).reshape(-1, 3)
+# solo lo casi neutro: en un enchapado con lechada de color o un plaster de color, la pieza blanca
+_sat = (pared.max(1) - pared.min(1)) / (pared.max(1) + .01)
+# con luz cálida (golden hour) la pieza blanca ya no es casi neutra: se toma el 40 % menos saturado
+pared = pared[_sat < max(.25, np.percentile(_sat, 40))]
 meta = blanco(pared)
 meta = meta / (meta @ LUM)
+# --neutral k: acerca la luz del producto al blanco (k=1 neutro), para una escena con luz interior neutra
+if '--neutral' in sys.argv:
+    meta = meta ** (1 - float(sys.argv[sys.argv.index('--neutral') + 1]))
+    meta = meta / (meta @ LUM)
 print('LUZ_META', (meta / meta[1]).round(3))
 
 

@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-12-22T18:02:47.604902Z",
+    "display_name": "GPT Image 2.6",
+    "id": "6a946eba-6946-4415-a39b-f4bcbecb00df",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_365XTJaF9EXWRWiAdcYDVL2nGgk/hf_20261222_180247_6a946eba-6946-4415-a39b-f4bcbecb00df_min.webp",
+    "params": {
+      "aspect_ratio": "3:2",
+      "height": 1360,
+      "medias": [
+        {
+          "data": {
+            "id": "5bdf18eb-c41e-48e5-9d45-149bb796d12a",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_365XTJaF9EXWRWiAdcYDVL2nGgk/5bdf18eb-c41e-48e5-9d45-149bb796d12a.png"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "Edit this photo. Remove only three things: the tall oval wall mirror, the small red wall shelf, and the white vase with the orange branches. Where they were, continue the same smooth light blue plaster wall, with the same warm sunlight and soft leaf shadows falling across it. Keep everything else pixel-identical: camera, framing, window, tiles with red grout, red pendant lamp, towel, shower, bathtub, floor, light direction and colour.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2048
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_365XTJaF9EXWRWiAdcYDVL2nGgk/hf_20261222_180247_6a946eba-6946-4415-a39b-f4bcbecb00df.png",
+    "status": "completed"
+  }
+]

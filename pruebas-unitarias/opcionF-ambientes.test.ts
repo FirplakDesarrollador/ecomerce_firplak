@@ -24,11 +24,16 @@ describe('Opción F: ambientes', () => {
     expect(leerAmbienteD(escribirAmbienteD('', 'industrial'))).toBe('industrial');
   });
 
-  it('solo el Industrial cambia la luz del producto, hacia neutro', () => {
-    expect(AMBIENTES_D.filter((a) => a.luz).map((a) => a.id)).toEqual(['industrial']);
-    const luz = AMBIENTES_D.find((a) => a.id === 'industrial')!.luz!;
-    for (const m of [luz.producto, luz.lavamanos]) expect(matrizLuzD(m).trim().split(/\s+/)).toHaveLength(20);
-    expect(luz.producto[0][0]).toBeLessThan(1);
-    expect(luz.producto[2][2]).toBeGreaterThan(1);
+  it('cada ambiente con pared blanca lleva el producto a su luz: Industrial neutra, Mid-century cálida (5500 K)', () => {
+    expect(AMBIENTES_D.filter((a) => a.luz).map((a) => a.id)).toEqual(['midcentury', 'industrial']);
+    for (const a of AMBIENTES_D.filter((x) => x.luz)) {
+      for (const m of [a.luz!.producto, a.luz!.lavamanos]) expect(matrizLuzD(m).trim().split(/\s+/)).toHaveLength(20);
+    }
+    const ind = AMBIENTES_D.find((a) => a.id === 'industrial')!.luz!.producto;
+    expect(ind[0][0]).toBeLessThan(1);
+    expect(ind[2][2]).toBeGreaterThan(1);
+    const mid = AMBIENTES_D.find((a) => a.id === 'midcentury')!.luz!.producto;
+    expect(mid[0][0]).toBeGreaterThan(ind[0][0]);   // más cálida que el Industrial
+    expect(mid[2][2]).toBeLessThan(ind[2][2]);
   });
 });

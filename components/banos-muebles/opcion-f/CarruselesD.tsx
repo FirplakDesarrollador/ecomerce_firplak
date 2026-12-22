@@ -99,6 +99,9 @@ export default function CarruselesD({ sel, ambiente, griferia, direcciones, anim
   // Luz del ambiente sobre el producto: filtro de color, sin duplicar capas. Moderno y Mid-century no lo llevan.
   const luz = ambienteD(ambiente).luz;
   const filtro = (tipo: 'producto' | 'lavamanos') => (luz ? `url(#luz-${ambienteD(ambiente).id}-${tipo})` : undefined);
+  // Cáusticas más suaves en el producto: algunos ambientes traen su propia copia de cada capa.
+  const suaves = ambienteD(ambiente).capas_suaves;
+  const deAmbiente = (src: string) => suaves?.[src] ?? src;
   const capa = (src: string, tipo: string, id: string, activa: boolean, seleccion = id, altoRel = 1) => (
     <div key={seleccion} aria-hidden data-capa={tipo} data-pieza={id} data-seleccion={seleccion} data-activa={activa}
       className="pointer-events-none absolute"
@@ -155,10 +158,10 @@ export default function CarruselesD({ sel, ambiente, griferia, direcciones, anim
             que cada uno permanezca por encima del anterior incluso durante los fundidos de acabado. */}
         <div className="absolute inset-0 z-[2]">
           <div className="absolute inset-0 z-[1]" style={{ filter: filtro('producto') }}>
-            {MUEBLES.map((m) => capa(m.src, 'mueble', m.mueble, sel.mueble === m.mueble && sel.acabado === m.acabado, `${m.mueble}__${m.acabado}`, m.altoRel))}
+            {MUEBLES.map((m) => capa(deAmbiente(m.src), 'mueble', m.mueble, sel.mueble === m.mueble && sel.acabado === m.acabado, `${m.mueble}__${m.acabado}`, m.altoRel))}
           </div>
           <div className={`absolute inset-0 z-[2] ${suave}`} style={{ filter: filtro('lavamanos'), ...subido }}>
-            {LAVAMANOS.map(([id, l]) => capa(l.src, 'lavamanos', id, sel.lavamanos === id))}
+            {LAVAMANOS.map(([id, l]) => capa(deAmbiente(l.src), 'lavamanos', id, sel.lavamanos === id))}
           </div>
           {/* Grifería (grifo + tapón) en su propio contexto, siempre encima del lavamanos.
               z-index en línea: con el servidor corriendo Tailwind no generó `z-[3]` (bug 008) y la grifería

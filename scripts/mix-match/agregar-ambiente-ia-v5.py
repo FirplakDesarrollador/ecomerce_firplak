@@ -12,6 +12,11 @@ pintadas) y las sombras publicadas siguen valiendo. Este script corrige lo que l
 --mampara: ambiente sin planta ni repisa y con división de ducha a la derecha (Industrial). La imagen debe venir ya
 enderezada (enderezar-industrial-v5.py); la sombra no pisa los perfiles y tras el vidrio queda atenuada.
 
+--mascara-decoracion m.png (con --decoracion-nueva): la decoración nueva viene dada (p. ej. la bañera 3D del
+Mid-century, banera-midcentury-v5.py) en vez de recortar una planta con GrabCut. Con --sin-deformar la imagen ya
+trae la geometría exacta (no se deforma; la unión se mide solo donde se ve, x < 1150). --franja f.png publica además
+la franja de piso de 150 px de los muebles a piso (extension) hecha junto con la placa.
+
 --solo-sombras a,b: el ambiente YA está publicado; calcula y agrega solo las sombras de esos muebles (altas nuevas).
 Placa, descripción y sombras anteriores no se tocan. <imagen-ia.png> no se usa (poner -). Los muebles a piso usan
 la placa con la franja de extender-piso-v5.py; si se piden, van en una corrida aparte de los elevados.
@@ -105,16 +110,21 @@ dy *= 1 - suave(xx, 1490, 1555)                  # matera y planta no se mueven
 y_ini = cv2.GaussianBlur(np.interp(xx, [0, 340, 660], [960, 870, 620]).astype(np.float32), (0, 0), 40)  # bajo el alféizar y el espejo
 dy *= np.clip((yy - y_ini) / np.maximum(linea - y_ini, 1), 0, 1)
 MAMPARA = '--mampara' in sys.argv
-placa = ia if MAMPARA or SOLO else cv2.remap(ia, xx, (yy - dy).astype(np.float32), cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE)
+SIN_DEFORMAR = '--sin-deformar' in sys.argv
+placa = ia if MAMPARA or SOLO or SIN_DEFORMAR else cv2.remap(ia, xx, (yy - dy).astype(np.float32), cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE)
 final, tramos = curva_desvio(placa, mr, br)
-if MAMPARA:  # la unión solo se ve hasta el perfil de la división (x ~ 1409)
+if MAMPARA or SIN_DEFORMAR:  # la unión solo se ve hasta el perfil de la división (x ~ 1409) o la bañera (x ~ 1150, por la toalla y el canto)
+    tope_x = 1400 if MAMPARA else 1150
     d0 = dict(curva_desvio(ref, mr, br)[1])
-    print('UNION_MAMPARA_PX', [(x, d - d0[x]) for x, d in tramos if x < 1400])
-    desvio = float(max(abs(d - d0[x]) for x, d in tramos if x < 1400))
+    print('UNION_VISIBLE_PX', [(x, d - d0[x]) for x, d in tramos if x < tope_x])
+    desvio = float(max(abs(d - d0[x]) for x, d in tramos if x < tope_x))
 else:
     desvio = float(np.abs(np.polyval(final - cero, np.arange(520, 1490))).max())
 print('DESVIO_FINAL_PX', round(desvio, 2))
-assert desvio <= 3, 'la unión pared-piso sigue fuera de meta (3 px)'
+# --tolerancia-union: solo para una placa que reusa la geometría de otra ya aprobada (p. ej. la versión de noche),
+# donde el cambio de luz mueve la medición del borde unos px sin mover la unión
+TOL = float(sys.argv[sys.argv.index('--tolerancia-union') + 1]) if '--tolerancia-union' in sys.argv else 3
+assert desvio <= TOL, f'la unión pared-piso sigue fuera de meta ({TOL:g} px)'
 if not SOLO:
     Image.fromarray(placa).save(A / f'placa-{amb}.png')
 if EX:
@@ -140,7 +150,18 @@ if MAMPARA:
 elif SOLO and '--decoracion-nueva' in sys.argv:
     mp, mr_ = (np.asarray(Image.open(A / f'mascaras/moderno-{n}.png').convert('RGBA'))[..., 3] > 20 for n in ('planta', 'repisa'))
     viejo = abajo(cv2.dilate((mp | mr_).astype(np.uint8), np.ones((45, 45), np.uint8)))
-    nuevo = abajo((np.asarray(Image.open(A / f'mascaras/{amb}-planta.png').convert('L')) > 127).astype(np.uint8))
+    md = A / f'mascaras/{amb}-decoracion.png'
+    if md.exists():  # decoración dada (incluye la franja de piso si es más alta)
+        d = (np.asarray(Image.open(md).convert('L')) > 127).astype(np.uint8)
+        nuevo = d if d.shape[0] == H else abajo(d[:H - EX])
+    else:
+        nuevo = abajo((np.asarray(Image.open(A / f'mascaras/{amb}-planta.png').convert('L')) > 127).astype(np.uint8))
+elif '--decoracion-nueva' in sys.argv and '--mascara-decoracion' in sys.argv:
+    mp, mr_ = (np.asarray(Image.open(A / f'mascaras/moderno-{n}.png').convert('RGBA'))[..., 3] > 20 for n in ('planta', 'repisa'))
+    viejo = cv2.dilate((mp | mr_).astype(np.uint8), np.ones((45, 45), np.uint8))
+    md = Image.open(sys.argv[sys.argv.index('--mascara-decoracion') + 1]).convert('L')
+    md.save(A / f'mascaras/{amb}-decoracion.png')
+    nuevo = (np.asarray(md) > 127).astype(np.uint8)[:H]
 elif '--decoracion-nueva' in sys.argv:
     mp, mr_ = (np.asarray(Image.open(A / f'mascaras/moderno-{n}.png').convert('RGBA'))[..., 3] > 20 for n in ('planta', 'repisa'))
     viejo = cv2.dilate((mp | mr_).astype(np.uint8), np.ones((45, 45), np.uint8))
@@ -211,7 +232,9 @@ def sombra_ambiente(alfa):
     return Image.fromarray(np.dstack([np.rint(c.clip(0, 1) * 255), a8]).astype(np.uint8), 'RGBA')
 
 
-sombras = {k: sombra_ambiente(alfa_base(u)) for k, u in base['shadows'].items() if not SOLO or k in SOLO}
+# Corrida completa: solo los muebles elevados (sombra del alto del lienzo); los de piso van luego con --solo-sombras.
+sombras = {k: sombra_ambiente(alfa_base(u)) for k, u in base['shadows'].items()
+           if (k in SOLO if SOLO else leer(u).size[1] == H)}
 
 
 def componer(mueble, acabado, lavamanos, griferia):
@@ -251,8 +274,21 @@ if '--publicar' in sys.argv:
                'thumb': publicar(im.crop((260, 0, 260 + round(lado * mini[0] / mini[1]), lado)).resize(mini, Image.LANCZOS),
                                  f'v5-ambiente-{amb}-mini', quality=88),
                'shadows': {k: publicar(s, f'v5-sombra-{amb}-{k}', lossless=True) for k, s in sombras.items()}}
-    entorno |= {k: e[k] for e in man['environments'] if e['id'] == amb for k in ('luz',) if k in e}
-    man['environments'] = [e for e in man['environments'] if e['id'] != amb] + [entorno]
+    previo = next((e for e in man['environments'] if e['id'] == amb), {})
+    entorno |= {k: previo[k] for k in ('luz',) if k in previo}
+    if '--franja' in sys.argv:
+        fr = Image.open(sys.argv[sys.argv.index('--franja') + 1]).convert('RGB')
+        previo = {**previo, 'extension': {'src': publicar(fr, f'v5-ambiente-{amb}-piso', quality=94), 'height': fr.size[1]}}
+    # Sombras de muebles a piso del ambiente anterior: se conservan hasta rehacerlas (extender-piso + --solo-sombras).
+    entorno['shadows'] = {**{k: v for k, v in previo.get('shadows', {}).items() if k not in entorno['shadows']},
+                          **entorno['shadows']}
+    if 'extension' in previo:
+        entorno['extension'] = previo['extension']
+    ids = [e['id'] for e in man['environments']]
+    if amb in ids:  # se reemplaza en su sitio: el orden es el del selector de la web
+        man['environments'][ids.index(amb)] = entorno
+    else:
+        man['environments'].append(entorno)
     crudo = MAN.read_bytes()
     texto = json.dumps(man, ensure_ascii=False, indent=2 if b'\n  "' in crudo else 1)
     if b'\r\n' in crudo:

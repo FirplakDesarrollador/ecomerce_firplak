@@ -57,7 +57,7 @@
    "aprobacion": "APROBADO por el usuario 2026-12-09 (revisado en la web: 1440x900, 1280x800 y móvil)"
   }
  ],
- "gasto_total": 10,
+ "gasto_total": 20,
  "intentos_usados": 4,
  "normalizacion": "2048x1360 -> 1800x1200 estirando (igual que v4)",
  "validador": "validar-fondo-v4.py --escena v5; autoprueba greybox contra si mismo: 0 px salvo union pared-piso 1,5 px (borde suave del contacto); desplazamiento sintetico 5 px -> 5 px",
@@ -136,7 +136,7 @@
  "midcentury": {
   "fecha": "2026-12-18",
   "modelo": "gpt_image_2_6 (high, 2k, 3:2)",
-  "gasto_total": 6,
+  "gasto_total": 18,
   "referencias": [
    "fondo Moderno publicado (v5-ambiente-moderno.5dfca9047914.webp): cámara, ventana y cáusticas",
    "referente mid-century del usuario (solo estilo) en el intento 1; intento 1 como estilo en el intento 2"
@@ -162,10 +162,101 @@
     "cargo": 2,
     "archivo": "generados/midcentury/intento3-9194820c.png",
     "motivo": "Ajustes del usuario 2026-12-18: ficus pandurata, olivo en la ventana, espejo orgánico con LED, sin repisa, luz más neutra, azulejo ordenado 20x20",
-    "resultado": "Usado. La IA no respetó la retícula guía: el azulejo se repuso a 20x20 real con azulejo-20x20-midcentury-v5.py (intento3-azulejo-20x20.png)"
+    "resultado": "Reemplazado el 2026-12-22 por el intento 4 (antes: usado con azulejo 20x20 real); placa guardada en generados/midcentury/placa-v3-azulejo20.png"
+   },
+   {
+    "intento": 4,
+    "fecha": "2026-12-22",
+    "job_id": "af49b604-47a0-4e3b-b4fd-1ae48ab7bf43",
+    "cargo": 2,
+    "archivo": "generados/midcentury/intento4-af49b604.png",
+    "referencias": [
+     "placa-midcentury.png del intento 3 (ventana, olivo, ficus, lámparas, cáusticas)",
+     "referente-terrazo.png del usuario (solo materiales)"
+    ],
+    "motivo": "El usuario cambió el referente: azulejo blanco vertical con junta oscura, zócalo y piso de terrazo, espejo redondo con marco negro y LED; luz alineada con los demás ambientes",
+    "resultado": "Usado. Unión pared-piso corregida a 1,23 px; juntas y borde del zócalo (60 cm) repuestos con la cámara v5 por terrazo-midcentury-v5.py (intento4-terrazo.png); paneles terracota; luz del producto neutra como el Industrial (luz-producto-ambiente-v5.py)"
+   },
+   {
+    "intento": 5,
+    "fecha": "2026-12-22",
+    "job_id": "0b6d1053",
+    "cargo": 2,
+    "archivo": "generados/midcentury/intento5-0b6d1053.png",
+    "resultado": "Solo referencia: bañera con perspectiva distinta a la cámara; la bañera y la ducha se modelan en 3D (banera-midcentury-blender-v5.py)"
+   },
+   {
+    "intento": 6,
+    "fecha": "2026-12-22",
+    "job_id": "8be38e87",
+    "cargo": 2,
+    "archivo": "generados/midcentury/intento6.png",
+    "resultado": "Usado solo el vidrio de la ventana: ficus exterior al fondo, solo hojas"
+   },
+   {
+    "intento": 7,
+    "fecha": "2026-12-22",
+    "job_id": "57b6f24a-03d9-4efc-b3de-85e7e44f0d3f",
+    "cargo": 2,
+    "archivo": "generados/midcentury/moodboard-azul/intento7-57b6f24a.png",
+    "resultado": "Versión moodboard azul: se usan plaster, espejo cápsula, lámpara roja, repisa con florero, ventana y luz; enchapado y piso rehechos (capsula-moodboard-v5.py)"
+   },
+   {
+    "intento": 8,
+    "fecha": "2026-12-22",
+    "job_id": "932122b6-a60b-4ed5-a80b-edb2125faeba",
+    "cargo": 2,
+    "archivo": "generados/midcentury/moodboard-azul/marmol-8.png",
+    "resultado": "Losa de Calacatta en planta para el piso (lienzo y franja)"
+   },
+   {
+    "intento": 9,
+    "fecha": "2026-12-22",
+    "job_id": "6a946eba-6946-4415-a39b-f4bcbecb00df",
+    "cargo": 2,
+    "archivo": "generados/midcentury/moodboard-azul/quitar-9-6a946eba.png",
+    "resultado": "Misma escena sin espejo, repisa ni florero: plaster limpio para rehacerlos en la perspectiva de la pared (--sin-objetos)"
    }
   ],
-  "aprobacion": "PENDIENTE de revisión del usuario"
+  "aprobacion": "PENDIENTE de revisión del usuario (versión terrazo 2026-12-22)",
+  "version_banera": {
+   "fecha": "2026-12-22",
+   "pasos": [
+    "terrazo-midcentury-v5.py intento4-normalizado.png banera/pared.png --banera",
+    "banera-midcentury-blender-v5.py (render 1800x1350)",
+    "banera-midcentury-v5.py ... --kelvin 5500",
+    "agregar-ambiente-ia-v5.py midcentury ... --decoracion-nueva --mascara-decoracion --sin-deformar --franja --publicar",
+    "agregar-ambiente-ia-v5.py ... --solo-sombras da-vinci-piso-48x43,godai-piso-48x43 --publicar",
+    "luz-producto-ambiente-v5.py midcentury --publicar"
+   ],
+   "union_pared_piso_px": 2.0,
+   "aprobacion": "PENDIENTE de revisión del usuario"
+  },
+  "version_moodboard_azul": {
+   "fecha": "2026-12-22",
+   "reemplaza": "versión terrazo con bañera (copia en generados/midcentury/version-terrazo-banera/)",
+   "pasos": [
+    "banera-midcentury-blender-v5.py <ruta absoluta>/render 128 --faldon-liso",
+    "capsula-moodboard-v5.py intento7-1800.png render franja-base montaje --kelvin 5500 --contraste 0.5",
+    "agregar-ambiente-ia-v5.py midcentury ... --decoracion-nueva --mascara-decoracion --sin-deformar --franja --publicar",
+    "agregar-ambiente-ia-v5.py ... --solo-sombras da-vinci-piso-48x43,godai-piso-48x43 --publicar",
+    "luz-producto-ambiente-v5.py midcentury --publicar"
+   ],
+   "union_pared_piso_px": 3.0,
+   "aprobacion": "PENDIENTE de revisión del usuario",
+   "ajustes_2": {
+    "fecha": "2026-12-22",
+    "cambios": [
+     "espejo sube 19 cm (borde inferior sobre todos los grifos, también con muebles a piso)",
+     "halo LED amarillo naranja detrás del espejo",
+     "repisa rehecha en 3D con la fuga de la pared",
+     "piezas cortadas rectas bajo el alféizar",
+     "canto del faldón sin escalones",
+     "cáusticas del producto al 40 % solo en Mid-century (suavizar-causticas-ambiente-v5.py --fuerza 0.6)"
+    ],
+    "comando": "capsula-moodboard-v5.py ... --kelvin 5500 --contraste 0.5 --sin-objetos quitar-9-1800.png"
+   }
+  }
  },
  "basico-elevado-48x43": {
   "fecha": "2026-12-18",
@@ -341,7 +432,7 @@
  "piso-extendido": {
   "fecha": "2026-12-18",
   "modelo": "gpt_image_2_6 (high, 2k)",
-  "gasto_total": 6,
+  "gasto_total": 8,
   "uso": "Franja de piso de los 3 ambientes para los muebles a piso",
   "trabajos": [
    {
@@ -358,6 +449,14 @@
     "capa": "industrial",
     "job_id": "82668951",
     "cargo": 2
+   },
+   {
+    "capa": "midcentury",
+    "fecha": "2026-12-22",
+    "job_id": "1ed44930",
+    "cargo": 2,
+    "motivo": "piso de terrazo del nuevo Mid-century",
+    "prompt": "generados/piso-extendido/prompt-midcentury-terrazo.txt"
    }
   ],
   "aprobacion": "PENDIENTE de revisión del usuario"

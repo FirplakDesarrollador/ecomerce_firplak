@@ -1,0 +1,9 @@
+Relight this exact bathroom photo as a NIGHT scene. Keep every object, edge, tile, grout line, the window frame, sill, shelf, vase, mirror, pendant lamp, towel, shower set and bathtub in exactly the same position, size and shape; do not add or remove anything and do not change the camera.
+Lighting changes only:
+- It is night outside: no sunlight at all, remove every sun patch and every leaf shadow and caustic from the walls, tiles, floor and bathtub.
+- Through the window: a realistic night garden, the fig leaves dimly lit by a soft exterior light, deep blue night sky tones, well exposed HDR photograph, not black.
+- Interior light is neutral white (about 4000K) from ceiling downlights, even and soft, the room clearly lit and pleasant, not dark.
+- The red pendant lamp is switched on: its glass bulb glows bright warm white, with a soft pool of light on the blue plaster around and below it.
+- The oval mirror keeps a subtle warm LED backlight halo on the wall.
+- Same colours of materials: light blue plaster, white capsule tiles with red grout, white and black Calacatta floor, white tub.
+Photorealistic interior photography, high dynamic range, crisp detail.

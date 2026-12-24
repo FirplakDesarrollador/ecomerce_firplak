@@ -1,0 +1,119 @@
+{
+ "producto_web": "MUEBLE BASICO A PISO 48x38CM",
+ "fuente_fusion": "MBL LVM BASICO PISO 48X38 18MM v8 (2026-11-20, Muebles/MBL BASICO PISO 48X38 18MM)",
+ "exportado": "2026-12-24 vía MCP de Fusion (malla alta calculada por cuerpo, sin cambiar la visibilidad del documento), mm, Z arriba, frente hacia -Y; X centrado en la carcasa, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición",
+ "traslacion_desde_fusion_mm": [
+  0.03,
+  -178.0,
+  100.0
+ ],
+ "piezas": {
+  "base-basico-piso-48x38.stl": {
+   "pieza_fusion": "Body1",
+   "grupo": "acabado",
+   "triangulos": 892,
+   "sha256": "b531c710f0a23a7e439269b926fb44b4115c19938a4860347407941de64e60be"
+  },
+  "lat-der-basico-piso-48x38.stl": {
+   "pieza_fusion": "B-LAT DER:1",
+   "grupo": "acabado",
+   "triangulos": 708,
+   "sha256": "e830bc8c8f4a835beec79e3ab8f85974ffa5cb458cc915508c81a9851fc0f621"
+  },
+  "lat-izq-basico-piso-48x38.stl": {
+   "pieza_fusion": "C-LAT IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 708,
+   "sha256": "fda93418615eadf0491a38de433e75bb922a42d6dbd32bf9bc996edde75cd55a"
+  },
+  "puerta-izq-basico-piso-48x38.stl": {
+   "pieza_fusion": "E-PUERTA IZQUIERDA:1",
+   "grupo": "acabado",
+   "triangulos": 348,
+   "sha256": "90b2595292988f68bc6cd0d77f2e247ac9e83f8aed382e4a1d561180f3df69dd"
+  },
+  "puerta-der-basico-piso-48x38.stl": {
+   "pieza_fusion": "F-PUERTA DERECHA:1",
+   "grupo": "acabado",
+   "triangulos": 348,
+   "sha256": "47fad21baab6b93cb1571e72c02e6f671eb47d8339c50a53998e27df8240b38a"
+  },
+  "ref-tras-basico-piso-48x38.stl": {
+   "pieza_fusion": "G-REF TRAS:1",
+   "grupo": "acabado",
+   "triangulos": 700,
+   "sha256": "40e1d233b619be40f493f48c67fd39da63646c1d75e3d4cbf54c2b74d0a8db93"
+  },
+  "ref-del-basico-piso-48x38.stl": {
+   "pieza_fusion": "H-REFUERZO DEL:1",
+   "grupo": "acabado",
+   "triangulos": 600,
+   "sha256": "22e0148fbeda9d8d5d5a83afa11652e460e943097c8b064028a5f8ac9baf9db9"
+  },
+  "pata-1-basico-piso-48x38-cilindro.stl": {
+   "pieza_fusion": "Pata Mueble:10 cm:1",
+   "grupo": "pata",
+   "triangulos": 917,
+   "sha256": "ac643a8e15e97163759de3365e8ce53eddba84e8a3c29ac3cf0d8806bd8f4968",
+   "nota": "cilindro de plástico gris; partida de pata-1-basico-piso-48x38.stl (z <= 16,5 mm = base)"
+  },
+  "pata-1-basico-piso-48x38-base.stl": {
+   "pieza_fusion": "Pata Mueble:10 cm:1",
+   "grupo": "pata-base",
+   "triangulos": 9533,
+   "sha256": "7aeacd395015d9f86cb0a5ca7c9a5ff059d12b33be953fb6c69e1997a43f58f6",
+   "nota": "base niveladora negra; partida de pata-1-basico-piso-48x38.stl (z <= 16,5 mm = base)"
+  },
+  "pata-2-basico-piso-48x38-cilindro.stl": {
+   "pieza_fusion": "Pata Mueble:10 cm 2",
+   "grupo": "pata",
+   "triangulos": 917,
+   "sha256": "9e97ce60d9c4a717400d68ea18fcd45f406dc0131f879d137b2fca8421eb30fe",
+   "nota": "cilindro de plástico gris; partida de pata-2-basico-piso-48x38.stl (z <= 16,5 mm = base)"
+  },
+  "pata-2-basico-piso-48x38-base.stl": {
+   "pieza_fusion": "Pata Mueble:10 cm 2",
+   "grupo": "pata-base",
+   "triangulos": 9533,
+   "sha256": "5dc716a2649a6dc0e40fc99d0129bcd019edfa19381705bc6af30d26e557a28b",
+   "nota": "base niveladora negra; partida de pata-2-basico-piso-48x38.stl (z <= 16,5 mm = base)"
+  },
+  "pata-3-basico-piso-48x38-cilindro.stl": {
+   "pieza_fusion": "Pata Mueble:10 cm 3",
+   "grupo": "pata",
+   "triangulos": 917,
+   "sha256": "539d30a87d132a4b7c3a36db3a27ec23d6637bf26e2073a410dc365beed5f371",
+   "nota": "cilindro de plástico gris; partida de pata-3-basico-piso-48x38.stl (z <= 16,5 mm = base)"
+  },
+  "pata-3-basico-piso-48x38-base.stl": {
+   "pieza_fusion": "Pata Mueble:10 cm 3",
+   "grupo": "pata-base",
+   "triangulos": 9533,
+   "sha256": "cea6d48b0a8e2ada508a739962ae0b8055c08b1ba1bd2eced58f4517a04fc310",
+   "nota": "base niveladora negra; partida de pata-3-basico-piso-48x38.stl (z <= 16,5 mm = base)"
+  },
+  "pata-4-basico-piso-48x38-cilindro.stl": {
+   "pieza_fusion": "Pata Mueble:10 cm 4",
+   "grupo": "pata",
+   "triangulos": 917,
+   "sha256": "53dc9a04e508dc10412452c42d4c07c85d2ee014b541f01763c58d7f2a606829",
+   "nota": "cilindro de plástico gris; partida de pata-4-basico-piso-48x38.stl (z <= 16,5 mm = base)"
+  },
+  "pata-4-basico-piso-48x38-base.stl": {
+   "pieza_fusion": "Pata Mueble:10 cm 4",
+   "grupo": "pata-base",
+   "triangulos": 9533,
+   "sha256": "faffbd7fadf5175e9fffa6b260bb6b891f22dc0a76d7dc0fa1e0968416280db8",
+   "nota": "base niveladora negra; partida de pata-4-basico-piso-48x38.stl (z <= 16,5 mm = base)"
+  }
+ },
+ "nota": "Versión de 18 mm con 4 patas de 10 cm a la vista (alto total 860 mm). Las patas van en el grupo manija (material propio). Existe otra versión de 15 mm sin patas (PRG HUAHUA v10, abril) que no se usa.",
+ "dimensiones_mm": {
+  "ancho_x": 468.1,
+  "fondo_y": 374.0,
+  "alto_z": 860.0
+ },
+ "tapa_z_mm": 860.0,
+ "completo": "basico-piso-48x38-completo.stl",
+ "completo_sha256": "178118019668cc1c99f63cef6eb9472bccb7606fd1c28fba1a0a7ba288a3ee8b"
+}

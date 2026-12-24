@@ -7,7 +7,7 @@ silueta) con EL MISMO SOL de las capas de producto (greybox-moderno.blend: direc
 diámetro 4°), sobre una pared y un piso planos: sombra arrojada nítida con penumbra que crece con la distancia,
 más oclusión de contacto. Respeta la máscara de decoración del ambiente.
 
-  python scripts/mix-match/sombra-dia-v5.py <ambiente|todos> [--publicar]
+  python scripts/mix-match/sombra-dia-v5.py <ambiente|todos> [--solo <mueble,...>] [--publicar]
 Correr después de agregar-ambiente-ia-v5.py (y de --solo-sombras de los muebles a piso).
 """
 import hashlib, io, json, math, sys
@@ -260,6 +260,8 @@ def espejo(env, mid, HH, wx, wz, placa):
     return np.clip(rgb, 0, 1), dentro, sh
 
 
+# --solo a,b: recalcula solo esas sombras (muebles nuevos); las demás quedan como están
+SOLO = set(sys.argv[sys.argv.index('--solo') + 1].split(',')) if '--solo' in sys.argv else None
 ambientes = [e for e in man['environments'] if sys.argv[1] in ('todos', e['id'])]
 for env in ambientes:
     amb = env['id']
@@ -268,7 +270,7 @@ for env in ambientes:
     cache = {}
     nuevas = {}
     for mid, src in env['shadows'].items():
-        if mid not in man['cabinets']:
+        if mid not in man['cabinets'] or (SOLO and mid not in SOLO):
             continue
         HH = Image.open(PUB / Path(src).name).size[1]
         if HH not in cache:
@@ -310,6 +312,23 @@ for env in ambientes:
             a_f = .26 * np.exp(-alto / 1.0) * cv2.GaussianBlur(huella, (0, 0), 14 + 60 * alto)
         a_f = a_f * (1 - m)
         alfa = np.maximum(a_s, a_f)
+        # Silueta rellena (2026-12-24, revisión del usuario): bajo el mueble la sombra no se ve, pero si queda un
+        # hueco con su forma, al cambiar de mueble (o si la capa se escala distinto) asoma como un recorte claro.
+        # Se rellena por convolución normalizada desde el borde: la placa queda continua y se funde sin contorno.
+        # solo dentro de la silueta (+2 px de antialias): fuera de ella, y entre barras de las estructuras abiertas, nada cambia
+        dentro_m = cv2.dilate(m, np.ones((5, 5), np.uint8)).astype(np.float32)
+        fuera = 1 - dentro_m
+        # relleno armónico (inpaint a 1/4 de resolución): continuo, sin escalones ni contorno; el promedio a 1/4
+        # excluye el hueco, así el valor junto al borde es el de la sombra de al lado
+        h4, w4 = alfa.shape[0] // 4, alfa.shape[1] // 4
+        f4 = cv2.resize(fuera, (w4, h4), interpolation=cv2.INTER_AREA)
+        a4 = cv2.resize(alfa * fuera, (w4, h4), interpolation=cv2.INTER_AREA) / np.maximum(f4, 1e-6)
+        m4 = (f4 < .999).astype(np.uint8)
+        r4 = cv2.inpaint(np.clip(a4 * 255, 0, 255).astype(np.uint8), m4, 25, cv2.INPAINT_NS).astype(np.float32) / 255
+        r4 = np.where(m4 > 0, cv2.GaussianBlur(r4, (0, 0), 3), r4)
+        relleno = cv2.resize(r4, (alfa.shape[1], alfa.shape[0]), interpolation=cv2.INTER_LINEAR)
+        fuera = 1 - cv2.GaussianBlur(dentro_m, (0, 0), 1.2) * dentro_m   # borde de 1-2 px, siempre dentro de la silueta
+        alfa = alfa * fuera + relleno * (1 - fuera)
         # sin corte recto abajo: se apaga antes del borde inferior de la capa
         if not a_piso:
             alfa *= np.clip((HH - 1 - np.arange(HH, dtype=np.float32))[:, None] / 90, 0, 1)

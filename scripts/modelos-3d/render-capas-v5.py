@@ -547,6 +547,25 @@ for viejo, nuevo in SUSTITUCIONES:
     assert codigo.count(viejo) == 1, f'render-capas-v4.py cambió; revisar la sustitución: {viejo[:60]}'
     codigo = codigo.replace(viejo, nuevo)
 
+# Materiales por grupo (2026-12-24, revisión del usuario: la pata niveladora es de plástico gris y su base, que
+# regula, negra): `fuente.materiales_grupo.<grupo> = {nombre, rgb, rugosidad[, metal]}`; esos grupos no llevan veta.
+for viejo, nuevo in [
+    ("""        for o, g in zip(objs, grupos_):
+            o.location += delta
+            o.data.materials.clear()
+            o.data.materials.append(manija if g == 'manija' else material)""",
+     """        extra = {k: lib['principled'](k + v['nombre'], tuple(v['rgb']), v['rugosidad'], metal=v.get('metal', 0.0))
+                 for k, v in (f.get('materiales_grupo') or {}).items()}
+        for o, g in zip(objs, grupos_):
+            o.location += delta
+            o.data.materials.clear()
+            o.data.materials.append(extra[g] if g in extra else manija if g == 'manija' else material)"""),
+    ("            uv_veta_hdr([o for o, g in zip(objs, grupos_) if g != 'manija'])",
+     "            uv_veta_hdr([o for o, g in zip(objs, grupos_) if g != 'manija' and g not in extra])"),
+]:
+    assert codigo.count(viejo) == 1, f'render-capas-v4.py cambió; revisar la sustitución de materiales por grupo: {viejo[:60]}'
+    codigo = codigo.replace(viejo, nuevo)
+
 # Muebles a piso: después de las demás sustituciones porque tocan el mismo texto.
 for viejo, nuevo in [
     ("""                        o.hide_render = True

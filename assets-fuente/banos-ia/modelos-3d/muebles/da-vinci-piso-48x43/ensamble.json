@@ -16,29 +16,61 @@
  "completo": "da-vinci-piso-48x43-completo.stl",
  "completo_sha256": "0cea4b1c1b0328ef66eaca17d56aaf733d96ac5c5feea0f7614067a2ce8c65cd",
  "piezas": {
-  "pata-niveladora-1-da-vinci-piso-48x43.stl": {
+  "pata-niveladora-1-da-vinci-piso-48x43-cilindro.stl": {
    "pieza_fusion": "Pata niveladora plastica 100 mm gris:1",
-   "grupo": "manija",
-   "triangulos": 10978,
-   "sha256": "7b17597b223c288c8cc51da9e8efa7c7d966b1cfe0efbc9bc3f0a3f39b4bddb1"
+   "grupo": "pata",
+   "triangulos": 1445,
+   "sha256": "9f5427f0edfe6464ddf3274d08ba52f8520fefe8c36cd0ba6aea625cec7b6574",
+   "nota": "cilindro de plástico gris; partida de pata-niveladora-1-da-vinci-piso-48x43.stl (z <= 16,5 mm = base)"
   },
-  "pata-niveladora-2-da-vinci-piso-48x43.stl": {
+  "pata-niveladora-1-da-vinci-piso-48x43-base.stl": {
+   "pieza_fusion": "Pata niveladora plastica 100 mm gris:1",
+   "grupo": "pata-base",
+   "triangulos": 9533,
+   "sha256": "767569d77104ff0df59e21383b76aef975214f08008d3c380e328db24bf2cfda",
+   "nota": "base niveladora negra; partida de pata-niveladora-1-da-vinci-piso-48x43.stl (z <= 16,5 mm = base)"
+  },
+  "pata-niveladora-2-da-vinci-piso-48x43-cilindro.stl": {
    "pieza_fusion": "Pata niveladora plastica 100 mm gris:2",
-   "grupo": "manija",
-   "triangulos": 10978,
-   "sha256": "f32f4f7b38c7286e029ad653bd0d553326e62752bfd4208d0b701a10368e25b8"
+   "grupo": "pata",
+   "triangulos": 1445,
+   "sha256": "13769537b7a734b55d594d524d5a8a23239421344800653c266d79814fd4b501",
+   "nota": "cilindro de plástico gris; partida de pata-niveladora-2-da-vinci-piso-48x43.stl (z <= 16,5 mm = base)"
   },
-  "pata-niveladora-3-da-vinci-piso-48x43.stl": {
+  "pata-niveladora-2-da-vinci-piso-48x43-base.stl": {
+   "pieza_fusion": "Pata niveladora plastica 100 mm gris:2",
+   "grupo": "pata-base",
+   "triangulos": 9533,
+   "sha256": "1be7237a6d23fad15e026ae3eacf5722e9ba11a94981a6c8846542842395cab9",
+   "nota": "base niveladora negra; partida de pata-niveladora-2-da-vinci-piso-48x43.stl (z <= 16,5 mm = base)"
+  },
+  "pata-niveladora-3-da-vinci-piso-48x43-cilindro.stl": {
    "pieza_fusion": "Pata niveladora plastica 100 mm gris:3",
-   "grupo": "manija",
-   "triangulos": 10978,
-   "sha256": "19ec3bfb70ad52191ba1396185a914378d13d1572d57d0072d7d98f7408149fe"
+   "grupo": "pata",
+   "triangulos": 1445,
+   "sha256": "61b877f33db64a24c46601342bea286127f63aeb8791d3a529f2fb00c27f92c2",
+   "nota": "cilindro de plástico gris; partida de pata-niveladora-3-da-vinci-piso-48x43.stl (z <= 16,5 mm = base)"
   },
-  "pata-niveladora-4-da-vinci-piso-48x43.stl": {
+  "pata-niveladora-3-da-vinci-piso-48x43-base.stl": {
+   "pieza_fusion": "Pata niveladora plastica 100 mm gris:3",
+   "grupo": "pata-base",
+   "triangulos": 9533,
+   "sha256": "a11bcd1d1deb795f308000b5e5cff89945d483115cf1fc1a889ce277dc339dab",
+   "nota": "base niveladora negra; partida de pata-niveladora-3-da-vinci-piso-48x43.stl (z <= 16,5 mm = base)"
+  },
+  "pata-niveladora-4-da-vinci-piso-48x43-cilindro.stl": {
    "pieza_fusion": "Pata niveladora plastica 100 mm gris:4",
-   "grupo": "manija",
-   "triangulos": 10978,
-   "sha256": "77c4c131f17b8eca6e2d216329847475207ac3c5e152d8335f3a3a7d463071be"
+   "grupo": "pata",
+   "triangulos": 1445,
+   "sha256": "899e283decfb9643d469543702133748890f167717db9426d8af636a9a819ead",
+   "nota": "cilindro de plástico gris; partida de pata-niveladora-4-da-vinci-piso-48x43.stl (z <= 16,5 mm = base)"
+  },
+  "pata-niveladora-4-da-vinci-piso-48x43-base.stl": {
+   "pieza_fusion": "Pata niveladora plastica 100 mm gris:4",
+   "grupo": "pata-base",
+   "triangulos": 9533,
+   "sha256": "9619723348478f8cdcc4dedd1f8dc4250c6310449fd85293e7129c7e88ff6586",
+   "nota": "base niveladora negra; partida de pata-niveladora-4-da-vinci-piso-48x43.stl (z <= 16,5 mm = base)"
   },
   "base-da-vinci-piso-48x43.stl": {
    "pieza_fusion": "A- BASE:1",

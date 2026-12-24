@@ -45,6 +45,8 @@ interface ManifestV3 {
   cabinet_info?: Record<string, { nombre: string; descripcion: string; medida: string; elevacion_px?: number }>;
   verified_combinations: Array<{ mueble: string; lavamanos: string; acabado: string; estado: string; fuente: string }>;
   compatibility_source: string;
+  /** Parejas que no se ofrecen. `sustituto`: el mueble que la web vende con ese lavamanos (un enlace viejo cae ahí). */
+  not_offered?: Array<{ mueble: string; lavamanos: string; motivo: string; sustituto?: { mueble: string } }>;
   /** Grifería en capa propia (encima del lavamanos). `basins[*].src` es el lavamanos SIN grifería. */
   faucets?: {
     /** `modelo`: el acabado es una grifería comercial con su propia forma (Vivaldi, Voga), no un color de la genérica. */

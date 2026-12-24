@@ -19,11 +19,18 @@ describe('Opción F · selector de medida', () => {
       for (const l of lavamanosDe(m.id)) expect(l.medidaId).toBe(m.medidaId);
   });
 
-  it('48 × 38: Básico elevado con Oslo 48x38, con medida legible', () => {
+  it('48 × 38: Básico elevado (con manija) solo con ECO; con Oslo va el Básico sin manija', () => {
     if (!MEDIDAS_D.find((m) => m.id === '48x38')?.disponible) return; // aún sin publicar en el manifiesto
     expect(mueblesDeMedida('48x38').map((m) => m.id)).toContain('basico-elevado-48x38');
-    const sel = leerSeleccionD('?mueble=basico-elevado-48x38&lavamanos=oslo&acabado=soder');
-    expect(sel).toEqual({ mueble: 'basico-elevado-48x38', lavamanos: 'oslo-48x38', acabado: 'soder' });
+    // firplak.com (2026-12-24): Oslo 48x38 + Básico elevado sin manija; ECO 48x38 + Básico elevado con manija.
+    expect(lavamanosDe('basico-elevado-48x38').map((l) => l.id)).toEqual(['eco-48x38']);
+    expect(lavamanosDe('basico-elevado-sm-48x38').map((l) => l.id)).toEqual(['oslo-48x38']);
+    expect(MUEBLES_D.find((m) => m.id === 'basico-elevado-sm-48x38')?.nombre).toMatch(/sin manija/i);
+    // enlace viejo a la pareja retirada: conserva el Oslo y pasa al mueble sin manija
+    expect(leerSeleccionD('?mueble=basico-elevado-48x38&lavamanos=oslo-48x38&acabado=nola'))
+      .toEqual({ mueble: 'basico-elevado-sm-48x38', lavamanos: 'oslo-48x38', acabado: 'nola' });
+    const sel = leerSeleccionD('?mueble=basico-elevado-48x38&lavamanos=eco-48x38&acabado=soder');
+    expect(sel).toEqual({ mueble: 'basico-elevado-48x38', lavamanos: 'eco-48x38', acabado: 'soder' });
     const n = nombresD(sel);
     expect(n.lavamanos.medida).toBe('48 × 38 cm');
     expect(n.mueble.medida).toBe('48 × 38 cm');

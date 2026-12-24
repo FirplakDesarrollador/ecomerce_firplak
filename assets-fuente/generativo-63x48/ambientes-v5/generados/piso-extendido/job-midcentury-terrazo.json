@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-12-22T15:52:21.035561Z",
+    "display_name": "GPT Image 2.6",
+    "id": "1ed44930-a2e9-49e6-b2db-421ed5ee9825",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_365XTJaF9EXWRWiAdcYDVL2nGgk/hf_20261222_155221_1ed44930-a2e9-49e6-b2db-421ed5ee9825_min.webp",
+    "params": {
+      "aspect_ratio": "4:3",
+      "height": 1744,
+      "medias": [
+        {
+          "data": {
+            "id": "c322bcc2-790b-44ad-8baa-41eef9dc41db",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_365XTJaF9EXWRWiAdcYDVL2nGgk/c322bcc2-790b-44ad-8baa-41eef9dc41db.png"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "This is a photo of an empty bathroom whose bottom band (about the lowest 11 percent of the image) is a flat placeholder colour. Fill ONLY that bottom band: continue the terrazzo floor downward toward the camera, same off-white terrazzo with brown, terracotta, ochre, olive grey and charcoal chips, same slab joints continuing in the same perspective, same dappled sunlight patches continuing naturally, same neutral white balance. Everything above the band stays exactly identical, pixel for pixel. No objects, no furniture, no rug, no people, no text.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2336
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_365XTJaF9EXWRWiAdcYDVL2nGgk/hf_20261222_155221_1ed44930-a2e9-49e6-b2db-421ed5ee9825.png",
+    "status": "completed"
+  }
+]

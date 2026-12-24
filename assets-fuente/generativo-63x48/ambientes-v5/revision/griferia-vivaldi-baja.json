@@ -1,0 +1,28 @@
+{
+ "acabado": "vivaldi-baja",
+ "material": {
+  "base": [
+   0.9,
+   0.9,
+   0.9
+  ],
+  "metalico": 1.0,
+  "rugosidad": 0.05
+ },
+ "lavamanos": {
+  "eco-48x38": {
+   "registro_px": [
+    0.0,
+    0.0
+   ],
+   "saturados_pct": 0.057,
+   "luminancia_grifo": 0.3638,
+   "luminancia_tapon": 0.4824,
+   "retoque": {
+    "px": 71532,
+    "dif_max_render": 0.697
+   },
+   "estado_saturacion": "APROBADO"
+  }
+ }
+}

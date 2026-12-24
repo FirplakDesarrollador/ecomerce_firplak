@@ -1,0 +1,41 @@
+[
+  {
+    "created_at": "2026-12-23T16:58:32.868531Z",
+    "display_name": "GPT Image 2.6",
+    "id": "c34a417a-c428-4f2e-9ad1-f7ba30e03c09",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_365XTJaF9EXWRWiAdcYDVL2nGgk/hf_20261223_165832_c34a417a-c428-4f2e-9ad1-f7ba30e03c09_min.webp",
+    "params": {
+      "aspect_ratio": "4:3",
+      "height": 1744,
+      "medias": [
+        {
+          "data": {
+            "id": "e8fdf80a-481a-47d2-bffd-0855dc8cc2bc",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_365XTJaF9EXWRWiAdcYDVL2nGgk/e8fdf80a-481a-47d2-bffd-0855dc8cc2bc.jpg"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "db86146d-3948-4893-aae1-3c53e9b52627",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_365XTJaF9EXWRWiAdcYDVL2nGgk/db86146d-3948-4893-aae1-3c53e9b52627.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "Edit image 1 (a bathroom) into a \"new classic\" bathroom styled like image 2, keeping EXACTLY the same camera, perspective, room geometry and positions: the window on the left (same frame position, same green garden outside), the bathtub on the right in the same place and size, the wall-floor joint, the corner and the floor area. Keep the same bright daylight entering from the left window with the same crisp diagonal leaf shadows on the walls and floor.\nChange the materials and decor:\n- Back wall and left wall: large-format cream / warm off-white porcelain ceramic tiles (60x120 cm, matte stone texture) floor to ceiling, thin light joints, perfectly straight orthogonal lines.\n- Floor: white porcelain octagon tiles with small black diamond (cabochon) inserts, like image 2, in correct perspective.\n- Bathtub: white tub; its front apron clad in the same cream large tiles; the wall above and behind the tub clad in navy blue vertical rectangular tiles (stack bond, thin white grout), like image 2. A clear glass screen with a thin black profile on the tub edge.\n- Remove the round mirror, the white globe wall sconces and the towel: the central part of the back wall stays EMPTY (only cream tiles), because a mirror will be added later.\n- Two warm pendant lights hanging from the ceiling on thin black rods, small amber glass globes glowing softly, one on the left part and one on the right part of the back wall, ending at about the height of a person's head.\nPhotorealistic architectural interior photograph, no people, no vanity, no washbasin, no text.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2336
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_365XTJaF9EXWRWiAdcYDVL2nGgk/hf_20261223_165832_c34a417a-c428-4f2e-9ad1-f7ba30e03c09.png",
+    "status": "completed"
+  }
+]

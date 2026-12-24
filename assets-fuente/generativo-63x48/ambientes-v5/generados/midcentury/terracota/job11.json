@@ -1,0 +1,41 @@
+[
+  {
+    "created_at": "2026-12-22T21:32:31.74753Z",
+    "display_name": "GPT Image 2.6",
+    "id": "071af16c-5c5e-4284-93d2-c1b9200fd715",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_365XTJaF9EXWRWiAdcYDVL2nGgk/hf_20261222_213231_071af16c-5c5e-4284-93d2-c1b9200fd715_min.webp",
+    "params": {
+      "aspect_ratio": "4:3",
+      "height": 1744,
+      "medias": [
+        {
+          "data": {
+            "id": "55a65d8b-3789-4079-885e-cc6bbd216cbb",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_365XTJaF9EXWRWiAdcYDVL2nGgk/55a65d8b-3789-4079-885e-cc6bbd216cbb.png"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "a49a2271-569e-4fac-b8cc-f60619f67fcf",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_365XTJaF9EXWRWiAdcYDVL2nGgk/a49a2271-569e-4fac-b8cc-f60619f67fcf.png"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "Image 1 is a precise layout guide drawn with the exact camera of the scene. Image 2 is the style reference (mood board).\nCreate a photorealistic interior photograph of a mid-century bathroom that follows IMAGE 1 EXACTLY: same camera, same perspective, same wall/floor junction line, same corner, same positions and sizes of the window, round mirror, two globe wall lights, bathtub, arched glass screen and towel. Do not move, add or remove any element. Leave the wall between the window and the bathtub completely EMPTY (no vanity, no sink, no furniture, no shelf, no plants inside the room) - a vanity will be composited later.\nMaterials, from image 2:\n- Upper wall: smooth matte plaster in a warm terracotta orange tone like image 2.\n- Lower wall and bathtub apron: glossy white rectangular vertical tiles about 7.5 x 30 cm laid in a running bond exactly as in the guide, with thin reddish-terracotta grout lines, perfectly straight and continuous, clean cuts at the tile top edge.\n- Floor: polished light terrazzo with fine to medium chips in terracotta, brown, grey and black on an off-white base, as in image 2.\n- Round mirror with a thin black metal frame; two white opal glass globe wall lights with small black bases, switched ON.\n- Bathtub: white, against the right wall; a frameless-looking clear glass screen with a thin black arched frame standing on the tub rim, like the shower screen in image 2; matte black towel bar with a white towel.\n- Window on the left with a thin black frame and a light stone sill.\nLighting: NIGHT. Outside the window a realistic night garden with fig leaves softly lit, deep blue sky, well exposed HDR. Interior lit by neutral white light (about 4000K) from ceiling downlights, soft and even, the room clearly and pleasantly lit; the globe lights glow warm white with soft halos on the plaster. No sunlight, no leaf shadows, no caustics.\nHigh-end interior photography, high dynamic range, crisp detail.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2336
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_365XTJaF9EXWRWiAdcYDVL2nGgk/hf_20261222_213231_071af16c-5c5e-4284-93d2-c1b9200fd715.png",
+    "status": "completed"
+  }
+]

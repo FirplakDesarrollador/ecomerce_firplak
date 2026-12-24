@@ -41,6 +41,14 @@ muebles, lavamanos, cruces compatibles (con fuente) y cruces no ofrecidos. De é
   Ejemplo: `tapa-48x38` (Básico elevado 48x38 + Eco, 2026-12-11).
 - **Nuevo acabado de mueble**: agregar en `acabados` (textura) y en `acabados` de cada mueble que lo
   ofrece, más los cruces con ese acabado. La muestra del selector debe existir en `ACABADOS_D`.
+- **Nueva grifería en la Opción F**: entrada en `griferia_acabados` con su `material` y los `lavamanos` que la
+  muestran. Si es otra forma (Vivaldi y Voga, 2026-12-22) lleva además `modelo` (`id` y `script` de
+  `assets-fuente/banos-ia/modelos-3d/griferias/`, mm, eje de la perforación en el origen) y `lienzo_arriba_px`,
+  porque puede ser más alta que el marco. Luego:
+  `blender --factory-startup -b -P scripts/modelos-3d/render-capas-v5.py -- griferia --acabado <id>` y
+  `python -X utf8 scripts/mix-match/agregar-griferia-v5.py <id> --publicar --sin-hojas`.
+  Con `modelo` se publica también un `retoque` por lavamanos (sombra y reflejo de esa grifería sobre la loza).
+  Si se regeneran las cáusticas suaves de un ambiente, volver a publicar estas griferías.
 - **Nuevo ambiente**: escribir `ambiente_<id>()` en `escena-v4.py` (elementos modelados en 3D, marcas
   `cuarto`/`decoracion`/`acento`, nada en el espacio de montaje ni en la sombra del mueble) y su entrada en
   `rasgos_ambiente()`. Greybox de revisión sin tocar el encuadre:

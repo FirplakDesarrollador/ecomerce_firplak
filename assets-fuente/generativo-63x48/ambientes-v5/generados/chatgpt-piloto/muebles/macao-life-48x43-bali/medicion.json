@@ -1,0 +1,34 @@
+{
+ "metodo": "luz IA heredada de la capa publicada tauari (sin pase IA nuevo)",
+ "capa_base": "/images/muebles/capas-63x48-v5/v5-macao-life-48x43-tauari-cerrado.4571df4ee5b7.webp",
+ "desfase_capa_vs_render_px": [
+  0.0,
+  -0.0
+ ],
+ "iou_capa_vs_render": 0.9949,
+ "correlacion_detalle_capa_vs_render": 0.982,
+ "luz_por": "cociente por píxel σ1,5",
+ "luz_pct_1_50_99": [
+  [
+   0.571,
+   0.55,
+   0.551
+  ],
+  [
+   1.0,
+   1.0,
+   1.0
+  ],
+  [
+   1.718,
+   1.786,
+   1.795
+  ]
+ ],
+ "control_dE_luz_sigma3": 0.1,
+ "control_dE_por_pixel": 0.58,
+ "control_estado": "OK",
+ "suavizado_guiado_px": 14,
+ "dE_nuevo_vs_render_3d": 5.0,
+ "dE_base_publicada_vs_render_3d": 5.21
+}

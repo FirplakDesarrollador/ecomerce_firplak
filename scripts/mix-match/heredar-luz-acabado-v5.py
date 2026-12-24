@@ -30,11 +30,20 @@ CAT = json.loads((ROOT / 'scripts/mix-match/catalogo-mix-match.json').read_text(
 MID = sys.argv[1]
 def arg(n, d): return sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
 AC, BASE, LAV, AMB = arg('--acabado', None), arg('--base', 'soder'), arg('--lavamanos', 'oslo'), 'moderno'
-assert AC and AC != BASE, 'falta --acabado (distinto de --base)'
+# --base-luz <carpeta>: capa-*.png y render-*.png archivados del acabado base, cuando sus capas actuales cambiaron
+# de veta (48x43, 2026-12-18) y ya no sirven para recuperar la luz IA. Permite --acabado igual a --base.
+BASE_LUZ = arg('--base-luz', None)
+assert AC and (AC != BASE or BASE_LUZ), 'falta --acabado (distinto de --base)'
 D = A / 'generados/chatgpt-piloto/muebles' / f'{MID}-{AC}'; D.mkdir(parents=True, exist_ok=True)
 man = json.loads(MAN.read_text(encoding='utf-8'))
 W, H = 1800, 1200
 f = man['product_frame']; FX, FY, FS, RES = f['x'], f['y'], f['width'], f['resolution']
+# Muebles a piso (`a_piso_mm`): lienzo y recorte alargados hacia abajo (render-capas-v5.py), fondo con la franja
+# igual que en agregar-mueble-ia-v5.py.
+A_PISO = next(x for x in CAT['muebles'] if x['id'] == MID).get('a_piso_mm')
+EX, RESY = (150, RES + 340) if A_PISO else (0, RES)
+H += EX
+ELEV = round((A_PISO - 800) * 37.32 / 60, 2) if A_PISO else 0.0  # px por mm proyectados en la tapa (encuadre-v5)
 gb = lambda x, s: cv2.GaussianBlur(x, (0, 0), s).reshape(x.shape)
 
 
@@ -42,8 +51,8 @@ def lin(x): return np.where(x <= .04045, x / 12.92, ((x + .055) / 1.055) ** 2.4)
 def srgb(x): x = np.clip(x, 0, 1); return np.where(x <= .0031308, x * 12.92, 1.055 * x ** (1 / 2.4) - .055)
 def leer(p): return np.asarray(Image.open(p).convert('RGBA'), np.float32) / 255
 def pub(src): return leer(PUB / Path(src).name)
-def a_lienzo(c):
-    s = FS / RES; return cv2.warpAffine(c, np.float32([[s, 0, FX], [0, s, FY]]), (W, H), flags=cv2.INTER_AREA, borderValue=0)
+def a_lienzo(c, dy=0.0):
+    s = FS / RES; return cv2.warpAffine(c, np.float32([[s, 0, FX], [0, s, FY - dy]]), (W, H), flags=cv2.INTER_AREA, borderValue=0)
 def sobre(b, c): a = c[..., 3:4]; return b * (1 - a) + c[..., :3] * a
 def u8(x): return Image.fromarray((np.clip(x, 0, 1) * 255 + .5).astype(np.uint8))
 def lab(x): return cv2.cvtColor((np.clip(x, 0, 1) * 255).astype(np.uint8), cv2.COLOR_RGB2LAB).astype(np.float32) * [100 / 255, 1, 1] - [0, 128, 128]
@@ -51,16 +60,18 @@ def lab(x): return cv2.cvtColor((np.clip(x, 0, 1) * 255).astype(np.uint8), cv2.C
 
 capa_base = pub(man['cabinets'][MID][BASE]['cerrado']['src'])
 ren_base = leer(A / f'capas/{MID}-{BASE}-cerrado.png')
+if BASE_LUZ:
+    capa_base, ren_base = (leer(next((ROOT / BASE_LUZ).glob(f'{n}-*.png'))) for n in ('capa', 'render'))
 ren_nuevo = leer(A / f'capas/{MID}-{AC}-cerrado.png')
 inf = {'metodo': f'luz IA heredada de la capa publicada {BASE} (sin pase IA nuevo)',
-       'capa_base': man['cabinets'][MID][BASE]['cerrado']['src']}
+       'capa_base': BASE_LUZ or man['cabinets'][MID][BASE]['cerrado']['src']}
 assert (np.abs(ren_base[..., 3] - ren_nuevo[..., 3]) > .1).sum() == 0, 'el render del acabado nuevo no tiene la misma silueta que el base'
 
 # Alineación de la capa publicada con el render actual (el Vitelli se re-ancló a 80 cm trasladando la capa IA).
 (dx, dy), _ = cv2.phaseCorrelate(capa_base[..., 3], ren_base[..., 3])
 inf['desfase_capa_vs_render_px'] = [round(dx, 2), round(dy, 2)]
 if abs(dx) > .05 or abs(dy) > .05:
-    capa_base = np.clip(cv2.warpAffine(capa_base, np.float32([[1, 0, -dx], [0, 1, -dy]]), (RES, RES), flags=cv2.INTER_CUBIC, borderValue=0), 0, 1)
+    capa_base = np.clip(cv2.warpAffine(capa_base, np.float32([[1, 0, -dx], [0, 1, -dy]]), (RES, RESY), flags=cv2.INTER_CUBIC, borderValue=0), 0, 1)
 ok = ((ren_base[..., 3] > .99) & (capa_base[..., 3] > .99)).astype(np.uint8)
 inter = ok.sum() / max(((ren_base[..., 3] > .5) | (capa_base[..., 3] > .5)).sum(), 1)
 inf['iou_capa_vs_render'] = round(float(inter), 4)
@@ -99,6 +110,17 @@ lp = lambda x: np.dstack([srgb(gb(lin(x[..., :3]) * vis[..., None], 3) / (gb(vis
 inf['control_dE_luz_sigma3'] = round(de(lp(control), lp(capa_base), vis), 2)
 inf['control_dE_por_pixel'] = round(de(control, capa_base, vis), 2)
 inf['control_estado'] = 'OK' if inf['control_dE_luz_sigma3'] <= 1 else 'FALLA'
+# --suavizar N (acabados lisos, p. ej. Blanco cálido): el cociente trae un rastro tenue de la veta de la base. Se
+# filtra con el render nuevo como guía (filtro guiado, radio N): borra la veta y respeta juntas, cantos y manijas.
+SUAV = int(arg('--suavizar', '0'))
+if SUAV:
+    caja = lambda x: cv2.blur(x * m, (2 * SUAV + 1,) * 2).reshape(x.shape) / (cv2.blur(m, (2 * SUAV + 1,) * 2)[..., None] + 1e-6)
+    gui = (lin(ren_nuevo[..., :3]) @ np.float32([.2126, .7152, .0722]))[..., None].astype(np.float32)
+    mg, mr = caja(gui), caja(r)
+    ka = (caja(gui * r) - mg * mr) / (caja(gui * gui) - mg * mg + 4e-4)
+    r2 = caja(ka) * gui + caja(mr - ka * mg)
+    r = np.clip(np.where(m > 0, r2, gb((r2 - 1) * m, 6) / (gb(m, 6) + 1e-6) + 1), .55, 1.8).astype(np.float32)
+    inf['suavizado_guiado_px'] = SUAV
 nuevo = aplicar(ren_nuevo)
 inf['dE_nuevo_vs_render_3d'] = round(de(nuevo, ren_nuevo, vis), 2)
 inf['dE_base_publicada_vs_render_3d'] = round(de(capa_base, ren_base, vis), 2)
@@ -106,8 +128,10 @@ inf['dE_base_publicada_vs_render_3d'] = round(de(capa_base, ren_base, vis), 2)
 Image.fromarray((np.clip(nuevo, 0, 1) * 255 + .5).astype(np.uint8), 'RGBA').save(D / f'{MID}-{AC}-cerrado-ia.png')
 amb = next(e for e in man['environments'] if e['id'] == AMB)
 fondo = pub(amb['src'])[..., :3]
+if A_PISO:
+    fondo = np.vstack([fondo, pub(amb['extension']['src'])[..., :3]])
 sombra = pub(amb['shadows'][MID])
-bas = a_lienzo(pub(man['basins'][LAV]['src']))
+bas = a_lienzo(pub(man['basins'][LAV]['src']), ELEV)
 finales = [sobre(sobre(sobre(fondo, sombra), a_lienzo(c)), bas) for c in (capa_base, nuevo)]
 u8(finales[1]).save(D / 'final.png')
 prod = (a_lienzo(ren_base)[..., 3] + bas[..., 3] > .5).astype(np.uint8)
@@ -127,7 +151,7 @@ if '--publicar' in sys.argv:
     dat = buf.getvalue(); dst = PUB / f'v5-{MID}-{AC}-cerrado.{hashlib.sha256(dat).hexdigest()[:12]}.webp'
     if not dst.exists(): dst.write_bytes(dat)
     man['cabinets'][MID][AC] = {'cerrado': {'src': '/images/muebles/capas-63x48-v5/' + dst.name,
-                                            'bounds': list(Image.open(capa).getbbox()), 'luz_heredada_de': BASE}}
+                                            'bounds': list(Image.open(capa).getbbox()), 'luz_heredada_de': BASE} | ({'resolution_y': RESY} if A_PISO else {})}
     man.setdefault('piloto_ia_muebles', {})[f'{MID}-{AC}'] = {'medicion': inf, 'metodo': inf['metodo']}
     nuevos = [c for c in CAT['cruces'] if c['mueble'] == MID and c['acabado'] == AC and c['lavamanos'] in man['basins']]
     clave = lambda c: (c['mueble'], c['lavamanos'], c['acabado'], c['estado'])

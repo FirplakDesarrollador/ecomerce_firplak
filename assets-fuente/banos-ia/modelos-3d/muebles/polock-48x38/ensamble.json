@@ -1,0 +1,69 @@
+{
+ "producto_web": "MUEBLE POLOCK ELEVADO 48x38CM",
+ "fuente_fusion": "MBL LVM POLOCK 48X38 v12 (2026-11-20, Muebles/Mueble Polock 48x38)",
+ "exportado": "2026-12-24 vía MCP de Fusion (malla alta calculada por cuerpo, sin cambiar la visibilidad del documento), mm, Z arriba, frente hacia -Y; X centrado en la carcasa, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición",
+ "traslacion_desde_fusion_mm": [
+  -0.0,
+  -179.5,
+  -0.0
+ ],
+ "piezas": {
+  "base-polock-48x38.stl": {
+   "pieza_fusion": "BASE:1",
+   "grupo": "acabado",
+   "triangulos": 492,
+   "sha256": "9f69eab15277a7e4458963c5d45d62f42fb82bab133aecf0f27f1146dd8224f5"
+  },
+  "entrepano-polock-48x38.stl": {
+   "pieza_fusion": "ENTREPAÑO:1",
+   "grupo": "acabado",
+   "triangulos": 940,
+   "sha256": "f030364aa7f266425559c9aa090277b3f7b603aed47b87fe884ac57bc67ede33"
+  },
+  "lat-der-polock-48x38.stl": {
+   "pieza_fusion": "LAT DER:1",
+   "grupo": "acabado",
+   "triangulos": 576,
+   "sha256": "3e367147d8248ec24361ed217a69865de7f56617e854c020449dbd2b023a4ab9"
+  },
+  "lat-izq-polock-48x38.stl": {
+   "pieza_fusion": "LAT IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 776,
+   "sha256": "267fb87997e57a7225e43a8f78bc1a6a2b2953e0beb1e48079d1461a92018641"
+  },
+  "puerta-polock-48x38.stl": {
+   "pieza_fusion": "PUERTA:1",
+   "grupo": "acabado",
+   "triangulos": 420,
+   "sha256": "c967478951be77b23f47c688902303d905c4b1255ae56a19ecb69795f8751ef4"
+  },
+  "ref-del-polock-48x38.stl": {
+   "pieza_fusion": "REF DEL:1",
+   "grupo": "acabado",
+   "triangulos": 604,
+   "sha256": "dd5b9b56c454c5fa7bffb9d3f7375dc8355f7e42bac1e00b624ea04c3d9ce5fe"
+  },
+  "ref-tras-polock-48x38.stl": {
+   "pieza_fusion": "REF TRAS:1",
+   "grupo": "acabado",
+   "triangulos": 712,
+   "sha256": "8bc7f41542bb3102ee83ed9573918bb8f4a6bf1784eef049410ecfe06116089c"
+  },
+  "manija-made-negra-96-polock-48x38.stl": {
+   "pieza_fusion": "Manija made negra 96:1",
+   "grupo": "manija",
+   "triangulos": 236,
+   "sha256": "e7d9c5b308aac5deba169f10d2e07eeb553eae2514841fce0c32f088466e7123"
+  }
+ },
+ "nota": "Polock 48x38: en el documento solo la puerta queda visible (vista de plano); se exportan todas las piezas del ensamble. Manija Made negra 96 (la misma del Polock 48x43, pedido del usuario 2026-12-24).",
+ "dimensiones_mm": {
+  "ancho_x": 468.0,
+  "fondo_y": 396.0,
+  "alto_z": 480.0
+ },
+ "tapa_z_mm": 480.0,
+ "completo": "polock-48x38-completo.stl",
+ "completo_sha256": "914e3824bf09a4b87fcb21056486492efb44352446f844bdcc7df490af993a00"
+}

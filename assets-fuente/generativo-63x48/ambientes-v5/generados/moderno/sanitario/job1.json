@@ -1,0 +1,41 @@
+[
+  {
+    "created_at": "2026-12-23T16:11:09.478357Z",
+    "display_name": "GPT Image 2.6",
+    "id": "d2946ff8-03d0-48b3-85c6-c119e98f86bf",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_365XTJaF9EXWRWiAdcYDVL2nGgk/hf_20261223_161109_d2946ff8-03d0-48b3-85c6-c119e98f86bf_min.webp",
+    "params": {
+      "aspect_ratio": "4:3",
+      "height": 1744,
+      "medias": [
+        {
+          "data": {
+            "id": "8aca6883-8280-4cb6-9b63-776c7fcd8c5f",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_365XTJaF9EXWRWiAdcYDVL2nGgk/8aca6883-8280-4cb6-9b63-776c7fcd8c5f.jpg"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "474955ae-ebbf-4910-a95a-d6d540e5314d",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_365XTJaF9EXWRWiAdcYDVL2nGgk/474955ae-ebbf-4910-a95a-d6d540e5314d.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "Edit image 1 (a bathroom). Replace the white placeholder box outlined in red with the wall-hung (floating) white ceramic toilet from image 2: same design, rectangular body with softly rounded corners, slim flat rectangular lid with rounded corners, glossy white porcelain. The back of the toilet is mounted flat against the back wall and the bowl points straight out from the wall toward the viewer, floating above the floor with no pedestal, exactly filling the box volume and in the same perspective as the room. Remove the woven basket with rolled towels. Keep EVERYTHING else exactly identical and in the same pixel positions: camera, wall, window, mirror, sconce, shelf, towel bar, ficus plant, floor tiles, rug, and the same warm daylight with crisp leaf shadows coming from the window on the left. The toilet receives the same sunlight and casts a soft contact shadow on the wall and on the floor below it. Photorealistic interior photograph, no red lines, no text.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2336
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_365XTJaF9EXWRWiAdcYDVL2nGgk/hf_20261223_161109_d2946ff8-03d0-48b3-85c6-c119e98f86bf.png",
+    "status": "completed"
+  }
+]

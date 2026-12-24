@@ -36,6 +36,12 @@ D = A / 'generados/chatgpt-piloto/muebles' / f'{MID}-{AC}'; D.mkdir(parents=True
 man = json.loads(MAN.read_text(encoding='utf-8'))
 W, H = 1800, 1200
 f = man['product_frame']; FX, FY, FS, RES = f['x'], f['y'], f['width'], f['resolution']
+# Muebles a piso (`a_piso_mm`): lienzo y recorte alargados hacia abajo (render-capas-v5.py), fondo con la franja
+# de extender-piso-v5.py, y lavamanos y grifería subidos `elevacion_px` (la tapa queda por encima de 80 cm).
+A_PISO = next(x for x in CAT['muebles'] if x['id'] == MID).get('a_piso_mm')
+EX, RESY = (150, RES + 340) if A_PISO else (0, RES)
+H += EX
+ELEV = round((A_PISO - 800) * 37.32 / 60, 2) if A_PISO else 0.0  # px por mm proyectados en la tapa (encuadre-v5)
 gb = lambda x, s: cv2.GaussianBlur(x, (0, 0), s).reshape(x.shape)
 W3 = np.array([.2126, .7152, .0722], np.float32)
 
@@ -43,15 +49,15 @@ W3 = np.array([.2126, .7152, .0722], np.float32)
 def pub(src, m='RGBA'): return np.asarray(Image.open(PUB / Path(src).name).convert(m), np.float32) / 255
 def lin(x): return np.where(x <= .04045, x / 12.92, ((x + .055) / 1.055) ** 2.4)
 def srgb(x): x = np.clip(x, 0, 1); return np.where(x <= .0031308, x * 12.92, 1.055 * x ** (1 / 2.4) - .055)
-def a_lienzo(c):
-    s = FS / RES; return cv2.warpAffine(c, np.float32([[s, 0, FX], [0, s, FY]]), (W, H), flags=cv2.INTER_AREA, borderValue=0)
+def a_lienzo(c, dy=0.0):
+    s = FS / RES; return cv2.warpAffine(c, np.float32([[s, 0, FX], [0, s, FY - dy]]), (W, H), flags=cv2.INTER_AREA, borderValue=0)
 def a_capa(i):
-    s = RES / FS; return cv2.warpAffine(i, np.float32([[s, 0, -FX * s], [0, s, -FY * s]]), (RES, RES), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    s = RES / FS; return cv2.warpAffine(i, np.float32([[s, 0, -FX * s], [0, s, -FY * s]]), (RES, RESY), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
 def sobre(b, c): a = c[..., 3:4]; return b * (1 - a) + c[..., :3] * a
 def u8(x): return Image.fromarray((np.clip(x, 0, 1) * 255 + .5).astype(np.uint8))
 def gris(x): return cv2.cvtColor((np.clip(x, 0, 1) * 255).astype(np.uint8), cv2.COLOR_RGB2GRAY).astype(np.float32)
 def lab(x): return cv2.cvtColor((np.clip(x, 0, 1) * 255).astype(np.uint8), cv2.COLOR_RGB2LAB).astype(np.float32) * [100 / 255, 1, 1] - [0, 128, 128]
-def mascara(n): return np.asarray(Image.open(A / f'mascaras/{AMB}-{n}.png').convert('RGBA'), np.float32)[..., 3] / 255
+def mascara(n): return np.pad(np.asarray(Image.open(A / f'mascaras/{AMB}-{n}.png').convert('RGBA'), np.float32)[..., 3] / 255, ((0, EX), (0, 0)))
 
 
 def sombra_3d():
@@ -60,7 +66,7 @@ def sombra_3d():
         x = cv2.imread(str(r), cv2.IMREAD_UNCHANGED).astype(np.float32) / 65535
         return (x[..., 2::-1] @ W3) / np.maximum(x[..., 3], 1e-4), x[..., 3]
     con, a_con = leer(A / f'capas/sombra-{AMB}-{MID}-luz.png')
-    sin, _ = leer(A / f'capas/sombra-{AMB}-vacio-luz.png')
+    sin, _ = leer(A / f'capas/sombra-{AMB}-vacio{"-piso" if A_PISO else ""}-luz.png')
     inc = np.clip((1 - np.clip(con / np.maximum(sin, 1e-5), 0, 1) - .01) / .99, 0, 1)
     hueco = a_con < .5; inc[hueco] = 0
     for _ in range(12):
@@ -72,10 +78,17 @@ def sombra_3d():
 
 amb = next(e for e in man['environments'] if e['id'] == AMB)
 fondo = pub(amb['src'], 'RGB')
+if A_PISO:
+    fondo = np.vstack([fondo, pub(amb['extension']['src'], 'RGB')])
 s3d = sombra_3d()
 cab = np.asarray(Image.open(A / f'capas/{MID}-{AC}-cerrado.png').convert('RGBA'), np.float32) / 255
+cab_nuevo = cab
+if '--luz-de' in sys.argv:
+    # El mueble cambió solo de veta: la luz se mide contra la capa con la que se generó ia.png (misma forma) y se
+    # aplica a la nueva; medirla contra la nueva dejaría la veta anterior como fantasma. No gasta créditos.
+    cab = np.asarray(Image.open(D / arg('--luz-de', '')).convert('RGBA'), np.float32) / 255
 cab_c = a_lienzo(cab)
-bas_c = a_lienzo(pub(man['basins'][LAV]['src']))
+bas_c = a_lienzo(pub(man['basins'][LAV]['src']), ELEV)
 # Sombra de la entrada: la sombra IA ya aprobada de un mueble de la misma huella (--sombra-ref, p. ej.
 # vitelli para tiziano: misma caja, IoU 0,92). La sombra 3D cruda es más dura que la escena aprobada y
 # arrastraba a la IA; la 3D solo define la envolvente y el contacto.
@@ -88,7 +101,7 @@ if modo == 'preparar':
 
 ia = np.asarray(Image.open(D / arg('--ia', 'ia.png')).convert('RGB').resize((W, H), Image.Resampling.LANCZOS), np.float32) / 255
 inf = {}
-x0, y0, x1, y1 = int(FX), int(FY), int(FX + FS), int(FY + FS)
+x0, y0, x1, y1 = int(FX), int(FY), int(FX + FS), int(FY + FS * RESY / RES)
 (dx, dy), _ = cv2.phaseCorrelate(gris(entrada)[y0:y1, x0:x1], gris(ia)[y0:y1, x0:x1])
 ia = cv2.warpAffine(ia, np.float32([[1, 0, -dx], [0, 1, -dy]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
 inf['registro_px'] = [round(dx, 2), round(dy, 2)]
@@ -107,6 +120,11 @@ inf['IA1_silueta_mueble_p90_px'] = round(float(np.percentile(dia[borde], 90)), 2
 # Mueble re-iluminado
 d_lav = cv2.distanceTransform((bas_c[..., 3] < .5).astype(np.uint8), cv2.DIST_L2, 5)
 m = cv2.erode((vis_cab * (d_lav > 8)).astype(np.uint8), np.ones((7, 7), np.uint8)).astype(np.float32)[..., None]
+ABIERTO = '--estructura-abierta' in sys.argv  # muebles de tubo a la vista (Godai a piso)
+if ABIERTO:
+    # Los tubos negros metidos en el promedio de luz aclaraban y enfriaban la madera: se mide solo la madera.
+    madera = cv2.erode(((lin(cab_c[..., :3]) @ W3 > .08) & (vis_cab > 0)).astype(np.uint8), np.ones((5, 5), np.uint8))
+    m = m * madera[..., None]
 # Luz en luminancia a σ3 (manchas de sol) y color de la luz a σ12 (calidez general). Por canal a σ3 la
 # IA dejaba franjas naranjas y azules en los bordes de las manchas (Tiziano, costado izquierdo).
 def _cociente(sigma, por_canal):
@@ -118,10 +136,16 @@ def _cociente(sigma, por_canal):
 r_lum = _cociente(3, False)
 r_col = _cociente(12, True); r_col = r_col / ((r_col * W3).sum(2, keepdims=True) + 1e-6)
 r = r_lum * r_col
-r = r / np.median(r[m[..., 0] > 0], axis=0)
+if '--color-luz-max' in sys.argv:
+    # El costado muy claro del 3D pide bajar el azul más allá del tope 0,55 y, recortado por canal, quedaba con
+    # parches naranjas y lila (Valdez 48x43). Aquí se topan por separado la luminancia y el color de la luz.
+    cmax = float(arg('--color-luz-max', '0.08')); sel = m[..., 0] > 0
+    r = np.clip(r_lum / np.median(r_lum[sel]), .55, 1.8) * np.clip(r_col / np.median(r_col[sel], axis=0), 1 - cmax, 1 + cmax)
+else:
+    r = r / np.median(r[m[..., 0] > 0], axis=0)
 r = np.clip(r, .55, 1.8) * m + (1 - m)
 r = np.where(m > 0, r, gb((r - 1) * m, 4) / (gb(m, 4) + 1e-6) + 1).astype(np.float32)
-cab2 = cab.copy(); cab2[..., :3] = srgb(lin(cab[..., :3]) * a_capa(r).reshape(RES, RES, 3))
+cab2 = cab_nuevo.copy(); cab2[..., :3] = srgb(lin(cab_nuevo[..., :3]) * a_capa(r).reshape(RESY, RES, 3))
 cab2_c = a_lienzo(cab2)
 
 # Sombra IA
@@ -148,6 +172,21 @@ a_ia = np.clip(1 - np.clip(rs, 0, 1) ** (1 / 2.4), 0, .85) * envf * (1 - deco)
 toalla = mascara('toallero')
 caida = np.clip((8 - dist) / 6, 0, 1) ** 1.5
 a_3d = np.minimum(gb(s3d[..., 3], 1.5) * caida, .45) * (1 - cv2.dilate(toalla, np.ones((5, 5), np.uint8)))
+if ABIERTO:
+    # Con patas delgadas la silueta de la IA (3-5 px corrida) ensucia la sombra alrededor de cada tubo: la forma
+    # sale completa del 3D y la IA solo da la intensidad (mediana del cociente en la sombra plena).
+    plena = (s3d[..., 3] > .5) & (dist > 25) & (deco < .5)
+    k3 = float(np.clip(np.median(a_ia[plena] / s3d[..., 3][plena]), .35, .9)) if plena.sum() > 500 else .6
+    inf['sombra_3d_intensidad'] = round(k3, 3)
+    a_ia = gb(s3d[..., 3], 2.5) * k3 * (1 - deco)
+    a_3d = np.minimum(gb(s3d[..., 3], .8) * np.clip((7 - dist) / 6, 0, 1), .7) * (1 - deco)
+elif A_PISO:
+    # Apoyado en el piso: la IA corre unos píxeles la base y dejaba una línea concéntrica a ~8 px y un contacto débil.
+    # Cerca del producto la sombra IA se continúa desde más afuera, y bajo la base manda el contacto 3D casi completo.
+    f2 = (dist > 18).astype(np.float32); cerca = np.clip((22 - dist) / 8, 0, 1)
+    a_ia = (a_ia * (1 - cerca) + gb(a_ia * f2, 8) / (gb(f2, 8) + 1e-4) * cerca) * (dist > 0)
+    piso = np.clip((np.mgrid[0:H, 0:W][0] - 950) / 100, 0, 1)
+    a_3d = np.maximum(a_3d, np.minimum(gb(s3d[..., 3], .8) * np.clip((16 - dist) / 12, 0, 1), .85) * piso)
 sombra = np.zeros((H, W, 4), np.float32); sombra[..., 3] = np.maximum(a_ia, a_3d)
 
 final = sobre(sobre(sobre(fondo, sombra), cab2_c), bas_c)
@@ -166,7 +205,7 @@ for lado, sel in {'izq': xx < int(FX) + 150, 'der': xx > int(FX + FS) - 150}.ite
 # borde). Tiziano con halo 0,40; corregido 0,12; Vitelli aprobado 0,14 (sol real junto al borde).
 # Umbral 0,20: bloquea --publicar salvo --forzar.
 def halo_borde(a, dist, excluir):
-    ok = (excluir < .5) & (np.mgrid[0:H, 0:W][0] < 1150)
+    ok = (excluir < .5) & (np.mgrid[0:H, 0:W][0] < H - 50)
     b = (ok & (dist >= 1) & (dist <= 6)).astype(np.float32); rf = (ok & (dist >= 12) & (dist <= 24)).astype(np.float32)
     bx = lambda x: cv2.boxFilter(x, -1, (151, 151), normalize=False)
     nb, nr = bx(b), bx(rf)
@@ -198,9 +237,11 @@ if '--publicar' in sys.argv:
     capa = D / f'{MID}-{AC}-cerrado-ia.png'
     man['cabinets'].setdefault(MID, {})[AC] = {'cerrado': {'src': publicar(capa, f'v5-{MID}-{AC}-cerrado'),
                                                            'bounds': list(Image.open(capa).getbbox())}}
+    if A_PISO:
+        man['cabinets'][MID][AC]['cerrado']['resolution_y'] = RESY
     amb['shadows'][MID] = publicar(D / f'sombra-{AMB}-{MID}-ia.png', f'v5-sombra-{AMB}-{MID}')
     mc = next(x for x in CAT['muebles'] if x['id'] == MID)
-    man['cabinet_info'][MID] = {k: mc[k] for k in ('nombre', 'descripcion', 'medida')}
+    man['cabinet_info'][MID] = {k: mc[k] for k in ('nombre', 'descripcion', 'medida')} | ({'elevacion_px': ELEV} if A_PISO else {})
     man.setdefault('piloto_ia_muebles', {})[f'{MID}-{AC}'] = {'medicion': inf, 'entrada': (D / 'entrada.png').relative_to(ROOT).as_posix()}
     nuevos = [c for c in CAT['cruces'] if c['mueble'] == MID and c['acabado'] == AC and c['lavamanos'] in man['basins']]
     clave = lambda c: (c['mueble'], c['lavamanos'], c['acabado'], c['estado'])

@@ -1,0 +1,41 @@
+[
+  {
+    "created_at": "2026-12-22T15:58:43.553501Z",
+    "display_name": "GPT Image 2.6",
+    "id": "0b6d1053-664a-4813-8745-64310a33b3c5",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_365XTJaF9EXWRWiAdcYDVL2nGgk/hf_20261222_155843_0b6d1053-664a-4813-8745-64310a33b3c5_min.webp",
+    "params": {
+      "aspect_ratio": "3:2",
+      "height": 1360,
+      "medias": [
+        {
+          "data": {
+            "id": "5d3efb83-4ed7-46c3-af6e-3baa4ac0879c",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_365XTJaF9EXWRWiAdcYDVL2nGgk/5d3efb83-4ed7-46c3-af6e-3baa4ac0879c.png"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "74e60fd9-bbf2-49e5-a037-1f364e24238e",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_365XTJaF9EXWRWiAdcYDVL2nGgk/74e60fd9-bbf2-49e5-a037-1f364e24238e.png"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "Edit this bathroom photo. Change ONLY these two areas and nothing else:\n\n1. RIGHT SECTION: remove the terracotta panels with vertical battens and the fiddle-leaf fig with its white pot. In that right section, from the inner corner where the white tiled wall ends to the right edge of the picture, put a built-in BATHTUB along that wall: glossy white acrylic tub with a slim flat rim about 55 cm high, its front apron clad in the same terrazzo as the floor (off-white with brown, terracotta, ochre, olive grey and charcoal chips). The wall of that section above the tub is clad in the same matte white vertical 7.5 x 30 cm tiles with thin dark charcoal grout as the main wall, with a terrazzo band below at the same height as the main wall's terrazzo. On that wall, a matte black exposed shower column with a round rain head and a hand shower on a hose, like a modern European bathroom. The tub stays entirely to the right of the corner: the floor in front of the main white wall stays empty. The dappled sunlight from the window keeps falling on that section, the tub and the floor, same direction.\n2. WINDOW VIEW: the olive tree outside moves further back into the background: only its slender silvery grey-green foliage is visible, filling the view, softly out of focus, no trunk and no thick branches visible, sunny daylight.\n\nKEEP EXACTLY, pixel-aligned and unchanged: framing, camera, perspective, colours, white balance and brightness, the window frame and sill, the main white tiled wall with its grout lines and the terrazzo band, the round mirror with its LED halo, the two paper lanterns, the towel bar and towel, the terrazzo floor and its joints, the wall-floor line, and every dappled sunlight patch on the main wall and floor.\n\nNo vanity, basin, faucet or other object on the main wall. No people, text, watermark, blur, vignetting or HDR look. Professional architectural photograph, 3:2.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2048
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_365XTJaF9EXWRWiAdcYDVL2nGgk/hf_20261222_155843_0b6d1053-664a-4813-8745-64310a33b3c5.png",
+    "status": "completed"
+  }
+]

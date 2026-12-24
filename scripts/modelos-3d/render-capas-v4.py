@@ -391,6 +391,20 @@ def uv_veta_hdr(objs):
                 uv.data[i].uv = (z, -y) if axis == 0 else ((x, z) if axis == 1 else (x, y))
 
 
+def uv_veta_vertical(objs):
+    """Veta a lo alto en metros del mundo: U (a lo largo de la veta) sigue Z en costados y frente."""
+    assert objs, 'veta_puertas: no hay piezas puerta*'
+    for o in objs:
+        me, mw = o.data, o.matrix_world
+        rot, uv = mw.to_3x3(), me.uv_layers.active
+        for p in me.polygons:
+            n = rot @ p.normal
+            axis = max(range(3), key=lambda i: abs(n[i]))
+            for i in p.loop_indices:
+                x, y, z = mw @ me.vertices[me.loops[i].vertex_index].co
+                uv.data[i].uv = (z, -y) if axis == 0 else ((z, -x) if axis == 1 else (y, x))
+
+
 def uv_veta(mesh, veta):
     """UV físicas en metros con la veta de la pieza: la textura corre a lo largo de U, así que U sigue el
     eje de la veta (`vertical` = Z, `horizontal` = X, a lo ancho) en las caras que lo contienen; las demás
@@ -523,17 +537,20 @@ def importar_mueble(mid, acabado, glb=None):
             return objs + manija
         # Mueble en STL con `ensamble` (ensamble.json) o archivo completo (v5).
         manija = lib['principled']('ManijaAluminioSTL', (0.78, 0.78, 0.77), 0.28, metal=1.0)
+        if f.get('manija'):  # acabado propio de la manija (48x43: grafito); sin el campo, aluminio
+            manija = lib['principled']('Manija' + f['manija']['nombre'], tuple(f['manija']['rgb']), f['manija']['rugosidad'], metal=1.0)
         if f.get('ensamble'):
             ens = json.loads((ROOT / f['ensamble']).read_text(encoding='utf-8'))
             carpeta = Path(f['ensamble']).parent
-            objs, grupos_ = [], []
+            objs, grupos_, archivos_ = [], [], []
             for archivo, pieza in ens['piezas'].items():
                 nuevos = importar_stl(dict(f, archivo=(carpeta / archivo).as_posix()), suavizar=False)
                 objs += nuevos
                 grupos_ += [pieza['grupo']] * len(nuevos)
+                archivos_ += [archivo] * len(nuevos)
         else:
             objs = importar_stl(f, suavizar=False)
-            grupos_ = ['acabado'] * len(objs)
+            grupos_, archivos_ = ['acabado'] * len(objs), [''] * len(objs)
         pts = vertices(objs)
         mn, mx = pts.min(0), pts.max(0)
         delta = Vector((ref['cx'] - (mn[0] + mx[0]) / 2, ref['atras'] - mx[1], ref['tope'] - mx[2]))
@@ -544,8 +561,20 @@ def importar_mueble(mid, acabado, glb=None):
             uv_planas(o.data, o.scale[0])
             o['mueble_id'] = mid
         bpy.context.view_layer.update()
-        if veta_hdr(acabado):
+        # `fuente.veta: hdr` aplica la regla de vetas a todos los acabados del mueble (48x43), aunque el acabado
+        # no la declare (Tauari la comparte con la Opcion D, donde no se usa).
+        if veta_hdr(acabado) or f.get('veta') == 'hdr':
             uv_veta_hdr([o for o, g in zip(objs, grupos_) if g != 'manija'])
+        # `fuente.veta_puertas: vertical` (48x43, pedido del usuario 2026-12-18): solo las puertas giran la veta.
+        if f.get('veta_puertas') == 'vertical':
+            uv_veta_vertical([o for o, a in zip(objs, archivos_) if a.startswith('puerta')])
+        # `fuente.puertas_veta_independiente` (Da Vinci 48x43, revisión del usuario 2026-12-23): cada puerta sale de
+        # un corte distinto del tablero, así que su veta no continúa en la vecina. Se corre la UV de cada puerta.
+        if f.get('puertas_veta_independiente'):
+            for k, o in enumerate(sorted((o for o, a in zip(objs, archivos_) if a.startswith('puerta')), key=lambda o: o.name)):
+                du, dv = (0.0, 0.0) if k == 0 else (0.29 * k, 0.137 * k)
+                for d in o.data.uv_layers.active.data:
+                    d.uv = (d.uv[0] + du, d.uv[1] + dv)
         return objs
     raise ValueError(f'{mid}: tipo de fuente no soportado: {tipo}')
 
@@ -629,6 +658,11 @@ def lavamanos_stl(objs, lid, ref_cab=None):
         ref_cab = marco_contacto([o for o in objs if o.name.startswith('Carcasa_') and not o.hide_render])
     for o in oslo_glb:
         o.hide_render = True  # el lavamanos del GLB no se usa: la geometría sale del STL
+    # El sifón del GLB trae la tapa blanca del Vitelli: en pocetas con el desagüe en otro sitio (48x43) asomaba
+    # como un disco blanco junto al tapón. Cada lavamanos STL trae su propio tapón.
+    for o in objs:
+        if o.name.startswith('Sifon_'):
+            o.hide_render = True
     esmalte = lib['principled']('LavamanosEsmalteSTL', (0.91, 0.91, 0.91), 0.04, capa=1.0)
     stl = importar_stl(LAVAMANOS[lid]['fuente'])
     a = anclas(vertices(stl))
@@ -693,6 +727,26 @@ def aplica(*ids):
 
 
 # ---- Fases ----------------------------------------------------------------------------------------
+def mascara_lateral(objs):
+    """Máscara de los costados (revisión del usuario 2026-12-23, lateral con más contraste): emisión blanca en
+    las caras cuya normal de mundo va en X, negra en las demás. La usa contraste-lateral-v5.py."""
+    m = bpy.data.materials.new('MascaraLateral'); m.use_nodes = True
+    nt = m.node_tree; nt.nodes.clear()
+    g = nt.nodes.new('ShaderNodeNewGeometry'); sep = nt.nodes.new('ShaderNodeSeparateXYZ')
+    ab = nt.nodes.new('ShaderNodeMath'); ab.operation = 'ABSOLUTE'
+    gt = nt.nodes.new('ShaderNodeMath'); gt.operation = 'GREATER_THAN'; gt.inputs[1].default_value = 0.7
+    em = nt.nodes.new('ShaderNodeEmission'); out = nt.nodes.new('ShaderNodeOutputMaterial')
+    nt.links.new(g.outputs['Normal'], sep.inputs[0]); nt.links.new(sep.outputs['X'], ab.inputs[0])
+    nt.links.new(ab.outputs[0], gt.inputs[0]); nt.links.new(gt.outputs[0], em.inputs['Strength'])
+    nt.links.new(em.outputs[0], out.inputs['Surface'])
+    for o in objs:
+        if o.type == 'MESH':
+            for sl in o.material_slots:
+                sl.material = m
+            if not o.material_slots:
+                o.data.materials.append(m)
+
+
 def fase_muebles():
     for mid, m in MUEBLES.items():
         for acabado in m['acabados']:
@@ -704,6 +758,16 @@ def fase_muebles():
                 s = preparar_producto()
                 glb = cargar_glb(acabado if m['fuente']['tipo'] == 'glb_vitelli' else 'soder')
                 visibles = importar_mueble(mid, acabado, glb)
+                if __import__('os').environ.get('MASCARA_LATERAL'):  # solo con --prueba: blanco = caras con normal en X
+                    assert prueba, 'MASCARA_LATERAL solo con --prueba'
+                    mascara_lateral(visibles)
+                if __import__('os').environ.get('PRUEBA_SIN_BRILLO'):  # diagnóstico del velo del costado, solo --prueba
+                    assert prueba
+                    for o in visibles:
+                        for sl in getattr(o, 'material_slots', []):
+                            b = sl.material and sl.material.node_tree and sl.material.node_tree.nodes.get('Principled BSDF')
+                            if b:
+                                b.inputs['Specular IOR Level'].default_value = 0.0; b.inputs['Coat Weight'].default_value = 0.0
                 for o in bpy.data.objects:
                     if o.type == 'MESH' and o.visible_camera and o not in visibles:
                         o.hide_render = True

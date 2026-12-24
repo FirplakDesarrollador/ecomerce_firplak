@@ -57,7 +57,7 @@
    "aprobacion": "APROBADO por el usuario 2026-12-09 (revisado en la web: 1440x900, 1280x800 y móvil)"
   }
  ],
- "gasto_total": 10,
+ "gasto_total": 20,
  "intentos_usados": 4,
  "normalizacion": "2048x1360 -> 1800x1200 estirando (igual que v4)",
  "validador": "validar-fondo-v4.py --escena v5; autoprueba greybox contra si mismo: 0 px salvo union pared-piso 1,5 px (borde suave del contacto); desplazamiento sintetico 5 px -> 5 px",
@@ -132,5 +132,333 @@
    },
    "resultado": "NO APTO: la silueta exterior coincide (~1 px), pero la IA redibuja el interior del Oslo (forma y borde de la poceta, posición del desagüe, canto frontal redondeado) y agrisa el blanco. Cambia el producto; las capas de producto siguen siendo render PBR."
   }
- ]
+ ],
+ "midcentury": {
+  "fecha": "2026-12-18",
+  "modelo": "gpt_image_2_6 (high, 2k, 3:2)",
+  "gasto_total": 18,
+  "referencias": [
+   "fondo Moderno publicado (v5-ambiente-moderno.5dfca9047914.webp): cámara, ventana y cáusticas",
+   "referente mid-century del usuario (solo estilo) en el intento 1; intento 1 como estilo en el intento 2"
+  ],
+  "trabajos": [
+   {
+    "intento": 1,
+    "job_id": "d16f281f-a6eb-43cb-b477-171eec59f70a",
+    "cargo": 2,
+    "archivo": "generados/midcentury/intento1-d16f281f.png",
+    "resultado": "Descartado: roble más oscuro que el referente y unión pared-piso desviada a la izquierda"
+   },
+   {
+    "intento": 2,
+    "job_id": "4273b20f-0601-4fae-8d6e-704470160a69",
+    "cargo": 2,
+    "archivo": "generados/midcentury/intento2-4273b20f.png",
+    "resultado": "Reemplazado por el intento 3: ventana, toalla, matera, planta y espejo a 0-1,4 px del Moderno; unión pared-piso hasta 43 px, corregida por deformación a 1,2 px (agregar-ambiente-ia-v5.py)"
+   },
+   {
+    "intento": 3,
+    "job_id": "9194820c-bd28-41b0-860e-b889b980ee0a",
+    "cargo": 2,
+    "archivo": "generados/midcentury/intento3-9194820c.png",
+    "motivo": "Ajustes del usuario 2026-12-18: ficus pandurata, olivo en la ventana, espejo orgánico con LED, sin repisa, luz más neutra, azulejo ordenado 20x20",
+    "resultado": "Reemplazado el 2026-12-22 por el intento 4 (antes: usado con azulejo 20x20 real); placa guardada en generados/midcentury/placa-v3-azulejo20.png"
+   },
+   {
+    "intento": 4,
+    "fecha": "2026-12-22",
+    "job_id": "af49b604-47a0-4e3b-b4fd-1ae48ab7bf43",
+    "cargo": 2,
+    "archivo": "generados/midcentury/intento4-af49b604.png",
+    "referencias": [
+     "placa-midcentury.png del intento 3 (ventana, olivo, ficus, lámparas, cáusticas)",
+     "referente-terrazo.png del usuario (solo materiales)"
+    ],
+    "motivo": "El usuario cambió el referente: azulejo blanco vertical con junta oscura, zócalo y piso de terrazo, espejo redondo con marco negro y LED; luz alineada con los demás ambientes",
+    "resultado": "Usado. Unión pared-piso corregida a 1,23 px; juntas y borde del zócalo (60 cm) repuestos con la cámara v5 por terrazo-midcentury-v5.py (intento4-terrazo.png); paneles terracota; luz del producto neutra como el Industrial (luz-producto-ambiente-v5.py)"
+   },
+   {
+    "intento": 5,
+    "fecha": "2026-12-22",
+    "job_id": "0b6d1053",
+    "cargo": 2,
+    "archivo": "generados/midcentury/intento5-0b6d1053.png",
+    "resultado": "Solo referencia: bañera con perspectiva distinta a la cámara; la bañera y la ducha se modelan en 3D (banera-midcentury-blender-v5.py)"
+   },
+   {
+    "intento": 6,
+    "fecha": "2026-12-22",
+    "job_id": "8be38e87",
+    "cargo": 2,
+    "archivo": "generados/midcentury/intento6.png",
+    "resultado": "Usado solo el vidrio de la ventana: ficus exterior al fondo, solo hojas"
+   },
+   {
+    "intento": 7,
+    "fecha": "2026-12-22",
+    "job_id": "57b6f24a-03d9-4efc-b3de-85e7e44f0d3f",
+    "cargo": 2,
+    "archivo": "generados/midcentury/moodboard-azul/intento7-57b6f24a.png",
+    "resultado": "Versión moodboard azul: se usan plaster, espejo cápsula, lámpara roja, repisa con florero, ventana y luz; enchapado y piso rehechos (capsula-moodboard-v5.py)"
+   },
+   {
+    "intento": 8,
+    "fecha": "2026-12-22",
+    "job_id": "932122b6-a60b-4ed5-a80b-edb2125faeba",
+    "cargo": 2,
+    "archivo": "generados/midcentury/moodboard-azul/marmol-8.png",
+    "resultado": "Losa de Calacatta en planta para el piso (lienzo y franja)"
+   },
+   {
+    "intento": 9,
+    "fecha": "2026-12-22",
+    "job_id": "6a946eba-6946-4415-a39b-f4bcbecb00df",
+    "cargo": 2,
+    "archivo": "generados/midcentury/moodboard-azul/quitar-9-6a946eba.png",
+    "resultado": "Misma escena sin espejo, repisa ni florero: plaster limpio para rehacerlos en la perspectiva de la pared (--sin-objetos)"
+   }
+  ],
+  "aprobacion": "PENDIENTE de revisión del usuario (versión terrazo 2026-12-22)",
+  "version_banera": {
+   "fecha": "2026-12-22",
+   "pasos": [
+    "terrazo-midcentury-v5.py intento4-normalizado.png banera/pared.png --banera",
+    "banera-midcentury-blender-v5.py (render 1800x1350)",
+    "banera-midcentury-v5.py ... --kelvin 5500",
+    "agregar-ambiente-ia-v5.py midcentury ... --decoracion-nueva --mascara-decoracion --sin-deformar --franja --publicar",
+    "agregar-ambiente-ia-v5.py ... --solo-sombras da-vinci-piso-48x43,godai-piso-48x43 --publicar",
+    "luz-producto-ambiente-v5.py midcentury --publicar"
+   ],
+   "union_pared_piso_px": 2.0,
+   "aprobacion": "PENDIENTE de revisión del usuario"
+  },
+  "version_moodboard_azul": {
+   "fecha": "2026-12-22",
+   "reemplaza": "versión terrazo con bañera (copia en generados/midcentury/version-terrazo-banera/)",
+   "pasos": [
+    "banera-midcentury-blender-v5.py <ruta absoluta>/render 128 --faldon-liso",
+    "capsula-moodboard-v5.py intento7-1800.png render franja-base montaje --kelvin 5500 --contraste 0.5",
+    "agregar-ambiente-ia-v5.py midcentury ... --decoracion-nueva --mascara-decoracion --sin-deformar --franja --publicar",
+    "agregar-ambiente-ia-v5.py ... --solo-sombras da-vinci-piso-48x43,godai-piso-48x43 --publicar",
+    "luz-producto-ambiente-v5.py midcentury --publicar"
+   ],
+   "union_pared_piso_px": 3.0,
+   "aprobacion": "PENDIENTE de revisión del usuario",
+   "ajustes_2": {
+    "fecha": "2026-12-22",
+    "cambios": [
+     "espejo sube 19 cm (borde inferior sobre todos los grifos, también con muebles a piso)",
+     "halo LED amarillo naranja detrás del espejo",
+     "repisa rehecha en 3D con la fuga de la pared",
+     "piezas cortadas rectas bajo el alféizar",
+     "canto del faldón sin escalones",
+     "cáusticas del producto al 40 % solo en Mid-century (suavizar-causticas-ambiente-v5.py --fuerza 0.6)"
+    ],
+    "comando": "capsula-moodboard-v5.py ... --kelvin 5500 --contraste 0.5 --sin-objetos quitar-9-1800.png"
+   }
+  }
+ },
+ "basico-elevado-48x43": {
+  "fecha": "2026-12-18",
+  "modelo": "gpt_image_2_6 (high, 2k, 3:2)",
+  "gasto_total": 10,
+  "uso": "La IA solo aporta la luz (cociente); forma, veta, manija y tapón salen del render 3D de Fusion",
+  "trabajos": [
+   {
+    "capa": "basico-elevado-48x43-tauari (base de luz de los otros 4 acabados)",
+    "job_id": "4efc4052-1502-46f3-8c70-f6f63c935f1b",
+    "cargo": 2,
+    "archivo": "generados/chatgpt-piloto/muebles/basico-elevado-48x43-tauari/ia.png",
+    "resultado": "Usado: silueta 2,87 px, halo 0,106"
+   },
+   {
+    "capa": "oslo-48x43",
+    "job_id": "f92a4f35-d84b-4af9-84d9-f4016cb8f068",
+    "cargo": 2,
+    "archivo": "generados/chatgpt-piloto/lavamanos/oslo-48x43/ia.png",
+    "resultado": "Usado: dE 2,22"
+   },
+   {
+    "capa": "siena-48x43",
+    "job_id": "fbba559d-5090-44bb-930a-dae69eb366c4",
+    "cargo": 2,
+    "archivo": "generados/chatgpt-piloto/lavamanos/siena-48x43/ia.png",
+    "resultado": "Usado: dE 1,96"
+   },
+   {
+    "capa": "rio-48x43",
+    "job_id": "f3ebb25f-ec85-4874-b9bf-2f66eba8ebdd",
+    "cargo": 2,
+    "archivo": "generados/chatgpt-piloto/lavamanos/rio-48x43/ia.png",
+    "resultado": "Usado: dE 2,64"
+   },
+   {
+    "capa": "quadratto-48x43",
+    "job_id": "999336a8-8fc5-4cd2-bbfe-2b2dffa0fc5c",
+    "cargo": 2,
+    "archivo": "generados/chatgpt-piloto/lavamanos/quadratto-48x43/ia.png",
+    "resultado": "Usado: dE 2,79"
+   }
+  ],
+  "aprobacion": "PENDIENTE de revisión del usuario"
+ },
+ "industrial": {
+  "fecha": "2026-12-18",
+  "modelo": "gpt_image_2_6 (high, 2k, 3:2)",
+  "gasto_total": 4,
+  "referencias": [
+   "fondo Moderno publicado (v5-ambiente-moderno.5dfca9047914.webp)",
+   "guías de geometría de la división y del enchape (generados/industrial/guia*.png)",
+   "referente industrial del usuario (solo estilo)"
+  ],
+  "trabajos": [
+   {
+    "intento": 1,
+    "job_id": "5a347e28-357f-4d9c-b9f1-6448ee37bc3d",
+    "cargo": 2,
+    "archivo": "generados/industrial/intento1-5a347e28.png",
+    "resultado": "Estilo correcto; hiladas y unión pared-piso con poca inclinación. Se usan su ventana y su toalla (a 0-1 px del Moderno)"
+   },
+   {
+    "intento": 2,
+    "job_id": "44c0c444-5e9b-4bda-bce0-81ee712b886a",
+    "cargo": 2,
+    "archivo": "generados/industrial/intento2-44c0c444.png",
+    "resultado": "Usado: pared, piso y división; enderezado con enderezar-industrial-v5.py (unión a 2 px)"
+   }
+  ],
+  "aprobacion": "PENDIENTE de revisión del usuario"
+ },
+ "macao-class-48x43": {
+  "fecha": "2026-12-18",
+  "modelo": "gpt_image_2_6 (high, 2k, 3:2)",
+  "gasto_total": 2,
+  "uso": "La IA solo aporta la luz (cociente); forma, veta y color salen del render 3D de Fusion. Lavamanos y grifería: los ya publicados del Básico elevado 48x43",
+  "trabajos": [
+   {
+    "capa": "macao-class-48x43-tauari (base de luz de los otros 4 acabados)",
+    "job_id": "15bc273f-1904-45c0-ba62-a92731983d0a",
+    "cargo": 2,
+    "archivo": "generados/chatgpt-piloto/muebles/macao-class-48x43-tauari/ia.png",
+    "resultado": "Usado: silueta 2,87 px, halo 0,131"
+   }
+  ],
+  "aprobacion": "PENDIENTE de revisión del usuario"
+ },
+ "valdez-elevado-48x43": {
+  "fecha": "2026-12-18",
+  "modelo": "gpt_image_2_6 (high, 2k)",
+  "gasto_total": 2,
+  "uso": "Solo luz; forma, veta y color del render 3D",
+  "trabajos": [
+   {
+    "capa": "valdez-elevado-48x43-tauari",
+    "job_id": "de503d47",
+    "cargo": 2
+   }
+  ],
+  "aprobacion": "PENDIENTE de revisión del usuario"
+ },
+ "godai-soporte-48x43": {
+  "fecha": "2026-12-18",
+  "modelo": "gpt_image_2_6 (high, 2k)",
+  "gasto_total": 2,
+  "uso": "Solo luz; forma, veta y color del render 3D",
+  "trabajos": [
+   {
+    "capa": "godai-soporte-48x43-tauari",
+    "job_id": "0aaf78ad-e130-4789-905b-a6f9d9c047b5",
+    "cargo": 2
+   }
+  ],
+  "aprobacion": "PENDIENTE de revisión del usuario"
+ },
+ "macao-life-48x43": {
+  "fecha": "2026-12-18",
+  "modelo": "gpt_image_2_6 (high, 2k)",
+  "gasto_total": 2,
+  "uso": "Solo luz; forma, veta y color del render 3D",
+  "trabajos": [
+   {
+    "capa": "macao-life-48x43-tauari",
+    "job_id": "83b8037e-8614-46b6-884a-a1516d49dcdc",
+    "cargo": 2
+   }
+  ],
+  "aprobacion": "PENDIENTE de revisión del usuario"
+ },
+ "polock-48x43": {
+  "fecha": "2026-12-18",
+  "modelo": "gpt_image_2_6 (high, 2k)",
+  "gasto_total": 2,
+  "uso": "Solo luz; forma, veta y color del render 3D",
+  "trabajos": [
+   {
+    "capa": "polock-48x43-tauari",
+    "job_id": "43c9bc5c-caca-43a8-9cdf-1fbeb60560dc",
+    "cargo": 2
+   }
+  ],
+  "aprobacion": "PENDIENTE de revisión del usuario"
+ },
+ "da-vinci-piso-48x43": {
+  "fecha": "2026-12-18",
+  "modelo": "gpt_image_2_6 (high, 2k)",
+  "gasto_total": 2,
+  "uso": "Solo luz; forma, veta y color del render 3D",
+  "trabajos": [
+   {
+    "capa": "da-vinci-piso-48x43-tauari",
+    "job_id": "a3d8921e-1229-43ff-953a-b40d571228a1",
+    "cargo": 2
+   }
+  ],
+  "aprobacion": "PENDIENTE de revisión del usuario"
+ },
+ "godai-piso-48x43": {
+  "fecha": "2026-12-18",
+  "modelo": "gpt_image_2_6 (high, 2k)",
+  "gasto_total": 2,
+  "uso": "Solo luz; forma, veta y color del render 3D",
+  "trabajos": [
+   {
+    "capa": "godai-piso-48x43-tauari",
+    "job_id": "bc4f85b2-3b0a-4a3e-9e95-701a4202c682",
+    "cargo": 2
+   }
+  ],
+  "aprobacion": "PENDIENTE de revisión del usuario"
+ },
+ "piso-extendido": {
+  "fecha": "2026-12-18",
+  "modelo": "gpt_image_2_6 (high, 2k)",
+  "gasto_total": 8,
+  "uso": "Franja de piso de los 3 ambientes para los muebles a piso",
+  "trabajos": [
+   {
+    "capa": "moderno",
+    "job_id": "3107cd1e",
+    "cargo": 2
+   },
+   {
+    "capa": "midcentury",
+    "job_id": "f781d62f",
+    "cargo": 2
+   },
+   {
+    "capa": "industrial",
+    "job_id": "82668951",
+    "cargo": 2
+   },
+   {
+    "capa": "midcentury",
+    "fecha": "2026-12-22",
+    "job_id": "1ed44930",
+    "cargo": 2,
+    "motivo": "piso de terrazo del nuevo Mid-century",
+    "prompt": "generados/piso-extendido/prompt-midcentury-terrazo.txt"
+   }
+  ],
+  "aprobacion": "PENDIENTE de revisión del usuario"
+ }
 }

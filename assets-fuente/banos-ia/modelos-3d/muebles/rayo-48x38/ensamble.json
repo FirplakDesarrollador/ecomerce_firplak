@@ -1,0 +1,51 @@
+{
+ "producto_web": "MUEBLE RAYO ELEVADO 48x38CM",
+ "fuente_fusion": "MBL LVM RAYO 48X38 v4 (2026-07-21, Muebles/Mueble Rayo Elevado 48x38)",
+ "exportado": "2026-12-24 vía MCP de Fusion (malla alta calculada por cuerpo, sin cambiar la visibilidad del documento), mm, Z arriba, frente hacia -Y; X centrado en la carcasa, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición",
+ "traslacion_desde_fusion_mm": [
+  -0.0,
+  -180.5,
+  207.5
+ ],
+ "piezas": {
+  "base-rayo-48x38.stl": {
+   "pieza_fusion": "Body1",
+   "grupo": "acabado",
+   "triangulos": 492,
+   "sha256": "05cff569ce97543f8d5dba21ecfdb60de006bf62494d3ae3f7f009679c0c36b9"
+  },
+  "ref-tras-rayo-48x38.stl": {
+   "pieza_fusion": "Body2",
+   "grupo": "acabado",
+   "triangulos": 704,
+   "sha256": "3c1e4f1ec54b95b1565bd94f8e0be1cd7c195fec7722e3752443d8d79df2c816"
+  },
+  "frente-rayo-48x38.stl": {
+   "pieza_fusion": "Body3",
+   "grupo": "acabado",
+   "triangulos": 276,
+   "sha256": "447e58084d7567fe5a6527b44a2162e6b1d7096c485a4a1b124cb4a955f5f0ee"
+  },
+  "lat-izq-rayo-48x38.stl": {
+   "pieza_fusion": "Body4",
+   "grupo": "acabado",
+   "triangulos": 556,
+   "sha256": "b7ad2c4c2577790f8551099f57d693c468f2b1bb67fe840414860bcc72bec6e5"
+  },
+  "lat-der-rayo-48x38.stl": {
+   "pieza_fusion": "Body5",
+   "grupo": "acabado",
+   "triangulos": 556,
+   "sha256": "fe669cd64533574802586e72c78349daeb67b278d7100dc1c5c5fe33d70f20df"
+  }
+ },
+ "nota": "Documento con Y arriba y frente hacia +Z: se rota a Z arriba y frente -Y. Nicho abierto abajo y frente de 200 mm arriba, como el Rayo 63x48.",
+ "dimensiones_mm": {
+  "ancho_x": 474.0,
+  "fondo_y": 376.0,
+  "alto_z": 400.0
+ },
+ "tapa_z_mm": 400.0,
+ "completo": "rayo-48x38-completo.stl",
+ "completo_sha256": "659c1424434150d770c9739c689a60aea38cb5ee6141ad8eb965db1c34dfcd6e"
+}

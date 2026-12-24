@@ -1,0 +1,105 @@
+{
+ "producto_web": "MUEBLE MACAO LIFE 48x43CM",
+ "fuente_fusion": "Mueble Macao LIFE de 48x43 PRG HUAHUA v4 (2026-07-21), urn:adsk.wipprod:dm.lineage:b7f0g317TcWHaM0w3kxQwg. La más reciente; la variante RIEL FULL EXTENCION (v3 2026-03-20) solo cambia el riel",
+ "exportado": "2026-12-18 vía MCP de Fusion, STL binario por pieza (malla alta), mm, Z arriba, frente hacia -Y; X centrado, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición",
+ "traslacion_desde_fusion_mm": [
+  -0.0,
+  -204.5,
+  -0.0
+ ],
+ "dimensiones_mm": {
+  "ancho_x": 474.0,
+  "fondo_y": 424.0,
+  "alto_z": 570.0
+ },
+ "tapa_z_mm": 570.0,
+ "completo": "macao-life-48x43-completo.stl",
+ "completo_sha256": "5d4981439b8e4e7cd8e05afc69d395687af2fb8cfc261c2305be9f4f7b563557",
+ "piezas": {
+  "ref-del-macao-life-48x43.stl": {
+   "pieza_fusion": "D- REF DEL:1",
+   "grupo": "acabado",
+   "triangulos": 284,
+   "sha256": "12273e28b97179c031785567ede7489b20047143786d36329a63e7b0e02ad4a3"
+  },
+  "base-macao-life-48x43.stl": {
+   "pieza_fusion": "A- BASE:1",
+   "grupo": "acabado",
+   "triangulos": 492,
+   "sha256": "940dd8a5a9d15f1fc3f1dfe1f22e7ecd3cd069675385c7283881f18d3844d431"
+  },
+  "ref-tras-macao-life-48x43.stl": {
+   "pieza_fusion": "E- REF TRAS:1",
+   "grupo": "acabado",
+   "triangulos": 704,
+   "sha256": "45bd77913e3dc390965825e40bb88aa4686482622de6074ece4b5208f609ac7f"
+  },
+  "tras-cajon-macao-life-48x43.stl": {
+   "pieza_fusion": "I- TRAS CAJON :1",
+   "grupo": "acabado",
+   "triangulos": 12,
+   "sha256": "bf04dd1d5056160cb6d706a2f64a761c159eb1e3b50c51f4e2ad463db6b1d9af"
+  },
+  "lat-caj-der-macao-life-48x43.stl": {
+   "pieza_fusion": "G- LAT CAJ DER:1",
+   "grupo": "acabado",
+   "triangulos": 664,
+   "sha256": "5ef1778ef4f90b21ec20a842eadf4bc7141f900725af69c2e68858b752e0166c"
+  },
+  "lat-caj-izq-macao-life-48x43.stl": {
+   "pieza_fusion": "H- LAT CAJ IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 664,
+   "sha256": "c0cb8305af394d09b4735072e22348c0e17ec9291299191c22e845337400f2b4"
+  },
+  "entrepano-macao-life-48x43.stl": {
+   "pieza_fusion": "F- ENTREPANO:1",
+   "grupo": "acabado",
+   "triangulos": 1060,
+   "sha256": "c9d66a77c1ddce57c7c2916ff67357d33ba0b33cb9561779919bd78cc28a5c6a"
+  },
+  "fondo-macao-life-48x43.stl": {
+   "pieza_fusion": "N- FONDO:1",
+   "grupo": "acabado",
+   "triangulos": 12,
+   "sha256": "49164602636349316cd2148ba4554fa7f857e9c7beee4dce54abfa891a8d9aa9"
+  },
+  "parche-macao-life-48x43.stl": {
+   "pieza_fusion": "M- PARCHE:1",
+   "grupo": "acabado",
+   "triangulos": 268,
+   "sha256": "8647fa11d55be6bd03ef898e4ff463c68abdb37a38add3f6ebbd8cec80845f38"
+  },
+  "puerta-izq-macao-life-48x43.stl": {
+   "pieza_fusion": "K- PUERTA IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 596,
+   "sha256": "ebc7130c4acc0adb6bf3f0133d8123aaa1e6fa2a14f347212d633d976691d560"
+  },
+  "puerta-der-macao-life-48x43.stl": {
+   "pieza_fusion": "L- PUERTA DER:1",
+   "grupo": "acabado",
+   "triangulos": 596,
+   "sha256": "7f9eb9a8473e80d0149e98e02089a911705f845ddcd2cff799933bfe4e9b9bca"
+  },
+  "lat-der-macao-life-48x43.stl": {
+   "pieza_fusion": "B- LAT DER:1",
+   "grupo": "acabado",
+   "triangulos": 1100,
+   "sha256": "ba76f8ae0aaf3b0b83a5a6f66f90f0c319c2cf0c9bf3ebb3181cc9ff6a4a0ef2"
+  },
+  "lat-izq-macao-life-48x43.stl": {
+   "pieza_fusion": "C- LAT IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 1100,
+   "sha256": "a6d3e2a134f2921f8b46e534e4e1b7b78432bd85c89afcde5f0d3e1340868f3b"
+  },
+  "gola-cajones-macao-life-48x43.stl": {
+   "pieza_fusion": "J- GOLA CAJONES:1",
+   "grupo": "acabado",
+   "triangulos": 592,
+   "sha256": "b857a0bdf5c56c0218c6528939cc1816006a1798aba2126cf163af600d295d04"
+  }
+ },
+ "manija": "Sin manijas: puertas por el borde inferior y cajón por la gola"
+}

@@ -13,7 +13,7 @@ import {
   type CajaD,
   type SeleccionD,
 } from './catalogoOpcionD';
-import { GRIFERIA_INICIAL_D, LAVAMANOS_CAPAS_D, nombreGriferiaD } from './capasPilotoD';
+import { CAPAS_PILOTO_D, GRIFERIA_INICIAL_D, LAVAMANOS_CAPAS_D, fraseGriferiaD, nombreGriferiaD } from './capasPilotoD';
 
 export type { CajaD };
 
@@ -32,7 +32,13 @@ export function normalizarD(sel: SeleccionD): SeleccionD {
 export function leerSeleccionD(search: string): SeleccionD {
   const p = new URLSearchParams(search);
   const lee = (k: keyof SeleccionD) => p.get(k)?.trim().toLowerCase() ?? INICIAL_D[k];
-  return normalizarD({ lavamanos: lee('lavamanos'), mueble: lee('mueble'), acabado: lee('acabado') });
+  return normalizarD(sustituirRetiradaD({ lavamanos: lee('lavamanos'), mueble: lee('mueble'), acabado: lee('acabado') }));
+}
+
+/** Pareja retirada con sustituto (p. ej. Oslo 48x38 + Básico elevado → Básico elevado sin manija): conserva el lavamanos. */
+export function sustituirRetiradaD(sel: SeleccionD): SeleccionD {
+  const r = CAPAS_PILOTO_D.not_offered?.find((n) => n.sustituto && n.mueble === sel.mueble && n.lavamanos === sel.lavamanos);
+  return r?.sustituto ? { ...sel, mueble: r.sustituto.mueble } : sel;
 }
 
 export function escribirSeleccionD(search: string, sel: SeleccionD): string {
@@ -58,7 +64,7 @@ export function enlaceCotizacionD(sel: SeleccionD, urlCombinacion: string, grife
   const n = nombresD(sel, griferia);
   const texto =
     `Hola FIRPLAK, quiero cotizar el lavamanos ${n.lavamanos.nombre} ${n.lavamanos.medida} ` +
-    `con grifería en ${n.lavamanos.griferia.toLowerCase()}, ` +
+    `con grifería ${fraseGriferiaD(n.lavamanos.griferia)}, ` +
     `con el mueble ${n.mueble.nombre} en acabado ${n.acabado.nombre}. ` +
     `Lo armé en el estudio Mix & Match: ${urlCombinacion}`;
   return `https://wa.me/${WHATSAPP_VENTAS}?text=${encodeURIComponent(texto)}`;

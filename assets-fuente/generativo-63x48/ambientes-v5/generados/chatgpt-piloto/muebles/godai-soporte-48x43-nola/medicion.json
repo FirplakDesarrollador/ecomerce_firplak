@@ -1,0 +1,34 @@
+{
+ "metodo": "luz IA heredada de la capa publicada tauari (sin pase IA nuevo)",
+ "capa_base": "/images/muebles/capas-63x48-v5/v5-godai-soporte-48x43-tauari-cerrado.0371b5de4eef.webp",
+ "desfase_capa_vs_render_px": [
+  -0.0,
+  0.0
+ ],
+ "iou_capa_vs_render": 0.9906,
+ "correlacion_detalle_capa_vs_render": 0.97,
+ "luz_por": "cociente por píxel σ1,5",
+ "luz_pct_1_50_99": [
+  [
+   0.571,
+   0.55,
+   0.55
+  ],
+  [
+   1.0,
+   1.0,
+   1.0
+  ],
+  [
+   1.728,
+   1.795,
+   1.796
+  ]
+ ],
+ "control_dE_luz_sigma3": 0.11,
+ "control_dE_por_pixel": 0.55,
+ "control_estado": "OK",
+ "suavizado_guiado_px": 14,
+ "dE_nuevo_vs_render_3d": 3.35,
+ "dE_base_publicada_vs_render_3d": 4.16
+}

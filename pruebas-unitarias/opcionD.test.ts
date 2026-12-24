@@ -36,7 +36,10 @@ describe('Alejandro · ambiente persistente y productos intercambiables', () => 
     expect(LAVAMANOS_D.map(l => l.id)).toEqual(REG_LAVAMANOS);
     expect(AMBIENTES_D.map(a => a.id)).toEqual(REG_AMBIENTES);
     expect(AMBIENTE_INICIAL_D).toBe(catalogo.ambiente_por_defecto);
-    expect(CAPAS_PILOTO_D.verified_combinations).toEqual(catalogo.cruces);
+    // publicar-capas-v4.py solo publica estos campos de cada cruce (p. ej. `escenas` se queda en el registro).
+    const camposPublicados = (c: Record<string, unknown>) =>
+      Object.fromEntries(['mueble', 'lavamanos', 'acabado', 'estado', 'fuente'].map(k => [k, c[k]]));
+    expect(CAPAS_PILOTO_D.verified_combinations).toEqual(catalogo.cruces.map(camposPublicados));
     expect(TOTAL_COMBINACIONES_D).toBe(catalogo.cruces.length);
     for (const m of catalogo.muebles) {
       expect(MUEBLES_D.find(x => x.id === m.id)?.nombre).toBe(m.nombre);

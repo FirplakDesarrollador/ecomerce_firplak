@@ -68,11 +68,12 @@
    "triangulos": 1324,
    "sha256": "85088e164165aea345247a22d2cf4df643afeecebaacbc38ef761fea9f903aa3"
   },
-  "manija-curva-fpk.stl": {
-   "pieza_fusion": "Manija curva FPK:1",
+  "manija-larga-grafito.stl": {
+   "pieza_fusion": "Manija Larga v1 (sección), 147 mm de largo",
    "grupo": "manija",
-   "triangulos": 30604,
-   "sha256": "b74e6861cbdfadccf6d6918705a084c1b5a0a573fde23cafdf2c1de6b98d0e87"
+   "triangulos": 152,
+   "sha256": "089906c406d68c486454ebdf3c79a88778e136b5239f74f02303cac6e26e7885"
   }
- }
+ },
+ "manija": "Perfil recto grafito de 128 mm entre centros, el mismo del Básico elevado 48x43 (pedido del usuario 2026-12-24: las mismas manijas ya aplicadas). Vertical, centrado donde el CAD pone la Manija curva FPK (x=-185,5, z=331), sobre la cara de la puerta."
 }

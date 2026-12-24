@@ -124,6 +124,10 @@ export const ACABADOS_D: AcabadoD[] = [
   { id: 'tauari', nombre: 'Tauarí', muestra: `${RUTA_D}/acabados/tauari.01dacb77.webp` },
   // Nola (2026-12-14, solo Opción F): muestra del centro de la puerta de la capa v5 vitelli-nola, mismo criterio.
   { id: 'nola', nombre: 'Nola', muestra: `${RUTA_D}/acabados/nola.1f93752c.webp` },
+  // Bali, Tambo y Blanco cálido (2026-12-18, solo Opción F, Básico elevado 48x43): recorte de la textura entregada por el usuario.
+  { id: 'bali', nombre: 'Bali', muestra: `${RUTA_D}/acabados/bali.d78583e0.webp` },
+  { id: 'tambo', nombre: 'Tambo', muestra: `${RUTA_D}/acabados/tambo.a07bf072.webp` },
+  { id: 'blanco-calido', nombre: 'Blanco cálido', muestra: `${RUTA_D}/acabados/blanco-calido.ed19acd8.webp` },
   { id: 'tribeca', nombre: 'Tribeca', muestra: urlD('acabados/tribeca') },
   { id: 'mitte', nombre: 'Mitte', muestra: urlD('acabados/mitte') },
   { id: 'carbono', nombre: 'Carbono', muestra: urlD('acabados/carbono') },

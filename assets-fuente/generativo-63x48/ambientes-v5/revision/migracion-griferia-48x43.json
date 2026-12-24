@@ -1,0 +1,129 @@
+{
+ "fecha": "2026-12-14",
+ "metodo": "(composición exacta, como la hace el navegador: `over` en sRGB con alfa recto):\n  - Huella F = alfa de la grifería 3D (registrada sub-píxel contra la capa publicada) dilatada 2 px; en el\n    Oslo 48x38 se suma el tapón pintado en 2D (desague.json -> geometría de pintar_tapon).\n  - Lavamanos sin grifería: fuera de F, la capa publicada píxel a píxel; dentro, el render sin grifo ni tapón\n    (que conserva su sombra) re-iluminado con el cociente publicada/3D de los vecinos (relleno por difusión).\n  - Grifería negra: el alfa mínimo (>= alfa 3D) y el color que, compuestos sobre el lavamanos nuevo,\n    reproducen la capa publicada: conserva exactamente la luz IA aprobada del grifo.",
+ "lavamanos": {
+  "oslo-48x43": {
+   "registro_px": [
+    0.0,
+    -0.0
+   ],
+   "registro_resp": 1.0,
+   "iou_publicada_vs_3d": 1.0,
+   "huella_px": 31073,
+   "alfa_griferia_extra_px": 636,
+   "residuo_oscuro_en_lavamanos_px": 1840,
+   "kpi_producto": {
+    "cruce": "oslo-48x43 (marco de producto)",
+    "fuera_dif_max_255": 0,
+    "fuera_px_distintos": 0,
+    "dentro_dE76_medio": 0.006,
+    "dentro_dE76_p99": 0.223,
+    "dentro_fuera_borde_dE76_max": 0.376,
+    "dentro_fuera_borde_px_dE_gt3": 0
+   }
+  },
+  "siena-48x43": {
+   "registro_px": [
+    0.0,
+    0.0
+   ],
+   "registro_resp": 1.0,
+   "iou_publicada_vs_3d": 1.0,
+   "huella_px": 33499,
+   "alfa_griferia_extra_px": 967,
+   "residuo_oscuro_en_lavamanos_px": 3119,
+   "kpi_producto": {
+    "cruce": "siena-48x43 (marco de producto)",
+    "fuera_dif_max_255": 0,
+    "fuera_px_distintos": 0,
+    "dentro_dE76_medio": 0.006,
+    "dentro_dE76_p99": 0.277,
+    "dentro_fuera_borde_dE76_max": 0.613,
+    "dentro_fuera_borde_px_dE_gt3": 0
+   }
+  },
+  "rio-48x43": {
+   "registro_px": [
+    0.0,
+    0.0
+   ],
+   "registro_resp": 1.0,
+   "iou_publicada_vs_3d": 1.0,
+   "huella_px": 35444,
+   "alfa_griferia_extra_px": 1173,
+   "residuo_oscuro_en_lavamanos_px": 4587,
+   "kpi_producto": {
+    "cruce": "rio-48x43 (marco de producto)",
+    "fuera_dif_max_255": 0,
+    "fuera_px_distintos": 0,
+    "dentro_dE76_medio": 0.006,
+    "dentro_dE76_p99": 0.277,
+    "dentro_fuera_borde_dE76_max": 0.366,
+    "dentro_fuera_borde_px_dE_gt3": 0
+   }
+  },
+  "quadratto-48x43": {
+   "registro_px": [
+    -0.0,
+    0.0
+   ],
+   "registro_resp": 1.0,
+   "iou_publicada_vs_3d": 1.0,
+   "huella_px": 31856,
+   "alfa_griferia_extra_px": 1117,
+   "residuo_oscuro_en_lavamanos_px": 1617,
+   "kpi_producto": {
+    "cruce": "quadratto-48x43 (marco de producto)",
+    "fuera_dif_max_255": 0,
+    "fuera_px_distintos": 0,
+    "dentro_dE76_medio": 0.008,
+    "dentro_dE76_p99": 0.297,
+    "dentro_fuera_borde_dE76_max": 0.376,
+    "dentro_fuera_borde_px_dE_gt3": 0
+   }
+  }
+ },
+ "cruces": [
+  {
+   "cruce": "basico-elevado-48x43+oslo-48x43 (tauari)",
+   "fuera_dif_max_255": 0,
+   "fuera_px_distintos": 0,
+   "dentro_dE76_medio": 0.016,
+   "dentro_dE76_p99": 0.528,
+   "dentro_fuera_borde_dE76_max": 0.0,
+   "dentro_fuera_borde_px_dE_gt3": 0,
+   "estado": "APROBADO"
+  },
+  {
+   "cruce": "basico-elevado-48x43+siena-48x43 (tauari)",
+   "fuera_dif_max_255": 0,
+   "fuera_px_distintos": 0,
+   "dentro_dE76_medio": 0.029,
+   "dentro_dE76_p99": 0.736,
+   "dentro_fuera_borde_dE76_max": 0.0,
+   "dentro_fuera_borde_px_dE_gt3": 0,
+   "estado": "APROBADO"
+  },
+  {
+   "cruce": "basico-elevado-48x43+rio-48x43 (tauari)",
+   "fuera_dif_max_255": 0,
+   "fuera_px_distintos": 0,
+   "dentro_dE76_medio": 0.034,
+   "dentro_dE76_p99": 0.797,
+   "dentro_fuera_borde_dE76_max": 0.0,
+   "dentro_fuera_borde_px_dE_gt3": 0,
+   "estado": "APROBADO"
+  },
+  {
+   "cruce": "basico-elevado-48x43+quadratto-48x43 (tauari)",
+   "fuera_dif_max_255": 0,
+   "fuera_px_distintos": 0,
+   "dentro_dE76_medio": 0.025,
+   "dentro_dE76_p99": 0.676,
+   "dentro_fuera_borde_dE76_max": 0.0,
+   "dentro_fuera_borde_px_dE_gt3": 0,
+   "estado": "APROBADO"
+  }
+ ],
+ "estado": "APROBADO"
+}

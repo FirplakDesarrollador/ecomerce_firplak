@@ -1,0 +1,57 @@
+{
+ "producto_web": "MUEBLE BASICO ELEVADO SIN MANIJA 48x38CM",
+ "fuente_fusion": "MBL BASICO ELEVADO 48X38 SM V2 v21 (2026-04-16, Muebles/Version 2)",
+ "exportado": "2026-12-24 vía MCP de Fusion (malla alta calculada por cuerpo, sin cambiar la visibilidad del documento), mm, Z arriba, frente hacia -Y; X centrado en la carcasa, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición",
+ "traslacion_desde_fusion_mm": [
+  -0.0,
+  -179.5,
+  -0.0
+ ],
+ "piezas": {
+  "base-basico-elevado-sm-48x38.stl": {
+   "pieza_fusion": "A - BASE:1",
+   "grupo": "acabado",
+   "triangulos": 492,
+   "sha256": "18ca2eb2b1ec6cfdfd0cc03765fbf41efa27160dcd1fbc24dbb1ada60f6c49c0"
+  },
+  "lat-der-basico-elevado-sm-48x38.stl": {
+   "pieza_fusion": "B - LAT DER:1",
+   "grupo": "acabado",
+   "triangulos": 596,
+   "sha256": "ddffa3e19f3debc6317cfdfddbe5b3921888760eddbe7bd20069473f19213610"
+  },
+  "lat-izq-basico-elevado-sm-48x38.stl": {
+   "pieza_fusion": "C- LAT IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 596,
+   "sha256": "5ea11bd55f7da125b6d3a09a4937507b32d90f2cf806b240db72fbb536341642"
+  },
+  "ref-tras-basico-elevado-sm-48x38.stl": {
+   "pieza_fusion": "D - REF TRAS:1",
+   "grupo": "acabado",
+   "triangulos": 712,
+   "sha256": "3b98949111a64f5cfcd1e7a3c4f13a626fb844f96834951ca582c552132f95c2"
+  },
+  "ref-del-basico-elevado-sm-48x38.stl": {
+   "pieza_fusion": "E - REF DEL:1",
+   "grupo": "acabado",
+   "triangulos": 604,
+   "sha256": "08934d8baa7573690e03de15759fbdc9717322d808467934798e45be3e60236e"
+  },
+  "puerta-basico-elevado-sm-48x38.stl": {
+   "pieza_fusion": "F - PUERTA:1",
+   "grupo": "acabado",
+   "triangulos": 284,
+   "sha256": "f4a0a5d47fdfe163b6a0f1c8b77e2dd9808c66fb673d4049d286265a74ea3a7e"
+  }
+ },
+ "nota": "Sin manija: la puerta de 425 mm deja el agarre bajo el refuerzo delantero.",
+ "dimensiones_mm": {
+  "ancho_x": 468.0,
+  "fondo_y": 374.0,
+  "alto_z": 480.0
+ },
+ "tapa_z_mm": 480.0,
+ "completo": "basico-elevado-sm-48x38-completo.stl",
+ "completo_sha256": "9e7070801424ce492d5742ba0a6f22c1ac778be59936353a32a46242840d6366"
+}

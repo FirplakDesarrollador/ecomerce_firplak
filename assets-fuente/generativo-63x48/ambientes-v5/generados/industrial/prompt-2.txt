@@ -1,0 +1,13 @@
+Three images are attached. The FIRST is the photo to edit. The SECOND is the same photo with lines drawn on it: the exact geometry guide. The THIRD is an earlier restyled version of the same photo: take its materials, objects, colours and light exactly, but NOT its geometry, because its tile rows and its wall-floor line have the wrong slope (too flat).
+
+Produce the FIRST photo restyled with the look of the THIRD, with the geometry of the SECOND:
+- TILES: the same glossy white narrow vertical ceramic tiles, straight stacked, thin light grout. Every thick BLUE line of the guide is a horizontal grout joint and every thin blue line is a vertical joint: one cell = one tile, joints exactly on the lines, straight and continuous, with the same STEEP slope as in the guide (the rows rise clearly from left to right, parallel to the bottom edge of the old mirror). The top blue line left of the shower screen is the top edge of the tiles, finished with a thin white trim; above it, smooth matte white plaster. The lowest blue line is where the wall meets the floor. Behind the glass the tiles continue to the top of the picture.
+- SHOWER SCREEN: the slim matte black steel grid with clear glass, its bars exactly on the BLACK lines of the guide. Behind it the tiled wall, the low white shower tray and the matte black hand shower with its hose, as in the third image.
+- FLOOR: the light greyed natural oak planks of the third image, meeting the wall exactly on the lowest blue line; plank joints parallel to that line.
+- MIRROR: the same organic mirror with a slim matte black frame, cropped by the top of the picture, its lowest point just above the top edge of the tiles, not touching it.
+- The two black sconces with clear glass, the laurel tree with pale trunk outside the window, the white towel: as in the third image.
+- No shelf, no plant, no pot, and no blue lines left visible: the joints are light grey-white.
+
+KEEP EXACTLY as in the first image, pixel-aligned: framing, crop, camera, the black window frame and sill, the towel bar and towel position and outline, and EVERY dappled sunlight patch on wall, towel and floor: same places, shapes, direction and strength.
+
+The wall and floor under the mirror stay EMPTY: no vanity, basin, faucet or other object. Neutral daylight, about 5000 K. No people, text, watermark, blur, vignetting, heavy grain or HDR look. Professional architectural photograph, 3:2.

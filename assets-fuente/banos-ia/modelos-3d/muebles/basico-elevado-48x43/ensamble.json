@@ -1,0 +1,76 @@
+{
+ "producto_web": "MUEBLE BÁSICO ELEVADO 48x43cm",
+ "fuente_fusion": "PRG HUAHUA MBL BASICO ELEVADO 48X43 v4 (2026-06-19, carpeta Muebles/MBL LVM BASICO ELEVADO 48x43 CM), urn:adsk.wipprod:dm.lineage:k_PTdWKiRDi43MhEkFmceQ. Confirmado por el usuario el 2026-12-18",
+ "exportado": "2026-12-18 vía MCP de Fusion, STL binario por pieza (malla alta), mm, Z arriba, frente hacia -Y; X centrado en la carcasa, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición",
+ "traslacion_desde_fusion_mm": [
+  -234.0,
+  0.0,
+  0.0
+ ],
+ "dimensiones_mm": {
+  "ancho_x": 468.0,
+  "fondo_y": 422.0,
+  "alto_z": 480.0,
+  "fondo_con_manija_y": 439.49
+ },
+ "tapa_z_mm": 480.0,
+ "completo": "basico-elevado-48x43-completo.stl",
+ "completo_sha256": "d3eabddd7cba225a47e2e8a4e3d4efc34acea666826b56e832dd1c2c814e6c5c",
+ "piezas": {
+  "base-basico-48x43-elevado.stl": {
+   "pieza_fusion": "A- BASE :1",
+   "grupo": "acabado",
+   "triangulos": 492,
+   "sha256": "2742d1e1249e9a9f8e61f8ae783ba86a53a4742701917c0aee13ec1a808ce2a1"
+  },
+  "lat-der-basico-48x43-elevado.stl": {
+   "pieza_fusion": "B- LAT DER:1",
+   "grupo": "acabado",
+   "triangulos": 588,
+   "sha256": "d09a5fea679be56b771d6cf22243dd1e8ab672e7d8d1feecc5704245b6e3f80e"
+  },
+  "lat-izq-basico-48x43-elevado.stl": {
+   "pieza_fusion": "C- LAT IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 588,
+   "sha256": "606efea79541fa7c78dbb6f97dd42dfe0c3b7ef5b07dd242163f66cf2ad46942"
+  },
+  "puerta-izq-basico-48x43-elevado.stl": {
+   "pieza_fusion": "D- PUERTA IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 444,
+   "sha256": "b71f7f4cda76e9fe7dd7d777f862e935faa10e05e61c9808e44315f4e5316d54"
+  },
+  "puerta-der-basico-48x43-elevado.stl": {
+   "pieza_fusion": "E- PUERTA DER:1",
+   "grupo": "acabado",
+   "triangulos": 444,
+   "sha256": "1a418b646de5b78b211ccb9d89e9e2d22e6f36810ca666139bc2c7c7af5d6a2a"
+  },
+  "ref-trasero-basico-48x43-elevado.stl": {
+   "pieza_fusion": "F- REF TRAS :1",
+   "grupo": "acabado",
+   "triangulos": 704,
+   "sha256": "49b1268fd9366f969254279156c4e75d54158bc3cd69057c6cde21724076d9c4"
+  },
+  "ref-del-basico-48x43-elevado.stl": {
+   "pieza_fusion": "G- REF DEL:1",
+   "grupo": "acabado",
+   "triangulos": 604,
+   "sha256": "74aea3819987a2b5321c8f0a39440187d612d3f90400a84d1573f187d4b42e0d"
+  },
+  "manija-larga-grafito-1.stl": {
+   "pieza_fusion": "Manija Larga v1 (Muebles/Manijas proveedores), sección real cortada a 147.0 mm",
+   "grupo": "manija",
+   "triangulos": 152,
+   "sha256": "7f1cb9ee957c6e50ab9551d39d7127f37f64ddc2b13cebe03b1ae91ecde4dbaa"
+  },
+  "manija-larga-grafito-2.stl": {
+   "pieza_fusion": "Manija Larga v1 (Muebles/Manijas proveedores), sección real cortada a 147.0 mm",
+   "grupo": "manija",
+   "triangulos": 152,
+   "sha256": "182d7757cfc58fdc4d4d733e8c9dfb4cfc17532c7ee2bd953946c763f629412c"
+  }
+ },
+ "manija": "Perfil recto en acabado grafito pedido por el usuario (2026-12-18, con foto), de 128 mm entre centros (confirmado el mismo día), en lugar de la Manija curva FPK del documento. Sección real de Manija Larga v1 de Fusion (20 mm de ancho, 17,5 de saliente). Vertical, sobre las perforaciones de las puertas del CAD (a 128 mm, centro z=322,5, x=±48,5). Largo total 147.0 mm, el de Manija made negra 128 de Fusion, confirmado por el usuario el 2026-12-18"
+}

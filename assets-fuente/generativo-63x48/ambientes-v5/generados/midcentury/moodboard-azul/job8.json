@@ -1,0 +1,24 @@
+[
+  {
+    "created_at": "2026-12-22T17:22:13.917989Z",
+    "display_name": "GPT Image 2.6",
+    "id": "932122b6-a60b-4ed5-a80b-edb2125faeba",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_365XTJaF9EXWRWiAdcYDVL2nGgk/hf_20261222_172213_932122b6-a60b-4ed5-a80b-edb2125faeba_min.webp",
+    "params": {
+      "aspect_ratio": "1:1",
+      "height": 2048,
+      "medias": [],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "Flat top-down orthographic scan of a single large polished Calacatta marble slab, filling the whole frame edge to edge: bright white background with soft light grey clouding and dramatic, sharp black and charcoal grey veins, a few bold diagonal veins branching into thin cracks, like luxury Calacatta Viola Nero / Statuario. Perfectly even, flat, shadowless studio lighting, no reflections, no perspective, no border, no joints, no objects, no text. Material texture map, ultra detailed, square.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2048
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_365XTJaF9EXWRWiAdcYDVL2nGgk/hf_20261222_172213_932122b6-a60b-4ed5-a80b-edb2125faeba.png",
+    "status": "completed"
+  }
+]

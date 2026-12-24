@@ -275,7 +275,7 @@ if '--publicar' in sys.argv:
                                  f'v5-ambiente-{amb}-mini', quality=88),
                'shadows': {k: publicar(s, f'v5-sombra-{amb}-{k}', lossless=True) for k, s in sombras.items()}}
     previo = next((e for e in man['environments'] if e['id'] == amb), {})
-    entorno |= {k: previo[k] for k in ('luz',) if k in previo}
+    entorno |= {k: previo[k] for k in ('luz', 'capas_suaves', 'causticas_suaves') if k in previo}  # las copias suaves del producto siguen valiendo
     if '--franja' in sys.argv:
         fr = Image.open(sys.argv[sys.argv.index('--franja') + 1]).convert('RGB')
         previo = {**previo, 'extension': {'src': publicar(fr, f'v5-ambiente-{amb}-piso', quality=94), 'height': fr.size[1]}}

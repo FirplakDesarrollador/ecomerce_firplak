@@ -25,6 +25,10 @@ export interface AmbienteCapasD {
   /** Capas de lavamanos y muebles con las cáusticas suavizadas solo para este ambiente ({original: suave}).
    * Las genera scripts/mix-match/suavizar-causticas-ambiente-v5.py; los demás ambientes usan las originales. */
   capas_suaves?: Record<string, string>;
+  /** Accesorios de pared por medida ({medida: capa}), como la toalla o el espejo de aumento: cambian de sitio
+   * cuando el mueble crece y no salen en las medidas que no traen capa (p. ej. 155). Los publica
+   * scripts/mix-match/publicar-accesorios-v5.py. */
+  accesorios?: Record<string, string>;
 }
 
 interface ManifestV3 {
@@ -43,10 +47,13 @@ interface ManifestV3 {
   compatibility_source: string;
   /** Grifería en capa propia (encima del lavamanos). `basins[*].src` es el lavamanos SIN grifería. */
   faucets?: {
-    finishes: Record<string, { nombre: string; muestra: number[] }>;
+    /** `modelo`: el acabado es una grifería comercial con su propia forma (Vivaldi, Voga), no un color de la genérica. */
+    finishes: Record<string, { nombre: string; muestra: number[]; modelo?: string }>;
     default: string;
-    /** `grifo`: caja del grifo solo (sin el tapón), para encuadrar miniaturas. */
-    layers: Record<string, Record<string, { src: string; bounds?: number[]; grifo?: number[] }>>;
+    /** `grifo`: caja del grifo solo (sin el tapón), para encuadrar miniaturas.
+     * `arriba_px`: la capa sobresale esos px por encima del marco (griferías altas; cajas con y < 0).
+     * `retoque`: píxeles del lavamanos que cambian con esta grifería (su sombra y su reflejo). */
+    layers: Record<string, Record<string, { src: string; bounds?: number[]; grifo?: number[]; arriba_px?: number; retoque?: string }>>;
   };
 }
 
@@ -116,29 +123,37 @@ export function zonaMuebleD(mueble: string): { top: number; bottom: number } {
   return { top: ZONA_PRODUCTO_D.top - elevacion, bottom: (f.y + fondo * f.width / f.resolution) / AMBIENTES_D[0].height };
 }
 
+/** Tope del producto con la grifería por defecto: de aquí se mide el aire de arriba, para que sumar griferías más
+ * altas no mueva el encuadre. `ZONA_PRODUCTO_D.top` (la más alta) solo garantiza que ninguna se recorte. */
+const TOPE_BASE_D = (() => {
+  const f = manifest.product_frame;
+  const y = Object.values(manifest.faucets?.layers ?? {}).flatMap((acabados) => Object.values(acabados))
+    .filter((g) => !g.arriba_px).map((g) => g.bounds?.[1]).filter((v): v is number => typeof v === 'number');
+  return y.length ? (f.y + Math.min(...y) * f.width / f.resolution) / AMBIENTES_D[0].height : ZONA_PRODUCTO_D.top;
+})();
+
 /** Borde superior del lienzo (px, ≤ 0) dentro de un escenario de `altoEscenario`, con el lienzo a `alto`.
- * Anclado abajo, se baja lo justo para dejar aire sobre el grifo; si con eso el mueble más alto se corta por
- * abajo, cede parte de ese aire y solo lo necesario. Donde ya cabe entero, el encuadre no cambia.
- * Con un mueble a piso, el lienzo sube desde ahí lo justo para mostrar sus patas (la franja de piso cubre lo
- * que aparece abajo). */
+ * Los muebles elevados comparten una zona (el encuadre no salta entre ellos); uno a piso usa la suya. */
 export function encuadreLienzoD(altoEscenario: number, alto: number, mueble = ''): number {
-  const { top, bottom } = ZONA_PRODUCTO_D;
-  const conAire = -(top - 0.03) * alto;
-  const muebleEntero = altoEscenario - (bottom + 0.004) * alto;
-  const aireMinimo = -(top - 0.006) * alto; // el grifo nunca se recorta
-  const elevado = Math.max(altoEscenario - alto, Math.min(conAire, Math.max(aireMinimo, muebleEntero)));
-  if (elevacionMuebleD(mueble) === 0) return elevado;
-  const piso = zonaMuebleD(mueble);
+  // Regla de tercios: el conjunto grifo + lavamanos + mueble va centrado en el escenario (celda central de la
+  // cuadrícula 3x3), en escritorio y en móvil. Límites: el lienzo (con su franja de piso) siempre cubre el
+  // escenario, el grifo nunca se recorta y, si cabe, el mueble se ve entero.
+  const zona = zonaMuebleD(mueble);
+  const tope = TOPE_BASE_D - elevacionMuebleD(mueble);
+  const centrado = altoEscenario / 2 - (tope + zona.bottom) / 2 * alto;
   const lienzoTotal = alto * (1 + (AMBIENTES_D[0].extension?.height ?? 0) / AMBIENTES_D[0].height);
-  return Math.max(altoEscenario - lienzoTotal, -(piso.top - 0.006) * alto, Math.min(elevado, altoEscenario - (piso.bottom + 0.035) * alto));
+  const aireMinimo = -(zona.top - 0.006) * alto; // el grifo nunca se recorta
+  const bajo = Math.max(altoEscenario - lienzoTotal, aireMinimo);
+  const alto_ = Math.min(0, altoEscenario - (zona.bottom + 0.004) * alto);
+  return Math.max(bajo, Math.min(alto_, centrado));
 }
 
-export interface AcabadoGriferiaD { id: string; nombre: string; muestra: number[] }
+export interface AcabadoGriferiaD { id: string; nombre: string; muestra: number[]; modelo?: string }
 
 const GRIFERIAS = manifest.faucets;
 /** Acabados de grifería en el orden del manifiesto. */
 export const ACABADOS_GRIFERIA_D: AcabadoGriferiaD[] = Object.entries(GRIFERIAS?.finishes ?? {})
-  .map(([id, f]) => ({ id, nombre: f.nombre, muestra: f.muestra }));
+  .map(([id, f]) => ({ id, nombre: f.nombre, muestra: f.muestra, modelo: f.modelo }));
 export const GRIFERIA_INICIAL_D: string = GRIFERIAS?.default ?? ACABADOS_GRIFERIA_D[0]?.id ?? '';
 
 /** Solo los acabados con capa publicada para ese lavamanos. */
@@ -156,8 +171,21 @@ export function normalizarGriferiaD(lavamanos: string, id: string | null | undef
 }
 
 /** Capas de grifería publicadas: una por lavamanos y acabado. */
-export const CAPAS_GRIFERIA_D: Array<{ lavamanos: string; acabado: string; src: string }> = Object.entries(GRIFERIAS?.layers ?? {})
-  .flatMap(([lavamanos, acabados]) => Object.entries(acabados).map(([acabado, g]) => ({ lavamanos, acabado, src: g.src })));
+export const CAPAS_GRIFERIA_D: Array<{ lavamanos: string; acabado: string; src: string; arriba: number; retoque: string | null }> = Object.entries(GRIFERIAS?.layers ?? {})
+  .flatMap(([lavamanos, acabados]) => Object.entries(acabados).map(([acabado, g]) => ({
+    lavamanos, acabado, src: g.src, arriba: g.arriba_px ?? 0, retoque: g.retoque ?? null,
+  })));
+
+/** Px que la capa de esta grifería sobresale por encima del marco de producto y su retoque del lavamanos. */
+export function extrasGriferiaD(lavamanos: string, acabado: string): { arriba: number; retoque: string | null } {
+  const capa = GRIFERIAS?.layers[lavamanos]?.[normalizarGriferiaD(lavamanos, acabado)];
+  return { arriba: capa?.arriba_px ?? 0, retoque: capa?.retoque ?? null };
+}
+
+/** «en cromo» para un color de la grifería genérica; «Vivaldi cromo» para una grifería con nombre propio. */
+export function fraseGriferiaD(nombre: string): string {
+  return ACABADOS_GRIFERIA_D.find((a) => a.nombre === nombre)?.modelo ? nombre : `en ${nombre.toLowerCase()}`;
+}
 
 export function capaGriferiaD(lavamanos: string, acabado: string): string | null {
   return GRIFERIAS?.layers[lavamanos]?.[normalizarGriferiaD(lavamanos, acabado)]?.src ?? null;

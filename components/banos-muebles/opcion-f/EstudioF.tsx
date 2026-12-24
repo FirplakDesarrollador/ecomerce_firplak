@@ -14,6 +14,8 @@ import {
   AMBIENTE_INICIAL_D,
   GRIFERIA_INICIAL_D,
   acabadosGriferiaD,
+  extrasGriferiaD,
+  fraseGriferiaD,
   ambienteD,
   cajaGriferiaD,
   capaGriferiaD,
@@ -86,20 +88,31 @@ function MiniaturaGriferia({ lavamanos, acabado, className }: { lavamanos: strin
   const [x0, y0, x1, y1] = marco.caja;
   const m = Math.max(x1 - x0, y1 - y0) * 0.12;
   const r = marco.resolucion;
+  const { arriba, retoque } = extrasGriferiaD(lavamanos, acabado);
   return (
     <svg aria-hidden className={className} viewBox={`${x0 - m} ${y0 - m} ${x1 - x0 + 2 * m} ${y1 - y0 + 2 * m}`} preserveAspectRatio="xMidYMid meet">
       <image href={capaLavamanosD(lavamanos).src} x={0} y={0} width={r} height={r} />
-      <image href={grifo} x={0} y={0} width={r} height={r} />
+      {retoque && <image href={retoque} x={0} y={0} width={r} height={r} />}
+      <image href={grifo} x={0} y={-arriba} width={r} height={r + arriba} />
     </svg>
   );
 }
 
 /** Lavamanos sin grifería + su grifería encima (misma caja), para miniaturas. */
-function MiniaturaLavamanos({ src, griferia, sizes, className }: { src: string; griferia: string | null; sizes: string; className: string }) {
+function MiniaturaLavamanos({ src, lavamanos, griferia, sizes, className }: { src: string; lavamanos: string; griferia: string; sizes: string; className: string }) {
+  const grifo = capaGriferiaD(lavamanos, griferia);
+  const { arriba, retoque } = extrasGriferiaD(lavamanos, griferia);
+  const r = cajaGriferiaD(lavamanos, griferia)?.resolucion ?? 0;
   return (
     <>
       <Image src={src} alt="" fill sizes={sizes} className={className} />
-      {griferia && <Image src={griferia} alt="" fill sizes={sizes} className={className} />}
+      {retoque && <Image src={retoque} alt="" fill sizes={sizes} className={className} />}
+      {/* La capa de una grifería alta sobresale del marco: se dibuja con su desfase para que siga asentada. */}
+      {grifo && (arriba > 0
+        ? <svg aria-hidden className={`absolute inset-0 h-full w-full overflow-visible ${className}`} viewBox={`0 0 ${r} ${r}`}>
+            <image href={grifo} x={0} y={-arriba} width={r} height={r + arriba} />
+          </svg>
+        : <Image src={grifo} alt="" fill sizes={sizes} className={className} />)}
     </>
   );
 }
@@ -257,7 +270,7 @@ export default function EstudioF() {
 
         {/* Ambiente persistente y una única combinación de capas intercambiables. */}
         <section
-          aria-label={`Tu combinación: lavamanos ${n.lavamanos.nombre} con grifería en ${n.lavamanos.griferia.toLowerCase()} sobre el mueble ${n.mueble.nombre} en acabado ${n.acabado.nombre}, ${abrir ? 'abierto' : 'cerrado'}, ambiente ${ambienteD(ambiente).nombre.toLowerCase()}`}
+          aria-label={`Tu combinación: lavamanos ${n.lavamanos.nombre} con grifería ${fraseGriferiaD(n.lavamanos.griferia)} sobre el mueble ${n.mueble.nombre} en acabado ${n.acabado.nombre}, ${abrir ? 'abierto' : 'cerrado'}, ambiente ${ambienteD(ambiente).nombre.toLowerCase()}`}
           // Un mueble a piso, del grifo a las patas, no cabe en el escenario apaisado: solo con ellos crece en escritorio.
           className={`relative mt-4 h-[58svh] min-h-[340px] overflow-hidden rounded-[28px] lg:h-[calc(100svh-var(--cab)-232px)] ${
             elevacionMuebleD(sel.mueble) > 0 ? 'lg:min-h-[min(calc((100vw_-_4rem)*0.485),754px)]' : 'lg:min-h-[max(440px,min(calc((100vw_-_4rem)*0.38),620px))]'
@@ -270,7 +283,7 @@ export default function EstudioF() {
           <div className="pointer-events-none absolute bottom-3 left-4 z-20 sm:bottom-4 sm:left-6">
             <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/55">Tu combinación</p>
             <p className="mt-0.5 text-sm font-semibold text-white sm:text-base">{n.lavamanos.nombre} + {n.mueble.nombre}</p>
-            <p className="text-xs text-white/65">{n.acabado.nombre} · Grifería en {n.lavamanos.griferia.toLowerCase()}</p>
+            <p className="text-xs text-white/65">{n.acabado.nombre} · Grifería {fraseGriferiaD(n.lavamanos.griferia)}</p>
           </div>
 
           <div className="absolute bottom-3 right-3 z-20 flex items-center gap-2 sm:bottom-4 sm:right-4">
@@ -361,7 +374,6 @@ export default function EstudioF() {
                 const elegido = esMueble ? item.id === sel.mueble : item.id === sel.lavamanos;
                 const src = esMueble ? capaMuebleD(item.id, acabadoVisibleD(item.id, sel.acabado), 'cerrado')!.src
                   : capaLavamanosD(item.id).src;
-                const grifo = esMueble ? null : capaGriferiaD(item.id, griferiaElegida);
                 return (
                   <button
                     key={item.id}
@@ -374,7 +386,7 @@ export default function EstudioF() {
                     }`}
                   >
                     <span className="relative block aspect-[4/3]">
-                      <MiniaturaLavamanos src={src} griferia={grifo} sizes="132px" className="object-contain p-2 drop-shadow-[0_6px_10px_rgba(0,0,0,0.35)] transition-transform duration-300 group-hover:scale-105" />
+                      <MiniaturaLavamanos src={src} lavamanos={item.id} griferia={griferiaElegida} sizes="132px" className="object-contain p-2 drop-shadow-[0_6px_10px_rgba(0,0,0,0.35)] transition-transform duration-300 group-hover:scale-105" />
                       {elegido && (
                         <span className="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-white text-zinc-950">
                           <Check className="h-3 w-3" aria-hidden />
@@ -394,7 +406,7 @@ export default function EstudioF() {
           {(
             [
               ['lavamanos', 'Lavamanos', n.lavamanos.nombre,
-                <MiniaturaLavamanos key="l" src={capaLavamanosD(sel.lavamanos).src} griferia={capaGriferiaD(sel.lavamanos, griferia)} sizes="40px" className="object-contain" />],
+                <MiniaturaLavamanos key="l" src={capaLavamanosD(sel.lavamanos).src} lavamanos={sel.lavamanos} griferia={griferia} sizes="40px" className="object-contain" />],
               // Grifería junto al lavamanos, con su propia microgalería (aprobado por el usuario 14/12/2026).
               ...(griferias.length > 0 ? [['griferia', 'Grifería', n.lavamanos.griferia,
                 <MiniaturaGriferia key="g" lavamanos={sel.lavamanos} acabado={griferia} className="absolute inset-0 h-full w-full" />] as const] : []),
@@ -513,7 +525,7 @@ export default function EstudioF() {
         <div className="mx-auto flex max-w-xl items-center gap-3">
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-semibold">{n.lavamanos.nombre} + {n.mueble.nombre}</p>
-            <p className="truncate text-xs text-white/65">{n.acabado.nombre} · Grifería en {n.lavamanos.griferia.toLowerCase()}</p>
+            <p className="truncate text-xs text-white/65">{n.acabado.nombre} · Grifería {fraseGriferiaD(n.lavamanos.griferia)}</p>
           </div>
           <button type="button" onClick={cotizar} className="h-12 shrink-0 rounded-full bg-white px-5 text-sm font-semibold text-zinc-950 shadow-lg active:scale-[0.98]">
             Cotizar

@@ -4,8 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { AMBIENTES_D, AMBIENTE_INICIAL_D, MUEBLES_CAPAS_D, escribirAmbienteD, leerAmbienteD, matrizLuzD } from '../components/banos-muebles/opcion-f/capasPilotoD';
 
 describe('Opción F: ambientes', () => {
-  it('ofrece Moderno (inicial), Mid-century e Industrial', () => {
-    expect(AMBIENTES_D.map((a) => a.id)).toEqual(['moderno', 'midcentury', 'industrial']);
+  it('ofrece Moderno (inicial), Nuevo clásico e Industrial', () => {
+    expect(AMBIENTES_D.map((a) => a.id)).toEqual(['moderno', 'nuevoclasico', 'industrial']);
     expect(AMBIENTE_INICIAL_D).toBe('moderno');
   });
 
@@ -20,20 +20,15 @@ describe('Opción F: ambientes', () => {
   });
 
   it('el enlace compartido conserva el ambiente', () => {
-    expect(leerAmbienteD(escribirAmbienteD('', 'midcentury'))).toBe('midcentury');
+    expect(leerAmbienteD(escribirAmbienteD('', 'nuevoclasico'))).toBe('nuevoclasico');
     expect(leerAmbienteD(escribirAmbienteD('', 'industrial'))).toBe('industrial');
   });
 
-  it('cada ambiente con pared blanca lleva el producto a su luz: Industrial neutra, Mid-century cálida (5500 K)', () => {
-    expect(AMBIENTES_D.filter((a) => a.luz).map((a) => a.id)).toEqual(['midcentury', 'industrial']);
-    for (const a of AMBIENTES_D.filter((x) => x.luz)) {
-      for (const m of [a.luz!.producto, a.luz!.lavamanos]) expect(matrizLuzD(m).trim().split(/\s+/)).toHaveLength(20);
-    }
-    const ind = AMBIENTES_D.find((a) => a.id === 'industrial')!.luz!.producto;
-    expect(ind[0][0]).toBeLessThan(1);
-    expect(ind[2][2]).toBeGreaterThan(1);
-    const mid = AMBIENTES_D.find((a) => a.id === 'midcentury')!.luz!.producto;
-    expect(mid[0][0]).toBeGreaterThan(ind[0][0]);   // más cálida que el Industrial
-    expect(mid[2][2]).toBeLessThan(ind[2][2]);
+  it('los tres ambientes comparten la misma luz de día sobre el producto (sin matriz propia, mismas capas nítidas)', () => {
+    expect(AMBIENTES_D.filter((a) => a.luz).map((a) => a.id)).toEqual([]);
+    const [mod, ...otros] = AMBIENTES_D.map((a) => a.capas_suaves ?? {});
+    // Muebles y lavamanos: la misma copia en los tres (las griferías nuevas traen su retoque, también compartido).
+    for (const o of otros) expect(o).toEqual(mod);
+    expect(Object.entries(mod).filter(([k]) => !k.includes('/v5-retoque-')).every(([, v]) => v.includes('v5-suave-0.40r-') || v.includes('v5-gelcoat-'))).toBe(true);
   });
 });

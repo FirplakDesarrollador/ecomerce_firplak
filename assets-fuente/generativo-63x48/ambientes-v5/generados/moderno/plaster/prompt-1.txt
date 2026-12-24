@@ -1,0 +1,11 @@
+Image 1 is a precise layout guide drawn with the exact camera of the scene. Image 2 is the style reference (mood board).
+Create a photorealistic interior photograph of a warm modern bathroom that follows IMAGE 1 EXACTLY: same camera, same perspective, same wall/floor junction line, same positions and sizes of the window, the rectangular mirror, the wall sconce, the shelf, the towel bar with towel, the woven basket, the fiddle-leaf fig in a fluted pot and the rug. Do not move, add or remove any element. The woven basket and the planter must stay at the far right of the frame exactly where the guide puts them (the planter partly cut by the right edge); nothing may stand on the floor below the mirror except the rug. The wall area below the mirror must stay completely EMPTY: no vanity, no sink, no faucet, no cabinet, no soap dispenser, nothing on the wall there - a vanity will be composited later.
+Materials and styling from image 2:
+- Walls: one continuous warm greige smooth plaster surface, NO wood slats, no wall panel, no cladding anywhere.
+- Mirror: frameless rectangular mirror with a warm LED glow behind it on the plaster.
+- Wall sconce: cylindrical opal glass with a brass base, switched on, warm.
+- Window on the left: light oak frame, linen roman shade half down, green garden outside, light oak sill.
+- Floating light oak shelf with books, a small amber bottle, a candle and a trailing plant.
+- Brushed nickel towel bar with a cream towel; woven seagrass basket with rolled towels on the floor; fiddle-leaf fig in a cream fluted planter with river stones; cream fringed rug lying flat on the floor exactly where the guide shows it, to the right of the empty wall area, between it and the basket, fully visible.
+- Floor: large warm grey porcelain tiles, matte.
+Lighting: late morning sun entering from the window on the left, warm, casting SOFT, diffuse dappled leaf shadows on the wall and floor, as in image 2; soft fill light, natural, high-end interior photography, crisp detail.

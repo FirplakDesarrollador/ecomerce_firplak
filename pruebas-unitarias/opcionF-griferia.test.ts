@@ -12,6 +12,7 @@ import {
   capasSeleccionD,
   elevacionMuebleD,
   encuadreLienzoD,
+  extrasGriferiaD,
   escribirGriferiaD,
   leerGriferiaD,
   normalizarGriferiaD,
@@ -54,6 +55,24 @@ describe('Opción F · grifería en capa propia', () => {
     expect(nombresD(sel, 'cromo').lavamanos.griferia).toBe('Cromo');
     expect(nombresD(sel).lavamanos.griferia).toBe('Negro');
     expect(decodeURIComponent(enlaceCotizacionD(sel, 'https://x', 'cromo'))).toContain('con grifería en cromo');
+    expect(decodeURIComponent(enlaceCotizacionD(sel, 'https://x', 'voga-baja'))).toContain('con grifería Voga cromo,');
+  });
+
+  it('Vivaldi y Voga están en todos los lavamanos, junto a la negra, con su propia sombra en cada ambiente', () => {
+    for (const id of Object.keys(LAVAMANOS_CAPAS_D)) {
+      expect(acabadosGriferiaD(id).map((a) => a.id)).toEqual(['negro', 'cromo', 'vivaldi-baja', 'voga-baja']);
+      for (const modelo of ['vivaldi-baja', 'voga-baja']) {
+        const { arriba, retoque } = extrasGriferiaD(id, modelo);
+        expect(arriba).toBeGreaterThan(0);
+        expect(retoque).toMatch(/v5-retoque-.+\.[0-9a-f]{12}\.webp$/);
+        // la grifería cabe en su capa: su caja no llega al borde de arriba
+        expect(cajaGriferiaD(id, modelo)!.caja[1]).toBeGreaterThan(-arriba);
+        // un ambiente con copia suave del lavamanos necesita también la del retoque
+        for (const a of AMBIENTES_D)
+          if (a.capas_suaves?.[LAVAMANOS_CAPAS_D[id].src]) expect(a.capas_suaves[retoque!]).toMatch(/v5-(gelcoat-)?retoque-/);
+      }
+      expect(extrasGriferiaD(id, 'negro')).toEqual({ arriba: 0, retoque: null });
+    }
   });
 
   it('la selección de capas incluye la grifería y la zona del producto la contiene', () => {
@@ -70,7 +89,18 @@ describe('Opción F · grifería en capa propia', () => {
     expect(arriba + ZONA_PRODUCTO_D.top * alto).toBeGreaterThan(0);
     expect(arriba + ZONA_PRODUCTO_D.bottom * alto).toBeLessThan(h);
     expect(arriba).toBeLessThanOrEqual(0);
-    expect(arriba + alto).toBeGreaterThanOrEqual(h);
+    for (const a of AMBIENTES_D) expect(arriba + alto * (1 + (a.extension?.height ?? 0) / a.height)).toBeGreaterThanOrEqual(h - 0.001);
+  });
+
+  it.each([[1155, 678], [1554, 738], [390, 490], [768, 594]])('regla de tercios en %i×%i: el producto queda centrado o lo más cerca que permite el lienzo', (w, h) => {
+    const AR = 1.5;
+    const ancho = Math.max(w, h * AR);
+    const alto = ancho / AR;
+    const arriba = encuadreLienzoD(h, alto);
+    const centro = arriba + (ZONA_PRODUCTO_D.top + ZONA_PRODUCTO_D.bottom) / 2 * alto;
+    const lienzoTotal = alto * (1 + (AMBIENTES_D[0].extension?.height ?? 0) / AMBIENTES_D[0].height);
+    // centrado (±6 % del alto), salvo cuando el borde de abajo del lienzo ya está en el borde del escenario
+    if (Math.abs(arriba + lienzoTotal - h) > 1) expect(Math.abs(centro - h / 2)).toBeLessThan(h * 0.06);
   });
 
   const CASOS_PISO = ['da-vinci-piso-48x43', 'godai-piso-48x43'].flatMap((m) =>

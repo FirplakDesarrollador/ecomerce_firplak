@@ -16,6 +16,9 @@ exactamente una vez en el código v4; si v4 cambia, este script falla en vez de 
      cámara, su sombra se conserva) y `griferia` (grifo + tapón por acabado de `griferia_acabados` del
      catálogo, con lavamanos y mueble como holdout). Las encajan y publican
      scripts/mix-match/separar-griferia-v5.py y agregar-griferia-v5.py.
+     Un acabado con `modelo` (2026-12-22: Vivaldi y Voga) cambia también la geometría del grifo: se modela con
+     griferias/modelar-griferias-gricol.py y se asienta donde iba el genérico. Como la sombra del genérico va
+     en la capa del lavamanos, `griferia` deja además griferia/lavamanos-<id>-sombra-<acabado>.png.
 
 Mismos argumentos que v4, p. ej. el piloto Vitelli Soder + Oslo en Moderno:
   blender -b -P scripts/modelos-3d/render-capas-v5.py -- muebles --solo vitelli --acabado soder
@@ -333,6 +336,12 @@ def alargar_abajo(s, extra):
     c.shift_y -= extra / 2 / ancho
 
 
+def alargar_arriba(s, extra):
+    """Suma `extra` px arriba del lienzo de producto sin mover ni escalar lo demás (griferías más altas)."""
+    alargar_abajo(s, extra)
+    s.camera.data.shift_y += extra / s.render.resolution_x
+
+
 def apoyar_en_piso(mueble, objs):
     import bpy
     for o in objs:
@@ -414,7 +423,39 @@ SUSTITUCIONES = [
     #                            mueble de corte como holdout (alfa con la oclusión correcta). --acabado <id> de
     #                            `griferia_acabados` del catálogo (por defecto, todos los que ofrece el lavamanos).
     ("""FASES = {'muebles': fase_muebles, 'lavamanos': fase_lavamanos, 'sombras': fase_sombras, 'escena': fase_escena}""",
-     """def _escena_lavamanos_v5(lid):
+     """def _poner_modelo(modelo, info):
+    # Cambia el grifo genérico por un modelo de griferias/*.py (mm, eje de la perforación en el origen).
+    from mathutils import Matrix
+    mg = {}
+    exec(compile((ROOT / modelo['script']).read_text(encoding='utf-8'), modelo['script'], 'exec'), mg)
+    x, y = info['grifo_xy_mm']
+    T = Matrix.Translation((x / 1000, y / 1000, info['grifo_deck_z_mm'] / 1000)) @ Matrix.Scale(.001, 4)
+    for o in [o for o in bpy.data.objects if o.name.startswith('Grifo_') and not o.hide_render]:
+        o.hide_render = True
+    cromo, oscuras, indices = mg['MODELOS'][modelo['id']]()
+    bpy.context.view_layer.update()
+    prin = lib['principled']
+    for i, o in enumerate(cromo + oscuras + indices):
+        mg['aplicar'](o)
+        o.data.transform(T @ o.matrix_world)
+        o.matrix_world = Matrix.Identity(4)
+        rojo = 'rojo' in o.name
+        o.data.materials.clear()
+        if o in cromo:
+            o.data.materials.append(prin('GriferiaMetal', (.9, .9, .9), .05, metal=1.0))
+        elif o in oscuras:
+            o.data.materials.append(prin('GriferiaOscuro', (.02, .02, .02), .5))
+        else:
+            o.data.materials.append(prin('GriferiaRojo' if rojo else 'GriferiaAzul', (.6, .01, .01) if rojo else (.01, .03, .3), .2))
+        bpy.ops.object.select_all(action='DESELECT')
+        bpy.context.view_layer.objects.active = o
+        o.select_set(True)
+        bpy.ops.object.shade_smooth_by_angle(angle=0.5236)
+        o['griferia_fija'] = o not in cromo
+        o.name = f'Grifo_modelo_{i}'
+
+
+def _escena_lavamanos_v5(lid, modelo=None):
     s = preparar_producto()
     objs = cargar_glb()
     for o in objs:
@@ -427,7 +468,9 @@ SUSTITUCIONES = [
         for o in objs:
             if kind(o) == 'mueble':
                 o.hide_render = True
-    stl, _ = lavamanos_stl(objs, lid)
+    stl, info = lavamanos_stl(objs, lid)
+    if modelo:
+        _poner_modelo(modelo, info)
     grif = [o for o in bpy.data.objects if not o.hide_render and o.type == 'MESH'
             and (o.name.startswith('Grifo_') or o.name.startswith('Desague_tapon'))]
     assert any(o.name.startswith('Grifo_') for o in grif), lid
@@ -462,16 +505,36 @@ def fase_griferia():
             if lid not in ga['lavamanos'] or (solo_acabado and acabado != solo_acabado):
                 continue
             nombre = f'griferia/griferia-{lid}-{acabado}.png'
-            h = huella(capa='griferia', acabado_griferia=ga['material'], producto=entradas_producto(),
-                       **entradas_lavamanos(lid))
+            modelo = ga.get('modelo')
+            extra = {'modelo': {'id': modelo['id'], 'script': modelo['script']}, 'modelo_sha': sha_archivo(modelo['script'])} if modelo else {}
+            partes = dict(acabado_griferia=ga['material'], producto=entradas_producto(), **entradas_lavamanos(lid), **extra)
+            if modelo:
+                sombra = f'griferia/lavamanos-{lid}-sombra-{acabado}.png'
+                hs = huella(capa='lavamanos-sombra-griferia', **partes)
+                if pendiente(sombra, hs):
+                    s, lav, grif = _escena_lavamanos_v5(lid, modelo)
+                    for o in grif:
+                        o.visible_camera = False
+                        if o.name.startswith('Desague_tapon'):  # el tapón refleja igual que en la capa base
+                            continue
+                        for ms in o.material_slots:
+                            if not o.get('griferia_fija'):
+                                ms.material = _material_griferia(acabado)
+                    render(s, sombra, hs)
+            arriba = {'lienzo_arriba_px': modelo['lienzo_arriba_px']} if modelo else {}
+            h = huella(capa='griferia', **partes, **arriba)
             if not pendiente(nombre, h):
                 continue
-            s, lav, grif = _escena_lavamanos_v5(lid)
+            s, lav, grif = _escena_lavamanos_v5(lid, modelo)
+            if modelo:
+                alargar_arriba(s, modelo['lienzo_arriba_px'])
             for o in lav:
                 o.is_holdout = True
             mat = _material_griferia(acabado)
             if mat:
                 for o in grif:
+                    if o.get('griferia_fija'):
+                        continue
                     for ms in o.material_slots:
                         ms.material = mat
             render(s, nombre, h)
@@ -507,7 +570,7 @@ for viejo, nuevo in [
     assert codigo.count(viejo) == 1, f'render-capas-v4.py cambió; revisar la sustitución de muebles a piso: {viejo[:60]}'
     codigo = codigo.replace(viejo, nuevo)
 
-g = {'__file__': str(_src4), '__name__': '__main__', 'alargar_abajo': alargar_abajo, 'apoyar_en_piso': apoyar_en_piso,
+g = {'__file__': str(_src4), '__name__': '__main__', 'alargar_abajo': alargar_abajo, 'alargar_arriba': alargar_arriba, 'apoyar_en_piso': apoyar_en_piso,
      'PISO_EXTRA_AMBIENTE': PISO_EXTRA_AMBIENTE, 'PISO_EXTRA_PRODUCTO': PISO_EXTRA_PRODUCTO, 'CATALOGO_V5': CATALOGO_V5, 'ESC_V5': ESC_V5,
      'TAPA_Z_V5': v5['v4']['PISO_Z'] + v5['ALTURA_TAPA_PISO'], 'luz_producto_v5': luz_producto_v5, 'geometria_aux': geometria_aux, 'sombra_luz_v5': sombra_luz_v5, 'desague_visible': desague_visible, 'AUX_GEOMETRIA': AUX_GEOMETRIA,
      'GRIFERIA_ACABADOS': {k: v for k, v in CATALOGO_V5['griferia_acabados'].items() if k != 'nota'}}

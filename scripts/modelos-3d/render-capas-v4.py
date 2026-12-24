@@ -568,6 +568,13 @@ def importar_mueble(mid, acabado, glb=None):
         # `fuente.veta_puertas: vertical` (48x43, pedido del usuario 2026-12-18): solo las puertas giran la veta.
         if f.get('veta_puertas') == 'vertical':
             uv_veta_vertical([o for o, a in zip(objs, archivos_) if a.startswith('puerta')])
+        # `fuente.puertas_veta_independiente` (Da Vinci 48x43, revisión del usuario 2026-12-23): cada puerta sale de
+        # un corte distinto del tablero, así que su veta no continúa en la vecina. Se corre la UV de cada puerta.
+        if f.get('puertas_veta_independiente'):
+            for k, o in enumerate(sorted((o for o, a in zip(objs, archivos_) if a.startswith('puerta')), key=lambda o: o.name)):
+                du, dv = (0.0, 0.0) if k == 0 else (0.29 * k, 0.137 * k)
+                for d in o.data.uv_layers.active.data:
+                    d.uv = (d.uv[0] + du, d.uv[1] + dv)
         return objs
     raise ValueError(f'{mid}: tipo de fuente no soportado: {tipo}')
 
@@ -720,6 +727,26 @@ def aplica(*ids):
 
 
 # ---- Fases ----------------------------------------------------------------------------------------
+def mascara_lateral(objs):
+    """Máscara de los costados (revisión del usuario 2026-12-23, lateral con más contraste): emisión blanca en
+    las caras cuya normal de mundo va en X, negra en las demás. La usa contraste-lateral-v5.py."""
+    m = bpy.data.materials.new('MascaraLateral'); m.use_nodes = True
+    nt = m.node_tree; nt.nodes.clear()
+    g = nt.nodes.new('ShaderNodeNewGeometry'); sep = nt.nodes.new('ShaderNodeSeparateXYZ')
+    ab = nt.nodes.new('ShaderNodeMath'); ab.operation = 'ABSOLUTE'
+    gt = nt.nodes.new('ShaderNodeMath'); gt.operation = 'GREATER_THAN'; gt.inputs[1].default_value = 0.7
+    em = nt.nodes.new('ShaderNodeEmission'); out = nt.nodes.new('ShaderNodeOutputMaterial')
+    nt.links.new(g.outputs['Normal'], sep.inputs[0]); nt.links.new(sep.outputs['X'], ab.inputs[0])
+    nt.links.new(ab.outputs[0], gt.inputs[0]); nt.links.new(gt.outputs[0], em.inputs['Strength'])
+    nt.links.new(em.outputs[0], out.inputs['Surface'])
+    for o in objs:
+        if o.type == 'MESH':
+            for sl in o.material_slots:
+                sl.material = m
+            if not o.material_slots:
+                o.data.materials.append(m)
+
+
 def fase_muebles():
     for mid, m in MUEBLES.items():
         for acabado in m['acabados']:
@@ -731,6 +758,16 @@ def fase_muebles():
                 s = preparar_producto()
                 glb = cargar_glb(acabado if m['fuente']['tipo'] == 'glb_vitelli' else 'soder')
                 visibles = importar_mueble(mid, acabado, glb)
+                if __import__('os').environ.get('MASCARA_LATERAL'):  # solo con --prueba: blanco = caras con normal en X
+                    assert prueba, 'MASCARA_LATERAL solo con --prueba'
+                    mascara_lateral(visibles)
+                if __import__('os').environ.get('PRUEBA_SIN_BRILLO'):  # diagnóstico del velo del costado, solo --prueba
+                    assert prueba
+                    for o in visibles:
+                        for sl in getattr(o, 'material_slots', []):
+                            b = sl.material and sl.material.node_tree and sl.material.node_tree.nodes.get('Principled BSDF')
+                            if b:
+                                b.inputs['Specular IOR Level'].default_value = 0.0; b.inputs['Coat Weight'].default_value = 0.0
                 for o in bpy.data.objects:
                     if o.type == 'MESH' and o.visible_camera and o not in visibles:
                         o.hide_render = True

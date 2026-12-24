@@ -13,7 +13,7 @@ import {
   type CajaD,
   type SeleccionD,
 } from './catalogoOpcionD';
-import { GRIFERIA_INICIAL_D, LAVAMANOS_CAPAS_D, nombreGriferiaD } from './capasPilotoD';
+import { GRIFERIA_INICIAL_D, LAVAMANOS_CAPAS_D, fraseGriferiaD, nombreGriferiaD } from './capasPilotoD';
 
 export type { CajaD };
 
@@ -58,7 +58,7 @@ export function enlaceCotizacionD(sel: SeleccionD, urlCombinacion: string, grife
   const n = nombresD(sel, griferia);
   const texto =
     `Hola FIRPLAK, quiero cotizar el lavamanos ${n.lavamanos.nombre} ${n.lavamanos.medida} ` +
-    `con grifería en ${n.lavamanos.griferia.toLowerCase()}, ` +
+    `con grifería ${fraseGriferiaD(n.lavamanos.griferia)}, ` +
     `con el mueble ${n.mueble.nombre} en acabado ${n.acabado.nombre}. ` +
     `Lo armé en el estudio Mix & Match: ${urlCombinacion}`;
   return `https://wa.me/${WHATSAPP_VENTAS}?text=${encodeURIComponent(texto)}`;

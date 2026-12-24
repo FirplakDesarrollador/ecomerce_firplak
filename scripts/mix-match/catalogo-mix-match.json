@@ -116,6 +116,20 @@
       "material": {"base": [0.9, 0.9, 0.9], "metalico": 1.0, "rugosidad": 0.05},
       "lavamanos": ["oslo", "genova", "bari", "oslo-48x38", "oslo-48x43", "siena-48x43", "rio-48x43", "quadratto-48x43"],
       "fuente": "Oslo, Génova y Bari: grifería Cromo en el catálogo comercial de la vista (components/banos-muebles/opcion-f/catalogoOpcionD.ts). Oslo 48x38: prueba pedida por el usuario 2026-12-14, oferta comercial sin verificar. Material = `Cromo` de render-en-ambiente.py."
+    },
+    "vivaldi-baja": {
+      "nombre": "Vivaldi cromo",
+      "material": {"base": [0.9, 0.9, 0.9], "metalico": 1.0, "rugosidad": 0.05},
+      "modelo": {"id": "vivaldi-baja", "script": "assets-fuente/banos-ia/modelos-3d/griferias/modelar-griferias-gricol.py", "lienzo_arriba_px": 160},
+      "lavamanos": ["oslo", "genova", "bari", "oslo-48x38", "oslo-48x43", "siena-48x43", "rio-48x43", "quadratto-48x43"],
+      "fuente": "Gricol CGRI03-0081, vendida en firplak.com solo en cromo (consulta 2026-12-22). Modelo 3D propio con las cotas publicadas; el usuario pidió ponerla en todas las referencias el 2026-12-22."
+    },
+    "voga-baja": {
+      "nombre": "Voga cromo",
+      "material": {"base": [0.9, 0.9, 0.9], "metalico": 1.0, "rugosidad": 0.05},
+      "modelo": {"id": "voga-baja", "script": "assets-fuente/banos-ia/modelos-3d/griferias/modelar-griferias-gricol.py", "lienzo_arriba_px": 160},
+      "lavamanos": ["oslo", "genova", "bari", "oslo-48x38", "oslo-48x43", "siena-48x43", "rio-48x43", "quadratto-48x43"],
+      "fuente": "Gricol CGRI03-0069, vendida en firplak.com solo en cromo (consulta 2026-12-22). Modelo 3D propio con las cotas publicadas; el usuario pidió ponerla en todas las referencias el 2026-12-22."
     }
   },
   "grupos_corte": {
@@ -205,6 +219,7 @@
         "unidades": "mm",
         "escala": 0.001,
         "veta": "hdr",
+        "puertas_veta_independiente": true,
         "veta_puertas": "vertical",
         "manija": {"nombre": "Grafito", "rgb": [0.3, 0.3, 0.31], "rugosidad": 0.36},
         "ensamble": "assets-fuente/banos-ia/modelos-3d/muebles/basico-elevado-48x43/ensamble.json",
@@ -227,6 +242,7 @@
         "unidades": "mm",
         "escala": 0.001,
         "veta": "hdr",
+        "puertas_veta_independiente": true,
         "ensamble": "assets-fuente/banos-ia/modelos-3d/muebles/macao-class-48x43/ensamble.json",
         "fusion": "Mueble Macao de 48x43 CLASS v6 (2026-10-14), exportado 2026-12-18"
       },
@@ -287,6 +303,7 @@
         "unidades": "mm",
         "escala": 0.001,
         "veta": "hdr",
+        "puertas_veta_independiente": true,
         "ensamble": "assets-fuente/banos-ia/modelos-3d/muebles/macao-life-48x43/ensamble.json",
         "fusion": "Mueble Macao LIFE de 48x43 PRG HUAHUA v4 (2026-07-21), exportado 2026-12-18"
       },
@@ -351,6 +368,7 @@
         "unidades": "mm",
         "escala": 0.001,
         "veta": "hdr",
+        "puertas_veta_independiente": true,
         "manija": {"nombre": "GrisPlastico", "rgb": [0.3, 0.3, 0.31], "rugosidad": 0.5},
         "ensamble": "assets-fuente/banos-ia/modelos-3d/muebles/da-vinci-piso-48x43/ensamble.json",
         "fusion": "PRG SCM  MBL LVM DA VINCI PISO 48X43 PRG HUAHUA v4 (2026-06-30), exportado 2026-12-18"

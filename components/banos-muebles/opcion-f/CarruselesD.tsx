@@ -17,8 +17,8 @@ const MUEBLES = Object.entries(MUEBLES_CAPAS_D).flatMap(([mueble, acabados]) =>
   }] : []));
 const LAVAMANOS = Object.entries(LAVAMANOS_CAPAS_D);
 const TOTAL_CAPAS = new Set([
-  ...AMBIENTES_D.flatMap((a) => [a.src, ...(a.extension ? [a.extension.src] : []), ...MUEBLES.map((m) => a.shadows[m.mueble]).filter(Boolean)]),
-  ...MUEBLES.map((m) => m.src), ...LAVAMANOS.map(([, l]) => l.src), ...CAPAS_GRIFERIA_D.map((g) => g.src),
+  ...AMBIENTES_D.flatMap((a) => [a.src, ...(a.extension ? [a.extension.src] : []), ...MUEBLES.map((m) => a.shadows[m.mueble]).filter(Boolean), ...Object.values(a.accesorios ?? {})]),
+  ...MUEBLES.map((m) => m.src), ...LAVAMANOS.map(([, l]) => l.src), ...CAPAS_GRIFERIA_D.flatMap((g) => [g.src, ...(g.retoque ? [g.retoque] : [])]),
 ]).size;
 const VIDRIO_CONTROLES = {
   backgroundColor: 'rgba(15, 23, 42, 0.94)', backdropFilter: 'blur(20px)',
@@ -79,13 +79,13 @@ export default function CarruselesD({ sel, ambiente, griferia, direcciones, anim
     if (cargadas.current.size === TOTAL_CAPAS) onCargado();
   };
   const fallo = () => { setError(true); onCargado(); };
-  // Se acerca TODO el ambiente en móvil, nunca las piezas por separado.
   // El lienzo SIEMPRE cubre el escenario (nada de huecos ni relleno desenfocado). Va anclado abajo; si en
   // una pantalla ancha y baja (p. ej. portátil de 14") eso deja el grifo fuera, se baja el lienzo lo justo
   // para mostrar la zona del producto con aire arriba: lo que se pierde es piso bajo el mueble, que ya
   // queda bajo el degradado del texto. EstudioF fija una altura mínima del escenario para que quepa entero.
   const AR = LIENZO.width / LIENZO.height;
-  const ancho = Math.max(tam.w, tam.h * AR) * (tam.w < 640 ? 1.35 : 1);
+  // Sin acercar en móvil: con el lienzo justo cubriendo el escenario el producto queda proporcionado (regla de tercios).
+  const ancho = Math.max(tam.w, tam.h * AR);
   const alto = ancho / AR;
   const arriba = encuadreLienzoD(tam.h, alto, sel.mueble);
   // Muebles a piso: la tapa es más alta, así que lavamanos y grifería suben juntos. El lienzo y ellos se mueven suave.
@@ -102,10 +102,10 @@ export default function CarruselesD({ sel, ambiente, griferia, direcciones, anim
   // Cáusticas más suaves en el producto: algunos ambientes traen su propia copia de cada capa.
   const suaves = ambienteD(ambiente).capas_suaves;
   const deAmbiente = (src: string) => suaves?.[src] ?? src;
-  const capa = (src: string, tipo: string, id: string, activa: boolean, seleccion = id, altoRel = 1) => (
+  const capa = (src: string, tipo: string, id: string, activa: boolean, seleccion = id, altoRel = 1, arriba = 0) => (
     <div key={seleccion} aria-hidden data-capa={tipo} data-pieza={id} data-seleccion={seleccion} data-activa={activa}
       className="pointer-events-none absolute"
-      style={{ ...(tipo === 'sombra' ? { left: 0, top: 0, width: '100%', height: `${altoRel * 100}%` } : { ...marco, height: `${MARCO.height / LIENZO.height * 100 * altoRel}%` }), opacity: activa ? 1 : 0, transform: 'translate3d(0, 0, 0)' }}>
+      style={{ ...(tipo === 'sombra' ? { left: 0, top: 0, width: '100%', height: `${altoRel * 100}%` } : { ...marco, top: `${(MARCO.y - MARCO.height * arriba) / LIENZO.height * 100}%`, height: `${MARCO.height / LIENZO.height * 100 * altoRel}%` }), opacity: activa ? 1 : 0, transform: 'translate3d(0, 0, 0)' }}>
       <Image src={src} alt="" fill unoptimized priority sizes="630px" onLoad={() => cargada(src)} onError={fallo} />
     </div>
   );
@@ -150,6 +150,18 @@ export default function CarruselesD({ sel, ambiente, griferia, direcciones, anim
               )}
               {MUEBLES.map((m) => a.shadows[m.mueble] && capa(a.shadows[m.mueble], 'sombra', m.mueble, sel.mueble === m.mueble && sel.acabado === m.acabado, `${m.mueble}__${m.acabado}`,
                 m.altoRel > 1 ? 1 + (a.extension?.height ?? 0) / a.height : 1))}
+              {/* Accesorios de pared de la medida elegida: un nodo por archivo, así que no parpadean al cambiar
+                  de mueble (ni entre medidas que comparten capa); solo se funden al cambiar de sitio. */}
+              {[...new Set(Object.values(a.accesorios ?? {}))].map((src) => {
+                const visible = a.accesorios?.[medidaDeMueble(sel.mueble)] === src;
+                return (
+                  <div key={src} aria-hidden data-capa="accesorio" data-activa={visible}
+                    className="pointer-events-none absolute inset-0 transition-opacity duration-500 motion-reduce:transition-none"
+                    style={{ opacity: visible ? 1 : 0 }}>
+                    <Image src={src} alt="" fill unoptimized priority sizes="100vw" onLoad={() => cargada(src)} onError={fallo} />
+                  </div>
+                );
+              })}
             </div>
           );
         })}
@@ -162,12 +174,15 @@ export default function CarruselesD({ sel, ambiente, griferia, direcciones, anim
           </div>
           <div className={`absolute inset-0 z-[2] ${suave}`} style={{ filter: filtro('lavamanos'), ...subido }}>
             {LAVAMANOS.map(([id, l]) => capa(deAmbiente(l.src), 'lavamanos', id, sel.lavamanos === id))}
+            {/* Sombra y reflejo de la grifería elegida sobre su lavamanos: se mueven y funden con ella, con la luz del lavamanos. */}
+            {CAPAS_GRIFERIA_D.map((g) => g.retoque && capa(deAmbiente(g.retoque), 'griferia', g.lavamanos, sel.lavamanos === g.lavamanos && grifo === g.acabado, `${g.lavamanos}__${g.acabado}`))}
           </div>
           {/* Grifería (grifo + tapón) en su propio contexto, siempre encima del lavamanos.
               z-index en línea: con el servidor corriendo Tailwind no generó `z-[3]` (bug 008) y la grifería
               quedaba con z-index auto, pintada DEBAJO del mueble y del lavamanos. */}
           <div className={`absolute inset-0 ${suave}`} style={{ zIndex: 3, filter: filtro('producto'), ...subido }} data-contexto="griferia">
-            {CAPAS_GRIFERIA_D.map((g) => capa(g.src, 'griferia', g.lavamanos, sel.lavamanos === g.lavamanos && grifo === g.acabado, `${g.lavamanos}__${g.acabado}`))}
+            {CAPAS_GRIFERIA_D.map((g) => capa(deAmbiente(g.src), 'griferia', g.lavamanos, sel.lavamanos === g.lavamanos && grifo === g.acabado, `${g.lavamanos}__${g.acabado}`,
+              1 + g.arriba / MARCO.resolution, g.arriba / MARCO.resolution))}
           </div>
         </div>
       </div>

@@ -1,0 +1,56 @@
+{
+ "producto_web": "MUEBLE BÁSICO ELEVADO CON MANIJAS 40X30cm",
+ "fuente_fusion": "MBL LVM BASICO ELEVADO 40X30 ENS v3 (Muebles/MBL LVM BASICO ELEVADO 40X30)",
+ "exportado": "2026-12-28 vía MCP de Fusion (malla alta por cuerpo, solo lectura, documentos cerrados sin guardar), mm, Z arriba, frente hacia -Y; X centrado en la carcasa, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición",
+ "traslacion_desde_fusion_mm": [
+  -0.0,
+  -140.5,
+  -0.0
+ ],
+ "piezas": {
+  "ref-del-basico-elevado-40x30.stl": {
+   "grupo": "acabado",
+   "triangulos": 644,
+   "sha256": "350f4da3eda9be92d0feef5a31152e463d93cca1f301848e965234b8cff55594"
+  },
+  "base-basico-elevado-40x30.stl": {
+   "grupo": "acabado",
+   "triangulos": 540,
+   "sha256": "e708a1cacca58ac19815e77115526b4085f5cca59f0679b6d7ac10f80d124605"
+  },
+  "ref-tras-basico-elevado-40x30.stl": {
+   "grupo": "acabado",
+   "triangulos": 760,
+   "sha256": "2c16bf6541b16b668848deeb5d4680ea3cf32e88217dd3216f5c97d928387c54"
+  },
+  "lat-izq-basico-elevado-40x30.stl": {
+   "grupo": "acabado",
+   "triangulos": 620,
+   "sha256": "4d23d161dcffeb71010c1816158dab99ed571bc3389080c2a2b2bc24407f11ca"
+  },
+  "lat-der-basico-elevado-40x30.stl": {
+   "grupo": "acabado",
+   "triangulos": 412,
+   "sha256": "86a063c9cc16882af95adcfe299878eb64335cceef4336d131ad63a2d5ac7aef"
+  },
+  "puerta-basico-elevado-40x30.stl": {
+   "grupo": "acabado",
+   "triangulos": 604,
+   "sha256": "dc938a3a3b641036e0fb16f5eb54f0c6e58ff4c76ce4e2861a00321d09e9bfc9"
+  },
+  "manija-larga-grafito-basico-elevado-40x30.stl": {
+   "grupo": "manija",
+   "triangulos": 152,
+   "sha256": "42c522b44fe6c5b37bcdea94c570a7b38961d3ac03d5f482ad5ecbecccb8d36d"
+  }
+ },
+ "nota": "Documento con Y arriba: se rota. El ensamble no trae manija: se pone la manija larga grafito del Básico elevado 48x38 en su mismo sitio (40 mm del canto izquierdo, 40,5 mm bajo el canto superior de la puerta), pedido del usuario 2026-12-28.",
+ "dimensiones_mm": {
+  "ancho_x": 388.0,
+  "fondo_y": 313.5,
+  "alto_z": 480.0
+ },
+ "tapa_z_mm": 480.0,
+ "completo": "basico-elevado-40x30-completo.stl",
+ "completo_sha256": "027a0111254dbd956fb4382d7a31588cacbefd799365961a75bceb8105492513"
+}

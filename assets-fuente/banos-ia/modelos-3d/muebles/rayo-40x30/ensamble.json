@@ -1,0 +1,46 @@
+{
+ "producto_web": "MUEBLE RAYO ELEVADO 40X30cm",
+ "fuente_fusion": "MBL LVM RAYO 40X30 v6 (Muebles/Mueble Rayo Elevado 40x30)",
+ "exportado": "2026-12-28 vía MCP de Fusion (malla alta por cuerpo, solo lectura, documentos cerrados sin guardar), mm, Z arriba, frente hacia -Y; X centrado en la carcasa, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición",
+ "traslacion_desde_fusion_mm": [
+  40.0,
+  -140.5,
+  207.5
+ ],
+ "piezas": {
+  "base-rayo-40x30.stl": {
+   "grupo": "acabado",
+   "triangulos": 540,
+   "sha256": "5f3707433b7f3e741968e7cf0c70c31b6c269541252b2206d306382b335aa4b5"
+  },
+  "ref-tras-rayo-40x30.stl": {
+   "grupo": "acabado",
+   "triangulos": 760,
+   "sha256": "a0b55f169937b8f70e81adf691ea6124f708369d525d3444c9bf37c5ce8269ce"
+  },
+  "frente-rayo-40x30.stl": {
+   "grupo": "acabado",
+   "triangulos": 300,
+   "sha256": "b422b06e6484693fc542865baeeba1a73f8cc7b602f9b12a5497111f17b45140"
+  },
+  "lat-izq-rayo-40x30.stl": {
+   "grupo": "acabado",
+   "triangulos": 586,
+   "sha256": "090937acbc20e28dadd540026a06244d139bcf500158e1cc8037edfd956f5882"
+  },
+  "lat-der-rayo-40x30.stl": {
+   "grupo": "acabado",
+   "triangulos": 586,
+   "sha256": "779e07c8982c0d76f1b091d040dc1cd5a1a3d4c778fed074d219007819129e7c"
+  }
+ },
+ "nota": "Documento con Y arriba y frente hacia +Z: se rota a Z arriba y frente -Y. Nicho abierto abajo y frente de 200 mm arriba.",
+ "dimensiones_mm": {
+  "ancho_x": 394.0,
+  "fondo_y": 296.0,
+  "alto_z": 400.0
+ },
+ "tapa_z_mm": 400.0,
+ "completo": "rayo-40x30-completo.stl",
+ "completo_sha256": "5e436f3a2a78762c91b0d5262e5c940e115491092fdc3fa007562e62a9e981c6"
+}

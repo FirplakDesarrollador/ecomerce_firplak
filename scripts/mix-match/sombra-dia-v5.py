@@ -198,7 +198,7 @@ def penumbra(dist_m, m, px_por_m):
 
 
 def medida_lavamanos(lid):
-    return lid.rsplit('-', 1)[1] if lid.endswith(('-48x38', '-48x43')) else '63x48'
+    return lid.rsplit('-', 1)[1] if lid.endswith(('-40x30', '-48x38', '-48x43')) else '63x48'
 
 
 def espejo(env, mid, HH, wx, wz, placa):

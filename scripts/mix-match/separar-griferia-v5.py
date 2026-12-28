@@ -253,7 +253,7 @@ if __name__ == '__main__':
         if lid not in capas:
             continue
         P, L, Gn, F, Ag3 = capas[lid]
-        base = over(fondo, pub(amb['shadows'][mid]))
+        base = over(fondo, pub(amb['shadows'][mid])[:fondo.shape[0]])   # sombras a piso: 1350 de alto
         base = over(base, a_lienzo(pub(man['cabinets'][mid][ac]['cerrado']['src'])))
         antes = q8(over(base, a_lienzo(P)))
         despues = q8(over(over(base, a_lienzo(L)), a_lienzo(Gn)))

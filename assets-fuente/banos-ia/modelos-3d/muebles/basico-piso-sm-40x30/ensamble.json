@@ -1,0 +1,96 @@
+{
+ "producto_web": "MUEBLE BÁSICO PISO SIN MANIJAS 40X30cm",
+ "fuente_fusion": "PRG HUAHUA MBL LVM BASICO PISO 40X30 SM v2 (Muebles/Mueble Basico Piso 40x30 sin manija)",
+ "exportado": "2026-12-28 vía MCP de Fusion (malla alta por cuerpo, solo lectura, documentos cerrados sin guardar), mm, Z arriba, frente hacia -Y; X centrado en la carcasa, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición",
+ "traslacion_desde_fusion_mm": [
+  -0.0,
+  -140.5,
+  100.0
+ ],
+ "piezas": {
+  "base-basico-piso-sm-40x30.stl": {
+   "grupo": "acabado",
+   "triangulos": 956,
+   "sha256": "eb86eef70bf3c55d842c7fa217086d6a91d0d3b67da7cda30a6480a0d2c51a86"
+  },
+  "puerta-basico-piso-sm-40x30.stl": {
+   "grupo": "acabado",
+   "triangulos": 436,
+   "sha256": "f0bb8cc07005ce23031e9bec7065cab5e532018cd5c8481eb7b473c32202bbaf"
+  },
+  "ref-del-basico-piso-sm-40x30.stl": {
+   "grupo": "acabado",
+   "triangulos": 316,
+   "sha256": "13a6bbe44d624d0aa32bec223d095738d04ff7b396f39331fab4ab1d9a944d6d"
+  },
+  "lat-izq-basico-piso-sm-40x30.stl": {
+   "grupo": "acabado",
+   "triangulos": 718,
+   "sha256": "8473afd0104d0017ed710e4353f4ada4ce749d69021ee248b5ce576f7bf3c85c"
+  },
+  "ref-tras-basico-piso-sm-40x30.stl": {
+   "grupo": "acabado",
+   "triangulos": 760,
+   "sha256": "5a81389e82b649f7a06ccc3d11a3e844b5ecdd58c0dde27cfb8f9a2bca4afc4c"
+  },
+  "lat-der-basico-piso-sm-40x30.stl": {
+   "grupo": "acabado",
+   "triangulos": 718,
+   "sha256": "dc3339fff18685a7d1473f33e974198697c54b012c7d922790bcd47cab25b0f9"
+  },
+  "entrepano-basico-piso-sm-40x30.stl": {
+   "grupo": "acabado",
+   "triangulos": 12,
+   "sha256": "47122fe963d1c88733fb4f0f956671a9ae2dc94fd93dab907aa28d05dea53982"
+  },
+  "pata-1-cilindro-basico-piso-sm-40x30.stl": {
+   "grupo": "pata",
+   "triangulos": 1890,
+   "sha256": "c0106b3f9c02bec692aa037f2a26c89929246bc4333aed27cf6c9e8e3351d2df"
+  },
+  "pata-1-base-basico-piso-sm-40x30.stl": {
+   "grupo": "pata-base",
+   "triangulos": 8560,
+   "sha256": "19611c2b815402183e4a78a564a10c6eb985b108363d8a2e82d4408e9ec6bc98"
+  },
+  "pata-2-cilindro-basico-piso-sm-40x30.stl": {
+   "grupo": "pata",
+   "triangulos": 1890,
+   "sha256": "0930f45e0044c9c3f9eaa5d2245d09aa02719664548abf97ab05c9edc98aad85"
+  },
+  "pata-2-base-basico-piso-sm-40x30.stl": {
+   "grupo": "pata-base",
+   "triangulos": 8560,
+   "sha256": "4543966ba3afc23754a85347cf862d4e80c368e441888d162047731783b352ab"
+  },
+  "pata-3-cilindro-basico-piso-sm-40x30.stl": {
+   "grupo": "pata",
+   "triangulos": 1890,
+   "sha256": "ab288e9818dfc77adc98e5b8ac154cb6813b69b3fa72d893003c35834aed3a3a"
+  },
+  "pata-3-base-basico-piso-sm-40x30.stl": {
+   "grupo": "pata-base",
+   "triangulos": 8560,
+   "sha256": "cc4e3e6e3f68326fd26c2bcdb548ea3555df3a6e047a2ede2993be8494ab9ab0"
+  },
+  "pata-4-cilindro-basico-piso-sm-40x30.stl": {
+   "grupo": "pata",
+   "triangulos": 1890,
+   "sha256": "c8da49040d4ec5350eba67345b883f1bdea966abb8a68f9a53e28eec06d91aad"
+  },
+  "pata-4-base-basico-piso-sm-40x30.stl": {
+   "grupo": "pata-base",
+   "triangulos": 8560,
+   "sha256": "711759cde267f2032b15157481223683e8368043fd3c3bdd4c504541c19bd63c"
+  }
+ },
+ "nota": "Documento de producción sin patas: se ponen las 4 patas de 10 cm del Básico a piso con manijas (web: 86 cm de alto). Incluye el entrepaño interior.",
+ "dimensiones_mm": {
+  "ancho_x": 388.0,
+  "fondo_y": 296.0,
+  "alto_z": 860.0
+ },
+ "tapa_z_mm": 860.0,
+ "completo": "basico-piso-sm-40x30-completo.stl",
+ "completo_sha256": "5f233a3ebb713baf6cd1bdf98cc49424e7d730c23531becefeea60fb19b70ebc"
+}

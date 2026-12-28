@@ -108,27 +108,27 @@
       "nombre": "Negro",
       "material": "GLB",
       "muestra_srgb": [37, 30, 20],
-      "lavamanos": ["oslo", "genova", "bari", "eco-48x38", "oslo-48x38", "oslo-48x43", "siena-48x43", "rio-48x43", "quadratto-48x43"],
+      "lavamanos": ["oslo", "genova", "bari", "eco-48x38", "oslo-48x38", "oslo-48x43", "siena-48x43", "rio-48x43", "quadratto-48x43", "eco-40x30"],
       "fuente": "Grifería publicada en la Opción F (capa IA aprobada, migrada sin IA el 2026-12-14)."
     },
     "cromo": {
       "nombre": "Cromo",
       "material": {"base": [0.9, 0.9, 0.9], "metalico": 1.0, "rugosidad": 0.05},
-      "lavamanos": ["oslo", "genova", "bari", "eco-48x38", "oslo-48x38", "oslo-48x43", "siena-48x43", "rio-48x43", "quadratto-48x43"],
+      "lavamanos": ["oslo", "genova", "bari", "eco-48x38", "oslo-48x38", "oslo-48x43", "siena-48x43", "rio-48x43", "quadratto-48x43", "eco-40x30"],
       "fuente": "Oslo, Génova y Bari: grifería Cromo en el catálogo comercial de la vista (components/banos-muebles/opcion-f/catalogoOpcionD.ts). Oslo 48x38: prueba pedida por el usuario 2026-12-14, oferta comercial sin verificar. Material = `Cromo` de render-en-ambiente.py."
     },
     "vivaldi-baja": {
       "nombre": "Vivaldi cromo",
       "material": {"base": [0.9, 0.9, 0.9], "metalico": 1.0, "rugosidad": 0.05},
       "modelo": {"id": "vivaldi-baja", "script": "assets-fuente/banos-ia/modelos-3d/griferias/modelar-griferias-gricol.py", "lienzo_arriba_px": 160},
-      "lavamanos": ["oslo", "genova", "bari", "eco-48x38", "oslo-48x38", "oslo-48x43", "siena-48x43", "rio-48x43", "quadratto-48x43"],
+      "lavamanos": ["oslo", "genova", "bari", "eco-48x38", "oslo-48x38", "oslo-48x43", "siena-48x43", "rio-48x43", "quadratto-48x43", "eco-40x30"],
       "fuente": "Gricol CGRI03-0081, vendida en firplak.com solo en cromo (consulta 2026-12-22). Modelo 3D propio con las cotas publicadas; el usuario pidió ponerla en todas las referencias el 2026-12-22."
     },
     "voga-baja": {
       "nombre": "Voga cromo",
       "material": {"base": [0.9, 0.9, 0.9], "metalico": 1.0, "rugosidad": 0.05},
       "modelo": {"id": "voga-baja", "script": "assets-fuente/banos-ia/modelos-3d/griferias/modelar-griferias-gricol.py", "lienzo_arriba_px": 160},
-      "lavamanos": ["oslo", "genova", "bari", "eco-48x38", "oslo-48x38", "oslo-48x43", "siena-48x43", "rio-48x43", "quadratto-48x43"],
+      "lavamanos": ["oslo", "genova", "bari", "eco-48x38", "oslo-48x38", "oslo-48x43", "siena-48x43", "rio-48x43", "quadratto-48x43", "eco-40x30"],
       "fuente": "Gricol CGRI03-0069, vendida en firplak.com solo en cromo (consulta 2026-12-22). Modelo 3D propio con las cotas publicadas; el usuario pidió ponerla en todas las referencias el 2026-12-22."
     }
   },
@@ -154,7 +154,8 @@
       "escenas": ["v5"],
       "poceta_limites_m": {"x_min": -0.219, "x_max": 0.219, "y_min": -0.391, "y_max": -0.015},
       "nota": "Medida 48x43 (2026-12-18), solo escena v5. Carcasa de 468 x 407 mm anclada al plano de contacto de tapa-48. Los límites son las caras interiores de laterales y refuerzos: la poceta no los cruza."
-    }
+    },
+    "tapa-30": {"mueble_corte": "basico-elevado-sm-40x30", "escenas": ["v5"], "poceta_limites_m": {"x_min": -0.179, "x_max": 0.179, "y_min": -0.281, "y_max": -0.015}, "nota": "Medida 40x30 (2026-12-28), solo escena v5. Carcasa de 388 x 296 mm anclada al plano de contacto de tapa-48. Límites: caras interiores de laterales, refuerzo trasero y refuerzo delantero del Básico elevado SM 40x30, el del ensamble de Fusion con el ECO 40x30 encima."}
   },
   "muebles": [
     {
@@ -224,8 +225,31 @@
         "puertas_veta_independiente": true,
         "veta_puertas": "vertical",
         "manija": {"nombre": "Grafito", "rgb": [0.3, 0.3, 0.31], "rugosidad": 0.36},
+        "materiales_grupo": {"manija": {"nombre": "GrafitoSatinado", "rgb": [0.115, 0.14, 0.175], "rugosidad": 0.45, "metal": 0.3}},
         "ensamble": "assets-fuente/banos-ia/modelos-3d/muebles/basico-elevado-48x43/ensamble.json",
         "fusion": "PRG HUAHUA MBL BASICO ELEVADO 48X43 v4 (2026-06-19), exportado 2026-12-18"
+      },
+      "grupo_corte": "tapa-43",
+      "acabados": ["tauari", "bali", "nola", "tambo", "blanco-calido"],
+      "estados": ["cerrado"]
+    },
+    {
+      "id": "basico-elevado-sm-48x43",
+      "nombre": "Básico elevado sin manija",
+      "descripcion": "Elevado · dos puertas sin manija",
+      "medida": "48x43",
+      "escenas": ["v5"],
+      "fuente": {
+        "tipo": "stl",
+        "archivo": "assets-fuente/banos-ia/modelos-3d/muebles/basico-elevado-sm-48x43/basico-elevado-sm-48x43-completo.stl",
+        "arriba": "Z",
+        "unidades": "mm",
+        "escala": 0.001,
+        "veta": "hdr",
+        "puertas_veta_independiente": true,
+        "veta_puertas": "vertical",
+        "ensamble": "assets-fuente/banos-ia/modelos-3d/muebles/basico-elevado-sm-48x43/ensamble.json",
+        "fusion": "PRG HUAHUA MBL BASICO ELEVADO 48X43 (sin manija v2) v5, exportado 2026-12-24"
       },
       "grupo_corte": "tapa-43",
       "acabados": ["tauari", "bali", "nola", "tambo", "blanco-calido"],
@@ -490,6 +514,228 @@
       "grupo_corte": "tapa-48x38",
       "acabados": ["soder"],
       "estados": ["cerrado"]
+    },
+    {
+      "id": "basico-piso-40x30",
+      "nombre": "Básico a piso",
+      "descripcion": "A piso · una puerta y patas",
+      "medida": "40x30",
+      "a_piso_mm": 860,
+      "escenas": [
+        "v5"
+      ],
+      "fuente": {
+        "tipo": "stl",
+        "archivo": "assets-fuente/banos-ia/modelos-3d/muebles/basico-piso-40x30/basico-piso-40x30-completo.stl",
+        "arriba": "Z",
+        "unidades": "mm",
+        "escala": 0.001,
+        "veta": "hdr",
+        "manija": {
+          "nombre": "Grafito",
+          "rgb": [
+            0.3,
+            0.3,
+            0.31
+          ],
+          "rugosidad": 0.36
+        },
+        "materiales_grupo": {
+          "manija": {
+            "nombre": "GrafitoSatinado",
+            "rgb": [
+              0.115,
+              0.14,
+              0.175
+            ],
+            "rugosidad": 0.45,
+            "metal": 0.3
+          },
+          "pata": {
+            "nombre": "PlasticoGris",
+            "rgb": [
+              0.42,
+              0.42,
+              0.43
+            ],
+            "rugosidad": 0.45
+          },
+          "pata-base": {
+            "nombre": "PlasticoNegro",
+            "rgb": [
+              0.025,
+              0.025,
+              0.025
+            ],
+            "rugosidad": 0.5
+          }
+        },
+        "ensamble": "assets-fuente/banos-ia/modelos-3d/muebles/basico-piso-40x30/ensamble.json",
+        "fusion": "MBL LVM BASICO PISO 40X30 v14 (manija larga grafito del Básico elevado 48x38 en lugar de la curva), exportado 2026-12-28"
+      },
+      "grupo_corte": "tapa-30",
+      "acabados": [
+        "bali",
+        "nola",
+        "tambo"
+      ],
+      "estados": [
+        "cerrado"
+      ]
+    },
+    {
+      "id": "rayo-40x30",
+      "nombre": "Rayo",
+      "descripcion": "Elevado · nicho abierto con frente",
+      "medida": "40x30",
+      "escenas": [
+        "v5"
+      ],
+      "fuente": {
+        "tipo": "stl",
+        "archivo": "assets-fuente/banos-ia/modelos-3d/muebles/rayo-40x30/rayo-40x30-completo.stl",
+        "arriba": "Z",
+        "unidades": "mm",
+        "escala": 0.001,
+        "veta": "hdr",
+        "ensamble": "assets-fuente/banos-ia/modelos-3d/muebles/rayo-40x30/ensamble.json",
+        "fusion": "MBL LVM RAYO 40X30 v6, exportado 2026-12-28"
+      },
+      "grupo_corte": "tapa-30",
+      "acabados": [
+        "bali",
+        "nola",
+        "tambo"
+      ],
+      "estados": [
+        "cerrado"
+      ]
+    },
+    {
+      "id": "basico-piso-sm-40x30",
+      "nombre": "Básico a piso sin manija",
+      "descripcion": "A piso · una puerta sin manija y patas",
+      "medida": "40x30",
+      "a_piso_mm": 860,
+      "escenas": [
+        "v5"
+      ],
+      "fuente": {
+        "tipo": "stl",
+        "archivo": "assets-fuente/banos-ia/modelos-3d/muebles/basico-piso-sm-40x30/basico-piso-sm-40x30-completo.stl",
+        "arriba": "Z",
+        "unidades": "mm",
+        "escala": 0.001,
+        "veta": "hdr",
+        "materiales_grupo": {
+          "pata": {
+            "nombre": "PlasticoGris",
+            "rgb": [
+              0.42,
+              0.42,
+              0.43
+            ],
+            "rugosidad": 0.45
+          },
+          "pata-base": {
+            "nombre": "PlasticoNegro",
+            "rgb": [
+              0.025,
+              0.025,
+              0.025
+            ],
+            "rugosidad": 0.5
+          }
+        },
+        "ensamble": "assets-fuente/banos-ia/modelos-3d/muebles/basico-piso-sm-40x30/ensamble.json",
+        "fusion": "PRG HUAHUA MBL LVM BASICO PISO 40X30 SM v2 (patas del Básico a piso con manijas), exportado 2026-12-28"
+      },
+      "grupo_corte": "tapa-30",
+      "acabados": [
+        "bali",
+        "nola",
+        "tambo"
+      ],
+      "estados": [
+        "cerrado"
+      ]
+    },
+    {
+      "id": "basico-elevado-40x30",
+      "nombre": "Básico elevado",
+      "descripcion": "Elevado · una puerta",
+      "medida": "40x30",
+      "escenas": [
+        "v5"
+      ],
+      "fuente": {
+        "tipo": "stl",
+        "archivo": "assets-fuente/banos-ia/modelos-3d/muebles/basico-elevado-40x30/basico-elevado-40x30-completo.stl",
+        "arriba": "Z",
+        "unidades": "mm",
+        "escala": 0.001,
+        "veta": "hdr",
+        "manija": {
+          "nombre": "Grafito",
+          "rgb": [
+            0.3,
+            0.3,
+            0.31
+          ],
+          "rugosidad": 0.36
+        },
+        "materiales_grupo": {
+          "manija": {
+            "nombre": "GrafitoSatinado",
+            "rgb": [
+              0.115,
+              0.14,
+              0.175
+            ],
+            "rugosidad": 0.45,
+            "metal": 0.3
+          }
+        },
+        "ensamble": "assets-fuente/banos-ia/modelos-3d/muebles/basico-elevado-40x30/ensamble.json",
+        "fusion": "MBL LVM BASICO ELEVADO 40X30 ENS v3 (manija larga grafito del Básico elevado 48x38), exportado 2026-12-28"
+      },
+      "grupo_corte": "tapa-30",
+      "acabados": [
+        "bali",
+        "nola",
+        "tambo"
+      ],
+      "estados": [
+        "cerrado"
+      ]
+    },
+    {
+      "id": "basico-elevado-sm-40x30",
+      "nombre": "Básico elevado sin manija",
+      "descripcion": "Elevado · una puerta sin manija",
+      "medida": "40x30",
+      "escenas": [
+        "v5"
+      ],
+      "fuente": {
+        "tipo": "stl",
+        "archivo": "assets-fuente/banos-ia/modelos-3d/muebles/basico-elevado-sm-40x30/basico-elevado-sm-40x30-completo.stl",
+        "arriba": "Z",
+        "unidades": "mm",
+        "escala": 0.001,
+        "veta": "hdr",
+        "ensamble": "assets-fuente/banos-ia/modelos-3d/muebles/basico-elevado-sm-40x30/ensamble.json",
+        "fusion": "LVM ECO + MBL LVM BASICO ELEVADO 40X30 SM v2, exportado 2026-12-28"
+      },
+      "grupo_corte": "tapa-30",
+      "acabados": [
+        "bali",
+        "nola",
+        "tambo"
+      ],
+      "estados": [
+        "cerrado"
+      ]
     }
   ],
   "lavamanos": [
@@ -505,7 +751,8 @@
     {"id": "oslo-48x43", "nombre": "Oslo", "forma": "Poceta rectangular", "medida": "48x43", "grupo_corte": "tapa-43", "escenas": ["v5"], "fuente": {"tipo": "stl", "archivo": "assets-fuente/banos-ia/modelos-3d/lavamanos/oslo-48x43.stl", "arriba": "Y", "fusion": "Lavamanos Oslo 48x43 v5"}},
     {"id": "siena-48x43", "nombre": "Siena", "forma": "Poceta de frente curvo", "medida": "48x43", "grupo_corte": "tapa-43", "escenas": ["v5"], "fuente": {"tipo": "stl", "archivo": "assets-fuente/banos-ia/modelos-3d/lavamanos/siena-48x43.stl", "arriba": "Y", "fusion": "Lavamanos siena 48x43 v3"}},
     {"id": "rio-48x43", "nombre": "Río", "forma": "Poceta ovalada amplia", "medida": "48x43", "grupo_corte": "tapa-43", "escenas": ["v5"], "fuente": {"tipo": "stl", "archivo": "assets-fuente/banos-ia/modelos-3d/lavamanos/rio-48x43.stl", "arriba": "Y", "fusion": "Lavamanos combinados 48x43 v1 > Lavamanos Rio 48x43"}},
-    {"id": "quadratto-48x43", "nombre": "Quadratto", "forma": "Poceta ovalada · blanco", "medida": "48x43", "grupo_corte": "tapa-43", "escenas": ["v5"], "fuente": {"tipo": "stl", "archivo": "assets-fuente/banos-ia/modelos-3d/lavamanos/quadratto-48x43.stl", "arriba": "Y", "fusion": "Lavamanos Quadratto 48x43 REAL v8"}}
+    {"id": "quadratto-48x43", "nombre": "Quadratto", "forma": "Poceta ovalada · blanco", "medida": "48x43", "grupo_corte": "tapa-43", "escenas": ["v5"], "fuente": {"tipo": "stl", "archivo": "assets-fuente/banos-ia/modelos-3d/lavamanos/quadratto-48x43.stl", "arriba": "Y", "fusion": "Lavamanos Quadratto 48x43 REAL v8"}},
+    {"id": "eco-40x30", "nombre": "Eco", "forma": "Poceta ovalada · blanco", "medida": "40x30", "grupo_corte": "tapa-30", "escenas": ["v5"], "fuente": {"tipo": "stl", "archivo": "assets-fuente/banos-ia/modelos-3d/lavamanos/eco-40x30.stl", "arriba": "Z", "tapon": "assets-fuente/banos-ia/modelos-3d/lavamanos-con-tapon/eco-40x30-tapon.stl", "fusion": "lavamanos ECO 40x30 v4 (Lavamanos/ECO 40x30), tomado del ensamble LVM ECO + MBL LVM BASICO ELEVADO 40X30 SM v2 con su tapón; exportado 2026-12-28"}}
   ],
   "cruces": [
     {"mueble": "vitelli", "lavamanos": "oslo", "acabado": "soder", "estado": "cerrado", "fuente": "Matriz de compatibilidad BAÑOS 2025, páginas 1 y 3"},
@@ -551,23 +798,23 @@
     {"mueble": "tiziano", "lavamanos": "trentino", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, LAVAMANOS TRENTINO + MUEBLE TIZIANO 63X48, consultado 2026-11-23; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"},
     {"mueble": "tiziano", "lavamanos": "quadratto", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, LAVAMANOS QUADRATTO + MUEBLE TIZIANO 63X48, consultado 2026-11-24; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"},
     {"mueble": "basico-elevado-48x38", "lavamanos": "oslo-48x38", "acabado": "nola", "estado": "cerrado", "escenas": [], "retirado_v5": "2026-12-24: firplak.com vende el Oslo 48x38 con el Básico elevado sin manija (SM); el Básico elevado con manija va con ECO 48x38. Capas conservadas.", "fuente": "Confirmado por el usuario (Mercadeo) 2026-12-11; firplak.com vende el mueble en Nola; acabado Nola aprobado por el usuario 2026-12-14 (Opción F)"},
-    {"mueble": "basico-elevado-48x43", "lavamanos": "oslo-48x43", "acabado": "tauari", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18; firplak.com vende Oslo 48x43 con el Básico elevado sin manijas 48x43"},
+    {"mueble": "basico-elevado-48x43", "lavamanos": "oslo-48x43", "acabado": "tauari", "estado": "cerrado", "escenas": [], "retirado_v5": "2026-12-24: firplak.com vende el Oslo 48x43 con el Básico elevado sin manijas; regla del usuario: solo lo que la web ofrece y el Excel valida. Capas conservadas.", "fuente": "Pedido del usuario 2026-12-18; firplak.com vende Oslo 48x43 con el Básico elevado sin manijas 48x43"},
     {"mueble": "basico-elevado-48x43", "lavamanos": "siena-48x43", "acabado": "tauari", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18; firplak.com, COMBO LAVAMANOS SIENA + MUEBLE BÁSICO ELEVADO 48X43cm"},
     {"mueble": "basico-elevado-48x43", "lavamanos": "rio-48x43", "acabado": "tauari", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS RIO + MUEBLE BÁSICO ELEVADO 48X43cm"},
     {"mueble": "basico-elevado-48x43", "lavamanos": "quadratto-48x43", "acabado": "tauari", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS QUADRATTO + MUEBLE BÁSICO ELEVADO 48X43cm"},
-    {"mueble": "basico-elevado-48x43", "lavamanos": "oslo-48x43", "acabado": "bali", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18; firplak.com vende Oslo 48x43 con el Básico elevado sin manijas 48x43"},
+    {"mueble": "basico-elevado-48x43", "lavamanos": "oslo-48x43", "acabado": "bali", "estado": "cerrado", "escenas": [], "retirado_v5": "2026-12-24: firplak.com vende el Oslo 48x43 con el Básico elevado sin manijas; regla del usuario: solo lo que la web ofrece y el Excel valida. Capas conservadas.", "fuente": "Pedido del usuario 2026-12-18; firplak.com vende Oslo 48x43 con el Básico elevado sin manijas 48x43"},
     {"mueble": "basico-elevado-48x43", "lavamanos": "siena-48x43", "acabado": "bali", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18; firplak.com, COMBO LAVAMANOS SIENA + MUEBLE BÁSICO ELEVADO 48X43cm"},
     {"mueble": "basico-elevado-48x43", "lavamanos": "rio-48x43", "acabado": "bali", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS RIO + MUEBLE BÁSICO ELEVADO 48X43cm"},
     {"mueble": "basico-elevado-48x43", "lavamanos": "quadratto-48x43", "acabado": "bali", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS QUADRATTO + MUEBLE BÁSICO ELEVADO 48X43cm"},
-    {"mueble": "basico-elevado-48x43", "lavamanos": "oslo-48x43", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18; firplak.com vende Oslo 48x43 con el Básico elevado sin manijas 48x43"},
+    {"mueble": "basico-elevado-48x43", "lavamanos": "oslo-48x43", "acabado": "nola", "estado": "cerrado", "escenas": [], "retirado_v5": "2026-12-24: firplak.com vende el Oslo 48x43 con el Básico elevado sin manijas; regla del usuario: solo lo que la web ofrece y el Excel valida. Capas conservadas.", "fuente": "Pedido del usuario 2026-12-18; firplak.com vende Oslo 48x43 con el Básico elevado sin manijas 48x43"},
     {"mueble": "basico-elevado-48x43", "lavamanos": "siena-48x43", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18; firplak.com, COMBO LAVAMANOS SIENA + MUEBLE BÁSICO ELEVADO 48X43cm"},
     {"mueble": "basico-elevado-48x43", "lavamanos": "rio-48x43", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS RIO + MUEBLE BÁSICO ELEVADO 48X43cm"},
     {"mueble": "basico-elevado-48x43", "lavamanos": "quadratto-48x43", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS QUADRATTO + MUEBLE BÁSICO ELEVADO 48X43cm"},
-    {"mueble": "basico-elevado-48x43", "lavamanos": "oslo-48x43", "acabado": "tambo", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18; firplak.com vende Oslo 48x43 con el Básico elevado sin manijas 48x43"},
+    {"mueble": "basico-elevado-48x43", "lavamanos": "oslo-48x43", "acabado": "tambo", "estado": "cerrado", "escenas": [], "retirado_v5": "2026-12-24: firplak.com vende el Oslo 48x43 con el Básico elevado sin manijas; regla del usuario: solo lo que la web ofrece y el Excel valida. Capas conservadas.", "fuente": "Pedido del usuario 2026-12-18; firplak.com vende Oslo 48x43 con el Básico elevado sin manijas 48x43"},
     {"mueble": "basico-elevado-48x43", "lavamanos": "siena-48x43", "acabado": "tambo", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18; firplak.com, COMBO LAVAMANOS SIENA + MUEBLE BÁSICO ELEVADO 48X43cm"},
     {"mueble": "basico-elevado-48x43", "lavamanos": "rio-48x43", "acabado": "tambo", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS RIO + MUEBLE BÁSICO ELEVADO 48X43cm"},
     {"mueble": "basico-elevado-48x43", "lavamanos": "quadratto-48x43", "acabado": "tambo", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS QUADRATTO + MUEBLE BÁSICO ELEVADO 48X43cm"},
-    {"mueble": "basico-elevado-48x43", "lavamanos": "oslo-48x43", "acabado": "blanco-calido", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18; firplak.com vende Oslo 48x43 con el Básico elevado sin manijas 48x43"},
+    {"mueble": "basico-elevado-48x43", "lavamanos": "oslo-48x43", "acabado": "blanco-calido", "estado": "cerrado", "escenas": [], "retirado_v5": "2026-12-24: firplak.com vende el Oslo 48x43 con el Básico elevado sin manijas; regla del usuario: solo lo que la web ofrece y el Excel valida. Capas conservadas.", "fuente": "Pedido del usuario 2026-12-18; firplak.com vende Oslo 48x43 con el Básico elevado sin manijas 48x43"},
     {"mueble": "basico-elevado-48x43", "lavamanos": "siena-48x43", "acabado": "blanco-calido", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18; firplak.com, COMBO LAVAMANOS SIENA + MUEBLE BÁSICO ELEVADO 48X43cm"},
     {"mueble": "basico-elevado-48x43", "lavamanos": "rio-48x43", "acabado": "blanco-calido", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS RIO + MUEBLE BÁSICO ELEVADO 48X43cm"},
     {"mueble": "basico-elevado-48x43", "lavamanos": "quadratto-48x43", "acabado": "blanco-calido", "estado": "cerrado", "escenas": ["v5"], "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS QUADRATTO + MUEBLE BÁSICO ELEVADO 48X43cm"},
@@ -741,6 +988,21 @@
     {"mueble": "rayo-48x38", "lavamanos": "oslo-48x38", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "Excel Renders LVM y MBL Mix and Match, hoja Compatibilidad completa; pedido del usuario 2026-12-24 (referencias 48x38, cinco acabados)"},
     {"mueble": "rayo-48x38", "lavamanos": "oslo-48x38", "acabado": "tambo", "estado": "cerrado", "escenas": ["v5"], "fuente": "Excel Renders LVM y MBL Mix and Match, hoja Compatibilidad completa; pedido del usuario 2026-12-24 (referencias 48x38, cinco acabados)"},
     {"mueble": "rayo-48x38", "lavamanos": "oslo-48x38", "acabado": "blanco-calido", "estado": "cerrado", "escenas": ["v5"], "fuente": "Excel Renders LVM y MBL Mix and Match, hoja Compatibilidad completa; pedido del usuario 2026-12-24 (referencias 48x38, cinco acabados)"},
+    {"mueble": "basico-elevado-sm-48x43", "lavamanos": "oslo-48x43", "acabado": "tauari", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com (combo publicado, consultado 2026-12-24) y Excel Compatibilidad completa (SI); regla del usuario 2026-12-24"},
+    {"mueble": "basico-elevado-sm-48x43", "lavamanos": "oslo-48x43", "acabado": "bali", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com (combo publicado, consultado 2026-12-24) y Excel Compatibilidad completa (SI); regla del usuario 2026-12-24"},
+    {"mueble": "basico-elevado-sm-48x43", "lavamanos": "oslo-48x43", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com (combo publicado, consultado 2026-12-24) y Excel Compatibilidad completa (SI); regla del usuario 2026-12-24"},
+    {"mueble": "basico-elevado-sm-48x43", "lavamanos": "oslo-48x43", "acabado": "tambo", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com (combo publicado, consultado 2026-12-24) y Excel Compatibilidad completa (SI); regla del usuario 2026-12-24"},
+    {"mueble": "basico-elevado-sm-48x43", "lavamanos": "oslo-48x43", "acabado": "blanco-calido", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com (combo publicado, consultado 2026-12-24) y Excel Compatibilidad completa (SI); regla del usuario 2026-12-24"},
+    {"mueble": "basico-elevado-sm-48x43", "lavamanos": "siena-48x43", "acabado": "tauari", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com (combo publicado, consultado 2026-12-24) y Excel Compatibilidad completa (SI); regla del usuario 2026-12-24"},
+    {"mueble": "basico-elevado-sm-48x43", "lavamanos": "siena-48x43", "acabado": "bali", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com (combo publicado, consultado 2026-12-24) y Excel Compatibilidad completa (SI); regla del usuario 2026-12-24"},
+    {"mueble": "basico-elevado-sm-48x43", "lavamanos": "siena-48x43", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com (combo publicado, consultado 2026-12-24) y Excel Compatibilidad completa (SI); regla del usuario 2026-12-24"},
+    {"mueble": "basico-elevado-sm-48x43", "lavamanos": "siena-48x43", "acabado": "tambo", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com (combo publicado, consultado 2026-12-24) y Excel Compatibilidad completa (SI); regla del usuario 2026-12-24"},
+    {"mueble": "basico-elevado-sm-48x43", "lavamanos": "siena-48x43", "acabado": "blanco-calido", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com (combo publicado, consultado 2026-12-24) y Excel Compatibilidad completa (SI); regla del usuario 2026-12-24"},
+    {"mueble": "basico-elevado-sm-48x43", "lavamanos": "quadratto-48x43", "acabado": "tauari", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com (combo publicado, consultado 2026-12-24) y Excel Compatibilidad completa (SI); regla del usuario 2026-12-24"},
+    {"mueble": "basico-elevado-sm-48x43", "lavamanos": "quadratto-48x43", "acabado": "bali", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com (combo publicado, consultado 2026-12-24) y Excel Compatibilidad completa (SI); regla del usuario 2026-12-24"},
+    {"mueble": "basico-elevado-sm-48x43", "lavamanos": "quadratto-48x43", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com (combo publicado, consultado 2026-12-24) y Excel Compatibilidad completa (SI); regla del usuario 2026-12-24"},
+    {"mueble": "basico-elevado-sm-48x43", "lavamanos": "quadratto-48x43", "acabado": "tambo", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com (combo publicado, consultado 2026-12-24) y Excel Compatibilidad completa (SI); regla del usuario 2026-12-24"},
+    {"mueble": "basico-elevado-sm-48x43", "lavamanos": "quadratto-48x43", "acabado": "blanco-calido", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com (combo publicado, consultado 2026-12-24) y Excel Compatibilidad completa (SI); regla del usuario 2026-12-24"},
     {"mueble": "basico-elevado-sm-48x38", "lavamanos": "oslo-48x38", "acabado": "tauari", "estado": "cerrado", "escenas": ["v5"], "fuente": "Excel Renders LVM y MBL Mix and Match, hoja Compatibilidad completa; pedido del usuario 2026-12-24 (referencias 48x38, cinco acabados)"},
     {"mueble": "basico-elevado-sm-48x38", "lavamanos": "oslo-48x38", "acabado": "bali", "estado": "cerrado", "escenas": ["v5"], "fuente": "Excel Renders LVM y MBL Mix and Match, hoja Compatibilidad completa; pedido del usuario 2026-12-24 (referencias 48x38, cinco acabados)"},
     {"mueble": "basico-elevado-sm-48x38", "lavamanos": "oslo-48x38", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "Excel Renders LVM y MBL Mix and Match, hoja Compatibilidad completa; pedido del usuario 2026-12-24 (referencias 48x38, cinco acabados)"},
@@ -755,7 +1017,22 @@
     {"mueble": "basico-elevado-48x38", "lavamanos": "eco-48x38", "acabado": "tauari", "estado": "cerrado", "escenas": ["v5"], "fuente": "Excel Renders LVM y MBL Mix and Match, hoja Compatibilidad completa; acabados extra decididos 2026-12-24 para igualar a los demás 48x38"},
     {"mueble": "basico-elevado-48x38", "lavamanos": "eco-48x38", "acabado": "bali", "estado": "cerrado", "escenas": ["v5"], "fuente": "Excel Renders LVM y MBL Mix and Match, hoja Compatibilidad completa; acabados extra decididos 2026-12-24 para igualar a los demás 48x38"},
     {"mueble": "basico-elevado-48x38", "lavamanos": "eco-48x38", "acabado": "tambo", "estado": "cerrado", "escenas": ["v5"], "fuente": "Excel Renders LVM y MBL Mix and Match, hoja Compatibilidad completa; acabados extra decididos 2026-12-24 para igualar a los demás 48x38"},
-    {"mueble": "basico-elevado-48x38", "lavamanos": "eco-48x38", "acabado": "blanco-calido", "estado": "cerrado", "escenas": ["v5"], "fuente": "Excel Renders LVM y MBL Mix and Match, hoja Compatibilidad completa; acabados extra decididos 2026-12-24 para igualar a los demás 48x38"}
+    {"mueble": "basico-elevado-48x38", "lavamanos": "eco-48x38", "acabado": "blanco-calido", "estado": "cerrado", "escenas": ["v5"], "fuente": "Excel Renders LVM y MBL Mix and Match, hoja Compatibilidad completa; acabados extra decididos 2026-12-24 para igualar a los demás 48x38"},
+    {"mueble": "basico-piso-40x30", "lavamanos": "eco-40x30", "acabado": "bali", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, COMBO LAVAMANOS ECO + MUEBLE BÁSICO PISO 40X30cm, consultado 2026-12-28 (acabados de la web: Bali, Nola, Tambo); Excel Renders LVM y MBL Mix and Match (22-12-2026), Compatibilidad completa: SI"},
+    {"mueble": "basico-piso-40x30", "lavamanos": "eco-40x30", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, COMBO LAVAMANOS ECO + MUEBLE BÁSICO PISO 40X30cm, consultado 2026-12-28 (acabados de la web: Bali, Nola, Tambo); Excel Renders LVM y MBL Mix and Match (22-12-2026), Compatibilidad completa: SI"},
+    {"mueble": "basico-piso-40x30", "lavamanos": "eco-40x30", "acabado": "tambo", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, COMBO LAVAMANOS ECO + MUEBLE BÁSICO PISO 40X30cm, consultado 2026-12-28 (acabados de la web: Bali, Nola, Tambo); Excel Renders LVM y MBL Mix and Match (22-12-2026), Compatibilidad completa: SI"},
+    {"mueble": "rayo-40x30", "lavamanos": "eco-40x30", "acabado": "bali", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, COMBO LAVAMANOS ECO + MUEBLE RAYO ELEVADO 40X30cm, consultado 2026-12-28 (acabados de la web: Bali, Nola, Tambo); Excel Renders LVM y MBL Mix and Match (22-12-2026), Compatibilidad completa: SI"},
+    {"mueble": "rayo-40x30", "lavamanos": "eco-40x30", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, COMBO LAVAMANOS ECO + MUEBLE RAYO ELEVADO 40X30cm, consultado 2026-12-28 (acabados de la web: Bali, Nola, Tambo); Excel Renders LVM y MBL Mix and Match (22-12-2026), Compatibilidad completa: SI"},
+    {"mueble": "rayo-40x30", "lavamanos": "eco-40x30", "acabado": "tambo", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, COMBO LAVAMANOS ECO + MUEBLE RAYO ELEVADO 40X30cm, consultado 2026-12-28 (acabados de la web: Bali, Nola, Tambo); Excel Renders LVM y MBL Mix and Match (22-12-2026), Compatibilidad completa: SI"},
+    {"mueble": "basico-piso-sm-40x30", "lavamanos": "eco-40x30", "acabado": "bali", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, COMBO LAVAMANOS ECO + MUEBLE BÁSICO PISO SIN MANIJAS 40X30cm, consultado 2026-12-28 (acabados de la web: Bali, Nola, Tambo); Excel Compatibilidad completa: SI para Básico piso (no separa con y sin manija)"},
+    {"mueble": "basico-piso-sm-40x30", "lavamanos": "eco-40x30", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, COMBO LAVAMANOS ECO + MUEBLE BÁSICO PISO SIN MANIJAS 40X30cm, consultado 2026-12-28 (acabados de la web: Bali, Nola, Tambo); Excel Compatibilidad completa: SI para Básico piso (no separa con y sin manija)"},
+    {"mueble": "basico-piso-sm-40x30", "lavamanos": "eco-40x30", "acabado": "tambo", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, COMBO LAVAMANOS ECO + MUEBLE BÁSICO PISO SIN MANIJAS 40X30cm, consultado 2026-12-28 (acabados de la web: Bali, Nola, Tambo); Excel Compatibilidad completa: SI para Básico piso (no separa con y sin manija)"},
+    {"mueble": "basico-elevado-40x30", "lavamanos": "eco-40x30", "acabado": "bali", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, COMBO LAVAMANOS ECO + MUEBLE BÁSICO ELEVADO CON MANIJAS 40X30cm, consultado 2026-12-28 (acabados de la web: Bali, Nola, Tambo); Excel Compatibilidad completa: celda morada NO DESARROLLADO; montado en local por decisión del coordinador 2026-12-28, el usuario debe confirmar si se queda"},
+    {"mueble": "basico-elevado-40x30", "lavamanos": "eco-40x30", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, COMBO LAVAMANOS ECO + MUEBLE BÁSICO ELEVADO CON MANIJAS 40X30cm, consultado 2026-12-28 (acabados de la web: Bali, Nola, Tambo); Excel Compatibilidad completa: celda morada NO DESARROLLADO; montado en local por decisión del coordinador 2026-12-28, el usuario debe confirmar si se queda"},
+    {"mueble": "basico-elevado-40x30", "lavamanos": "eco-40x30", "acabado": "tambo", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, COMBO LAVAMANOS ECO + MUEBLE BÁSICO ELEVADO CON MANIJAS 40X30cm, consultado 2026-12-28 (acabados de la web: Bali, Nola, Tambo); Excel Compatibilidad completa: celda morada NO DESARROLLADO; montado en local por decisión del coordinador 2026-12-28, el usuario debe confirmar si se queda"},
+    {"mueble": "basico-elevado-sm-40x30", "lavamanos": "eco-40x30", "acabado": "bali", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, COMBO LAVAMANOS ECO + MUEBLE BÁSICO ELEVADO SIN MANIJAS 40X30CM, consultado 2026-12-28 (acabados de la web: Bali, Nola, Tambo); Excel Compatibilidad completa: celda morada NO DESARROLLADO; montado en local por decisión del coordinador 2026-12-28, el usuario debe confirmar si se queda"},
+    {"mueble": "basico-elevado-sm-40x30", "lavamanos": "eco-40x30", "acabado": "nola", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, COMBO LAVAMANOS ECO + MUEBLE BÁSICO ELEVADO SIN MANIJAS 40X30CM, consultado 2026-12-28 (acabados de la web: Bali, Nola, Tambo); Excel Compatibilidad completa: celda morada NO DESARROLLADO; montado en local por decisión del coordinador 2026-12-28, el usuario debe confirmar si se queda"},
+    {"mueble": "basico-elevado-sm-40x30", "lavamanos": "eco-40x30", "acabado": "tambo", "estado": "cerrado", "escenas": ["v5"], "fuente": "firplak.com, COMBO LAVAMANOS ECO + MUEBLE BÁSICO ELEVADO SIN MANIJAS 40X30CM, consultado 2026-12-28 (acabados de la web: Bali, Nola, Tambo); Excel Compatibilidad completa: celda morada NO DESARROLLADO; montado en local por decisión del coordinador 2026-12-28, el usuario debe confirmar si se queda"}
   ],
   "no_ofrecidos": [
     {"mueble": "vitelli", "lavamanos": "quadratto", "motivo": "Decisión del usuario 2026-11-24"},

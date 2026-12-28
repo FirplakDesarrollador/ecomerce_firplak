@@ -59,18 +59,19 @@
         "polock-48x38": "/images/muebles/capas-63x48-v5/v5-sombra-moderno-polock-48x38.6ab2a96e31dc.webp",
         "basico-elevado-sm-48x38": "/images/muebles/capas-63x48-v5/v5-sombra-moderno-basico-elevado-sm-48x38.290820317567.webp",
         "basico-piso-48x38": "/images/muebles/capas-63x48-v5/v5-sombra-moderno-basico-piso-48x38.575052b44883.webp",
-        "rayo-48x38": "/images/muebles/capas-63x48-v5/v5-sombra-moderno-rayo-48x38.7818ffd74a9e.webp"
+        "rayo-48x38": "/images/muebles/capas-63x48-v5/v5-sombra-moderno-rayo-48x38.7818ffd74a9e.webp",
+        "basico-elevado-sm-48x43": "/images/muebles/capas-63x48-v5/v5-sombra-moderno-basico-elevado-sm-48x43.2da9a23cd648.webp",
+        "basico-piso-40x30": "/images/muebles/capas-63x48-v5/v5-sombra-moderno-basico-piso-40x30.da9717c27d10.webp",
+        "rayo-40x30": "/images/muebles/capas-63x48-v5/v5-sombra-moderno-rayo-40x30.81f978c743a9.webp",
+        "basico-piso-sm-40x30": "/images/muebles/capas-63x48-v5/v5-sombra-moderno-basico-piso-sm-40x30.729a9e2e1939.webp",
+        "basico-elevado-40x30": "/images/muebles/capas-63x48-v5/v5-sombra-moderno-basico-elevado-40x30.384b9841c1a6.webp",
+        "basico-elevado-sm-40x30": "/images/muebles/capas-63x48-v5/v5-sombra-moderno-basico-elevado-sm-40x30.7836b04f3696.webp"
       },
       "extension": {
         "src": "/images/muebles/capas-63x48-v5/v5-ambiente-moderno2-piso.1e943e977d9b.webp",
         "height": 150
       },
       "capas_suaves": {
-        "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-bali-cerrado.10c426cc24da.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-48x43-bali-cerrado.cdbcf1c9c07b.webp",
-        "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-blanco-calido-cerrado.7470558682e2.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-48x43-blanco-calido-cerrado.c01cc09ad4b9.webp",
-        "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-nola-cerrado.19de5338c98c.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-48x43-nola-cerrado.09c742dea052.webp",
-        "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-tambo-cerrado.18ce88a3dc4d.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-48x43-tambo-cerrado.48afa8579a30.webp",
-        "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-tauari-cerrado.874d29280d65.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-48x43-tauari-cerrado.bb7a8cd17188.webp",
         "/images/muebles/capas-63x48-v5/v5-da-vinci-piso-48x43-bali-cerrado.edd536accd7c.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-da-vinci-piso-48x43-bali-cerrado.ed4d57dd4605.webp",
         "/images/muebles/capas-63x48-v5/v5-da-vinci-piso-48x43-blanco-calido-cerrado.f76318d60a7e.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-da-vinci-piso-48x43-blanco-calido-cerrado.7e84c461d312.webp",
         "/images/muebles/capas-63x48-v5/v5-da-vinci-piso-48x43-nola-cerrado.ad96dee47b5e.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-da-vinci-piso-48x43-nola-cerrado.50e16a7263f8.webp",
@@ -162,7 +163,32 @@
         "/images/muebles/capas-63x48-v5/v5-basico-piso-48x38-bali-cerrado.940eaf1cf17e.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-48x38-bali-cerrado.e49b903b6071.webp",
         "/images/muebles/capas-63x48-v5/v5-basico-piso-48x38-nola-cerrado.cc72a5511a96.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-48x38-nola-cerrado.17779d646150.webp",
         "/images/muebles/capas-63x48-v5/v5-basico-piso-48x38-tambo-cerrado.04c81154615a.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-48x38-tambo-cerrado.05862cc95fa6.webp",
-        "/images/muebles/capas-63x48-v5/v5-basico-piso-48x38-blanco-calido-cerrado.43654a927566.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-48x38-blanco-calido-cerrado.fa2db238a285.webp"
+        "/images/muebles/capas-63x48-v5/v5-basico-piso-48x38-blanco-calido-cerrado.43654a927566.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-48x38-blanco-calido-cerrado.fa2db238a285.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-48x43-tauari-cerrado.700560e93865.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-sm-48x43-tauari-cerrado.52439dc8ea9e.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-48x43-bali-cerrado.74b5e2e05da4.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-sm-48x43-bali-cerrado.234d9ce9def6.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-48x43-nola-cerrado.aa3dcd237674.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-sm-48x43-nola-cerrado.894a806544ef.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-48x43-tambo-cerrado.1ad896e5c0cc.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-sm-48x43-tambo-cerrado.32ad431edb1b.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-48x43-blanco-calido-cerrado.19d48d3666c7.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-sm-48x43-blanco-calido-cerrado.3b5fdff38285.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-tauari-cerrado.41bbb428273b.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-48x43-tauari-cerrado.09838791a6ad.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-bali-cerrado.ec8a50a561d3.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-48x43-bali-cerrado.a755ba4e5df3.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-nola-cerrado.753921023f9d.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-48x43-nola-cerrado.6ce7873d93a4.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-tambo-cerrado.3831cadf5651.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-48x43-tambo-cerrado.6381f23773f4.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-blanco-calido-cerrado.1fb6b223a4cf.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-48x43-blanco-calido-cerrado.6f36a82801eb.webp",
+        "/images/muebles/capas-63x48-v5/v5-rayo-40x30-bali-cerrado.ac8ad1a90185.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-rayo-40x30-bali-cerrado.13b35143d82c.webp",
+        "/images/muebles/capas-63x48-v5/v5-rayo-40x30-nola-cerrado.bc90dca51ee6.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-rayo-40x30-nola-cerrado.642e1e4ba7a7.webp",
+        "/images/muebles/capas-63x48-v5/v5-rayo-40x30-tambo-cerrado.2a429e2d0f88.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-rayo-40x30-tambo-cerrado.a92df2c81ebb.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-piso-sm-40x30-bali-cerrado.148db8350e91.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-sm-40x30-bali-cerrado.24ffa3295672.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-piso-sm-40x30-nola-cerrado.3dd4d0d8f125.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-sm-40x30-nola-cerrado.e866d049c5ae.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-piso-sm-40x30-tambo-cerrado.e862de7c997e.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-sm-40x30-tambo-cerrado.9e6e606da2d1.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-40x30-bali-cerrado.5f2968e257cd.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-sm-40x30-bali-cerrado.eddf6fe5091f.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-40x30-nola-cerrado.395b5e7758e7.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-sm-40x30-nola-cerrado.8477d5c21581.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-40x30-tambo-cerrado.8bf6832f3a83.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-sm-40x30-tambo-cerrado.6c0b0e335dc1.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-piso-40x30-bali-cerrado.581e0890565b.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-40x30-bali-cerrado.1f65ac794220.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-piso-40x30-nola-cerrado.d20dfcd911e3.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-40x30-nola-cerrado.7440ed167d2c.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-piso-40x30-tambo-cerrado.76b0c75b9634.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-40x30-tambo-cerrado.bc56557bd862.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-40x30-bali-cerrado.7d79ee927e59.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-40x30-bali-cerrado.7bd178831468.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-40x30-nola-cerrado.b3159945bb33.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-40x30-nola-cerrado.cfc10b366202.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-40x30-tambo-cerrado.a08c99c51c4c.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-40x30-tambo-cerrado.027e22efcfc3.webp"
       },
       "causticas_suaves": {
         "fuerza": 0.4,
@@ -198,14 +224,15 @@
         "polock-48x38": "/images/muebles/capas-63x48-v5/v5-sombra-nuevoclasico-polock-48x38.50fe02ade509.webp",
         "basico-elevado-sm-48x38": "/images/muebles/capas-63x48-v5/v5-sombra-nuevoclasico-basico-elevado-sm-48x38.e7a1349faa2b.webp",
         "basico-piso-48x38": "/images/muebles/capas-63x48-v5/v5-sombra-nuevoclasico-basico-piso-48x38.72c781d0faf4.webp",
-        "rayo-48x38": "/images/muebles/capas-63x48-v5/v5-sombra-nuevoclasico-rayo-48x38.68c8ba45d9e1.webp"
+        "rayo-48x38": "/images/muebles/capas-63x48-v5/v5-sombra-nuevoclasico-rayo-48x38.68c8ba45d9e1.webp",
+        "basico-elevado-sm-48x43": "/images/muebles/capas-63x48-v5/v5-sombra-nuevoclasico-basico-elevado-sm-48x43.693dcd12c3eb.webp",
+        "basico-piso-40x30": "/images/muebles/capas-63x48-v5/v5-sombra-nuevoclasico-basico-piso-40x30.21838ef7ba1c.webp",
+        "rayo-40x30": "/images/muebles/capas-63x48-v5/v5-sombra-nuevoclasico-rayo-40x30.0f5476b9357d.webp",
+        "basico-piso-sm-40x30": "/images/muebles/capas-63x48-v5/v5-sombra-nuevoclasico-basico-piso-sm-40x30.e70a4f2885bc.webp",
+        "basico-elevado-40x30": "/images/muebles/capas-63x48-v5/v5-sombra-nuevoclasico-basico-elevado-40x30.6cba1ef8d41c.webp",
+        "basico-elevado-sm-40x30": "/images/muebles/capas-63x48-v5/v5-sombra-nuevoclasico-basico-elevado-sm-40x30.8688f3652712.webp"
       },
       "capas_suaves": {
-        "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-bali-cerrado.10c426cc24da.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-48x43-bali-cerrado.cdbcf1c9c07b.webp",
-        "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-blanco-calido-cerrado.7470558682e2.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-48x43-blanco-calido-cerrado.c01cc09ad4b9.webp",
-        "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-nola-cerrado.19de5338c98c.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-48x43-nola-cerrado.09c742dea052.webp",
-        "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-tambo-cerrado.18ce88a3dc4d.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-48x43-tambo-cerrado.48afa8579a30.webp",
-        "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-tauari-cerrado.874d29280d65.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-48x43-tauari-cerrado.bb7a8cd17188.webp",
         "/images/muebles/capas-63x48-v5/v5-da-vinci-piso-48x43-bali-cerrado.edd536accd7c.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-da-vinci-piso-48x43-bali-cerrado.ed4d57dd4605.webp",
         "/images/muebles/capas-63x48-v5/v5-da-vinci-piso-48x43-blanco-calido-cerrado.f76318d60a7e.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-da-vinci-piso-48x43-blanco-calido-cerrado.7e84c461d312.webp",
         "/images/muebles/capas-63x48-v5/v5-da-vinci-piso-48x43-nola-cerrado.ad96dee47b5e.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-da-vinci-piso-48x43-nola-cerrado.50e16a7263f8.webp",
@@ -297,7 +324,32 @@
         "/images/muebles/capas-63x48-v5/v5-basico-piso-48x38-bali-cerrado.940eaf1cf17e.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-48x38-bali-cerrado.e49b903b6071.webp",
         "/images/muebles/capas-63x48-v5/v5-basico-piso-48x38-nola-cerrado.cc72a5511a96.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-48x38-nola-cerrado.17779d646150.webp",
         "/images/muebles/capas-63x48-v5/v5-basico-piso-48x38-tambo-cerrado.04c81154615a.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-48x38-tambo-cerrado.05862cc95fa6.webp",
-        "/images/muebles/capas-63x48-v5/v5-basico-piso-48x38-blanco-calido-cerrado.43654a927566.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-48x38-blanco-calido-cerrado.fa2db238a285.webp"
+        "/images/muebles/capas-63x48-v5/v5-basico-piso-48x38-blanco-calido-cerrado.43654a927566.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-48x38-blanco-calido-cerrado.fa2db238a285.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-48x43-tauari-cerrado.700560e93865.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-sm-48x43-tauari-cerrado.52439dc8ea9e.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-48x43-bali-cerrado.74b5e2e05da4.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-sm-48x43-bali-cerrado.234d9ce9def6.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-48x43-nola-cerrado.aa3dcd237674.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-sm-48x43-nola-cerrado.894a806544ef.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-48x43-tambo-cerrado.1ad896e5c0cc.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-sm-48x43-tambo-cerrado.32ad431edb1b.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-48x43-blanco-calido-cerrado.19d48d3666c7.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-sm-48x43-blanco-calido-cerrado.3b5fdff38285.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-tauari-cerrado.41bbb428273b.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-48x43-tauari-cerrado.09838791a6ad.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-bali-cerrado.ec8a50a561d3.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-48x43-bali-cerrado.a755ba4e5df3.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-nola-cerrado.753921023f9d.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-48x43-nola-cerrado.6ce7873d93a4.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-tambo-cerrado.3831cadf5651.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-48x43-tambo-cerrado.6381f23773f4.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-blanco-calido-cerrado.1fb6b223a4cf.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-48x43-blanco-calido-cerrado.6f36a82801eb.webp",
+        "/images/muebles/capas-63x48-v5/v5-rayo-40x30-bali-cerrado.ac8ad1a90185.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-rayo-40x30-bali-cerrado.13b35143d82c.webp",
+        "/images/muebles/capas-63x48-v5/v5-rayo-40x30-nola-cerrado.bc90dca51ee6.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-rayo-40x30-nola-cerrado.642e1e4ba7a7.webp",
+        "/images/muebles/capas-63x48-v5/v5-rayo-40x30-tambo-cerrado.2a429e2d0f88.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-rayo-40x30-tambo-cerrado.a92df2c81ebb.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-piso-sm-40x30-bali-cerrado.148db8350e91.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-sm-40x30-bali-cerrado.24ffa3295672.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-piso-sm-40x30-nola-cerrado.3dd4d0d8f125.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-sm-40x30-nola-cerrado.e866d049c5ae.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-piso-sm-40x30-tambo-cerrado.e862de7c997e.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-sm-40x30-tambo-cerrado.9e6e606da2d1.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-40x30-bali-cerrado.5f2968e257cd.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-sm-40x30-bali-cerrado.eddf6fe5091f.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-40x30-nola-cerrado.395b5e7758e7.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-sm-40x30-nola-cerrado.8477d5c21581.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-40x30-tambo-cerrado.8bf6832f3a83.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-sm-40x30-tambo-cerrado.6c0b0e335dc1.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-piso-40x30-bali-cerrado.581e0890565b.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-40x30-bali-cerrado.1f65ac794220.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-piso-40x30-nola-cerrado.d20dfcd911e3.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-40x30-nola-cerrado.7440ed167d2c.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-piso-40x30-tambo-cerrado.76b0c75b9634.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-40x30-tambo-cerrado.bc56557bd862.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-40x30-bali-cerrado.7d79ee927e59.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-40x30-bali-cerrado.7bd178831468.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-40x30-nola-cerrado.b3159945bb33.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-40x30-nola-cerrado.cfc10b366202.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-40x30-tambo-cerrado.a08c99c51c4c.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-40x30-tambo-cerrado.027e22efcfc3.webp"
       },
       "causticas_suaves": {
         "fuerza": 0.4,
@@ -346,18 +398,19 @@
         "polock-48x38": "/images/muebles/capas-63x48-v5/v5-sombra-industrial-polock-48x38.fd52a29dff23.webp",
         "basico-elevado-sm-48x38": "/images/muebles/capas-63x48-v5/v5-sombra-industrial-basico-elevado-sm-48x38.dd2c7069694e.webp",
         "basico-piso-48x38": "/images/muebles/capas-63x48-v5/v5-sombra-industrial-basico-piso-48x38.0b2c4955d8e2.webp",
-        "rayo-48x38": "/images/muebles/capas-63x48-v5/v5-sombra-industrial-rayo-48x38.7b1575f5f13b.webp"
+        "rayo-48x38": "/images/muebles/capas-63x48-v5/v5-sombra-industrial-rayo-48x38.7b1575f5f13b.webp",
+        "basico-elevado-sm-48x43": "/images/muebles/capas-63x48-v5/v5-sombra-industrial-basico-elevado-sm-48x43.74345cb06c7b.webp",
+        "basico-piso-40x30": "/images/muebles/capas-63x48-v5/v5-sombra-industrial-basico-piso-40x30.6da817e23d15.webp",
+        "rayo-40x30": "/images/muebles/capas-63x48-v5/v5-sombra-industrial-rayo-40x30.86d7631bdfdb.webp",
+        "basico-piso-sm-40x30": "/images/muebles/capas-63x48-v5/v5-sombra-industrial-basico-piso-sm-40x30.c3493a5df90e.webp",
+        "basico-elevado-40x30": "/images/muebles/capas-63x48-v5/v5-sombra-industrial-basico-elevado-40x30.c279d1aaae25.webp",
+        "basico-elevado-sm-40x30": "/images/muebles/capas-63x48-v5/v5-sombra-industrial-basico-elevado-sm-40x30.5a33127febbb.webp"
       },
       "extension": {
         "src": "/images/muebles/capas-63x48-v5/v5-ambiente-industrial-piso.5f5cc7b12e3e.webp",
         "height": 150
       },
       "capas_suaves": {
-        "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-bali-cerrado.10c426cc24da.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-48x43-bali-cerrado.cdbcf1c9c07b.webp",
-        "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-blanco-calido-cerrado.7470558682e2.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-48x43-blanco-calido-cerrado.c01cc09ad4b9.webp",
-        "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-nola-cerrado.19de5338c98c.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-48x43-nola-cerrado.09c742dea052.webp",
-        "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-tambo-cerrado.18ce88a3dc4d.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-48x43-tambo-cerrado.48afa8579a30.webp",
-        "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-tauari-cerrado.874d29280d65.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-48x43-tauari-cerrado.bb7a8cd17188.webp",
         "/images/muebles/capas-63x48-v5/v5-da-vinci-piso-48x43-bali-cerrado.edd536accd7c.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-da-vinci-piso-48x43-bali-cerrado.ed4d57dd4605.webp",
         "/images/muebles/capas-63x48-v5/v5-da-vinci-piso-48x43-blanco-calido-cerrado.f76318d60a7e.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-da-vinci-piso-48x43-blanco-calido-cerrado.7e84c461d312.webp",
         "/images/muebles/capas-63x48-v5/v5-da-vinci-piso-48x43-nola-cerrado.ad96dee47b5e.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-da-vinci-piso-48x43-nola-cerrado.50e16a7263f8.webp",
@@ -449,7 +502,32 @@
         "/images/muebles/capas-63x48-v5/v5-basico-piso-48x38-bali-cerrado.940eaf1cf17e.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-48x38-bali-cerrado.e49b903b6071.webp",
         "/images/muebles/capas-63x48-v5/v5-basico-piso-48x38-nola-cerrado.cc72a5511a96.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-48x38-nola-cerrado.17779d646150.webp",
         "/images/muebles/capas-63x48-v5/v5-basico-piso-48x38-tambo-cerrado.04c81154615a.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-48x38-tambo-cerrado.05862cc95fa6.webp",
-        "/images/muebles/capas-63x48-v5/v5-basico-piso-48x38-blanco-calido-cerrado.43654a927566.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-48x38-blanco-calido-cerrado.fa2db238a285.webp"
+        "/images/muebles/capas-63x48-v5/v5-basico-piso-48x38-blanco-calido-cerrado.43654a927566.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-48x38-blanco-calido-cerrado.fa2db238a285.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-48x43-tauari-cerrado.700560e93865.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-sm-48x43-tauari-cerrado.52439dc8ea9e.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-48x43-bali-cerrado.74b5e2e05da4.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-sm-48x43-bali-cerrado.234d9ce9def6.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-48x43-nola-cerrado.aa3dcd237674.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-sm-48x43-nola-cerrado.894a806544ef.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-48x43-tambo-cerrado.1ad896e5c0cc.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-sm-48x43-tambo-cerrado.32ad431edb1b.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-48x43-blanco-calido-cerrado.19d48d3666c7.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-sm-48x43-blanco-calido-cerrado.3b5fdff38285.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-tauari-cerrado.41bbb428273b.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-48x43-tauari-cerrado.09838791a6ad.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-bali-cerrado.ec8a50a561d3.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-48x43-bali-cerrado.a755ba4e5df3.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-nola-cerrado.753921023f9d.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-48x43-nola-cerrado.6ce7873d93a4.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-tambo-cerrado.3831cadf5651.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-48x43-tambo-cerrado.6381f23773f4.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-blanco-calido-cerrado.1fb6b223a4cf.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-48x43-blanco-calido-cerrado.6f36a82801eb.webp",
+        "/images/muebles/capas-63x48-v5/v5-rayo-40x30-bali-cerrado.ac8ad1a90185.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-rayo-40x30-bali-cerrado.13b35143d82c.webp",
+        "/images/muebles/capas-63x48-v5/v5-rayo-40x30-nola-cerrado.bc90dca51ee6.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-rayo-40x30-nola-cerrado.642e1e4ba7a7.webp",
+        "/images/muebles/capas-63x48-v5/v5-rayo-40x30-tambo-cerrado.2a429e2d0f88.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-rayo-40x30-tambo-cerrado.a92df2c81ebb.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-piso-sm-40x30-bali-cerrado.148db8350e91.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-sm-40x30-bali-cerrado.24ffa3295672.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-piso-sm-40x30-nola-cerrado.3dd4d0d8f125.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-sm-40x30-nola-cerrado.e866d049c5ae.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-piso-sm-40x30-tambo-cerrado.e862de7c997e.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-sm-40x30-tambo-cerrado.9e6e606da2d1.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-40x30-bali-cerrado.5f2968e257cd.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-sm-40x30-bali-cerrado.eddf6fe5091f.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-40x30-nola-cerrado.395b5e7758e7.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-sm-40x30-nola-cerrado.8477d5c21581.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-40x30-tambo-cerrado.8bf6832f3a83.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-sm-40x30-tambo-cerrado.6c0b0e335dc1.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-piso-40x30-bali-cerrado.581e0890565b.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-40x30-bali-cerrado.1f65ac794220.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-piso-40x30-nola-cerrado.d20dfcd911e3.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-40x30-nola-cerrado.7440ed167d2c.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-piso-40x30-tambo-cerrado.76b0c75b9634.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-piso-40x30-tambo-cerrado.bc56557bd862.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-40x30-bali-cerrado.7d79ee927e59.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-40x30-bali-cerrado.7bd178831468.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-40x30-nola-cerrado.b3159945bb33.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-40x30-nola-cerrado.cfc10b366202.webp",
+        "/images/muebles/capas-63x48-v5/v5-basico-elevado-40x30-tambo-cerrado.a08c99c51c4c.webp": "/images/muebles/capas-63x48-v5/v5-suave-0.40r-basico-elevado-40x30-tambo-cerrado.027e22efcfc3.webp"
       },
       "causticas_suaves": {
         "fuerza": 0.4,
@@ -862,6 +940,21 @@
       "medida": "48x38",
       "luz": "prestada de oslo-48x38 (luz-prestada-v5.py --sigma-luz 30, sin IA)",
       "src_con_griferia": "/images/muebles/capas-63x48-v5/v5-lavamanos-eco-48x38.6cbcb110b405.webp"
+    },
+    "eco-40x30": {
+      "src": "/images/muebles/capas-63x48-v5/v5-lavamanos-eco-40x30.fd7b5e51b947.webp",
+      "nombre": "Eco",
+      "forma": "Poceta ovalada · blanco",
+      "faucet": "Negro",
+      "bounds": [
+        325,
+        230,
+        1123,
+        624
+      ],
+      "medida": "40x30",
+      "luz": "prestada de oslo-48x38 (luz-prestada-v5.py --sigma-luz 30, sin IA)",
+      "src_con_griferia": "/images/muebles/capas-63x48-v5/v5-lavamanos-eco-40x30.ef80bc5266fa.webp"
     }
   },
   "cabinets": {
@@ -1000,7 +1093,7 @@
     "basico-elevado-48x43": {
       "tauari": {
         "cerrado": {
-          "src": "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-tauari-cerrado.874d29280d65.webp",
+          "src": "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-tauari-cerrado.41bbb428273b.webp",
           "bounds": [
             275,
             258,
@@ -1012,7 +1105,7 @@
       },
       "bali": {
         "cerrado": {
-          "src": "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-bali-cerrado.10c426cc24da.webp",
+          "src": "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-bali-cerrado.ec8a50a561d3.webp",
           "bounds": [
             275,
             258,
@@ -1024,7 +1117,7 @@
       },
       "nola": {
         "cerrado": {
-          "src": "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-nola-cerrado.19de5338c98c.webp",
+          "src": "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-nola-cerrado.753921023f9d.webp",
           "bounds": [
             275,
             258,
@@ -1036,7 +1129,7 @@
       },
       "tambo": {
         "cerrado": {
-          "src": "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-tambo-cerrado.18ce88a3dc4d.webp",
+          "src": "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-tambo-cerrado.3831cadf5651.webp",
           "bounds": [
             275,
             258,
@@ -1048,7 +1141,7 @@
       },
       "blanco-calido": {
         "cerrado": {
-          "src": "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-blanco-calido-cerrado.7470558682e2.webp",
+          "src": "/images/muebles/capas-63x48-v5/v5-basico-elevado-48x43-blanco-calido-cerrado.1fb6b223a4cf.webp",
           "bounds": [
             275,
             258,
@@ -1748,6 +1841,264 @@
           "luz": "prestada (luz-prestada-v5.py, sin IA)"
         }
       }
+    },
+    "basico-elevado-sm-48x43": {
+      "tauari": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-48x43-tauari-cerrado.700560e93865.webp",
+          "bounds": [
+            270,
+            257,
+            1284,
+            1407
+          ],
+          "luz": "prestada (luz-prestada-v5.py, sin IA)"
+        }
+      },
+      "bali": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-48x43-bali-cerrado.74b5e2e05da4.webp",
+          "bounds": [
+            270,
+            257,
+            1284,
+            1407
+          ],
+          "luz": "prestada (luz-prestada-v5.py, sin IA)"
+        }
+      },
+      "nola": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-48x43-nola-cerrado.aa3dcd237674.webp",
+          "bounds": [
+            270,
+            257,
+            1284,
+            1407
+          ],
+          "luz": "prestada (luz-prestada-v5.py, sin IA)"
+        }
+      },
+      "tambo": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-48x43-tambo-cerrado.1ad896e5c0cc.webp",
+          "bounds": [
+            270,
+            257,
+            1284,
+            1407
+          ],
+          "luz": "prestada (luz-prestada-v5.py, sin IA)"
+        }
+      },
+      "blanco-calido": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-48x43-blanco-calido-cerrado.19d48d3666c7.webp",
+          "bounds": [
+            270,
+            257,
+            1284,
+            1407
+          ],
+          "luz": "prestada (luz-prestada-v5.py, sin IA)"
+        }
+      }
+    },
+    "basico-piso-40x30": {
+      "bali": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-basico-piso-40x30-bali-cerrado.581e0890565b.webp",
+          "bounds": [
+            325,
+            187,
+            1115,
+            1637
+          ],
+          "resolution_y": 1940,
+          "luz": "prestada (luz-prestada-v5.py, sin IA)"
+        }
+      },
+      "nola": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-basico-piso-40x30-nola-cerrado.d20dfcd911e3.webp",
+          "bounds": [
+            325,
+            187,
+            1115,
+            1637
+          ],
+          "resolution_y": 1940,
+          "luz": "prestada (luz-prestada-v5.py, sin IA)"
+        }
+      },
+      "tambo": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-basico-piso-40x30-tambo-cerrado.76b0c75b9634.webp",
+          "bounds": [
+            325,
+            187,
+            1115,
+            1637
+          ],
+          "resolution_y": 1940,
+          "luz": "prestada (luz-prestada-v5.py, sin IA)"
+        }
+      }
+    },
+    "rayo-40x30": {
+      "bali": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-rayo-40x30-bali-cerrado.ac8ad1a90185.webp",
+          "bounds": [
+            327,
+            271,
+            1118,
+            1171
+          ],
+          "luz": "prestada (luz-prestada-v5.py, sin IA)"
+        }
+      },
+      "nola": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-rayo-40x30-nola-cerrado.bc90dca51ee6.webp",
+          "bounds": [
+            327,
+            271,
+            1118,
+            1171
+          ],
+          "luz": "prestada (luz-prestada-v5.py, sin IA)"
+        }
+      },
+      "tambo": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-rayo-40x30-tambo-cerrado.2a429e2d0f88.webp",
+          "bounds": [
+            327,
+            271,
+            1118,
+            1171
+          ],
+          "luz": "prestada (luz-prestada-v5.py, sin IA)"
+        }
+      }
+    },
+    "basico-piso-sm-40x30": {
+      "bali": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-basico-piso-sm-40x30-bali-cerrado.148db8350e91.webp",
+          "bounds": [
+            329,
+            189,
+            1115,
+            1637
+          ],
+          "resolution_y": 1940,
+          "luz": "prestada (luz-prestada-v5.py, sin IA)"
+        }
+      },
+      "nola": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-basico-piso-sm-40x30-nola-cerrado.3dd4d0d8f125.webp",
+          "bounds": [
+            329,
+            189,
+            1115,
+            1637
+          ],
+          "resolution_y": 1940,
+          "luz": "prestada (luz-prestada-v5.py, sin IA)"
+        }
+      },
+      "tambo": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-basico-piso-sm-40x30-tambo-cerrado.e862de7c997e.webp",
+          "bounds": [
+            329,
+            189,
+            1115,
+            1637
+          ],
+          "resolution_y": 1940,
+          "luz": "prestada (luz-prestada-v5.py, sin IA)"
+        }
+      }
+    },
+    "basico-elevado-40x30": {
+      "bali": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-basico-elevado-40x30-bali-cerrado.7d79ee927e59.webp",
+          "bounds": [
+            331,
+            272,
+            1111,
+            1288
+          ],
+          "luz": "prestada (luz-prestada-v5.py, sin IA)"
+        }
+      },
+      "nola": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-basico-elevado-40x30-nola-cerrado.b3159945bb33.webp",
+          "bounds": [
+            331,
+            272,
+            1111,
+            1288
+          ],
+          "luz": "prestada (luz-prestada-v5.py, sin IA)"
+        }
+      },
+      "tambo": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-basico-elevado-40x30-tambo-cerrado.a08c99c51c4c.webp",
+          "bounds": [
+            331,
+            272,
+            1111,
+            1288
+          ],
+          "luz": "prestada (luz-prestada-v5.py, sin IA)"
+        }
+      }
+    },
+    "basico-elevado-sm-40x30": {
+      "bali": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-40x30-bali-cerrado.5f2968e257cd.webp",
+          "bounds": [
+            331,
+            272,
+            1112,
+            1288
+          ],
+          "luz": "prestada (luz-prestada-v5.py, sin IA)"
+        }
+      },
+      "nola": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-40x30-nola-cerrado.395b5e7758e7.webp",
+          "bounds": [
+            331,
+            272,
+            1112,
+            1288
+          ],
+          "luz": "prestada (luz-prestada-v5.py, sin IA)"
+        }
+      },
+      "tambo": {
+        "cerrado": {
+          "src": "/images/muebles/capas-63x48-v5/v5-basico-elevado-sm-40x30-tambo-cerrado.8bf6832f3a83.webp",
+          "bounds": [
+            331,
+            272,
+            1112,
+            1288
+          ],
+          "luz": "prestada (luz-prestada-v5.py, sin IA)"
+        }
+      }
     }
   },
   "cabinet_info": {
@@ -1828,6 +2179,38 @@
       "nombre": "Rayo",
       "descripcion": "Elevado · nicho abierto con frente",
       "medida": "48x38"
+    },
+    "basico-elevado-sm-48x43": {
+      "nombre": "Básico elevado sin manija",
+      "descripcion": "Elevado · dos puertas sin manija",
+      "medida": "48x43"
+    },
+    "basico-piso-40x30": {
+      "nombre": "Básico a piso",
+      "descripcion": "A piso · una puerta y patas",
+      "medida": "40x30",
+      "elevacion_px": 37.32
+    },
+    "rayo-40x30": {
+      "nombre": "Rayo",
+      "descripcion": "Elevado · nicho abierto con frente",
+      "medida": "40x30"
+    },
+    "basico-piso-sm-40x30": {
+      "nombre": "Básico a piso sin manija",
+      "descripcion": "A piso · una puerta sin manija y patas",
+      "medida": "40x30",
+      "elevacion_px": 37.32
+    },
+    "basico-elevado-40x30": {
+      "nombre": "Básico elevado",
+      "descripcion": "Elevado · una puerta",
+      "medida": "40x30"
+    },
+    "basico-elevado-sm-40x30": {
+      "nombre": "Básico elevado sin manija",
+      "descripcion": "Elevado · una puerta sin manija",
+      "medida": "40x30"
     }
   },
   "finishes": {
@@ -1914,13 +2297,6 @@
     },
     {
       "mueble": "basico-elevado-48x43",
-      "lavamanos": "oslo-48x43",
-      "acabado": "tauari",
-      "estado": "cerrado",
-      "fuente": "Pedido del usuario 2026-12-18; firplak.com vende Oslo 48x43 con el Básico elevado sin manijas 48x43"
-    },
-    {
-      "mueble": "basico-elevado-48x43",
       "lavamanos": "siena-48x43",
       "acabado": "tauari",
       "estado": "cerrado",
@@ -1939,13 +2315,6 @@
       "acabado": "tauari",
       "estado": "cerrado",
       "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS QUADRATTO + MUEBLE BÁSICO ELEVADO 48X43cm"
-    },
-    {
-      "mueble": "basico-elevado-48x43",
-      "lavamanos": "oslo-48x43",
-      "acabado": "blanco-calido",
-      "estado": "cerrado",
-      "fuente": "Pedido del usuario 2026-12-18; firplak.com vende Oslo 48x43 con el Básico elevado sin manijas 48x43"
     },
     {
       "mueble": "basico-elevado-48x43",
@@ -1970,13 +2339,6 @@
     },
     {
       "mueble": "basico-elevado-48x43",
-      "lavamanos": "oslo-48x43",
-      "acabado": "bali",
-      "estado": "cerrado",
-      "fuente": "Pedido del usuario 2026-12-18; firplak.com vende Oslo 48x43 con el Básico elevado sin manijas 48x43"
-    },
-    {
-      "mueble": "basico-elevado-48x43",
       "lavamanos": "siena-48x43",
       "acabado": "bali",
       "estado": "cerrado",
@@ -1998,13 +2360,6 @@
     },
     {
       "mueble": "basico-elevado-48x43",
-      "lavamanos": "oslo-48x43",
-      "acabado": "nola",
-      "estado": "cerrado",
-      "fuente": "Pedido del usuario 2026-12-18; firplak.com vende Oslo 48x43 con el Básico elevado sin manijas 48x43"
-    },
-    {
-      "mueble": "basico-elevado-48x43",
       "lavamanos": "siena-48x43",
       "acabado": "nola",
       "estado": "cerrado",
@@ -2023,13 +2378,6 @@
       "acabado": "nola",
       "estado": "cerrado",
       "fuente": "Pedido del usuario 2026-12-18 (río cuadrato); firplak.com, COMBO LAVAMANOS QUADRATTO + MUEBLE BÁSICO ELEVADO 48X43cm"
-    },
-    {
-      "mueble": "basico-elevado-48x43",
-      "lavamanos": "oslo-48x43",
-      "acabado": "tambo",
-      "estado": "cerrado",
-      "fuente": "Pedido del usuario 2026-12-18; firplak.com vende Oslo 48x43 con el Básico elevado sin manijas 48x43"
     },
     {
       "mueble": "basico-elevado-48x43",
@@ -3318,6 +3666,216 @@
       "acabado": "blanco-calido",
       "estado": "cerrado",
       "fuente": "Excel Renders LVM y MBL Mix and Match, hoja Compatibilidad completa; acabados extra decididos 2026-12-24 para igualar a los demás 48x38"
+    },
+    {
+      "mueble": "basico-elevado-sm-48x43",
+      "lavamanos": "oslo-48x43",
+      "acabado": "tauari",
+      "estado": "cerrado",
+      "fuente": "firplak.com (combo publicado, consultado 2026-12-24) y Excel Compatibilidad completa (SI); regla del usuario 2026-12-24"
+    },
+    {
+      "mueble": "basico-elevado-sm-48x43",
+      "lavamanos": "oslo-48x43",
+      "acabado": "bali",
+      "estado": "cerrado",
+      "fuente": "firplak.com (combo publicado, consultado 2026-12-24) y Excel Compatibilidad completa (SI); regla del usuario 2026-12-24"
+    },
+    {
+      "mueble": "basico-elevado-sm-48x43",
+      "lavamanos": "oslo-48x43",
+      "acabado": "nola",
+      "estado": "cerrado",
+      "fuente": "firplak.com (combo publicado, consultado 2026-12-24) y Excel Compatibilidad completa (SI); regla del usuario 2026-12-24"
+    },
+    {
+      "mueble": "basico-elevado-sm-48x43",
+      "lavamanos": "oslo-48x43",
+      "acabado": "tambo",
+      "estado": "cerrado",
+      "fuente": "firplak.com (combo publicado, consultado 2026-12-24) y Excel Compatibilidad completa (SI); regla del usuario 2026-12-24"
+    },
+    {
+      "mueble": "basico-elevado-sm-48x43",
+      "lavamanos": "oslo-48x43",
+      "acabado": "blanco-calido",
+      "estado": "cerrado",
+      "fuente": "firplak.com (combo publicado, consultado 2026-12-24) y Excel Compatibilidad completa (SI); regla del usuario 2026-12-24"
+    },
+    {
+      "mueble": "basico-elevado-sm-48x43",
+      "lavamanos": "siena-48x43",
+      "acabado": "tauari",
+      "estado": "cerrado",
+      "fuente": "firplak.com (combo publicado, consultado 2026-12-24) y Excel Compatibilidad completa (SI); regla del usuario 2026-12-24"
+    },
+    {
+      "mueble": "basico-elevado-sm-48x43",
+      "lavamanos": "siena-48x43",
+      "acabado": "bali",
+      "estado": "cerrado",
+      "fuente": "firplak.com (combo publicado, consultado 2026-12-24) y Excel Compatibilidad completa (SI); regla del usuario 2026-12-24"
+    },
+    {
+      "mueble": "basico-elevado-sm-48x43",
+      "lavamanos": "siena-48x43",
+      "acabado": "nola",
+      "estado": "cerrado",
+      "fuente": "firplak.com (combo publicado, consultado 2026-12-24) y Excel Compatibilidad completa (SI); regla del usuario 2026-12-24"
+    },
+    {
+      "mueble": "basico-elevado-sm-48x43",
+      "lavamanos": "siena-48x43",
+      "acabado": "tambo",
+      "estado": "cerrado",
+      "fuente": "firplak.com (combo publicado, consultado 2026-12-24) y Excel Compatibilidad completa (SI); regla del usuario 2026-12-24"
+    },
+    {
+      "mueble": "basico-elevado-sm-48x43",
+      "lavamanos": "siena-48x43",
+      "acabado": "blanco-calido",
+      "estado": "cerrado",
+      "fuente": "firplak.com (combo publicado, consultado 2026-12-24) y Excel Compatibilidad completa (SI); regla del usuario 2026-12-24"
+    },
+    {
+      "mueble": "basico-elevado-sm-48x43",
+      "lavamanos": "quadratto-48x43",
+      "acabado": "tauari",
+      "estado": "cerrado",
+      "fuente": "firplak.com (combo publicado, consultado 2026-12-24) y Excel Compatibilidad completa (SI); regla del usuario 2026-12-24"
+    },
+    {
+      "mueble": "basico-elevado-sm-48x43",
+      "lavamanos": "quadratto-48x43",
+      "acabado": "bali",
+      "estado": "cerrado",
+      "fuente": "firplak.com (combo publicado, consultado 2026-12-24) y Excel Compatibilidad completa (SI); regla del usuario 2026-12-24"
+    },
+    {
+      "mueble": "basico-elevado-sm-48x43",
+      "lavamanos": "quadratto-48x43",
+      "acabado": "nola",
+      "estado": "cerrado",
+      "fuente": "firplak.com (combo publicado, consultado 2026-12-24) y Excel Compatibilidad completa (SI); regla del usuario 2026-12-24"
+    },
+    {
+      "mueble": "basico-elevado-sm-48x43",
+      "lavamanos": "quadratto-48x43",
+      "acabado": "tambo",
+      "estado": "cerrado",
+      "fuente": "firplak.com (combo publicado, consultado 2026-12-24) y Excel Compatibilidad completa (SI); regla del usuario 2026-12-24"
+    },
+    {
+      "mueble": "basico-elevado-sm-48x43",
+      "lavamanos": "quadratto-48x43",
+      "acabado": "blanco-calido",
+      "estado": "cerrado",
+      "fuente": "firplak.com (combo publicado, consultado 2026-12-24) y Excel Compatibilidad completa (SI); regla del usuario 2026-12-24"
+    },
+    {
+      "mueble": "basico-piso-40x30",
+      "lavamanos": "eco-40x30",
+      "acabado": "bali",
+      "estado": "cerrado",
+      "fuente": "firplak.com, COMBO LAVAMANOS ECO + MUEBLE BÁSICO PISO 40X30cm, consultado 2026-12-28 (acabados de la web: Bali, Nola, Tambo); Excel Renders LVM y MBL Mix and Match (22-12-2026), Compatibilidad completa: SI"
+    },
+    {
+      "mueble": "basico-piso-40x30",
+      "lavamanos": "eco-40x30",
+      "acabado": "nola",
+      "estado": "cerrado",
+      "fuente": "firplak.com, COMBO LAVAMANOS ECO + MUEBLE BÁSICO PISO 40X30cm, consultado 2026-12-28 (acabados de la web: Bali, Nola, Tambo); Excel Renders LVM y MBL Mix and Match (22-12-2026), Compatibilidad completa: SI"
+    },
+    {
+      "mueble": "basico-piso-40x30",
+      "lavamanos": "eco-40x30",
+      "acabado": "tambo",
+      "estado": "cerrado",
+      "fuente": "firplak.com, COMBO LAVAMANOS ECO + MUEBLE BÁSICO PISO 40X30cm, consultado 2026-12-28 (acabados de la web: Bali, Nola, Tambo); Excel Renders LVM y MBL Mix and Match (22-12-2026), Compatibilidad completa: SI"
+    },
+    {
+      "mueble": "rayo-40x30",
+      "lavamanos": "eco-40x30",
+      "acabado": "bali",
+      "estado": "cerrado",
+      "fuente": "firplak.com, COMBO LAVAMANOS ECO + MUEBLE RAYO ELEVADO 40X30cm, consultado 2026-12-28 (acabados de la web: Bali, Nola, Tambo); Excel Renders LVM y MBL Mix and Match (22-12-2026), Compatibilidad completa: SI"
+    },
+    {
+      "mueble": "rayo-40x30",
+      "lavamanos": "eco-40x30",
+      "acabado": "nola",
+      "estado": "cerrado",
+      "fuente": "firplak.com, COMBO LAVAMANOS ECO + MUEBLE RAYO ELEVADO 40X30cm, consultado 2026-12-28 (acabados de la web: Bali, Nola, Tambo); Excel Renders LVM y MBL Mix and Match (22-12-2026), Compatibilidad completa: SI"
+    },
+    {
+      "mueble": "rayo-40x30",
+      "lavamanos": "eco-40x30",
+      "acabado": "tambo",
+      "estado": "cerrado",
+      "fuente": "firplak.com, COMBO LAVAMANOS ECO + MUEBLE RAYO ELEVADO 40X30cm, consultado 2026-12-28 (acabados de la web: Bali, Nola, Tambo); Excel Renders LVM y MBL Mix and Match (22-12-2026), Compatibilidad completa: SI"
+    },
+    {
+      "mueble": "basico-piso-sm-40x30",
+      "lavamanos": "eco-40x30",
+      "acabado": "bali",
+      "estado": "cerrado",
+      "fuente": "firplak.com, COMBO LAVAMANOS ECO + MUEBLE BÁSICO PISO SIN MANIJAS 40X30cm, consultado 2026-12-28 (acabados de la web: Bali, Nola, Tambo); Excel Compatibilidad completa: SI para Básico piso (no separa con y sin manija)"
+    },
+    {
+      "mueble": "basico-piso-sm-40x30",
+      "lavamanos": "eco-40x30",
+      "acabado": "nola",
+      "estado": "cerrado",
+      "fuente": "firplak.com, COMBO LAVAMANOS ECO + MUEBLE BÁSICO PISO SIN MANIJAS 40X30cm, consultado 2026-12-28 (acabados de la web: Bali, Nola, Tambo); Excel Compatibilidad completa: SI para Básico piso (no separa con y sin manija)"
+    },
+    {
+      "mueble": "basico-piso-sm-40x30",
+      "lavamanos": "eco-40x30",
+      "acabado": "tambo",
+      "estado": "cerrado",
+      "fuente": "firplak.com, COMBO LAVAMANOS ECO + MUEBLE BÁSICO PISO SIN MANIJAS 40X30cm, consultado 2026-12-28 (acabados de la web: Bali, Nola, Tambo); Excel Compatibilidad completa: SI para Básico piso (no separa con y sin manija)"
+    },
+    {
+      "mueble": "basico-elevado-40x30",
+      "lavamanos": "eco-40x30",
+      "acabado": "bali",
+      "estado": "cerrado",
+      "fuente": "firplak.com, COMBO LAVAMANOS ECO + MUEBLE BÁSICO ELEVADO CON MANIJAS 40X30cm, consultado 2026-12-28 (acabados de la web: Bali, Nola, Tambo); Excel Compatibilidad completa: celda morada NO DESARROLLADO; montado en local por decisión del coordinador 2026-12-28, el usuario debe confirmar si se queda"
+    },
+    {
+      "mueble": "basico-elevado-40x30",
+      "lavamanos": "eco-40x30",
+      "acabado": "nola",
+      "estado": "cerrado",
+      "fuente": "firplak.com, COMBO LAVAMANOS ECO + MUEBLE BÁSICO ELEVADO CON MANIJAS 40X30cm, consultado 2026-12-28 (acabados de la web: Bali, Nola, Tambo); Excel Compatibilidad completa: celda morada NO DESARROLLADO; montado en local por decisión del coordinador 2026-12-28, el usuario debe confirmar si se queda"
+    },
+    {
+      "mueble": "basico-elevado-40x30",
+      "lavamanos": "eco-40x30",
+      "acabado": "tambo",
+      "estado": "cerrado",
+      "fuente": "firplak.com, COMBO LAVAMANOS ECO + MUEBLE BÁSICO ELEVADO CON MANIJAS 40X30cm, consultado 2026-12-28 (acabados de la web: Bali, Nola, Tambo); Excel Compatibilidad completa: celda morada NO DESARROLLADO; montado en local por decisión del coordinador 2026-12-28, el usuario debe confirmar si se queda"
+    },
+    {
+      "mueble": "basico-elevado-sm-40x30",
+      "lavamanos": "eco-40x30",
+      "acabado": "bali",
+      "estado": "cerrado",
+      "fuente": "firplak.com, COMBO LAVAMANOS ECO + MUEBLE BÁSICO ELEVADO SIN MANIJAS 40X30CM, consultado 2026-12-28 (acabados de la web: Bali, Nola, Tambo); Excel Compatibilidad completa: celda morada NO DESARROLLADO; montado en local por decisión del coordinador 2026-12-28, el usuario debe confirmar si se queda"
+    },
+    {
+      "mueble": "basico-elevado-sm-40x30",
+      "lavamanos": "eco-40x30",
+      "acabado": "nola",
+      "estado": "cerrado",
+      "fuente": "firplak.com, COMBO LAVAMANOS ECO + MUEBLE BÁSICO ELEVADO SIN MANIJAS 40X30CM, consultado 2026-12-28 (acabados de la web: Bali, Nola, Tambo); Excel Compatibilidad completa: celda morada NO DESARROLLADO; montado en local por decisión del coordinador 2026-12-28, el usuario debe confirmar si se queda"
+    },
+    {
+      "mueble": "basico-elevado-sm-40x30",
+      "lavamanos": "eco-40x30",
+      "acabado": "tambo",
+      "estado": "cerrado",
+      "fuente": "firplak.com, COMBO LAVAMANOS ECO + MUEBLE BÁSICO ELEVADO SIN MANIJAS 40X30CM, consultado 2026-12-28 (acabados de la web: Bali, Nola, Tambo); Excel Compatibilidad completa: celda morada NO DESARROLLADO; montado en local por decisión del coordinador 2026-12-28, el usuario debe confirmar si se queda"
     }
   ],
   "not_offered": [
@@ -3337,6 +3895,14 @@
       "motivo": "firplak.com vende el Oslo 48x38 con el Básico elevado sin manija; el de manija va con ECO 48x38 (consultado 2026-12-24). Capas conservadas.",
       "sustituto": {
         "mueble": "basico-elevado-sm-48x38"
+      }
+    },
+    {
+      "mueble": "basico-elevado-48x43",
+      "lavamanos": "oslo-48x43",
+      "motivo": "firplak.com vende el Oslo 48x43 con el Básico elevado sin manijas; regla del usuario 2026-12-24 (web + Excel). Capas conservadas.",
+      "sustituto": {
+        "mueble": "basico-elevado-sm-48x43"
       }
     }
   ],
@@ -6278,6 +6844,131 @@
           },
           "arriba_px": 160,
           "retoque": "/images/muebles/capas-63x48-v5/v5-retoque-eco-48x38-voga-baja.db21613f957d.webp"
+        }
+      },
+      "eco-40x30": {
+        "cromo": {
+          "src": "/images/muebles/capas-63x48-v5/v5-griferia-eco-40x30-cromo.13289d9d27a5.webp",
+          "bounds": [
+            592,
+            79,
+            780,
+            684
+          ],
+          "grifo": [
+            592,
+            80,
+            780,
+            341
+          ],
+          "kpi": {
+            "registro_px": [
+              0.0,
+              0.0
+            ],
+            "saturados_pct": 0.039,
+            "iou_contorno_vs_negro_3d": 0.9999,
+            "luminancia_grifo": 0.3081,
+            "luminancia_tapon": 0.4818,
+            "estado_saturacion": "APROBADO"
+          }
+        },
+        "vivaldi-baja": {
+          "src": "/images/muebles/capas-63x48-v5/v5-griferia-eco-40x30-vivaldi-baja.cd16c0124649.webp",
+          "bounds": [
+            588,
+            44,
+            752,
+            684
+          ],
+          "grifo": [
+            589,
+            44,
+            744,
+            343
+          ],
+          "kpi": {
+            "registro_px": [
+              0.0,
+              0.0
+            ],
+            "saturados_pct": 0.049,
+            "luminancia_grifo": 0.3337,
+            "luminancia_tapon": 0.4074,
+            "retoque": {
+              "px": 60011,
+              "dif_max_render": 0.733
+            },
+            "estado_saturacion": "APROBADO"
+          },
+          "arriba_px": 160,
+          "retoque": "/images/muebles/capas-63x48-v5/v5-retoque-eco-40x30-vivaldi-baja.65e80f2e966e.webp"
+        },
+        "voga-baja": {
+          "src": "/images/muebles/capas-63x48-v5/v5-griferia-eco-40x30-voga-baja.08b02daa38cf.webp",
+          "bounds": [
+            579,
+            70,
+            805,
+            684
+          ],
+          "grifo": [
+            580,
+            70,
+            805,
+            353
+          ],
+          "kpi": {
+            "registro_px": [
+              0.0,
+              0.0
+            ],
+            "saturados_pct": 0.008,
+            "luminancia_grifo": 0.32,
+            "luminancia_tapon": 0.557,
+            "retoque": {
+              "px": 67041,
+              "dif_max_render": 0.781
+            },
+            "estado_saturacion": "APROBADO"
+          },
+          "arriba_px": 160,
+          "retoque": "/images/muebles/capas-63x48-v5/v5-retoque-eco-40x30-voga-baja.b7c83bb03d3a.webp"
+        },
+        "negro": {
+          "src": "/images/muebles/capas-63x48-v5/v5-griferia-eco-40x30-negro.38db30581df3.webp",
+          "bounds": [
+            591,
+            79,
+            780,
+            684
+          ],
+          "grifo": [
+            592,
+            80,
+            780,
+            342
+          ],
+          "migracion": {
+            "registro_px": [
+              0.0,
+              0.0
+            ],
+            "registro_resp": 1.0,
+            "iou_publicada_vs_3d": 1.0,
+            "huella_px": 31532,
+            "alfa_griferia_extra_px": 110,
+            "residuo_oscuro_en_lavamanos_px": 1816,
+            "kpi_producto": {
+              "cruce": "eco-40x30 (marco de producto)",
+              "fuera_dif_max_255": 0,
+              "fuera_px_distintos": 0,
+              "dentro_dE76_medio": 0.014,
+              "dentro_dE76_p99": 0.0,
+              "dentro_fuera_borde_dE76_max": 0.0,
+              "dentro_fuera_borde_px_dE_gt3": 0
+            }
+          }
         }
       }
     },

@@ -1,0 +1,51 @@
+{
+ "producto_web": "MUEBLE BÁSICO ELEVADO SIN MANIJAS 40X30CM",
+ "fuente_fusion": "LVM ECO + MBL LVM BASICO ELEVADO 40X30 SM v2 (Muebles/MBL LVM BASICO ELEVADO 40X30 SM)",
+ "exportado": "2026-12-28 vía MCP de Fusion (malla alta por cuerpo, solo lectura, documentos cerrados sin guardar), mm, Z arriba, frente hacia -Y; X centrado en la carcasa, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición",
+ "traslacion_desde_fusion_mm": [
+  42.694,
+  282.61,
+  -390.5
+ ],
+ "piezas": {
+  "lat-izq-basico-elevado-sm-40x30.stl": {
+   "grupo": "acabado",
+   "triangulos": 764,
+   "sha256": "50224e1c5446b378636928ddb68e323dcd557488fa2f74fe886d04549f045705"
+  },
+  "lat-der-basico-elevado-sm-40x30.stl": {
+   "grupo": "acabado",
+   "triangulos": 764,
+   "sha256": "40ee9265803251368d33243742ecf2280b7bc1db9b3227c4188c2a4846e19cd8"
+  },
+  "puerta-basico-elevado-sm-40x30.stl": {
+   "grupo": "acabado",
+   "triangulos": 516,
+   "sha256": "3f59fec8e6426e5ad6793bf54f62465157435ae56b37f8789cf139f54bd68abb"
+  },
+  "base-basico-elevado-sm-40x30.stl": {
+   "grupo": "acabado",
+   "triangulos": 540,
+   "sha256": "e1c41423229a3ad97eb3190bf5e8411aa121036d2c7f3df3e21e1b645cf7866d"
+  },
+  "ref-del-basico-elevado-sm-40x30.stl": {
+   "grupo": "acabado",
+   "triangulos": 316,
+   "sha256": "d3081092525028374b92f5b17ec59077351bdf3efc4e37f6bf3b096162d9792e"
+  },
+  "ref-tras-basico-elevado-sm-40x30.stl": {
+   "grupo": "acabado",
+   "triangulos": 760,
+   "sha256": "486f48a3147170434b3caeb1415cbffdd09d45b1d7b11c25cc30cff9667e4cb3"
+  }
+ },
+ "nota": "Del ensamble con el ECO 40x30 encima (encaje comprobado en Fusion: centrado, espalda a ras, 4 mm de vuelo al frente).",
+ "dimensiones_mm": {
+  "ancho_x": 388.0,
+  "fondo_y": 296.0,
+  "alto_z": 480.0
+ },
+ "tapa_z_mm": 480.0,
+ "completo": "basico-elevado-sm-40x30-completo.stl",
+ "completo_sha256": "3d6a32a0e5866c85b23073a9332525eb34274cf5d060c8a3ca0b5c2508313ab5"
+}

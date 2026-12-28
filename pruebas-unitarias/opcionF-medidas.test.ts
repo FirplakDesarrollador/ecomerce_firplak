@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { ACABADOS_D, MEDIDAS_D, MUEBLES_D, LAVAMANOS_D, lavamanosDe, medidaDeMueble, mueblesDeMedida } from '../components/banos-muebles/opcion-f/catalogoOpcionD';
 import { leerSeleccionD, nombresD, sorprenderD } from '../components/banos-muebles/opcion-f/opcionDLogica';
 
-const MUEBLES_48X43 = ['basico-elevado-48x43', 'macao-class-48x43', 'valdez-elevado-48x43', 'godai-soporte-48x43', 'macao-life-48x43', 'polock-48x43', 'da-vinci-piso-48x43', 'godai-piso-48x43'];
+const MUEBLES_48X43 = ['basico-elevado-48x43', 'basico-elevado-sm-48x43', 'macao-class-48x43', 'valdez-elevado-48x43', 'godai-soporte-48x43', 'macao-life-48x43', 'polock-48x43', 'da-vinci-piso-48x43', 'godai-piso-48x43'];
 
 // Opción F: el selector de medida sale del manifiesto v5 (cabinet_info.medida y basins.*.medida).
 describe('Opción F · selector de medida', () => {
@@ -37,14 +37,37 @@ describe('Opción F · selector de medida', () => {
     expect(LAVAMANOS_D.find((l) => l.id === 'oslo')?.medida).toBe('63 × 48 cm');
   });
 
-  it.each(MUEBLES_48X43)('48 × 43: %s con 4 lavamanos y 5 acabados, todos con muestra', (mueble) => {
+  it('48 × 43: enlace viejo Oslo + Básico elevado pasa al sin manija y conserva el Oslo', () => {
+    expect(leerSeleccionD('?mueble=basico-elevado-48x43&lavamanos=oslo-48x43&acabado=bali'))
+      .toEqual({ mueble: 'basico-elevado-sm-48x43', lavamanos: 'oslo-48x43', acabado: 'bali' });
+  });
+
+  it.each(MUEBLES_48X43)('48 × 43: %s con sus lavamanos y 5 acabados, todos con muestra', (mueble) => {
     expect(mueblesDeMedida('48x43').map((m) => m.id).sort()).toEqual([...MUEBLES_48X43].sort());
-    expect(lavamanosDe(mueble).map((l) => l.id).sort()).toEqual(['oslo-48x43', 'quadratto-48x43', 'rio-48x43', 'siena-48x43']);
+    // firplak.com + Excel (regla del usuario 2026-12-24): el Básico con manija no va con Oslo; el sin manija no va con Río
+    const esperados = mueble === 'basico-elevado-48x43' ? ['quadratto-48x43', 'rio-48x43', 'siena-48x43']
+      : mueble === 'basico-elevado-sm-48x43' ? ['oslo-48x43', 'quadratto-48x43', 'siena-48x43']
+      : ['oslo-48x43', 'quadratto-48x43', 'rio-48x43', 'siena-48x43'];
+    expect(lavamanosDe(mueble).map((l) => l.id).sort()).toEqual(esperados);
     for (const acabado of ['tauari', 'bali', 'nola', 'tambo', 'blanco-calido']) {
       expect(ACABADOS_D.some((a) => a.id === acabado)).toBe(true);
       const sel = leerSeleccionD(`?mueble=${mueble}&lavamanos=siena-48x43&acabado=${acabado}`);
       expect(sel).toEqual({ mueble, lavamanos: 'siena-48x43', acabado });
       expect(nombresD(sel).mueble.medida).toBe('48 × 43 cm');
+    }
+  });
+
+  it('40 × 30: los cinco muebles de la web, solo con ECO 40x30, en Bali, Nola y Tambo', () => {
+    const muebles = ['basico-piso-40x30', 'rayo-40x30', 'basico-piso-sm-40x30', 'basico-elevado-40x30', 'basico-elevado-sm-40x30'];
+    expect(MEDIDAS_D.find((m) => m.id === '40x30')?.disponible).toBe(true);
+    expect(mueblesDeMedida('40x30').map((m) => m.id).sort()).toEqual([...muebles].sort());
+    for (const mueble of muebles) {
+      expect(lavamanosDe(mueble).map((l) => l.id)).toEqual(['eco-40x30']);
+      for (const acabado of ['bali', 'nola', 'tambo']) {
+        const sel = leerSeleccionD(`?mueble=${mueble}&lavamanos=eco-40x30&acabado=${acabado}`);
+        expect(sel).toEqual({ mueble, lavamanos: 'eco-40x30', acabado });
+        expect(nombresD(sel).mueble.medida).toBe('40 × 30 cm');
+      }
     }
   });
 

@@ -1,0 +1,179 @@
+{
+ "fecha": "2026-12-14",
+ "metodo": "(composición exacta, como la hace el navegador: `over` en sRGB con alfa recto):\n  - Huella F = alfa de la grifería 3D (registrada sub-píxel contra la capa publicada) dilatada 2 px; en el\n    Oslo 48x38 se suma el tapón pintado en 2D (desague.json -> geometría de pintar_tapon).\n  - Lavamanos sin grifería: fuera de F, la capa publicada píxel a píxel; dentro, el render sin grifo ni tapón\n    (que conserva su sombra) re-iluminado con el cociente publicada/3D de los vecinos (relleno por difusión).\n  - Grifería negra: el alfa mínimo (>= alfa 3D) y el color que, compuestos sobre el lavamanos nuevo,\n    reproducen la capa publicada: conserva exactamente la luz IA aprobada del grifo.",
+ "lavamanos": {
+  "eco-40x30": {
+   "registro_px": [
+    0.0,
+    0.0
+   ],
+   "registro_resp": 1.0,
+   "iou_publicada_vs_3d": 1.0,
+   "huella_px": 31532,
+   "alfa_griferia_extra_px": 110,
+   "residuo_oscuro_en_lavamanos_px": 1816,
+   "kpi_producto": {
+    "cruce": "eco-40x30 (marco de producto)",
+    "fuera_dif_max_255": 0,
+    "fuera_px_distintos": 0,
+    "dentro_dE76_medio": 0.014,
+    "dentro_dE76_p99": 0.0,
+    "dentro_fuera_borde_dE76_max": 0.0,
+    "dentro_fuera_borde_px_dE_gt3": 0
+   }
+  }
+ },
+ "cruces": [
+  {
+   "cruce": "basico-piso-40x30+eco-40x30 (bali)",
+   "fuera_dif_max_255": 0,
+   "fuera_px_distintos": 0,
+   "dentro_dE76_medio": 0.037,
+   "dentro_dE76_p99": 0.555,
+   "dentro_fuera_borde_dE76_max": 0.0,
+   "dentro_fuera_borde_px_dE_gt3": 0,
+   "estado": "APROBADO"
+  },
+  {
+   "cruce": "basico-piso-40x30+eco-40x30 (nola)",
+   "fuera_dif_max_255": 0,
+   "fuera_px_distintos": 0,
+   "dentro_dE76_medio": 0.031,
+   "dentro_dE76_p99": 0.555,
+   "dentro_fuera_borde_dE76_max": 0.0,
+   "dentro_fuera_borde_px_dE_gt3": 0,
+   "estado": "APROBADO"
+  },
+  {
+   "cruce": "basico-piso-40x30+eco-40x30 (tambo)",
+   "fuera_dif_max_255": 0,
+   "fuera_px_distintos": 0,
+   "dentro_dE76_medio": 0.031,
+   "dentro_dE76_p99": 0.544,
+   "dentro_fuera_borde_dE76_max": 0.0,
+   "dentro_fuera_borde_px_dE_gt3": 0,
+   "estado": "APROBADO"
+  },
+  {
+   "cruce": "rayo-40x30+eco-40x30 (bali)",
+   "fuera_dif_max_255": 0,
+   "fuera_px_distintos": 0,
+   "dentro_dE76_medio": 0.033,
+   "dentro_dE76_p99": 0.544,
+   "dentro_fuera_borde_dE76_max": 0.0,
+   "dentro_fuera_borde_px_dE_gt3": 0,
+   "estado": "APROBADO"
+  },
+  {
+   "cruce": "rayo-40x30+eco-40x30 (nola)",
+   "fuera_dif_max_255": 0,
+   "fuera_px_distintos": 0,
+   "dentro_dE76_medio": 0.026,
+   "dentro_dE76_p99": 0.544,
+   "dentro_fuera_borde_dE76_max": 0.0,
+   "dentro_fuera_borde_px_dE_gt3": 0,
+   "estado": "APROBADO"
+  },
+  {
+   "cruce": "rayo-40x30+eco-40x30 (tambo)",
+   "fuera_dif_max_255": 0,
+   "fuera_px_distintos": 0,
+   "dentro_dE76_medio": 0.026,
+   "dentro_dE76_p99": 0.544,
+   "dentro_fuera_borde_dE76_max": 0.0,
+   "dentro_fuera_borde_px_dE_gt3": 0,
+   "estado": "APROBADO"
+  },
+  {
+   "cruce": "basico-piso-sm-40x30+eco-40x30 (bali)",
+   "fuera_dif_max_255": 0,
+   "fuera_px_distintos": 0,
+   "dentro_dE76_medio": 0.037,
+   "dentro_dE76_p99": 0.545,
+   "dentro_fuera_borde_dE76_max": 0.0,
+   "dentro_fuera_borde_px_dE_gt3": 0,
+   "estado": "APROBADO"
+  },
+  {
+   "cruce": "basico-piso-sm-40x30+eco-40x30 (nola)",
+   "fuera_dif_max_255": 0,
+   "fuera_px_distintos": 0,
+   "dentro_dE76_medio": 0.031,
+   "dentro_dE76_p99": 0.545,
+   "dentro_fuera_borde_dE76_max": 0.0,
+   "dentro_fuera_borde_px_dE_gt3": 0,
+   "estado": "APROBADO"
+  },
+  {
+   "cruce": "basico-piso-sm-40x30+eco-40x30 (tambo)",
+   "fuera_dif_max_255": 0,
+   "fuera_px_distintos": 0,
+   "dentro_dE76_medio": 0.031,
+   "dentro_dE76_p99": 0.544,
+   "dentro_fuera_borde_dE76_max": 0.0,
+   "dentro_fuera_borde_px_dE_gt3": 0,
+   "estado": "APROBADO"
+  },
+  {
+   "cruce": "basico-elevado-40x30+eco-40x30 (bali)",
+   "fuera_dif_max_255": 0,
+   "fuera_px_distintos": 0,
+   "dentro_dE76_medio": 0.033,
+   "dentro_dE76_p99": 0.545,
+   "dentro_fuera_borde_dE76_max": 0.0,
+   "dentro_fuera_borde_px_dE_gt3": 0,
+   "estado": "APROBADO"
+  },
+  {
+   "cruce": "basico-elevado-40x30+eco-40x30 (nola)",
+   "fuera_dif_max_255": 0,
+   "fuera_px_distintos": 0,
+   "dentro_dE76_medio": 0.026,
+   "dentro_dE76_p99": 0.544,
+   "dentro_fuera_borde_dE76_max": 0.0,
+   "dentro_fuera_borde_px_dE_gt3": 0,
+   "estado": "APROBADO"
+  },
+  {
+   "cruce": "basico-elevado-40x30+eco-40x30 (tambo)",
+   "fuera_dif_max_255": 0,
+   "fuera_px_distintos": 0,
+   "dentro_dE76_medio": 0.026,
+   "dentro_dE76_p99": 0.544,
+   "dentro_fuera_borde_dE76_max": 0.0,
+   "dentro_fuera_borde_px_dE_gt3": 0,
+   "estado": "APROBADO"
+  },
+  {
+   "cruce": "basico-elevado-sm-40x30+eco-40x30 (bali)",
+   "fuera_dif_max_255": 0,
+   "fuera_px_distintos": 0,
+   "dentro_dE76_medio": 0.033,
+   "dentro_dE76_p99": 0.544,
+   "dentro_fuera_borde_dE76_max": 0.0,
+   "dentro_fuera_borde_px_dE_gt3": 0,
+   "estado": "APROBADO"
+  },
+  {
+   "cruce": "basico-elevado-sm-40x30+eco-40x30 (nola)",
+   "fuera_dif_max_255": 0,
+   "fuera_px_distintos": 0,
+   "dentro_dE76_medio": 0.032,
+   "dentro_dE76_p99": 0.544,
+   "dentro_fuera_borde_dE76_max": 0.0,
+   "dentro_fuera_borde_px_dE_gt3": 0,
+   "estado": "APROBADO"
+  },
+  {
+   "cruce": "basico-elevado-sm-40x30+eco-40x30 (tambo)",
+   "fuera_dif_max_255": 0,
+   "fuera_px_distintos": 0,
+   "dentro_dE76_medio": 0.032,
+   "dentro_dE76_p99": 0.545,
+   "dentro_fuera_borde_dE76_max": 0.0,
+   "dentro_fuera_borde_px_dE_gt3": 0,
+   "estado": "APROBADO"
+  }
+ ],
+ "estado": "APROBADO"
+}

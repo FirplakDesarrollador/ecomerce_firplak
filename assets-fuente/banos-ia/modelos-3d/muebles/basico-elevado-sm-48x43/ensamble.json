@@ -1,0 +1,56 @@
+{
+ "producto_web": "MUEBLE BÁSICO ELEVADO SIN MANIJAS 48X43cm",
+ "fuente_fusion": "PRG HUAHUA MBL BASICO ELEVADO 48X43 (documento 'Basico 48x43 Elevado 2P HUAHUA') v5, carpeta Muebles/Mueble Basico Elev 48x43 sin manija v2, urn:adsk.wipprod:dm.lineage:idLYP4l9Sq66KSKg3bOe8Q",
+ "exportado": "2026-12-24 vía MCP de Fusion (malla alta por cuerpo, solo lectura, sin guardar), mm, Z arriba, frente hacia -Y; X centrado en la carcasa, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición",
+ "dimensiones_mm": {
+  "ancho_x": 474.0,
+  "fondo_y": 424.0,
+  "alto_z": 480.0
+ },
+ "completo": "basico-elevado-sm-48x43-completo.stl",
+ "completo_sha256": "071a0d264db085934164b6204adc141fccaf5f1add840ad8490fc6c3e114c29a",
+ "piezas": {
+  "base-basico-elevado-sm-48x43.stl": {
+   "pieza_fusion": "A-BASE:1",
+   "grupo": "acabado",
+   "triangulos": 492,
+   "sha256": "1939f5c025d252407f450c25333bc0c170fff3228efb5fee46b72ad1f7c8a1b3"
+  },
+  "puerta-izq-basico-elevado-sm-48x43.stl": {
+   "pieza_fusion": "D-PUERTA IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 556,
+   "sha256": "cb8a9eaa4a46b4b6432c6fa6f505823a283e1d8214fc3d084e478766c820993f"
+  },
+  "puerta-der-basico-elevado-sm-48x43.stl": {
+   "pieza_fusion": "E-PUERTA DER:1",
+   "grupo": "acabado",
+   "triangulos": 556,
+   "sha256": "031ac29da4fa93d9abe6d3f41682340a4fdce4ede2b34118ecc97cff72fb6371"
+  },
+  "ref-tras-basico-elevado-sm-48x43.stl": {
+   "pieza_fusion": "F-REF TRAS:1",
+   "grupo": "acabado",
+   "triangulos": 704,
+   "sha256": "ff89938fe5e9ab349bb7b9bf11a87514d8519d2dc10ffc0b0a1ff8c18ec4f5e2"
+  },
+  "ref-del-basico-elevado-sm-48x43.stl": {
+   "pieza_fusion": "G-REF DEL:1",
+   "grupo": "acabado",
+   "triangulos": 284,
+   "sha256": "b1bd0127b3b8d52d8e2052a14cfbf977bb7b6ca921f2745dfc690952a504686d"
+  },
+  "lat-izq-basico-elevado-sm-48x43.stl": {
+   "pieza_fusion": "C-LAT IZQ:1",
+   "grupo": "acabado",
+   "triangulos": 722,
+   "sha256": "8509a5909804812f7c6ce9f9da006ae03e0409d0f870592c1947c77090bff334"
+  },
+  "lat-der-basico-elevado-sm-48x43.stl": {
+   "pieza_fusion": "B-LAT DER:1",
+   "grupo": "acabado",
+   "triangulos": 722,
+   "sha256": "f7efca138bc2940be063c1329af1b755781369e91f54c2e7dcd17ee5addb7105"
+  }
+ }
+}

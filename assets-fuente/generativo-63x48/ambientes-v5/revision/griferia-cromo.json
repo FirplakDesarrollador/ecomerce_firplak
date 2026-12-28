@@ -10,15 +10,15 @@
   "rugosidad": 0.05
  },
  "lavamanos": {
-  "eco-48x38": {
+  "eco-40x30": {
    "registro_px": [
     0.0,
     0.0
    ],
-   "saturados_pct": 0.029,
+   "saturados_pct": 0.039,
    "iou_contorno_vs_negro_3d": 0.9999,
-   "luminancia_grifo": 0.3297,
-   "luminancia_tapon": 0.5423,
+   "luminancia_grifo": 0.3081,
+   "luminancia_tapon": 0.4818,
    "estado_saturacion": "APROBADO"
   }
  }

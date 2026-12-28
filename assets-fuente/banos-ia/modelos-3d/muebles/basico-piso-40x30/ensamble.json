@@ -1,0 +1,96 @@
+{
+ "producto_web": "MUEBLE BÁSICO PISO 40×30 cm",
+ "fuente_fusion": "MBL LVM BASICO PISO 40X30 v14 (Muebles/Mueble Basico piso 40x30 con manijas)",
+ "exportado": "2026-12-28 vía MCP de Fusion (malla alta por cuerpo, solo lectura, documentos cerrados sin guardar), mm, Z arriba, frente hacia -Y; X centrado en la carcasa, Z=0 en el punto más bajo, Y=0 en la cara trasera; piezas ya en posición",
+ "traslacion_desde_fusion_mm": [
+  -224.708,
+  -373.491,
+  -116.23
+ ],
+ "piezas": {
+  "base-basico-piso-40x30.stl": {
+   "grupo": "acabado",
+   "triangulos": 1532,
+   "sha256": "de6768741e9cf7e319f793e93ac79cdfe1caacd33c3d5872f20c1e60aefac00c"
+  },
+  "lat-der-basico-piso-40x30.stl": {
+   "grupo": "acabado",
+   "triangulos": 716,
+   "sha256": "8d59e50d15ada3b52785dae6ff06be36a0781793574a354c83bc0d78b0fb9eab"
+  },
+  "lat-izq-basico-piso-40x30.stl": {
+   "grupo": "acabado",
+   "triangulos": 540,
+   "sha256": "a966f7facb4813a528f0b123b461f9d4d403f0c0af6ff10150347582e2006c4f"
+  },
+  "puerta-basico-piso-40x30.stl": {
+   "grupo": "acabado",
+   "triangulos": 516,
+   "sha256": "7a43845b6b9731b24ef03966b932bc0311ec3f54c98032463637c1e7e1cb1ee5"
+  },
+  "ref-del-basico-piso-40x30.stl": {
+   "grupo": "acabado",
+   "triangulos": 632,
+   "sha256": "c500c495d54daeb5a90cb730cfc603160c32fcc7fe34da83ba76249525c38c78"
+  },
+  "ref-tras-basico-piso-40x30.stl": {
+   "grupo": "acabado",
+   "triangulos": 760,
+   "sha256": "f76cb6a00ac045acc11146aeba63e7b215d66cec228ae6af2f7c6c8553e07147"
+  },
+  "pata-1-cilindro-basico-piso-40x30.stl": {
+   "grupo": "pata",
+   "triangulos": 1890,
+   "sha256": "92a2fdca4dd071e478fea2ab08cd6ed622b9170604f0f2cf55beb5dcaa8d0129"
+  },
+  "pata-1-base-basico-piso-40x30.stl": {
+   "grupo": "pata-base",
+   "triangulos": 8560,
+   "sha256": "67e8f762a8cd9d060c0ead52be258e1ba0d6a5ecfffd5c7d6320d4a0d20bb4c1"
+  },
+  "pata-2-cilindro-basico-piso-40x30.stl": {
+   "grupo": "pata",
+   "triangulos": 1890,
+   "sha256": "b6a2090197dc8c9f79df2672b4b20a72cc227e7ffa768528014200f57a00963f"
+  },
+  "pata-2-base-basico-piso-40x30.stl": {
+   "grupo": "pata-base",
+   "triangulos": 8560,
+   "sha256": "75c75183335170fc18d1a3c8803f8f5cc2ef2ca0a4358035ed036e2e06138cd8"
+  },
+  "pata-3-cilindro-basico-piso-40x30.stl": {
+   "grupo": "pata",
+   "triangulos": 1890,
+   "sha256": "ca675f4525d5be62c1a8ff9141de357f1fed706355d7b4c326a58b76ee211945"
+  },
+  "pata-3-base-basico-piso-40x30.stl": {
+   "grupo": "pata-base",
+   "triangulos": 8560,
+   "sha256": "605823129b0170b3cedcd17dcec5bae9cc3a1b888dbb32e9502cfe9bb2f88fc8"
+  },
+  "pata-4-cilindro-basico-piso-40x30.stl": {
+   "grupo": "pata",
+   "triangulos": 1890,
+   "sha256": "0c3732cca18ac785f3a2a5dc407aa466d94158efa036049fe114c52d07a9b451"
+  },
+  "pata-4-base-basico-piso-40x30.stl": {
+   "grupo": "pata-base",
+   "triangulos": 8560,
+   "sha256": "2c18adcd1ab4e65f963e822076e7d4e9654d0cf4af915a9b823a9fe6b0fbe5cf"
+  },
+  "manija-larga-grafito-basico-piso-40x30.stl": {
+   "grupo": "manija",
+   "triangulos": 152,
+   "sha256": "23ebedace9ea10d945f0e751c9c775ab58f03e9df907cba4e6c53244cf04a737"
+  }
+ },
+ "nota": "Manija larga grafito (la del Básico elevado 48x38, en su mismo sitio; la Manija curva FPK de Fusion no se usa) y 4 patas de 10 cm del propio ensamble. Patas partidas en cilindro gris (con su platina) y base niveladora negra.",
+ "dimensiones_mm": {
+  "ancho_x": 394.0,
+  "fondo_y": 311.5,
+  "alto_z": 860.0
+ },
+ "tapa_z_mm": 860.0,
+ "completo": "basico-piso-40x30-completo.stl",
+ "completo_sha256": "c95ec337755087a8b7d21ac123646d2cfff8edc1026186ecd3a1ec9a2e713cd4"
+}
